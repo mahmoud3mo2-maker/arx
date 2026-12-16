@@ -72,3 +72,5 @@
 .bn-seller-loc{font-size:11.5px;color:var(--bn-ink-3)}
 /* splash lives inside the phone column, not the whole browser window */
 .bn-splash{position:absolute;inset:0;height:auto;width:auto;max-width:none;margin:0}
+/* keep the phone column inside a short desktop window so nothing pinned to its bottom hides */
+@media (min-width: 620px){.bn-shell{height:min(844px,calc(100dvh - 64px))}}
