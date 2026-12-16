@@ -165,3 +165,10 @@
 .bn-reel-progress{position:absolute;inset-inline:0;bottom:0;height:2px;background:rgba(255,255,255,.22);z-index:5;pointer-events:none}
 .bn-reel-progress>span{display:block;height:100%;width:0;background:#fff;transition:width .2s linear}
 .bn-reel-bar{display:none!important}
+
+/* reels: rail anchored to the bottom edge, mute inside the rail, three dots last */
+.bn-reel-rail{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-end:10px;gap:14px;justify-content:flex-end}
+.bn-reel-rail .bn-reel-sound{width:34px;height:34px;margin-bottom:2px}
+.bn-reel-rail .bn-reel-sound svg{width:18px;height:18px;background:none!important;filter:none}
+.bn-reel-info{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.bn-reel-me{margin-bottom:6px}
