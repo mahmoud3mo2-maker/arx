@@ -172,3 +172,8 @@
 .bn-reel-rail .bn-reel-sound svg{width:18px;height:18px;background:none!important;filter:none}
 .bn-reel-info{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .bn-reel-me{margin-bottom:6px}
+
+/* reels: sound control alone in the bottom corner, caption inset so nothing overlaps */
+.bn-reel-sound{position:absolute;inset-inline-start:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;width:36px;height:36px;border-radius:50%;background:var(--glass-tint-strong)!important;border:1px solid var(--glass-line);color:var(--bn-ink)}
+.bn-reel-sound svg{width:18px;height:18px;background:none!important;filter:none}
+.bn-reel-info{padding-inline-start:52px}
