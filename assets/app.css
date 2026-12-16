@@ -34,3 +34,13 @@
 .bn-avatar-btn{display:inline-block;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;line-height:0}
 .bn-avatar-btn:focus-visible{outline:2px solid #1877f2;outline-offset:3px}
 .bn-ghost-btn.is-danger{color:#c0392b}
+/* splash: his clip in dark (upscaled, black keyed), the code mark on a clean light surface */
+.bn-splash-stack{display:none}
+[data-theme=light] .bn-splash-video{display:none}
+[data-theme=light] .bn-splash-stack{display:grid;place-items:center;position:absolute;inset:0;z-index:1}
+[data-theme=light] .bn-splash-lockup{position:static;inset:auto;display:grid;place-items:center}
+[data-theme=light] .bn-splash-mark{margin:0;height:150px;filter:drop-shadow(0 10px 26px rgba(24,119,242,.22))}
+.bn-splash-wordmark{font-family:var(--bn-font,Inter,system-ui,sans-serif);font-weight:800;font-size:46px;line-height:1;letter-spacing:-1.5px;color:var(--bn-ink);direction:ltr}
+.bn-splash-wordmark b{color:#1877f2;font-weight:800}
+[data-theme=light] .bn-splash-lockup{gap:18px;grid-auto-flow:column;align-items:center}
+[data-theme=light] .bn-splash-mark{height:104px}
