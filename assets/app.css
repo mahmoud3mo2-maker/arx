@@ -219,3 +219,6 @@
 .bn-bubble.is-story{padding:3px;border:2px solid #1877f2;border-radius:18px;position:relative}
 .bn-bubble.is-story .bn-bubble-photo,.bn-bubble.is-story .bn-bubble-video{max-height:340px;width:100%;object-fit:cover;border-radius:14px}
 .bn-story-badge{position:absolute;top:8px;inset-inline-start:8px;z-index:2;font-size:10.5px;font-weight:700;color:#fff;background:#1877f2d9;border-radius:999px;padding:2px 9px}
+
+/* reels: the + on the rail is the follow control, so it reads and taps like one */
+.bn-reel-plus{cursor:pointer;padding:0}
