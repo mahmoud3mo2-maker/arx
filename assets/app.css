@@ -222,3 +222,28 @@
 
 /* reels: the + on the rail is the follow control, so it reads and taps like one */
 .bn-reel-plus{cursor:pointer;padding:0}
+
+/* post card: one action language with the reels frame (rail on the same edge, counts under the icons) */
+.bn-card.bn-post{position:relative;margin-bottom:14px}
+.bn-card.bn-post .bn-post-head{position:sticky;top:0;z-index:6;background:var(--bn-surface)}
+.bn-card.bn-post .bn-photo video{width:100%;height:100%;object-fit:cover;display:block}
+.bn-card.bn-post .bn-photo-slide,.bn-card.bn-post .bn-carousel-slide{height:100%;position:relative}
+.bn-card.bn-post .bn-post-play{position:absolute;bottom:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff40;background:#000000a6;color:#fff;font-size:12px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:3}
+.bn-card.bn-post .bn-post-play.is-playing{opacity:.35}
+.bn-card.bn-post .bn-actions{position:absolute;inset-inline-start:8px;bottom:10px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:13px;width:56px;padding:0;border:0;background:none;margin:0}
+.bn-card.bn-post .bn-actions .bn-act{flex:none;flex-direction:column;gap:2px;color:#fff;font-size:11px;font-weight:600;padding:0;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.bn-card.bn-post .bn-actions .bn-act .bn-act-label{display:none}
+.bn-card.bn-post .bn-actions .bn-act svg{width:24px;height:24px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.bn-card.bn-post .bn-actions .bn-act:nth-child(3){order:4}
+.bn-card.bn-post .bn-actions .bn-act:nth-child(4){order:3}
+/* one primary action, after the title and the chips row */
+.bn-card.bn-post .bn-post-body{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.bn-card.bn-post .bn-title{order:1;flex:1 0 100%}
+.bn-card.bn-post .bn-price-row{display:contents}
+.bn-card.bn-post .bn-loc,.bn-card.bn-post .bn-price,.bn-card.bn-post .bn-deal-badge{order:2;flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--bn-brand);background:var(--bn-brand-wash);border-radius:999px;padding:3px 9px;line-height:1.35}
+.bn-card.bn-post .bn-loc svg{width:12px;height:12px}
+.bn-card.bn-post .bn-specs{order:2;flex:0 1 auto;display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.bn-card.bn-post .bn-specs li{font-size:11px;background:var(--bn-sunken);border-radius:999px;padding:3px 9px}
+.bn-card.bn-post .bn-chatbtn{order:3;flex:0 0 auto;margin-top:2px}
+.bn-card.bn-post .bn-deposit{order:4;flex:1 0 100%}
+.bn-card.bn-post .bn-rating{order:5;flex:1 0 100%}
