@@ -30,3 +30,7 @@
 .bn-splash-shine{z-index:2}
 /* profile cover: no controls on the artwork; the image itself is the control */
 .bn-cover-remove{display:block;margin:4px auto 12px;padding:8px 4px;border:0;background:none;color:#c0392b;font:inherit;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* avatar and cover: the artwork itself is the control, no chrome on it */
+.bn-avatar-btn{display:inline-block;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;line-height:0}
+.bn-avatar-btn:focus-visible{outline:2px solid #1877f2;outline-offset:3px}
+.bn-ghost-btn.is-danger{color:#c0392b}
