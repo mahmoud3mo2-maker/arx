@@ -107,8 +107,9 @@
 .bn-set svg{width:18px;height:18px}
 /* reels rail: equal gaps, equal item height with or without a label */
 .bn-reel-rail{gap:var(--sp-3);width:62px}
-.bn-reel-act{gap:var(--sp-1);min-height:44px;justify-content:flex-start}
-.bn-reel-act span{font-size:10.5px;line-height:1.1;min-height:11px}
+.bn-reel-act{gap:5px;height:52px;min-height:52px;justify-content:flex-start}
+.bn-reel-act svg{width:24px;height:24px}
+.bn-reel-act span{font-size:10.5px;line-height:1.1;min-height:12px}
 .bn-reel-icon{width:32px;height:32px}
 /* no faint placeholder mark behind the cover */
 .bn-cover-mark{display:none!important}
