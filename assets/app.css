@@ -265,5 +265,5 @@
 .bn-card.bn-post .bn-name-row .bn-follow{margin-inline-end:6px}
 
 /* listing detail: the action bar sits flush under the photo, not in a floating rounded card */
-.bn-card.bn-post:not(:has(.bn-photo)){background:none;border:0;border-radius:0;margin:0;padding:0;box-shadow:none}
+.bn-card.bn-post:not(:has(.bn-photo)){background:none;border:0;border-radius:0;margin:-12px 0 0;padding:0;box-shadow:none}
 .bn-card.bn-post:not(:has(.bn-photo)) .bn-actions{border-top:1px solid var(--bn-line-soft);border-bottom:1px solid var(--bn-line-soft);border-radius:0;padding:10px 12px}
