@@ -13,3 +13,10 @@
 .bn-search-filter{display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--bn-ink-2);cursor:pointer}
 .bn-search-filter:active{background:var(--bn-line)}
 .bn-story-ring.is-add .bn-story-avatar svg{opacity:.72}
+/* create menu: three distinct publish paths */
+.bn-create-menu{display:flex;flex-direction:column;gap:10px;padding:6px 0 2px}
+.bn-create-opt{display:flex;align-items:center;gap:13px;width:100%;padding:15px 14px;border-radius:16px;background:var(--bn-card);border:1px solid var(--glass-line-soft);color:var(--bn-ink);text-align:start;cursor:pointer;transition:transform .14s ease,background .14s ease}
+.bn-create-opt:active{transform:scale(.985)}
+.bn-create-opt-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bn-create-opt-body b{font-size:14px;font-weight:600}
+.bn-create-opt-body i{font-style:normal;font-size:11.5px;color:var(--bn-ink-3);line-height:16px}
