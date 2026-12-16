@@ -250,3 +250,15 @@
 .bn-card.bn-post .bn-carousel-track{align-items:stretch}
 .bn-card.bn-post .bn-carousel-slide,.bn-card.bn-post .bn-photo-slide{height:100%}
 .bn-card.bn-post .bn-carousel-slide video,.bn-card.bn-post .bn-photo-slide video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* post and listing media fill their box: no letterbox bands, no dead strip under a video */
+.bn-card.bn-post .bn-carousel,.bn-card.bn-post .bn-carousel-track,.bn-card.bn-post .bn-carousel-slide,
+.bn-card.bn-post .bn-photo-slide,.bn-detail-photo .bn-carousel,.bn-detail-photo .bn-carousel-track,
+.bn-detail-photo .bn-carousel-slide,.bn-detail-photo .bn-photo-slide{height:100%}
+.bn-card.bn-post .bn-carousel-track,.bn-detail-photo .bn-carousel-track{align-items:stretch}
+.bn-card.bn-post video,.bn-detail-photo video{width:100%;height:100%;object-fit:cover;background:#000;max-height:none}
+.bn-card.bn-post .bn-carousel-slide img,.bn-detail-photo .bn-carousel-slide img,
+.bn-card.bn-post .bn-photo-slide img,.bn-detail-photo .bn-photo-slide img{height:100%;object-fit:cover}
+/* header: keep the follow button clear of the sample chip */
+.bn-card.bn-post .bn-name-row .bn-sample{margin-inline-start:10px}
+.bn-card.bn-post .bn-name-row .bn-follow{margin-inline-end:6px}
