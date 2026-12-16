@@ -203,9 +203,10 @@
 .bn-send-list::-webkit-scrollbar{display:none;width:0;height:0}
 .bn-send-recents{scrollbar-width:none;-ms-overflow-style:none}
 .bn-send-recents::-webkit-scrollbar{display:none;height:0}
-
 /* reels: the thin bottom progress line is gone */
 .bn-reels .bn-reel-progress{display:none!important}
+/* reels: name, caption and chips end 14px from the column's right edge; rail stays left, three dots last */
+.bn-reels .bn-reel-info{padding-right:14px}
 
 /* send-to sheet, Instagram shape: search, most-talked-to row with a send button on each, list, message, send */
 .bn-send-sheet{gap:9px}
