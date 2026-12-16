@@ -206,3 +206,15 @@
 
 /* reels: the thin bottom progress line is gone */
 .bn-reels .bn-reel-progress{display:none!important}
+
+/* send-to sheet, Instagram shape: search, most-talked-to row with a send button on each, list, message, send */
+.bn-send-sheet{gap:9px}
+.bn-send-h{display:block;font-size:11.5px;color:var(--bn-ink-3);margin:0 2px 6px}
+.bn-send-recents{display:flex;gap:12px;overflow-x:auto;padding:2px 0 4px}
+.bn-send-cell{flex:0 0 auto;width:76px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bn-send-cell-name{font-size:11px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bn-ink-2)}
+.bn-send-cell-go{font-size:10.5px;font-weight:700;color:#fff;background:var(--bn-brand);border:0;border-radius:999px;padding:3px 10px;cursor:pointer}
+/* a story that arrived in a chat reads as a story: ring, tall media, badge */
+.bn-bubble.is-story{padding:3px;border:2px solid #1877f2;border-radius:18px;position:relative}
+.bn-bubble.is-story .bn-bubble-photo,.bn-bubble.is-story .bn-bubble-video{max-height:340px;width:100%;object-fit:cover;border-radius:14px}
+.bn-story-badge{position:absolute;top:8px;inset-inline-start:8px;z-index:2;font-size:10.5px;font-weight:700;color:#fff;background:#1877f2d9;border-radius:999px;padding:2px 9px}
