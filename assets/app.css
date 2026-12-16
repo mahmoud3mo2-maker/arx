@@ -204,7 +204,5 @@
 .bn-send-recents{scrollbar-width:none;-ms-overflow-style:none}
 .bn-send-recents::-webkit-scrollbar{display:none;height:0}
 
-/* reels: action rail on the physical right edge, caption and chips inset clear of it, no bottom progress line */
+/* reels: the thin bottom progress line is gone */
 .bn-reels .bn-reel-progress{display:none!important}
-.bn-reels .bn-reel-rail{inset-inline-end:auto;left:auto;right:10px}
-.bn-reels .bn-reel-info{padding:46px 82px 16px 14px}
