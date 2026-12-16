@@ -74,3 +74,41 @@
 .bn-splash{position:absolute;inset:0;height:auto;width:auto;max-width:none;margin:0}
 /* keep the phone column inside a short desktop window so nothing pinned to its bottom hides */
 @media (min-width: 620px){.bn-shell{height:min(844px,calc(100dvh - 64px))}}
+
+/* ============ visual pass: one spacing scale, one type scale ============ */
+:root{
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;
+  --r-card:18px;--r-box:14px;
+  --fs-meta:11.5px;--fs-2:12.5px;--fs-3:13.5px;--fs-4:15px;--fs-5:19px;
+}
+/* panels one radius, small boxes one radius */
+.bn-card,.bn-sheet,.bn-panel,.bn-facts{border-radius:var(--r-card)}
+.bn-stat,.bn-set-list,.bn-chat-row,.bn-fact{border-radius:var(--r-box)}
+/* feed card inner padding on the same grid */
+.bn-post-head{padding:var(--sp-3) var(--sp-3) var(--sp-2)}
+.bn-post-body{padding:var(--sp-3)}
+/* stat boxes */
+.bn-stats{gap:var(--sp-2);margin-top:var(--sp-3)}
+.bn-stat{padding:10px var(--sp-1);border-radius:var(--r-box)}
+.bn-stat strong,.bn-stat b{font-size:var(--fs-3);line-height:1.2}
+.bn-stat span,.bn-stat small{font-size:var(--fs-meta);line-height:1.2}
+/* rows: chats and settings share one vertical rhythm */
+.bn-chat-row{padding:var(--sp-3) var(--sp-4);gap:var(--sp-3);border-radius:var(--r-box)}
+.bn-set{padding:var(--sp-3);gap:var(--sp-3);font-size:var(--fs-3)}
+/* type scale */
+.bn-screen-title{font-size:var(--fs-5);line-height:1.25}
+.bn-section-title{font-size:var(--fs-4);line-height:1.3}
+.bn-chat-who{font-size:var(--fs-3);line-height:1.25}
+.bn-chat-preview{font-size:var(--fs-2);line-height:1.35}
+.bn-chat-stamp{font-size:var(--fs-meta);line-height:1.2}
+.bn-set-label{font-size:var(--fs-3);line-height:1.3}
+/* icons: one optical box per context */
+.bn-tab svg{width:22px;height:22px}
+.bn-set svg{width:18px;height:18px}
+/* reels rail: equal gaps, equal item height with or without a label */
+.bn-reel-rail{gap:var(--sp-3);width:62px}
+.bn-reel-act{gap:var(--sp-1);min-height:44px;justify-content:flex-start}
+.bn-reel-act span{font-size:10.5px;line-height:1.1;min-height:11px}
+.bn-reel-icon{width:32px;height:32px}
+/* no faint placeholder mark behind the cover */
+.bn-cover-mark{display:none!important}
