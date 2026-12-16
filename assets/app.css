@@ -2,7 +2,7 @@
 /* splash: lockup + language tagline */
 .bn-splash-stack{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
 .bn-splash-stack .bn-splash-glow{left:50%;margin-left:-130px;top:-40px}
-.bn-splash-tagline{font-size:12.5px;letter-spacing:.1px;color:var(--bn-ink-2);text-align:center;max-width:280px;line-height:19px;opacity:0;animation:bn-splash-tag .7s cubic-bezier(.16,1,.3,1) 1.35s both}
+.bn-splash-tagline{position:absolute;inset-inline:0;bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px));font-size:12.5px;letter-spacing:.1px;color:var(--bn-ink-2);text-align:center;line-height:19px;opacity:0;animation:bn-splash-tag .7s cubic-bezier(.16,1,.3,1) 1.35s both}
 @keyframes bn-splash-tag{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* your story: clean ring, avatar, brand + badge (no card box) */
 .bn-story-ring.is-add{position:relative;background:transparent;border:0;padding:0}
@@ -22,6 +22,7 @@
 .bn-create-opt-body i{font-style:normal;font-size:11.5px;color:var(--bn-ink-3);line-height:16px}
 /* splash: his own animation clip, tagline stays live text */
 .bn-splash-stage{background:transparent;border-radius:0;overflow:visible;line-height:0}
-[data-theme=light] .bn-splash-stage{background:#000;border-radius:20px;overflow:hidden;box-shadow:0 22px 60px -24px #1877f270}
+[data-theme=light] .bn-splash-stage{background:transparent;border-radius:0;overflow:visible;box-shadow:none}
 .bn-splash-video{display:block;width:min(78vw,320px);height:auto}
 .bn-splash-lockup{padding:0}
+[data-theme=light] .bn-splash-video{filter:invert(1) hue-rotate(195deg) saturate(1.5) brightness(.86)}
