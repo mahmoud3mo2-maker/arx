@@ -150,3 +150,18 @@
 /* story sheet: solid surface over a real scrim so it reads as a sheet, not a tint */
 .bn-modal-back.is-over-story{background:rgba(0,0,0,.62)}
 .bn-modal-back.is-over-story .bn-sheet{background:var(--bn-surface,#151515)!important;border:1px solid var(--glass-line)!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.75);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2)}
+
+/* reels as a TikTok-style full-screen feed: side rail, bottom progress line, no bar */
+.bn-reel-rail{position:absolute;inset-inline-end:10px;bottom:104px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:16px;width:58px}
+.bn-reel-me{position:relative;border:0;background:none;padding:0;cursor:pointer;line-height:0;margin-bottom:8px}
+.bn-reel-me .bn-avatar{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.bn-reel-plus{position:absolute;bottom:-7px;inset-inline-start:50%;transform:translateX(-50%);display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#1877f2;color:#fff;font-size:14px;font-weight:700;line-height:1;border:1.5px solid #fff}
+.bn-reel-me.is-following .bn-reel-plus{display:none}
+.bn-reel-rail .bn-reel-act{flex-direction:column;align-items:center;gap:4px;width:auto;height:auto;min-height:0;color:#fff;font-size:11.5px;font-weight:700;text-shadow:none}
+.bn-reel-rail .bn-reel-act svg{width:27px;height:27px;padding:0;background:none!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.75))}
+.bn-reel-rail .bn-reel-act span{font-size:11.5px;line-height:1;min-height:0;padding:0!important;background:none!important;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.bn-reel-rail .bn-reel-act.is-on,.bn-reel-rail .bn-reel-act.is-on svg,.bn-reel-rail .bn-reel-act.is-on span{color:#ff3b5c}
+.bn-reel-info{padding:58px 14px calc(14px + env(safe-area-inset-bottom));padding-inline-end:82px;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.12) 68%,transparent 100%)}
+.bn-reel-progress{position:absolute;inset-inline:0;bottom:0;height:2px;background:rgba(255,255,255,.22);z-index:5;pointer-events:none}
+.bn-reel-progress>span{display:block;height:100%;width:0;background:#fff;transition:width .2s linear}
+.bn-reel-bar{display:none!important}
