@@ -180,3 +180,14 @@
 
 /* reels: sound control on its own line above the caption block */
 .bn-reel-sound{bottom:calc(170px + env(safe-area-inset-bottom))}
+
+/* send-to sheet: search, recents, pick a person, message, send */
+.bn-send-back{z-index:320}
+.bn-send-recents{display:flex;gap:10px;overflow-x:auto;padding:10px 0 2px}
+.bn-send-list{max-height:36vh;overflow:auto;display:flex;flex-direction:column;gap:5px;padding:6px 0}
+.bn-send-row{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;padding:7px 6px;border-radius:12px;color:var(--bn-ink);font-size:13px;text-align:start;cursor:pointer}
+.bn-send-row.is-active{background:var(--glass-tile)}
+.bn-send-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-send-foot{margin-top:8px;display:flex;justify-content:flex-end}
+.bn-send-err{margin:6px 0 0;min-height:14px;font-size:11.5px;color:#ff6b6b}
+.bn-bubble-video{display:block;max-width:100%;border-radius:12px}
