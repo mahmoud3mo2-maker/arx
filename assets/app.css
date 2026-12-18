@@ -274,3 +274,6 @@ html[data-bn-theme=dark] .arx-mark,html[data-bn-theme=dark] .bn-mark img,.bn-roo
 
 /* monochrome brand: text on a filled brand control follows the fill (beats `.bn-root button{color:inherit}`) */
 .bn-root .bn-chatbtn,.bn-root .bn-fab,.bn-root .bn-filter-n,.bn-root .bn-logo,.bn-root .bn-primary-btn,.bn-root .bn-send,.bn-root .bn-send-cell-go,.bn-root .bn-story-plus,.bn-root .bn-unread{color:var(--bn-on-brand)}
+
+/* switch knob follows the fill */
+.bn-root .bn-switch-row.is-on .bn-knob,.bn-root .bn-set.is-on .bn-knob{background:var(--bn-on-brand)}
