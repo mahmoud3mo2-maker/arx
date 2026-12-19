@@ -29,14 +29,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Arx</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./icons/arx-icon-32.png?v=9c7913d46a" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/arx-icon-192.png?v=9c7913d46a" />
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/arx-icon-180.png?v=9c7913d46a" />
-<!-- Light-theme icons: the mark follows the scheme the person is actually in, so a
+<link rel="icon" href="./icons/favicon.ico?v=b61314830a" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png?v=b61314830a" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=b61314830a" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/arx-icon-192.png?v=b61314830a" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/arx-icon-180.png?v=b61314830a" />
+<!-- Light-scheme variants: the mark follows the scheme the person is actually in, so a
      white-on-black icon never lands on a white home screen or a light tab strip. -->
-<link rel="icon" type="image/png" sizes="32x32" href="./icons/arx-icon-32-light.png?v=9c7913d46a" media="(prefers-color-scheme: light)" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/arx-icon-192-light.png?v=9c7913d46a" media="(prefers-color-scheme: light)" />
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/arx-icon-180-light.png?v=9c7913d46a" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16-light.png?v=b61314830a" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32-light.png?v=b61314830a" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/arx-icon-192-light.png?v=b61314830a" media="(prefers-color-scheme: light)" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/arx-icon-180-light.png?v=b61314830a" media="(prefers-color-scheme: light)" />
 <link rel="manifest" href="./manifest.webmanifest" id="app-manifest" />
 <link rel="stylesheet" href="./assets/app.css?v=675af0b3fb" />
 <style>
@@ -57,13 +60,11 @@ html[data-theme="light"] #arx-splash { background: #fff; }
 #arx-splash .arx-splash-lockup {
   position: relative;
   width: min(78vw, 340px);
-  aspect-ratio: 800 / 251;
+  aspect-ratio: 493.6 / 125;
   direction: ltr;
 }
 #arx-splash img { position: absolute; display: block; height: auto; opacity: 0; }
-#arx-splash .arx-splash-mark { left: 0; top: 1.2%; width: 23%; animation: arx-mark-in .58s cubic-bezier(.22,1,.36,1) .07s both; }
-#arx-splash .arx-splash-divider { left: 30.5%; top: 0; width: 1.5%; transform-origin: 50% 50%; animation: arx-divider-in .34s ease-out .33s both; }
-#arx-splash .arx-splash-word { left: 37.375%; top: 13.55%; width: 62.625%; animation: arx-word-in .52s cubic-bezier(.22,1,.36,1) .42s both; }
+#arx-splash .arx-splash-lockup-img { left: 0; top: 0; width: 100%; animation: arx-mark-in .58s cubic-bezier(.22,1,.36,1) .07s both; }
 html[data-theme="light"] #arx-splash .arx-splash-on-dark,
 html:not([data-theme="light"]) #arx-splash .arx-splash-on-light { display: none; }
 .bn-splash { display: none !important; }
@@ -72,9 +73,7 @@ html:not([data-theme="light"]) #arx-splash .arx-splash-on-light { display: none;
 @keyframes arx-word-in { from { opacity: 0; transform: translate3d(-12px, 0, 0); } to { opacity: 1; transform: none; } }
 @keyframes arx-splash-guard { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
-  #arx-splash .arx-splash-mark,
-  #arx-splash .arx-splash-divider,
-  #arx-splash .arx-splash-word { animation: arx-fade-in .2s ease both; }
+  #arx-splash .arx-splash-lockup-img { animation: arx-fade-in .2s ease both; }
   @keyframes arx-fade-in { from { opacity: 0; } to { opacity: 1; } }
 }
 </style>
@@ -82,12 +81,8 @@ html:not([data-theme="light"]) #arx-splash .arx-splash-on-light { display: none;
 <body>
 <div id="arx-splash" aria-hidden="true">
   <div class="arx-splash-lockup">
-    <img class="arx-splash-mark arx-splash-on-dark" src="./assets/arx-splash-mark-dark.png?v=9c7913d46a" alt="" />
-    <img class="arx-splash-divider arx-splash-on-dark" src="./assets/arx-splash-divider-dark.png?v=9c7913d46a" alt="" />
-    <img class="arx-splash-word arx-splash-on-dark" src="./assets/arx-splash-word-dark.png?v=9c7913d46a" alt="" />
-    <img class="arx-splash-mark arx-splash-on-light" src="./assets/arx-splash-mark-light.png?v=9c7913d46a" alt="" />
-    <img class="arx-splash-divider arx-splash-on-light" src="./assets/arx-splash-divider-light.png?v=9c7913d46a" alt="" />
-    <img class="arx-splash-word arx-splash-on-light" src="./assets/arx-splash-word-light.png?v=9c7913d46a" alt="" />
+    <img class="arx-splash-lockup-img arx-splash-on-dark" src="./assets/arx-lockup-white.svg?v=b61314830a" alt="" />
+    <img class="arx-splash-lockup-img arx-splash-on-light" src="./assets/arx-lockup.svg?v=b61314830a" alt="" />
   </div>
 </div>
 <noscript><style>#arx-splash { display: none; }</style></noscript>
@@ -132,6 +127,6 @@ html:not([data-theme="light"]) #arx-splash .arx-splash-on-light { display: none;
   setTimeout(finish, MAX);
 })();
 </script>
-<script src="./assets/app.js?v=968eea81a1"></script>
+<script src="./assets/app.js?v=0e2047f2f3"></script>
 </body>
 </html>
