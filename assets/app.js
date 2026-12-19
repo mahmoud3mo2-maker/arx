@@ -64,7 +64,7 @@ let[cover,F]=(0,vn.useState)("");
 let[play,pp]=(0,vn.useState)(false);
 let vref=(0,vn.useRef)(null),cref=(0,vn.useRef)(null),raf=(0,vn.useRef)(0),stop=(0,vn.useRef)(false),drag=(0,vn.useRef)(null);
 function clamp(v,a,z){return Math.max(a,Math.min(z,v))}
-function pickMime(){let c=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4"];for(let m of c){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ""}
+function pickMime(){let c=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];for(let m of c){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ""}
 function paint(g,cv,v){
  let vw=v.videoWidth||720,vh=v.videoHeight||1280;
  let bw=Math.min(vw,vh*9/16),bh=bw*16/9;
