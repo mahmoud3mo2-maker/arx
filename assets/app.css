@@ -284,3 +284,28 @@ html[data-bn-theme=dark] .arx-mark,html[data-bn-theme=dark] .bn-mark img,.bn-roo
 
 /* search: the magnifier keeps its filled chip, so it takes the brand fill and its label colour */
 .bn-root .bn-search-icon{background:var(--bn-brand);color:var(--bn-on-brand);border-radius:10px}
+
+/* Story avatars: keep the full gradient ring circular in both themes. */
+.bn-story-ring:not(.is-add):not(.is-sample){
+  overflow:hidden;
+  background:conic-gradient(from 220deg,#ffb800 0deg,#ff7a00 82deg,#ff2d55 180deg,#c51fa3 270deg,#6a35ff 360deg)!important;
+}
+.bn-story-ring:not(.is-add):not(.is-sample) img{
+  border-radius:50%;
+  background:var(--bn-bg);
+}
+.bn-story-ring:not(.is-add):not(.is-sample) .bn-story-initials{
+  border-radius:50%;
+  overflow:hidden;
+}
+.bn-story-ring.is-add{
+  padding:2.5px;
+  border:0;
+  background:conic-gradient(from 220deg,#ffb800 0deg,#ff7a00 82deg,#ff2d55 180deg,#c51fa3 270deg,#6a35ff 360deg);
+}
+.bn-story-ring.is-add .bn-story-avatar{
+  border:0;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--bn-bg);
+}
