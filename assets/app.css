@@ -309,3 +309,7 @@ html[data-bn-theme=dark] .arx-mark,html[data-bn-theme=dark] .bn-mark img,.bn-roo
   overflow:hidden;
   background:var(--bn-bg);
 }
+
+/* Story rings: unseen keeps the gradient, watched goes flat grey (Instagram behaviour). */
+.bn-story-ring.is-seen:not(.is-add):not(.is-sample){background:#4a4a4a!important}
+.bn-root[data-theme=light] .bn-story-ring.is-seen:not(.is-add):not(.is-sample),html[data-bn-theme=light] .bn-story-ring.is-seen:not(.is-add):not(.is-sample){background:#c9c9c9!important}
