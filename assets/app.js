@@ -157,7 +157,7 @@ async function run(){
     let vv=vref.current;
     if(stop.current||!vv){clearTimeout(guard);res2();return}
     paint(g,cv,vv);
-    p(Math.max(0,Math.min(.98,(vv.currentTime-trim0)/span)));
+    p(Math.max(0,Math.min(.5,.5*(vv.currentTime-trim0)/span)));
     if(vv.currentTime>=trim1-.03||vv.ended){clearTimeout(guard);res2();return}
     raf.current=requestAnimationFrame(tick);
    };
@@ -174,7 +174,7 @@ async function run(){
   if(out.size>47185920)throw new je(s("videoTooBig"),413);
   if(st){p(1);t({file:out});return}
   if(n){
-   let url=await AxUpload(out,"clip",function(f2){p(.55+f2*.4)});
+   let url=await AxUpload(out,"clip",function(f2){p(.5+f2*.45)});
    if(!url)throw new je(s("videoFailed"),500);
    let cov="";
    if(cover){
