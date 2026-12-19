@@ -141,10 +141,11 @@ async function run(){
   v.pause();pp(false);v.muted=false;
   await seek(v,trim0);
   paint(g,cv,v);
-  let mime=pickMime();
-  if(!mime)throw new je(s("videoFailed"),500);
+  let mime="",rec=null;
+  let cands=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+  for(let cm of cands){try{rec=new MediaRecorder(stream,{mimeType:cm,videoBitsPerSecond:Math.round(H*2600)});mime=cm;break}catch(e6){}}
+  if(!rec||!mime)throw new je(s("videoFailed"),500);
   let ext=mime.indexOf("mp4")>=0?"mp4":"webm";
-  let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round(H*2600)});
   let chunks=[];
   rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
   let finished=new Promise(function(res2){rec.onstop=function(){res2(new Blob(chunks,{type:"video/webm"}))}});
