@@ -428,3 +428,6 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-reel-follow{flex:none!important;justify-self:auto!important;border:0!important;background:none!important;padding:0!important;margin:0!important;font-size:12px!important;font-weight:600!important;color:#ffffffb8!important;text-shadow:0 1px 3px rgba(0,0,0,.85)!important;cursor:pointer}
 .bn-reel-follow.is-following{color:#ffffff80!important}
 .bn-reel-plus{display:none!important}
+.bn-reel-rail{inset-inline-end:auto!important;inset-inline-start:auto!important;left:4px!important;right:auto!important}
+.bn-video-full .bn-reel-rail{inset-inline-end:auto!important;inset-inline-start:auto!important;left:4px!important;right:auto!important}
+.bn-shell .bn-tabs{transform:translateY(24px)!important;position:relative!important;bottom:auto!important}
