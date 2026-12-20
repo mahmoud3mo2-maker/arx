@@ -54,7 +54,7 @@
       scale: 1,
       rot: 0,
       font: e === "emoji" ? "sans" : "cairo",
-      color: "#ffffff",
+      color: "var(--bn-on-media)",
       size: e === "emoji" ? 120 : 84,
     };
   }
