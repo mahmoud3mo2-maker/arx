@@ -426,6 +426,7 @@
       try {
         var conv = await Xs(pid);
         await Rl(conv, (msg.value || "").trim(), url, kind);
+        recordListingEvent(url, "share");
         go.textContent = "اتبعت ✓";
         try {
           window.arxRefreshChats && window.arxRefreshChats();
@@ -437,7 +438,12 @@
         busy = !1;
         go.textContent = "ابعت";
         go.disabled = !1;
-        err.textContent = "مش اتبعت: " + ((e && e.message) || "حاول تاني");
+        var m = String((e && e.message) || "");
+        err.textContent = /violates|constraint|relation|column|permission|denied|syntax|jwt|token/i.test(
+          m,
+        )
+          ? "مش اتبعت. جرّب تاني."
+          : "مش اتبعت: " + (m || "حاول تاني");
       }
     }
     go.onclick = function () {

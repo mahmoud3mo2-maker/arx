@@ -741,7 +741,7 @@
         text: t(Y.text),
         time: t(Y.time),
       })),
-      Z = V.length + y,
+      Z = y || V.length,
       AC = (0, C.jsxs)("div", {
         className: "bn-actions",
         children: [
@@ -790,11 +790,7 @@
                 url: window.arxItemUrl("post", e.id),
                 sendLabel: r("sendInChat"),
                 onSend: function () {
-                  (h((Y) => Y + 1),
-                    window.arxShare(e.id, "post"),
-                    window.arxApi &&
-                      window.arxApi.recordEvent &&
-                      window.arxApi.recordEvent(e.id, "share"));
+                  (h((Y) => Y + 1), window.arxShare(e.id, "post"));
                 },
               }),
             "aria-expanded": d,
