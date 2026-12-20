@@ -477,3 +477,13 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-composer-input{height:38px}
 .bn-loc-msg{display:flex;align-items:center;gap:8px;border:0;background:var(--bn-sunken);color:var(--bn-ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;cursor:pointer}
 .bn-loc-msg svg{flex:none}
+/* Voice and emoji bubbles must read on any bubble colour, in both themes. */
+.bn-voice-play{background:color-mix(in srgb, currentColor 14%, transparent);color:inherit}
+.bn-voice-tri{border-left-color:currentColor}
+.bn-voice-bar{background:color-mix(in srgb, currentColor 35%, transparent)}
+.bn-voice-bar.is-done{background:color-mix(in srgb, currentColor 88%, transparent);color:inherit}
+.bn-voice-time{color:color-mix(in srgb, currentColor 75%, transparent)}
+.bn-bubble-time{color:color-mix(in srgb, currentColor 65%, transparent)}
+.bn-bubble.is-emoji{background:transparent;border-color:transparent;box-shadow:none;padding:0}
+.bn-bubble.is-emoji .bn-bubble-text{font-size:34px;line-height:1.15}
+.bn-bubble.is-emoji .bn-bubble-time{color:var(--bn-ink-3)}

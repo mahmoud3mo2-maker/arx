@@ -2829,6 +2829,11 @@
                         className:
                           "bn-bubble" +
                           (O.photo ? " has-photo" : "") +
+                          (/^\p{Extended_Pictographic}+$/u.test(
+                            String(typeof O.text == "string" ? O.text : ""),
+                          )
+                            ? " is-emoji"
+                            : "") +
                           (O.audio ? " has-voice" : "") +
                           (O.story ? " is-story" : "") +
                           (O.post ? " is-post" : ""),
