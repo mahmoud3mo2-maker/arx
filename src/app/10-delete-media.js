@@ -1645,15 +1645,6 @@
                 children: i("liveGoogleOff"),
               }),
             t === "up" &&
-              (0, ye.jsxs)("p", {
-                className: "bn-warn-box",
-                role: "note",
-                children: [
-                  (0, ye.jsx)(f, { name: "shield", size: 15 }),
-                  (0, ye.jsx)("span", { children: i("signupProtoWarn") }),
-                ],
-              }),
-            t === "up" &&
               (0, ye.jsxs)("label", {
                 className: "bn-field",
                 children: [
