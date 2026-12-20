@@ -958,7 +958,7 @@
   // One switch for every upload in the app. Flip this to false and the next
   // build sends uploads back to Supabase storage, nothing else changes.
   var ARX_UPLOADS = true;
-  var ARX_CLOUD = { cloud: "r4xjun86", preset: "arx_unsigned" };
+  var ARX_CLOUD = { cloud: "r4xjun86", preset: "arx_unsigned", folder: "arx" };
   function arxCloudUpload(e, onProgress) {
     return new Promise(function (res, rej) {
       var isVideo =
@@ -972,6 +972,7 @@
       var form = new FormData();
       form.append("file", e);
       form.append("upload_preset", ARX_CLOUD.preset);
+      form.append("folder", ARX_CLOUD.folder);
       var x = new XMLHttpRequest();
       x.open("POST", endpoint, true);
       x.upload.onprogress = function (ev) {
