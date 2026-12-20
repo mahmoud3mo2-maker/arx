@@ -173,7 +173,7 @@
       });
       if (ids.length) {
         var plist = await B.se(
-          "/profiles?select=id,display_name,handle&id=in.(" + ids.join(",") + ")"
+          "/profiles?select=id,display_name,handle,avatar_url&id=in.(" + ids.join(",") + ")"
         );
         (Array.isArray(plist) ? plist : []).forEach(function (p) {
           if (p && p.id) profs[p.id] = p;
@@ -207,7 +207,13 @@
       av.style.width = "34px";
       av.style.height = "34px";
       av.style.fontSize = "12px";
-      av.textContent = (p.display_name || p.handle || "؟").slice(0, 2);
+      if (p.avatar_url) {
+        av.style.backgroundImage = "url(" + p.avatar_url + ")";
+        av.style.backgroundSize = "cover";
+        av.style.backgroundPosition = "center";
+      } else {
+        av.textContent = (p.display_name || p.handle || "؟").slice(0, 2);
+      }
       var txt = document.createElement("span");
       txt.className = "bn-notif-text";
       var who = document.createElement("b");
@@ -237,6 +243,9 @@
       }
       var when = document.createElement("span");
       when.className = "bn-notif-time";
+      when.style.whiteSpace = "nowrap";
+      when.style.fontSize = "11px";
+      when.style.opacity = ".7";
       when.textContent = arxAgo(r.at);
       row.appendChild(av);
       row.appendChild(txt);
