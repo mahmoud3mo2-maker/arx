@@ -120,11 +120,17 @@
     body.forEach(function (n) { box.appendChild(n); });
     wrap.appendChild(box);
     var host = document.querySelector(".bn-shell") || document.querySelector(".bn-root") || document.body;
-    if (host !== document.body) {
-      var cs = window.getComputedStyle(host);
-      if (cs.position === "static") host.style.position = "relative";
-    }
     host.appendChild(wrap);
+    // Sit exactly over the app surface: the phone frame on a desktop, the whole
+    // screen on a phone. Fixed positioning keeps it right even when the frame is
+    // narrower than the window.
+    var box = host.getBoundingClientRect();
+    wrap.style.position = "fixed";
+    wrap.style.left = box.left + "px";
+    wrap.style.top = box.top + "px";
+    wrap.style.width = box.width + "px";
+    wrap.style.height = box.height + "px";
+    wrap.style.borderRadius = window.getComputedStyle(host).borderRadius || "22px";
     return {
       wrap: wrap,
       box: box,
