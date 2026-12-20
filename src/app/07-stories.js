@@ -381,6 +381,9 @@
         ar: r.toLocaleString("en-US") + " \u062C.\u0645",
       },
       location: { en: o || "Egypt", ar: o || "\u0645\u0635\u0631" },
+      lat: typeof e.lat === "number" ? e.lat : null,
+      lng: typeof e.lng === "number" ? e.lng : null,
+      mapUrl: e.map_url || "",
       specs: U,
       body: { en: _x, ar: _x },
       time: Ci(e.created_at),
@@ -1513,6 +1516,24 @@
                 (0, $.jsx)("span", { children: t(e.location) }),
               ],
             }),
+            (e.lat || e.mapUrl) &&
+              (0, $.jsx)("button", {
+                type: "button",
+                className: "bn-ghost-btn bn-map-btn",
+                onClick: function () {
+                  if (e.lat && e.lng) {
+                    window.arxMapView({
+                      lat: e.lat,
+                      lng: e.lng,
+                      title: t(e.location),
+                      lang: i.lang,
+                    });
+                  } else if (e.mapUrl) {
+                    window.open(e.mapUrl, "_blank", "noopener");
+                  }
+                },
+                children: i.lang === "en" ? "Location on the map" : "\u0627\u0644\u0645\u0648\u0642\u0639 \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629",
+              }),
             (0, $.jsx)("ul", {
               className: "bn-specs",
               children: e.specs.map((s, o) =>
