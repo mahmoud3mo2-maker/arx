@@ -541,7 +541,7 @@
       me = J
         ? [B && B.role, B && B.city].filter(Boolean).join(" \xB7 ") ||
           n("liveAccount")
-        : K || n("demoAccount"),
+        : K || "",
       P = J ? (B && B.avatar_url ? Vi(B.avatar_url) : void 0) : (F ?? void 0);
     return (0, $.jsxs)("div", {
       className: "bn-screen bn-profile",
