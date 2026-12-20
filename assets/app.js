@@ -29,7 +29,7 @@ q.oninput=render;
 sheet.querySelector("[data-x]").onclick=function(){back.remove()};
 back.onclick=function(e){if(e.target===back)back.remove()};
 (async function(){try{var profs=await Tl(),me=He();
-people=(Array.isArray(profs)?profs:[]).filter(function(p){var nm=String(p.display_name||"");return p.id!==me&&!/^arx[._-]/i.test(nm)&&nm.indexOf("\u062a\u062c\u0631\u0628\u0629")<0});
+var allowed={};try{(await arxFollowingIds()||[]).forEach(function(id){allowed[id]=1})}catch(e){}try{var fr=await se("/rest/v1/follows?select=follower_id&following_id=eq."+encodeURIComponent(me));(Array.isArray(fr)?fr:[]).forEach(function(x){if(x&&x.follower_id)allowed[x.follower_id]=1})}catch(e){}people=(Array.isArray(profs)?profs:[]).filter(function(p){return p.id!==me&&allowed[p.id]});
 render();
 if(people.length){try{var convs=await _$(),ids=[];(convs||[]).forEach(function(c){var o=c.participant_a===me?c.participant_b:c.participant_a;if(o&&ids.indexOf(o)<0)ids.push(o)});
 var shown=0;ids.forEach(function(id){if(shown>=8)return;var pp=people.filter(function(x){return x.id===id})[0];if(pp){recents.appendChild(cell(pp));shown++}});
