@@ -67,7 +67,7 @@
     var css = document.createElement("style");
     css.id = "arx-map-css";
     css.textContent = [
-      ".arx-map-wrap{position:absolute;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.42);border-radius:inherit}",
+      ".arx-map-wrap{position:absolute;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.42);border-radius:22px;overflow:hidden}",
       ".arx-map-sheet{background:var(--bn-surface,#fff);color:var(--bn-text,#111);border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:100%;overflow-y:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}",
       ".arx-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}",
       ".arx-map-close{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}",
@@ -113,7 +113,7 @@
     box.appendChild(head);
     body.forEach(function (n) { box.appendChild(n); });
     wrap.appendChild(box);
-    var host = document.querySelector(".bn-root") || document.body;
+    var host = document.querySelector(".bn-shell") || document.querySelector(".bn-root") || document.body;
     if (host !== document.body) {
       var cs = window.getComputedStyle(host);
       if (cs.position === "static") host.style.position = "relative";
