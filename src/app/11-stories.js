@@ -1811,7 +1811,7 @@
                   }),
                 ],
               }),
-              o !== "signup" &&
+              ["feed", "explore", "reels", "chats", "profile"].indexOf(o) >= 0 &&
                 (0, W.jsxs)("nav", {
                   className: "bn-tabs",
                   "aria-label": ue("home"),
