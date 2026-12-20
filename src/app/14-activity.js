@@ -160,12 +160,15 @@
     body.style.padding = "4px 0 12px";
     body.textContent = "بيتحمّل…";
     sheet.appendChild(body);
-    host.appendChild(back);
     var rows = [];
     try {
       rows = await arxActivityRows();
     } catch (e) {}
     var profs = {};
+    try {
+      var cached = JSON.parse(localStorage.getItem("arx.profs") || "{}");
+      if (cached && typeof cached === "object") profs = cached;
+    } catch (e) {}
     try {
       var ids = [];
       rows.forEach(function (r) {
@@ -190,9 +193,23 @@
         (Array.isArray(plist) ? plist : []).forEach(function (p) {
           if (p && p.id) profs[p.id] = p;
         });
+        try {
+          var slim = {};
+          Object.keys(profs).forEach(function (k) {
+            var q = profs[k] || {};
+            slim[k] = {
+              id: q.id,
+              display_name: q.display_name,
+              handle: q.handle,
+              avatar_url: q.avatar_url,
+            };
+          });
+          localStorage.setItem("arx.profs", JSON.stringify(slim));
+        } catch (e) {}
       }
     } catch (e) {}
     body.textContent = "";
+    host.appendChild(back);
     if (!B.me()) {
       var p0 = document.createElement("p");
       p0.className = "bn-empty";
