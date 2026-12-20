@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "esbuild": "^0.21.5"
+  },
+  "name": "arx",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "build:app": "node tools/build-app.mjs preview",
+    "build:bundle": "node tools/build.mjs"
+  }
+}

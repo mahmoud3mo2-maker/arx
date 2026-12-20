@@ -1,0 +1,98 @@
+{
+ "note": "Ordered source files of the app. They concatenate into one function body, exactly as the original bundle did. tools/build.mjs concatenates them and minifies with the pinned esbuild.",
+ "baseline_bundle_sha256": "e51812abb9d933b6b2ac456c6dc891542fefd1107fa719f58d9dfbf916cccaa3",
+ "baseline_bundle_bytes": 672496,
+ "parts": [
+  {
+   "file": "00-part.js",
+   "features": []
+  },
+  {
+   "file": "01-part.js",
+   "features": []
+  },
+  {
+   "file": "02-part.js",
+   "features": []
+  },
+  {
+   "file": "03-share-sheet.js",
+   "features": [
+    "share-sheet",
+    "confirm-sheet",
+    "delete-media",
+    "send-sheet",
+    "profile",
+    "data-listings",
+    "data-profiles",
+    "auth",
+    "reel-comments",
+    "stories-data"
+   ]
+  },
+  {
+   "file": "04-share-sheet.js",
+   "features": [
+    "share-sheet",
+    "confirm-sheet",
+    "delete-media",
+    "feed",
+    "comments",
+    "cards"
+   ]
+  },
+  {
+   "file": "05-create-flow.js",
+   "features": [
+    "create-flow",
+    "video-editor",
+    "stories",
+    "feed",
+    "messages"
+   ]
+  },
+  {
+   "file": "06-part.js",
+   "features": []
+  },
+  {
+   "file": "07-stories.js",
+   "features": [
+    "stories",
+    "profile"
+   ]
+  },
+  {
+   "file": "08-share-sheet.js",
+   "features": [
+    "share-sheet",
+    "reels",
+    "cards"
+   ]
+  },
+  {
+   "file": "09-reels.js",
+   "features": [
+    "reels"
+   ]
+  },
+  {
+   "file": "10-delete-media.js",
+   "features": [
+    "delete-media",
+    "stories"
+   ]
+  },
+  {
+   "file": "11-stories.js",
+   "features": [
+    "stories",
+    "navigation"
+   ]
+  },
+  {
+   "file": "12-part.js",
+   "features": []
+  }
+ ]
+}
