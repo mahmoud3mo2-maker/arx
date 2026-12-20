@@ -1075,7 +1075,7 @@
                       className: "ob-input",
                       value: T,
                       onChange: (Z) => b(Z.target.value),
-                      placeholder: "Mostafa Adel",
+                      placeholder: "\u0627\u0633\u0645\u0643",
                       "aria-label": r("nameLabel"),
                       autoFocus: !0,
                     }),

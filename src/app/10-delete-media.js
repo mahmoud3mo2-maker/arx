@@ -1665,7 +1665,7 @@
                     className: "bn-input",
                     value: o,
                     onChange: (I) => U(I.target.value),
-                    placeholder: "Mostafa Adel",
+                    placeholder: "\u0627\u0633\u0645\u0643",
                   }),
                 ],
               }),
