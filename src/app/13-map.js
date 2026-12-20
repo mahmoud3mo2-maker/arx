@@ -290,6 +290,7 @@
 
   function miniMap(container, opts) {
     if (!container || typeof opts.lat !== "number" || typeof opts.lng !== "number") return function () {};
+    style();
     var dead = false;
     var map = null;
     container.textContent = "";
