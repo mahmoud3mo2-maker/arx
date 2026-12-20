@@ -28,13 +28,16 @@ Current baseline: `e51812abb9d933b6b2ac456c6dc891542fefd1107fa719f58d9dfbf916ccc
 
 ## Reading a part
 
-The parts are minified. To read or search one comfortably:
+The parts are minified. `readable/` holds a pretty-printed copy of each one for
+reading and searching; it is reference only and is not a build input. The first
+and last parts are not valid on their own (they open and close the outer
+function), so their readable copies were formatted with the missing brace added.
+
+To format a part on demand instead:
 
 ```
-npx prettier --parser babel src/parts/03-share-sheet.js > /tmp/part.js
+bash tools/pretty.sh src/parts/07-reels.js
 ```
-
-or `bash tools/pretty.sh src/parts/07-reels.js`.
 
 ## Rules for changing behaviour
 
