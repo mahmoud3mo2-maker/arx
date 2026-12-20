@@ -488,3 +488,28 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-bubble.is-emoji .bn-bubble-text{font-size:34px;line-height:1.15}
 .bn-bubble.is-emoji .bn-bubble-time{color:var(--bn-ink-3)}
 .bn-msg.is-me .bn-bubble.is-emoji{background:transparent;border-color:transparent;box-shadow:none;padding:0}
+
+/* ===== spacing pass: one gutter (16), one rhythm (12) ===== */
+.bn-feed{padding:12px 16px 16px;gap:12px}
+.bn-messages{padding:12px 16px 16px;gap:8px}
+.bn-chat-head{padding:10px 16px}
+.bn-composer{padding:8px 16px}
+.bn-screen{padding:14px 16px 20px}
+.bn-feed>.bn-card.bn-post,.bn-feed>.bn-card.bn-feed-video,.bn-feed>.bn-card.bn-post:not(:has(.bn-photo)){margin:0}
+.bn-entry{padding:0}
+.bn-deal-row{margin:0}
+.bn-filter-count{margin:0}
+.bn-more{margin:0}
+.bn-stories{padding:0}
+.bn-detail-body{gap:10px;padding:0 16px 8px}
+.bn-detail-body>*{margin-top:0}
+.bn-detail-body>.bn-specs,.bn-detail-body>.bn-facts,.bn-detail-body>.bn-detail-text{margin:0}
+.bn-loc-btn{margin:0}
+.bn-detail .bn-card,.bn-screen .bn-card{margin-top:0}
+.bn-detail-photo{margin:0}
+.bn-screen.bn-settings-screen{gap:16px}
+.bn-section{padding:0;gap:8px}
+.bn-section.bn-about{margin:0}
+.bn-set{min-height:56px;padding:12px 14px}
+.bn-reel-rail{left:12px!important}
+.bn-reel-info{padding-left:78px!important;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
