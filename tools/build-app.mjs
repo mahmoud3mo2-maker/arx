@@ -8,6 +8,7 @@ import { buildSync } from 'esbuild';
 
 const root = new URL('..', import.meta.url).pathname;
 const target = process.argv[2] || 'preview';
+const live = target === 'live';
 const manifest = JSON.parse(readFileSync(join(root, 'src/app/manifest.json'), 'utf8'));
 
 let source = '';
@@ -23,6 +24,20 @@ const result = buildSync({
 });
 
 const code = Buffer.from(result.outputFiles[0].contents);
+if (live) {
+  // promote to the live site: replace the bundle and point index.html at it
+  writeFileSync(join(root, 'assets/app.js'), code);
+  const sha10 = createHash('sha256').update(code).digest('hex').slice(0, 10);
+  const css10 = createHash('sha256').update(readFileSync(join(root, 'assets/app.css'))).digest('hex').slice(0, 10);
+  let page = readFileSync(join(root, 'index.html'), 'utf8');
+  page = page
+    .replace(/app\.js\?v=[a-f0-9]+/g, 'app.js?v=' + sha10)
+    .replace(/app\.css\?v=[a-f0-9]+/g, 'app.css?v=' + css10);
+  writeFileSync(join(root, 'index.html'), page);
+  console.log(`live: assets/app.js ${code.length} bytes, app.js?v=${sha10}, app.css?v=${css10}`);
+  process.exit(0);
+}
+
 const outDir = join(root, target, 'assets');
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'app.js'), code);

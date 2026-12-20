@@ -1,7 +1,8 @@
-// Build the Arx bundle from src/parts.
+// Rebuild the last shipped bundle from its byte slices, for comparison only.
+// This does not touch assets/app.js; the deployable build is tools/build-app.mjs.
 // The parts are exact byte slices of the live bundle, each with a //! header line
 // that this build strips, so the output is byte-identical to what is deployed.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
@@ -14,7 +15,8 @@ for (const part of manifest.parts) {
   out += text.replace(/^\/\/!.*\n/gm, '');
 }
 
-const target = join(root, 'assets/app.js');
+const target = join(root, 'reference/app.baseline.js');
+mkdirSync(join(root, 'reference'), { recursive: true });
 writeFileSync(target, out);
 
 const sha = createHash('sha256').update(Buffer.from(out, 'utf8')).digest('hex');

@@ -19,9 +19,13 @@ sha256 of the bundle they build.
 node tools/build.mjs
 ```
 
-It writes `assets/app.js` and prints the sha256 of the result. If the sha does
+It writes `reference/app.baseline.js` and prints the sha256 of the result. If the sha does
 not match `manifest.json`, the build says so and exits non-zero. That check is
 the point: it proves the split lost nothing.
+
+The deployable build is `node tools/build-app.mjs live` (promote) or
+`node tools/build-app.mjs preview` (preview page). The slice build above never
+touches `assets/app.js`; it only proves what the last shipped bundle was.
 
 Current baseline: `e51812abb9d933b6b2ac456c6dc891542fefd1107fa719f58d9dfbf916cccaa3`
 (what the live site serves as `app.js?v=e51812abb9`).
