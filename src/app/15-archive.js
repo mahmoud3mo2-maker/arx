@@ -456,8 +456,19 @@
         var ring = arxEl("span");
         ring.style.cssText =
           "width:56px;height:56px;border-radius:50%;border:2px solid var(--bn-line,#e6e6e6);background-size:cover;background-position:center;background-color:var(--bn-sunken,#f4f4f4);display:block;";
-        if (hl.cover_url)
+        var covVid = /\.(mp4|webm|mov)(\?|$)/i.test(hl.cover_url || "");
+        if (hl.cover_url && !covVid)
           ring.style.backgroundImage = "url(" + hl.cover_url + ")";
+        if (covVid) {
+          var cov = arxEl("video");
+          cov.src = hl.cover_url;
+          cov.muted = true;
+          cov.playsInline = true;
+          cov.preload = "metadata";
+          cov.style.cssText =
+            "width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;";
+          ring.appendChild(cov);
+        }
         var cap = arxEl("span", null, hl.title || "هايلايت");
         cap.style.cssText = "font-size:11px;";
         var pen = arxEl("span", null, "✎");

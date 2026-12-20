@@ -958,14 +958,33 @@
                             height: "58px",
                             borderRadius: "50%",
                             border: "2px solid var(--bn-line)",
-                            backgroundImage: h.cover_url
-                              ? "url(" + h.cover_url + ")"
-                              : void 0,
+                            backgroundImage:
+                              h.cover_url &&
+                              !/\.(mp4|webm|mov)(\?|$)/i.test(h.cover_url)
+                                ? "url(" + h.cover_url + ")"
+                                : void 0,
                             backgroundColor: "var(--bn-sunken)",
                             backgroundSize: "cover",
                             backgroundPosition: "center",
                             display: "block",
+                            overflow: "hidden",
                           },
+                          children:
+                            h.cover_url &&
+                            /\.(mp4|webm|mov)(\?|$)/i.test(h.cover_url)
+                              ? (0, $.jsx)("video", {
+                                  src: h.cover_url,
+                                  muted: true,
+                                  playsInline: true,
+                                  preload: "metadata",
+                                  style: {
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover",
+                                    display: "block",
+                                  },
+                                })
+                              : void 0,
                         }),
                         (0, $.jsx)("span", {
                           style: { fontSize: "11px" },
