@@ -296,7 +296,7 @@
   function Vi(e) {
     return e ? (/^https?:\/\//i.test(e) ? e : _U(e)) : "";
   }
-  function yr(v) {
+  function zxRoleLabel(v) {
     return v && kn[v] ? kn[v] : { en: v || "", ar: v || "" };
   }
   function la(e) {
@@ -305,9 +305,9 @@
       id: (e && e.id) || "unknown",
       name: { en: n, ar: n },
       role: {
-        en: (e && (yr(e.role).en || e.city)) || "Arx member",
+        en: (e && (zxRoleLabel(e.role).en || e.city)) || "Arx member",
         ar:
-          (e && (yr(e.role).ar || e.city)) ||
+          (e && (zxRoleLabel(e.role).ar || e.city)) ||
           "\u0639\u0636\u0648 \u0623\u0631\u0643\u0633",
       },
       verified: !!(e && e.is_verified),
