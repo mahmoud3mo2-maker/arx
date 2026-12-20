@@ -1,0 +1,207 @@
+  // Activity: real likes, comments, follows and reviews on the signed-in user's content.
+  async function arxActivityRows() {
+    var me = He();
+    if (!me) return [];
+    var rows = [];
+    function push(kind, actorId, at, text, target, listingId) {
+      if (!actorId || actorId === me) return;
+      rows.push({
+        kind: kind,
+        actorId: actorId,
+        at: at || "",
+        text: text || "",
+        target: target || "",
+        listingId: listingId || null,
+      });
+    }
+    try {
+      var mine = await se(
+        "/rest/v1/listings?select=id,title&owner_id=eq." +
+          encodeURIComponent(me) +
+          "&limit=200",
+      );
+      var titles = {},
+        ids = [];
+      (Array.isArray(mine) ? mine : []).forEach(function (l) {
+        if (l && l.id) {
+          ids.push(l.id);
+          titles[l.id] = l.title || "";
+        }
+      });
+      if (ids.length) {
+        var inList =
+          "(" +
+          ids
+            .map(function (i) {
+              return '"' + String(i).replace(/"/g, "") + '"';
+            })
+            .join(",") +
+          ")";
+        var enc = encodeURIComponent(inList);
+        var likes = await se(
+          "/rest/v1/likes?select=listing_id,user_id,created_at&listing_id=in." +
+            enc +
+            "&order=created_at.desc&limit=40",
+        );
+        (Array.isArray(likes) ? likes : []).forEach(function (r) {
+          push("like", r.user_id, r.created_at, "", titles[r.listing_id], r.listing_id);
+        });
+        var comments = await se(
+          "/rest/v1/comments?select=listing_id,author_id,body,created_at&listing_id=in." +
+            enc +
+            "&order=created_at.desc&limit=40",
+        );
+        (Array.isArray(comments) ? comments : []).forEach(function (r) {
+          push("comment", r.author_id, r.created_at, r.body, titles[r.listing_id], r.listing_id);
+        });
+      }
+      var follows = await se(
+        "/rest/v1/follows?select=follower_id,created_at&following_id=eq." +
+          encodeURIComponent(me) +
+          "&order=created_at.desc&limit=40",
+      );
+      (Array.isArray(follows) ? follows : []).forEach(function (r) {
+        push("follow", r.follower_id, r.created_at, "", "", null);
+      });
+      var reviews = await se(
+        "/rest/v1/reviews?select=reviewer_id,rating,comment,created_at&profile_id=eq." +
+          encodeURIComponent(me) +
+          "&order=created_at.desc&limit=40",
+      );
+      (Array.isArray(reviews) ? reviews : []).forEach(function (r) {
+        push("review", r.reviewer_id, r.created_at, r.comment, "", null);
+      });
+    } catch (e) {}
+    rows.sort(function (a, b) {
+      return String(b.at).localeCompare(String(a.at));
+    });
+    return rows.slice(0, 60);
+  }
+  function arxAgo(iso) {
+    var t = Date.parse(iso || "");
+    if (!t) return "";
+    var m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 1) return "الآن";
+    if (m < 60) return "قبل " + m + " دقيقة";
+    var h = Math.round(m / 60);
+    if (h < 24) return "قبل " + h + " ساعة";
+    var d = Math.round(h / 24);
+    if (d < 30) return "قبل " + d + " يوم";
+    return "قبل " + Math.round(d / 30) + " شهر";
+  }
+  async function arxOpenActivityFeed() {
+    var host = document.querySelector(".bn-shell") || document.body;
+    var old = document.getElementById("arx-activity");
+    if (old) old.remove();
+    var back = document.createElement("div");
+    back.id = "arx-activity";
+    back.className = "bn-modal-back";
+    back.style.zIndex = "60";
+    var sheet = document.createElement("div");
+    sheet.className = "bn-sheet bn-glass";
+    sheet.style.maxHeight = "78vh";
+    sheet.style.overflow = "auto";
+    back.appendChild(sheet);
+    back.addEventListener("click", function (e) {
+      if (e.target === back) back.remove();
+    });
+    var head = document.createElement("header");
+    head.className = "bn-report-head";
+    var h = document.createElement("h2");
+    h.textContent = "النشاط";
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "bn-icon-btn";
+    x.setAttribute("aria-label", "إغلاق");
+    x.textContent = "×";
+    x.onclick = function () {
+      back.remove();
+    };
+    head.appendChild(h);
+    head.appendChild(x);
+    sheet.appendChild(head);
+    var body = document.createElement("div");
+    body.className = "bn-activity-body";
+    body.textContent = "بيتحمّل…";
+    sheet.appendChild(body);
+    host.appendChild(back);
+    var rows = [];
+    try {
+      rows = await arxActivityRows();
+    } catch (e) {}
+    var profs = {};
+    try {
+      var list = await Tl();
+      (Array.isArray(list) ? list : []).forEach(function (p) {
+        if (p && p.id) profs[p.id] = p;
+      });
+    } catch (e) {}
+    body.textContent = "";
+    if (!He()) {
+      var p0 = document.createElement("p");
+      p0.className = "bn-empty";
+      p0.textContent = "سجّل الدخول عشان تشوف نشاط حسابك.";
+      body.appendChild(p0);
+      return;
+    }
+    if (!rows.length) {
+      var p1 = document.createElement("p");
+      p1.className = "bn-empty";
+      p1.textContent = "لسه مفيش نشاط. لما حد يعمل إعجاب أو تعليق أو يتابعك هيظهر هنا.";
+      body.appendChild(p1);
+      return;
+    }
+    var ul = document.createElement("ul");
+    ul.className = "bn-notif-list";
+    rows.forEach(function (r) {
+      var p = profs[r.actorId] || {};
+      var li = document.createElement("li");
+      var row = document.createElement("div");
+      row.className = "bn-notif-row";
+      var av = document.createElement("span");
+      av.className = "bn-avatar";
+      av.style.width = "34px";
+      av.style.height = "34px";
+      av.style.fontSize = "12px";
+      av.textContent = (p.display_name || p.handle || "؟").slice(0, 2);
+      var txt = document.createElement("span");
+      txt.className = "bn-notif-text";
+      var who = document.createElement("b");
+      who.textContent = p.display_name || p.handle || "عضو أركس";
+      var what = document.createElement("span");
+      what.textContent =
+        r.kind === "like"
+          ? " أعجب بإعلانك"
+          : r.kind === "comment"
+            ? " علّق على إعلانك"
+            : r.kind === "follow"
+              ? " بدأ يتابعك"
+              : " قيّمك";
+      txt.appendChild(who);
+      txt.appendChild(what);
+      if (r.target) {
+        var tgt = document.createElement("span");
+        tgt.className = "bn-notif-sub";
+        tgt.textContent = " · " + r.target;
+        txt.appendChild(tgt);
+      }
+      if (r.text) {
+        var q = document.createElement("span");
+        q.className = "bn-notif-sub";
+        q.textContent = " · " + String(r.text).slice(0, 80);
+        txt.appendChild(q);
+      }
+      var when = document.createElement("span");
+      when.className = "bn-notif-time";
+      when.textContent = arxAgo(r.at);
+      row.appendChild(av);
+      row.appendChild(txt);
+      row.appendChild(when);
+      li.appendChild(row);
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+  }
+  try {
+    window.arxOpenActivityFeed = arxOpenActivityFeed;
+  } catch (e) {}

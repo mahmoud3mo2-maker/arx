@@ -99,6 +99,12 @@
    "features": [
     "map"
    ]
+  },
+  {
+   "file": "14-activity.js",
+   "features": [
+    "activity"
+   ]
   }
  ]
 }

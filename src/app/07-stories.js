@@ -1932,7 +1932,10 @@
                       type: "button",
                       className: "bn-row",
                       onClick: () => {
-                        window.arxOpenActivity && window.arxOpenActivity();
+                        window.arxOpenActivityFeed
+                          ? window.arxOpenActivityFeed()
+                          : window.arxOpenActivity &&
+                            window.arxOpenActivity();
                       },
                       children: [
                         (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "bell", size: 18 }) }),
