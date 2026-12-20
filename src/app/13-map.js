@@ -67,6 +67,7 @@
       ".arx-map-close{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}",
       ".arx-map-canvas{height:260px;border-radius:14px;overflow:hidden;background:#eee;position:relative}",
       ".arx-map-canvas .leaflet-tile-pane{filter:grayscale(1) contrast(1.06) brightness(1.02)}",
+      ".arx-map-canvas .leaflet-marker-icon{filter:grayscale(1) brightness(.35)}",
       ".arx-map-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}",
       ".arx-map-chip{flex:none;border:1px solid var(--bn-line,#ddd);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}",
       ".arx-map-chip.is-on{background:var(--bn-text,#111);color:var(--bn-surface,#fff);border-color:var(--bn-text,#111)}",
