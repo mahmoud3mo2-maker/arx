@@ -364,9 +364,20 @@
   }
   async function arxOpenHighlight(hl) {
     if (!hl) return;
+    var row = hl;
+    if (!row.story_ids || !row.story_ids.length) {
+      try {
+        var q = await AB.se(
+          "/rest/v1/story_highlights?select=id,title,cover_url,story_ids&id=eq." +
+            encodeURIComponent(hl.id) +
+            "&limit=1",
+        );
+        if (Array.isArray(q) && q[0]) row = q[0];
+      } catch (e) {}
+    }
     var stories = await arxMyStories();
-    var urls = arxUrls(stories, hl.story_ids || []);
-    if (!urls.length && hl.cover_url) urls = [hl.cover_url];
+    var urls = arxUrls(stories, row.story_ids || []);
+    if (!urls.length && row.cover_url) urls = [row.cover_url];
     arxViewStories(urls, 0);
   }
   async function arxOpenArchive() {

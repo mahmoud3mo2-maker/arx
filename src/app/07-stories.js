@@ -538,7 +538,7 @@
         _me &&
           _api
             .se(
-              "/rest/v1/story_highlights?select=id,title,cover_url&user_id=eq." +
+              "/rest/v1/story_highlights?select=id,title,cover_url,story_ids&user_id=eq." +
                 _me +
                 "&order=created_at.desc&limit=20",
             )
