@@ -15,6 +15,12 @@
   ];
   var LEAFLET = { js: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", css: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" };
 
+  function pinIcon(L) {
+    var svg =
+      '<svg viewBox="0 0 24 34" xmlns="http://www.w3.org/2000/svg"><path d="M12 33s10-11.2 10-19A10 10 0 0 0 2 14c0 7.8 10 19 10 19z"/><circle cx="12" cy="13.4" r="3.6" fill="var(--bn-surface,#fff)" stroke="none"/></svg>';
+    return L.divIcon({ className: "arx-pin", html: svg, iconSize: [26, 38], iconAnchor: [13, 36] });
+  }
+
   function loadLeaflet() {
     if (window.L && window.L.map) return Promise.resolve(window.L);
     if (window.__arxLeaflet) return window.__arxLeaflet;
@@ -61,13 +67,18 @@
     var css = document.createElement("style");
     css.id = "arx-map-css";
     css.textContent = [
-      ".arx-map-wrap{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.42)}",
+      ".arx-map-wrap{position:absolute;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.42);border-radius:inherit}",
       ".arx-map-sheet{background:var(--bn-surface,#fff);color:var(--bn-text,#111);border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:88vh;display:flex;flex-direction:column;gap:10px}",
       ".arx-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}",
       ".arx-map-close{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}",
       ".arx-map-canvas{height:260px;border-radius:14px;overflow:hidden;background:#eee;position:relative}",
       ".arx-map-canvas .leaflet-tile-pane{filter:grayscale(1) contrast(1.06) brightness(1.02)}",
-      ".arx-map-canvas .leaflet-marker-icon{filter:grayscale(1) brightness(.35)}",
+      ".arx-map-canvas .leaflet-marker-icon{filter:none}",
+      ".arx-pin{background:transparent;border:0}",
+      ".arx-pin svg{width:26px;height:38px;display:block;fill:var(--bn-text,#111);stroke:var(--bn-surface,#fff);stroke-width:1.1}",
+      ".arx-map-canvas .leaflet-bar a{background:var(--bn-surface,#fff);color:var(--bn-text,#111);border-color:var(--bn-line,#ddd)}",
+      ".arx-map-canvas .leaflet-bar a:hover{background:var(--bn-sunken,#f2f2f2);color:var(--bn-text,#111)}",
+      ".arx-map-canvas .leaflet-control-attribution{background:var(--bn-surface,#fff);color:var(--bn-text,#111);opacity:.75}",
       ".arx-map-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}",
       ".arx-map-chip{flex:none;border:1px solid var(--bn-line,#ddd);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}",
       ".arx-map-chip.is-on{background:var(--bn-text,#111);color:var(--bn-surface,#fff);border-color:var(--bn-text,#111)}",
@@ -101,7 +112,12 @@
     box.appendChild(head);
     body.forEach(function (n) { box.appendChild(n); });
     wrap.appendChild(box);
-    document.body.appendChild(wrap);
+    var host = document.querySelector(".bn-root") || document.body;
+    if (host !== document.body) {
+      var cs = window.getComputedStyle(host);
+      if (cs.position === "static") host.style.position = "relative";
+    }
+    host.appendChild(wrap);
     return {
       wrap: wrap,
       box: box,
@@ -166,7 +182,7 @@
         maxZoom: 19,
         attribution: "© OpenStreetMap",
       }).addTo(map);
-      marker = L.marker([state.lat || 30.0074, state.lng || 31.4913], { draggable: true }).addTo(map);
+      marker = L.marker([state.lat || 30.0074, state.lng || 31.4913], { draggable: true, icon: pinIcon(L) }).addTo(map);
       if (!state.lat) marker.setOpacity(0.35);
       marker.on("dragend", function () {
         var p = marker.getLatLng();
@@ -240,7 +256,7 @@
     loadLeaflet().then(function (L) {
       var map = L.map(canvas).setView([opts.lat, opts.lng], 15);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
-      L.marker([opts.lat, opts.lng]).addTo(map);
+      L.marker([opts.lat, opts.lng], { icon: pinIcon(L) }).addTo(map);
       setTimeout(function () { map.invalidateSize(); }, 60);
     }).catch(function () { canvas.textContent = t("الخريطة مش راضية تحمّل", "The map could not load"); });
     s.onClose(function () { s.close(); });
