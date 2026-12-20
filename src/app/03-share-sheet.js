@@ -1598,6 +1598,92 @@
     });
     return Array.isArray(t) ? t[0] : t;
   }
+  async function naL(e) {
+    let n = await se(
+      "/rest/v1/comments?select=*&listing_id=eq." +
+        encodeURIComponent(e) +
+        "&is_hidden=eq.false&order=created_at.desc&limit=100",
+    );
+    if (!Array.isArray(n) || n.length === 0) return [];
+    let i = [...new Set(n.map((r) => r.author_id))];
+    try {
+      let r = await se(
+          "/rest/v1/profiles?select=id,display_name,handle,avatar_url&id=in." +
+            G4(i),
+        ),
+        t = {};
+      if (Array.isArray(r)) for (let s of r) t[s.id] = s;
+      return n.map((s) => ({ ...s, profile: t[s.author_id] || null }));
+    } catch {
+      return n;
+    }
+  }
+  async function MsL(e, n, parentId) {
+    let i = He();
+    if (!i) throw new je("Not signed in", 401);
+    let r = n.trim().slice(0, 1e3);
+    if (!r) throw new je("Write something first.", 400);
+    let body = { listing_id: e, author_id: i, body: r };
+    parentId && (body.parent_id = parentId);
+    let t = await se("/rest/v1/comments", {
+      body,
+      prefer: "return=representation",
+    });
+    return Array.isArray(t) ? t[0] : t;
+  }
+  async function qlL(e) {
+    let n = {};
+    if (!e.length) return n;
+    try {
+      let i = await se(
+        "/rest/v1/comment_reactions?select=comment_id,emoji&comment_id=in." +
+          G4(e) +
+          "&limit=1000",
+      );
+      if (Array.isArray(i))
+        for (let r of i) {
+          let t = (n[r.comment_id] = n[r.comment_id] || []),
+            u = t.find((s) => s.emoji === r.emoji);
+          u ? (u.reaction_count += 1) : t.push({ emoji: r.emoji, reaction_count: 1 });
+        }
+    } catch {}
+    return n;
+  }
+  async function IlL() {
+    let e = He();
+    if (!e) return [];
+    try {
+      let n = await se(
+        "/rest/v1/comment_reactions?select=comment_id,user_id,emoji&user_id=eq." +
+          e +
+          "&limit=1000",
+      );
+      return Array.isArray(n) ? n : [];
+    } catch {
+      return [];
+    }
+  }
+  async function zL(e, n) {
+    let i = He();
+    if (!i) throw new je("Sign in to react.", 401);
+    await se("/rest/v1/comment_reactions", {
+      body: { comment_id: e, user_id: i, emoji: n },
+      prefer: "return=minimal",
+    });
+  }
+  async function ZL(e, n) {
+    let i = He();
+    if (!i) throw new je("Sign in to react.", 401);
+    await se(
+      "/rest/v1/comment_reactions?comment_id=eq." +
+        encodeURIComponent(e) +
+        "&user_id=eq." +
+        i +
+        "&emoji=eq." +
+        encodeURIComponent(n),
+      { method: "DELETE", prefer: "return=minimal" },
+    );
+  }
   async function b1(e) {
     let n = He();
     if (!n) return [];

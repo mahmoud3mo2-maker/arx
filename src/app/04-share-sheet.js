@@ -115,6 +115,7 @@
     t: o,
     title: U,
     empty: a,
+    kind: kd = "reel",
   }) {
     let [c, T] = (0, An.useState)(null),
       [b, q] = (0, An.useState)({}),
@@ -128,13 +129,13 @@
       j = (0, An.useRef)(null);
     async function E() {
       try {
-        let S = await na(e);
+        let S = await (kd === "listing" ? naL(e) : na(e));
         (T(S), s?.(S.length));
         let N = S.map((ce) => ce.id);
         if (N.length) {
           let [ce, J] = await Promise.all([
-            ql(N),
-            i ? Il() : Promise.resolve([]),
+            kd === "listing" ? qlL(N) : ql(N),
+            i ? (kd === "listing" ? IlL() : Il()) : Promise.resolve([]),
           ]);
           (q(ce),
             Q(
@@ -161,7 +162,7 @@
         }
         (u(!0), A(""));
         try {
-          (await Ms(e, S), K(""), await E());
+          (await (kd === "listing" ? MsL(e, S) : Ms(e, S)), K(""), await E());
         } catch (N) {
           A(le ? le(N) : o("commentFailed"));
         } finally {
@@ -193,7 +194,13 @@
           );
         }));
       try {
-        J ? await Z$(S, N) : await z$(S, N);
+        kd === "listing"
+          ? J
+            ? await ZL(S, N)
+            : await zL(S, N)
+          : J
+            ? await Z$(S, N)
+            : await z$(S, N);
       } catch {
         A(o("commentFailed"));
       }
@@ -1067,6 +1074,7 @@
         F &&
           (0, C.jsx)(Ls, {
             targetId: e.id,
+            kind: "listing",
             seed: V,
             signedIn: i.mode === "live",
             onSignIn: () => {
