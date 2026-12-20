@@ -143,12 +143,12 @@ async function run(){
   paint(g,cv,v);
   let mime="",rec=null;
   let cands=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
-  for(let cm of cands){try{rec=new MediaRecorder(stream,{mimeType:cm,videoBitsPerSecond:Math.round(H*2600)});mime=cm;break}catch(e6){}}
+  for(let cm of cands){try{rec=new MediaRecorder(stream,{mimeType:cm,videoBitsPerSecond:Math.round(H*2600)})}catch(e6){rec=null;continue}let real=rec.mimeType||cm;if(/mp4/i.test(cm)&&!/mp4a/i.test(real)){try{rec.stop()}catch(e7){}rec=null;continue}mime=real;break}
   if(!rec||!mime)throw new je(s("videoFailed"),500);
   let ext=mime.indexOf("mp4")>=0?"mp4":"webm";
   let chunks=[];
   rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
-  let finished=new Promise(function(res2){rec.onstop=function(){res2(new Blob(chunks,{type:"video/webm"}))}});
+  let finished=new Promise(function(res2){rec.onstop=function(){res2(new Blob(chunks,{type:(mime||"video/webm").split(";")[0]}))}});
   rec.start(250);
   let span=Math.max(.2,trim1-trim0);
   await v.play().catch(function(){});
