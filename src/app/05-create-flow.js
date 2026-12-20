@@ -1019,13 +1019,9 @@
             }),
           ],
         }),
-        (0, m.jsxs)("p", {
+        (0, m.jsx)("p", {
           className: "bn-result-count",
-          children: [
-            U.length,
-            " ",
-            n(U.length >= 3 && U.length <= 10 ? "resultsPl" : "results"),
-          ],
+          children: zxCountText(n, "result", U.length),
         }),
         U.length === 0 &&
           (0, m.jsx)("p", { className: "bn-empty", children: n("noResults") }),
