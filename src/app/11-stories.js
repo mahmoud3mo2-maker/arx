@@ -1150,6 +1150,25 @@
           return 2 * R * Math.asin(Math.min(1, Math.sqrt(a2)));
         };
         return dd(l) - dd(g);
+      }).map((l) => {
+        if (!near || typeof near !== "object") return l;
+        if (typeof l.lat !== "number" || typeof l.lng !== "number") return l;
+        let R = 6371,
+          t1 = (l.lat * Math.PI) / 180,
+          t2 = (near.lat * Math.PI) / 180,
+          dp = ((near.lat - l.lat) * Math.PI) / 180,
+          dl = ((near.lng - l.lng) * Math.PI) / 180,
+          a2 =
+            Math.sin(dp / 2) * Math.sin(dp / 2) +
+            Math.cos(t1) * Math.cos(t2) * Math.sin(dl / 2) * Math.sin(dl / 2),
+          km = 2 * R * Math.asin(Math.min(1, Math.sqrt(a2)));
+        return {
+          ...l,
+          kmText:
+            km < 1
+              ? { en: Math.round(km * 1000) + " m away", ar: Math.round(km * 1000) + " متر" }
+              : { en: km.toFixed(1) + " km away", ar: km.toFixed(1) + " كم" },
+        };
       }),
       it = kr.reduce((l, g) => l + g.unread, 0),
       Kt =

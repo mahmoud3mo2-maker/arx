@@ -978,6 +978,12 @@
                 children: [
                   (0, C.jsx)(f, { name: "pin", size: 14 }),
                   (0, C.jsx)("span", { children: t(e.location) }),
+                  e.kmText
+                    ? (0, C.jsx)("span", {
+                        className: "bn-km",
+                        children: t(e.kmText),
+                      })
+                    : null,
                 ],
               }),
               e.deal === "rent" && e.rent?.deposit

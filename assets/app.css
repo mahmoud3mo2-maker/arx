@@ -469,3 +469,4 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-map-field-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--bn-line);background:var(--bn-surface);color:inherit;font:inherit;font-size:14px;cursor:pointer;text-align:start}
 .bn-map-field-btn .bn-map-field-ic{display:inline-flex;opacity:.65}
 .bn-profile-map-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px}
+.bn-km{margin-inline-start:6px;color:var(--bn-ink-3);font-size:12px}

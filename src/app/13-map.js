@@ -83,6 +83,7 @@
       ".arx-map-canvas .leaflet-bar a:hover{background:var(--bn-sunken,#f2f2f2);color:var(--bn-ink,#111)}",
       ".arx-map-canvas .leaflet-control-attribution{background:var(--bn-surface,#fff);color:var(--bn-ink,#111);opacity:.75}",
       ".arx-map-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}",
+      ".arx-map-gps{align-self:flex-start;font-size:12.5px;padding:8px 12px;gap:6px}",
       ".arx-map-chip{flex:none;border:1px solid var(--bn-line,#ddd);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}",
       ".arx-map-chip.is-on{background:var(--bn-ink,#111);color:var(--bn-surface,#fff);border-color:var(--bn-ink,#111)}",
       ".arx-map-row{display:flex;gap:8px;align-items:center}",
@@ -162,7 +163,9 @@
     foot.appendChild(cancel);
     foot.appendChild(ok);
 
-    var s = sheet(t("الموقع على الخريطة", "Location on the map"), [chips, canvas, row, note, foot]);
+    var gps = el("button", "arx-map-btn ghost arx-map-gps", t("تحديد موقعي الحالي", "Use my current location"));
+    gps.type = "button";
+    var s = sheet(t("الموقع على الخريطة", "Location on the map"), [chips, gps, canvas, row, note, foot]);
     var state = { lat: opts.lat || null, lng: opts.lng || null, url: opts.url || "", city: opts.city || null };
     var map = null, marker = null, L = null;
 
@@ -229,6 +232,32 @@
         if (map) map.setView([c.lat, c.lng], 13);
       });
       chips.appendChild(b);
+    });
+
+    gps.addEventListener("click", function () {
+      if (!navigator.geolocation) {
+        note.textContent = t("المتصفح ده مش بيشارك الموقع. الصق لينك جوجل مابس.", "This browser cannot share a location. Paste a Google Maps link.");
+        return;
+      }
+      note.textContent = t("بجيب موقعك…", "Getting your location…");
+      var settled = false;
+      var fail = function () {
+        if (settled) return;
+        settled = true;
+        note.textContent = t("مقدرتش أجيب موقعك. الدبوس زي ما هو.", "Could not get your location. The pin stays where it was.");
+      };
+      var timer = setTimeout(fail, 9000);
+      try {
+        navigator.geolocation.getCurrentPosition(function (p) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          setPin(p.coords.latitude, p.coords.longitude, "");
+          if (marker) { marker.setOpacity(1); marker.setLatLng([p.coords.latitude, p.coords.longitude]); }
+          if (map) map.setView([p.coords.latitude, p.coords.longitude], 15);
+          note.textContent = t("اتحدد موقعك الحالي", "Your current location is set");
+        }, function () { clearTimeout(timer); fail(); }, { timeout: 8000, maximumAge: 30000, enableHighAccuracy: true });
+      } catch (e) { clearTimeout(timer); fail(); }
     });
 
     apply.addEventListener("click", function () {
