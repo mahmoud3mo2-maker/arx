@@ -96,11 +96,24 @@
     var back = document.createElement("div");
     back.id = "arx-activity";
     back.className = "bn-modal-back";
+    var frame = host.getBoundingClientRect();
+    back.style.position = "fixed";
     back.style.zIndex = "60";
+    back.style.display = "flex";
+    back.style.alignItems = "flex-end";
+    back.style.justifyContent = "center";
+    back.style.left = frame.left + "px";
+    back.style.top = frame.top + "px";
+    back.style.width = frame.width + "px";
+    back.style.height = frame.height + "px";
+    back.style.background = "rgba(0,0,0,.45)";
     var sheet = document.createElement("div");
     sheet.className = "bn-sheet bn-glass";
-    sheet.style.maxHeight = "78vh";
+    sheet.style.width = "100%";
+    sheet.style.maxWidth = "390px";
+    sheet.style.maxHeight = "78%";
     sheet.style.overflow = "auto";
+    sheet.style.borderRadius = "18px 18px 0 0";
     back.appendChild(sheet);
     back.addEventListener("click", function (e) {
       if (e.target === back) back.remove();
