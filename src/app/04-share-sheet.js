@@ -799,9 +799,13 @@
                     className: "bn-post-sub",
                     children: [
                       (0, C.jsx)("span", {
-                        children: t(
-                          kn["role_" + j.role] ? "role_" + j.role : j.role,
-                        ),
+                        children: j.role
+                          ? t(
+                              kn["role_" + j.role]
+                                ? "role_" + j.role
+                                : j.role,
+                            )
+                          : "",
                       }),
                       (0, C.jsx)("span", {
                         className: "bn-dot",
