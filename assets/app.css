@@ -513,3 +513,4 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-set{min-height:56px;padding:12px 14px}
 .bn-reel-rail{left:12px!important}
 .bn-reel-info{padding-left:78px!important;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
+.bn-screen-head{padding:12px 0 0}
