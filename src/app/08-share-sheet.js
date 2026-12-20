@@ -1287,34 +1287,6 @@
                 children: [
                   (0, G.jsxs)("button", {
                     type: "button",
-                    className: "bn-reel-me" + (E ? " is-following" : ""),
-                    onClick: (te) => {
-                      (te.stopPropagation(),
-                        e.mode === "live" && /^[0-9a-f-]{36}$/.test(S.authorId)
-                          ? e.openUser({ type: "live", id: S.authorId })
-                          : e.openUser({ type: "demo", authorId: S.authorId }));
-                    },
-                    "aria-label": n(E ? "following" : "follow"),
-                    children: [
-                      (0, G.jsx)(Zn, {
-                        initials: bi(i(S.name) || "") || i(S.initials),
-                        tint: S.tint,
-                        size: 44,
-                      }),
-                      (0, G.jsx)("span", {
-                        className: "bn-reel-plus",
-                        role: "button",
-                        tabIndex: 0,
-                        onClick: (te) => {
-                          (te.stopPropagation(), Ce());
-                        },
-                        "aria-label": n(E ? "following" : "follow"),
-                        children: "+",
-                      }),
-                    ],
-                  }),
-                  (0, G.jsxs)("button", {
-                    type: "button",
                     className: "bn-reel-act" + (J.liked[S.id] ? " is-on" : ""),
                     onClick: () => void P(),
                     "aria-pressed": !!J.liked[S.id],
@@ -1392,6 +1364,15 @@
                         className: "bn-reel-name",
                         children: [i(S.name), S.verified && (0, G.jsx)(dn, {})],
                       }),
+                      !E &&
+                        (0, G.jsx)("button", {
+                          type: "button",
+                          className: "bn-reel-follow",
+                          onClick: (te) => {
+                            (te.stopPropagation(), Ce());
+                          },
+                          children: n("follow"),
+                        }),
                     ],
                   }),
                   (0, G.jsx)("p", {
