@@ -512,20 +512,30 @@
         (O.photos || []).some((We) => /\.(mp4|webm|mov)(\?|$)/i.test(String(We))),
       _shown = _pt === "videos" ? r.filter(_isVid) : r.filter((O) => !_isVid(O)),
       [R, h] = (0, Qe.useState)(!1),
-      [M, j] = (0, Qe.useState)(0);
+      [M, j] = (0, Qe.useState)(0),
+      [_fol, _setFol] = (0, Qe.useState)(0);
     (0, Qe.useEffect)(() => {
       if (e.mode !== "live") return;
       let O = !0;
-      return (
-        BU()
-          .then((We) => {
-            O && j(We.length);
-          })
-          .catch(() => {}),
-        () => {
-          O = !1;
-        }
-      );
+      BU()
+        .then((We) => {
+          O && j(We.length);
+        })
+        .catch(() => {});
+      try {
+        var _api = window.arxApi,
+          _me = _api && _api.me();
+        _me &&
+          _api
+            .se("/rest/v1/follows?select=follower_id&following_id=eq." + _me)
+            .then(function (L) {
+              O && _setFol(Array.isArray(L) ? L.length : 0);
+            })
+            .catch(function () {});
+      } catch (err) {}
+      return () => {
+        O = !1;
+      };
     }, [e.mode]);
     let [E, V] = (0, Qe.useState)(!1),
       [Z, w] = (0, Qe.useState)(!1),
@@ -888,11 +898,17 @@
                 }),
                 (0, $.jsxs)("div", {
                   className: "bn-stat",
-                  children: [(0, $.jsx)("span", { children: n("followers") })],
+                  children: [
+                    (0, $.jsx)("b", { children: _fol }),
+                    (0, $.jsx)("span", { children: n("followers") }),
+                  ],
                 }),
                 (0, $.jsxs)("div", {
                   className: "bn-stat",
-                  children: [(0, $.jsx)("span", { children: n("following") })],
+                  children: [
+                    (0, $.jsx)("b", { children: M }),
+                    (0, $.jsx)("span", { children: n("following") }),
+                  ],
                 }),
               ],
             }),
