@@ -1500,7 +1500,7 @@
   window.arxSendLocation = async function (conv, lat, lng) {
     if (!conv) throw new je("No conversation", 400);
     let url = "https://www.google.com/maps?q=" + lat + "," + lng;
-    await Rl(conv, "", url, "location");
+    await Rl(conv, "\u{1F4CD} \u0645\u0648\u0642\u0639\u064A", url, "location");
     return url;
   };
   async function T1() {
