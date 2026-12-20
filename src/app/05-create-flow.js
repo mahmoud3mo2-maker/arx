@@ -1036,12 +1036,24 @@
                   className: "bn-result",
                   onClick: () => t(a.id),
                   children: [
-                    (0, m.jsx)("img", {
-                      className: "bn-result-photo",
-                      src: a.photo,
-                      alt: "",
-                      loading: "lazy",
-                    }),
+                    a.photo
+                      ? (0, m.jsx)("img", {
+                          className: "bn-result-photo",
+                          src: a.photo,
+                          alt: "",
+                          loading: "lazy",
+                        })
+                      : a.photos && a.photos[0]
+                        ? (0, m.jsx)("video", {
+                            className: "bn-result-photo",
+                            src: a.photos[0],
+                            muted: true,
+                            playsInline: true,
+                            preload: "metadata",
+                          })
+                        : (0, m.jsx)("span", {
+                            className: "bn-result-photo bn-result-photo-empty",
+                          }),
                     (0, m.jsxs)("span", {
                       className: "bn-result-body",
                       children: [

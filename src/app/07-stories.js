@@ -412,7 +412,11 @@
       id: e.id,
       kind: t,
       details: _d,
-      photo: Vi(e.photos && e.photos[0]),
+      photo: Vi(
+        (e.photos || []).filter(function (u) {
+          return u && !/\.(mp4|webm|mov|m4v)(\?|$)/i.test(String(u));
+        })[0] || "",
+      ),
       photos: (e.photos || []).map((c) => Vi(c)).filter(Boolean),
       authorId: e.owner_id,
       title: { en: e.title, ar: e.title },
