@@ -9,19 +9,19 @@
   "theme_color": "#FFFFFF",
   "icons": [
     {
-      "src": "./icons/arx-icon-192-light.png",
+      "src": "./icons/arx-icon-192-light.png?v=5afbec646a",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/arx-icon-512-light.png",
+      "src": "./icons/arx-icon-512-light.png?v=5220ad5f12",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/arx-icon-maskable-512-light.png",
+      "src": "./icons/arx-icon-maskable-512-light.png?v=0aaccbdbd2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
