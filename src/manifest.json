@@ -1,0 +1,94 @@
+{
+ "note": "Parts are exact byte slices of the live bundle. The build strips lines starting with //! and concatenates in this order, so the output is byte-identical to what is live.",
+ "source_of_truth": "assets/app.js",
+ "sha256": "e51812abb9d933b6b2ac456c6dc891542fefd1107fa719f58d9dfbf916cccaa3",
+ "parts": [
+  {
+   "file": "00-ui-portals.js",
+   "bytes": 141326,
+   "features": [
+    "ui-portals"
+   ]
+  },
+  {
+   "file": "01-n.js",
+   "bytes": 65562,
+   "features": []
+  },
+  {
+   "file": "02-q.js",
+   "bytes": 78671,
+   "features": []
+  },
+  {
+   "file": "03-share-sheet.js",
+   "bytes": 58133,
+   "features": [
+    "share-sheet",
+    "confirm-sheet",
+    "delete-media",
+    "send-sheet",
+    "feed",
+    "messages",
+    "profile",
+    "data-listings",
+    "data-profiles",
+    "auth",
+    "ui-portals",
+    "reel-comments",
+    "stories-data"
+   ]
+  },
+  {
+   "file": "04-create-flow.js",
+   "bytes": 68805,
+   "features": [
+    "create-flow",
+    "video-editor",
+    "stories",
+    "feed",
+    "messages",
+    "ui-portals"
+   ]
+  },
+  {
+   "file": "05-part.js",
+   "bytes": 79945,
+   "features": []
+  },
+  {
+   "file": "06-share-sheet.js",
+   "bytes": 61251,
+   "features": [
+    "share-sheet",
+    "send-sheet",
+    "reels",
+    "stories",
+    "profile",
+    "ui-portals"
+   ]
+  },
+  {
+   "file": "07-reels.js",
+   "bytes": 57560,
+   "features": [
+    "reels",
+    "ui-portals"
+   ]
+  },
+  {
+   "file": "08-delete-media.js",
+   "bytes": 59912,
+   "features": [
+    "delete-media",
+    "stories",
+    "ui-portals"
+   ]
+  },
+  {
+   "file": "09-part.js",
+   "bytes": 1331,
+   "features": []
+  }
+ ]
+}
