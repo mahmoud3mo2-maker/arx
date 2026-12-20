@@ -52,12 +52,12 @@
       en: "Home",
       ar: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629",
     },
-    explore: { en: "Explore", ar: "\u0627\u0633\u062A\u0643\u0634\u0641" },
+    explore: { en: "Explore", ar: "\u0627\u0633\u062A\u0643\u0634\u0627\u0641" },
     chats: {
-      en: "Chats",
-      ar: "\u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0627\u062A",
+      en: "Messages",
+      ar: "\u0627\u0644\u0631\u0633\u0627\u0626\u0644",
     },
-    profile: { en: "Profile", ar: "\u062D\u0633\u0627\u0628\u064A" },
+    profile: { en: "Profile", ar: "\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A" },
     create: { en: "Create", ar: "\u0625\u0646\u0634\u0627\u0621" },
     splashTagline: {
       en: "All Real Estate & Construction in One Place",
@@ -93,11 +93,11 @@
     },
     newPost: {
       en: "New post",
-      ar: "\u0625\u0639\u0644\u0627\u0646 \u062C\u062F\u064A\u062F",
+      ar: "\u0645\u0646\u0634\u0648\u0631 \u062C\u062F\u064A\u062F",
     },
     postKind: {
-      en: "What are you posting?",
-      ar: "\u0645\u0627 \u0646\u0648\u0639 \u0627\u0644\u0625\u0639\u0644\u0627\u0646\u061F",
+      en: "What do you want to post?",
+      ar: "\u0645\u0627\u0630\u0627 \u062A\u0631\u064A\u062F \u0623\u0646 \u062A\u0646\u0634\u0631\u061F",
     },
     kindProperty: { en: "Property", ar: "\u0639\u0642\u0627\u0631" },
     kindService: { en: "Service", ar: "\u062E\u062F\u0645\u0629" },
@@ -147,8 +147,8 @@
       ar: "\u062A\u0645 \u0627\u0644\u0646\u0634\u0631 \u0641\u064A \u0635\u0641\u062D\u062A\u0643.",
     },
     shareTitle: {
-      en: "Share this post",
-      ar: "\u0634\u0627\u0631\u0643 \u0627\u0644\u0625\u0639\u0644\u0627\u0646",
+      en: "Share post",
+      ar: "\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0645\u0646\u0634\u0648\u0631",
     },
     copyLink: {
       en: "Copy link",
@@ -159,8 +159,8 @@
       ar: "\u0627\u0628\u0639\u062A\u0647\u0627 \u0641\u064A \u0645\u062D\u0627\u062F\u062B\u0629",
     },
     shareNote: {
-      en: "Copy link copies the listing title and the Arx link, ready to paste in WhatsApp.",
-      ar: "\u0627\u0646\u0633\u062E \u0627\u0644\u0631\u0627\u0628\u0637 \u0628\u064A\u0627\u062E\u062F \u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0625\u0639\u0644\u0627\u0646 \u0648\u0644\u064A\u0646\u0643 Arx\u060C \u062C\u0627\u0647\u0632 \u0644\u0644\u0635\u0642 \u0641\u064A \u0648\u0627\u062A\u0633\u0627\u0628.",
+      en: "Copy link copies the post title and the Arx link, ready to paste in WhatsApp.",
+      ar: "\u0646\u0633\u062E \u0627\u0644\u0631\u0627\u0628\u0637 \u064A\u0646\u0633\u062E \u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0645\u0646\u0634\u0648\u0631 \u0648\u0631\u0627\u0628\u0637 Arx\u060C \u062C\u0627\u0647\u0632\u064B\u0627 \u0644\u0644\u0635\u0642 \u0641\u064A \u0648\u0627\u062A\u0633\u0627\u0628.",
     },
     shared: {
       en: "Link copied. Share it anywhere.",
@@ -329,8 +329,8 @@
       ar: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0646\u062A\u0627\u0626\u062C \u0645\u0637\u0627\u0628\u0642\u0629.",
     },
     noFilter: {
-      en: "No posts in this filter yet.",
-      ar: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0625\u0639\u0644\u0627\u0646\u0627\u062A \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u062A\u0635\u0646\u064A\u0641.",
+      en: "No posts here.",
+      ar: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0646\u0634\u0648\u0631\u0627\u062A \u0647\u0646\u0627.",
     },
     showMore: {
       en: "Show more posts",
@@ -338,21 +338,21 @@
     },
     myPosts: {
       en: "Your posts",
-      ar: "\u0625\u0639\u0644\u0627\u0646\u0627\u062A\u0643",
+      ar: "\u0645\u0646\u0634\u0648\u0631\u0627\u062A\u0643",
     },
     noPosts: {
-      en: "You have not posted anything yet.",
-      ar: "\u0644\u0645 \u062A\u0646\u0634\u0631 \u0623\u064A \u0625\u0639\u0644\u0627\u0646 \u0628\u0639\u062F.",
+      en: "When you post, your posts will appear here.",
+      ar: "\u0639\u0646\u062F\u0645\u0627 \u062A\u0646\u0634\u0631\u060C \u0633\u062A\u0638\u0647\u0631 \u0645\u0646\u0634\u0648\u0631\u0627\u062A\u0643 \u0647\u0646\u0627.",
     },
     listings: {
       en: "Listings",
-      ar: "\u0625\u0639\u0644\u0627\u0646\u0627\u062A",
+      ar: "\u0627\u0644\u0639\u0642\u0627\u0631\u0627\u062A",
     },
     listingsPl: {
       en: "listings",
-      ar: "\u0625\u0639\u0644\u0627\u0646\u0627\u062A",
+      ar: "\u0639\u0642\u0627\u0631\u0627\u062A",
     },
-    listingsOne: { en: "listing", ar: "\u0625\u0639\u0644\u0627\u0646" },
+    listingsOne: { en: "listing", ar: "\u0639\u0642\u0627\u0631" },
     likedPosts: { en: "Liked", ar: "\u0625\u0639\u062C\u0627\u0628" },
     about: {
       en: "About this prototype",
@@ -401,11 +401,11 @@
     },
     openPost: {
       en: "Open post",
-      ar: "\u0627\u0641\u062A\u062D \u0627\u0644\u0625\u0639\u0644\u0627\u0646",
+      ar: "\u0641\u062A\u062D \u0627\u0644\u0645\u0646\u0634\u0648\u0631",
     },
     listingDetails: {
-      en: "Listing",
-      ar: "\u0627\u0644\u0625\u0639\u0644\u0627\u0646",
+      en: "Property",
+      ar: "\u062A\u0641\u0627\u0635\u064A\u0644 \u0627\u0644\u0639\u0642\u0627\u0631",
     },
     viewAll: {
       en: "View all",
@@ -426,7 +426,7 @@
     clear: { en: "Clear", ar: "\u0645\u0633\u062D" },
     villa: { en: "Villas", ar: "\u0641\u0644\u0644" },
     villas: { en: "Villas", ar: "\u0641\u0644\u0644" },
-    directory: { en: "Directory", ar: "\u0627\u0644\u062F\u0644\u064A\u0644" },
+    directory: { en: "Explore", ar: "\u0627\u0633\u062A\u0643\u0634\u0627\u0641" },
     settings: {
       en: "Settings",
       ar: "\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A",
@@ -451,8 +451,8 @@
     perYear: { en: "year", ar: "\u0633\u0646\u0629" },
     trades: { en: "Trades", ar: "\u0635\u0646\u0627\u064A\u0639\u064A\u0629" },
     dealEmpty: {
-      en: "No listings under this filter yet.",
-      ar: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0625\u0639\u0644\u0627\u0646\u0627\u062A \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u062A\u0635\u0646\u064A\u0641.",
+      en: "No matching results.",
+      ar: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0646\u062A\u0627\u0626\u062C \u0645\u0637\u0627\u0628\u0642\u0629.",
     },
     forRent: {
       en: "For rent",
@@ -589,7 +589,7 @@
     },
     resetHint: {
       en: "Clears your posts, likes, comments, chats and verification on this device.",
-      ar: "\u0628\u064A\u0645\u0633\u062D \u0625\u0639\u0644\u0627\u0646\u0627\u062A\u0643 \u0648\u0625\u0639\u062C\u0627\u0628\u0627\u062A\u0643 \u0648\u062A\u0639\u0644\u064A\u0642\u0627\u062A\u0643 \u0648\u0645\u062D\u0627\u062F\u062B\u0627\u062A\u0643 \u0648\u0627\u0644\u062A\u0648\u062B\u064A\u0642 \u0645\u0646 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647.",
+      ar: "\u064A\u0645\u0633\u062D \u0645\u0646\u0634\u0648\u0631\u0627\u062A\u0643 \u0648\u0625\u0639\u062C\u0627\u0628\u0627\u062A\u0643 \u0648\u062A\u0639\u0644\u064A\u0642\u0627\u062A\u0643 \u0648\u0645\u062D\u0627\u062F\u062B\u0627\u062A\u0643 \u0648\u0627\u0644\u062A\u062D\u0642\u0642 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632.",
     },
     resetConfirm: {
       en: "Tap again to reset",
@@ -687,7 +687,7 @@
       ar: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0639\u0646\u0627\u0635\u0631 \u0645\u062D\u0641\u0648\u0638\u0629.",
     },
     noPostsYet: {
-      en: "Nothing posted yet.",
+      en: "No posts yet.",
       ar: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0646\u0634\u0648\u0631\u0627\u062A \u0628\u0639\u062F.",
     },
     settingsHint: {
@@ -708,8 +708,8 @@
       ar: "\u0627\u0644\u0639\u0631\u0628\u064A\u0629",
     },
     boost: {
-      en: "Boost an ad",
-      ar: "\u0631\u0648\u0651\u062C \u0625\u0639\u0644\u0627\u0646",
+      en: "Boost a post",
+      ar: "\u0631\u0648\u0651\u062C \u0645\u0646\u0634\u0648\u0631",
     },
     addProperty: {
       en: "Add a property",
@@ -760,8 +760,8 @@
       ar: "\u0627\u0644\u0646\u0627\u0633 \u062A\u0646\u0627\u062F\u064A\u0643 \u0625\u064A\u0647\u061F",
     },
     obNameNote: {
-      en: "This is the name on your posts and in your chats.",
-      ar: "\u062F\u0647 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0644\u064A \u0647\u064A\u0638\u0647\u0631 \u0639\u0644\u0649 \u0625\u0639\u0644\u0627\u0646\u0627\u062A\u0643 \u0648\u0641\u064A \u0645\u062D\u0627\u062F\u062B\u0627\u062A\u0643.",
+      en: "This is the name on your posts and in your messages.",
+      ar: "\u0647\u0630\u0627 \u0647\u0648 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0630\u064A \u064A\u0638\u0647\u0631 \u0639\u0644\u0649 \u0645\u0646\u0634\u0648\u0631\u0627\u062A\u0643 \u0648\u0641\u064A \u0631\u0633\u0627\u0626\u0644\u0643.",
     },
     obContactTitle: {
       en: "Where do people reach you?",
@@ -835,7 +835,7 @@
     },
     adminListings: {
       en: "Listings",
-      ar: "\u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062A",
+      ar: "\u0627\u0644\u0639\u0642\u0627\u0631\u0627\u062A",
     },
     adminReports: {
       en: "Reports",
@@ -870,7 +870,7 @@
     },
     statListings: {
       en: "Listings",
-      ar: "\u0625\u0639\u0644\u0627\u0646\u0627\u062A",
+      ar: "\u0627\u0644\u0639\u0642\u0627\u0631\u0627\u062A",
     },
     statReports: { en: "Reports", ar: "\u0628\u0644\u0627\u063A\u0627\u062A" },
     liveMode: {
@@ -999,8 +999,8 @@
     },
     follow: { en: "Follow", ar: "\u0645\u062A\u0627\u0628\u0639\u0629" },
     photoHint: {
-      en: "A listing with a photo gets far more replies. You can still post without one.",
-      ar: "\u0627\u0644\u0625\u0639\u0644\u0627\u0646 \u0627\u0644\u0644\u064A \u0641\u064A\u0647 \u0635\u0648\u0631\u0629 \u0628\u064A\u0627\u062E\u062F \u0631\u062F\u0648\u062F \u0623\u0643\u062A\u0631 \u0628\u0643\u062A\u064A\u0631. \u0628\u0633 \u062A\u0642\u062F\u0631 \u062A\u0646\u0634\u0631 \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u0631\u0629.",
+      en: "A post with a photo gets far more replies. You can still post without one.",
+      ar: "\u0627\u0644\u0645\u0646\u0634\u0648\u0631 \u0627\u0644\u0630\u064A \u064A\u062D\u062A\u0648\u064A \u0639\u0644\u0649 \u0635\u0648\u0631\u0629 \u064A\u062D\u0635\u0644 \u0639\u0644\u0649 \u0631\u062F\u0648\u062F \u0623\u0643\u062B\u0631. \u064A\u0645\u0643\u0646\u0643 \u0627\u0644\u0646\u0634\u0631 \u0628\u062F\u0648\u0646 \u0635\u0648\u0631\u0629.",
     },
     reviews: {
       en: "Reviews",
@@ -1197,7 +1197,7 @@
       en: "Arx at a glance",
       ar: "\u0623\u0631\u0643\u0633 \u0641\u064A \u0623\u0631\u0642\u0627\u0645",
     },
-    listingsWord: { en: "listings", ar: "\u0625\u0639\u0644\u0627\u0646" },
+    listingsWord: { en: "listing", ar: "\u0639\u0642\u0627\u0631" },
     membersWord: { en: "members", ar: "\u0639\u0636\u0648" },
     reelsWord: { en: "reels", ar: "\u0631\u064A\u0644" },
     quickLinks: {
@@ -1282,8 +1282,8 @@
     },
     sampleTag: { en: "Sample", ar: "\u0646\u0645\u0648\u0630\u062C" },
     sampleNote: {
-      en: "Sample listings are here so the app never looks empty. Real posts appear above them.",
-      ar: "\u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062A \u062F\u064A \u0646\u0645\u0627\u0630\u062C \u0639\u0634\u0627\u0646 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u064A\u0628\u0642\u0627\u0634 \u0641\u0627\u0636\u064A. \u0625\u0639\u0644\u0627\u0646\u0627\u062A\u0643 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0628\u062A\u0638\u0647\u0631 \u0641\u0648\u0642\u0647\u0627.",
+      en: "Sample posts are here so the app never looks empty. Real posts appear above them.",
+      ar: "\u0645\u0646\u0634\u0648\u0631\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u062D\u062A\u0649 \u0644\u0627 \u064A\u0638\u0647\u0631 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0641\u0627\u0631\u063A\u064B\u0627. \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0627\u062A \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u062A\u0638\u0647\u0631 \u0641\u0648\u0642\u0647\u0627.",
     },
     liveUpload: {
       en: "Upload a photo",
@@ -1668,8 +1668,8 @@
       ar: "\u0627\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632. \u0633\u062C\u0651\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0639\u0634\u0627\u0646 \u064A\u0641\u0636\u0644 \u0641\u064A \u062D\u0633\u0627\u0628\u0643.",
     },
     hidePost: {
-      en: "Hide this post",
-      ar: "\u0627\u062E\u0641\u064A \u0627\u0644\u0625\u0639\u0644\u0627\u0646 \u062F\u0647",
+      en: "Hide post",
+      ar: "\u0625\u062E\u0641\u0627\u0621 \u0627\u0644\u0645\u0646\u0634\u0648\u0631",
     },
     hiddenOnDevice: {
       en: "Hidden on this device.",
@@ -1688,8 +1688,8 @@
       ar: "\u0627\u0644\u0645\u062D\u0641\u0648\u0638",
     },
     noSaved: {
-      en: "Nothing saved yet. Tap the bookmark on a listing.",
-      ar: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u0645\u062D\u0641\u0648\u0638. \u062F\u0648\u0633 \u0639\u0644\u0649 \u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062D\u0641\u0638 \u0641\u064A \u0623\u064A \u0625\u0639\u0644\u0627\u0646.",
+      en: "Nothing saved yet.",
+      ar: "\u0644\u0627 \u064A\u0648\u062C\u062F \u0645\u062D\u0641\u0648\u0638 \u0628\u0639\u062F.",
     },
     musicNoTrack: {
       en: "Post the story silent",
