@@ -752,6 +752,11 @@
             "aria-pressed": M,
             children: [
               (0, C.jsx)(f, { name: "heart", size: 19, filled: M }),
+              (e.likes || 0) > 0 &&
+                (0, C.jsx)("span", {
+                  className: "bn-act-count",
+                  children: e.likes,
+                }),
               (0, C.jsx)("span", {
                 className: "bn-act-label",
                 children: zxCountText(r, "like", e.likes || 0),
@@ -765,6 +770,11 @@
             "aria-expanded": F,
             children: [
               (0, C.jsx)(f, { name: "comment", size: 19 }),
+              Z > 0 &&
+                (0, C.jsx)("span", {
+                  className: "bn-act-count",
+                  children: Z,
+                }),
               (0, C.jsx)("span", {
                 className: "bn-act-label",
                 children: zxCountText(r, "comment", Z),
