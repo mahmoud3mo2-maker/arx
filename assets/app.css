@@ -397,3 +397,7 @@ html[data-bn-theme=dark] .bn-fab{color:#f5f5f5}
 .bn-root .bn-tab{color:var(--bn-ink-3)}
 .bn-root .bn-tab.is-active{color:var(--bn-ink)}
 .bn-root .bn-cell-play{color:#fff}
+.bn-root .bn-fab{color:var(--bn-ink)!important;background:transparent!important;border:0!important}
+.bn-root .bn-fab svg,.bn-root .bn-fab svg *{stroke:currentColor!important}
+html[data-bn-theme=dark] .bn-root .bn-fab{color:#f5f5f5!important}
+html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
