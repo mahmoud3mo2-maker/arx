@@ -1356,6 +1356,9 @@
               (0, G.jsxs)("div", {
                 className: "bn-reel-info",
                 children: [
+                  !/^(Arx member|\u0639\u0636\u0648 \u0623\u0631\u0643\u0633)$/.test(
+                    String(i(S.name) || ""),
+                  ) &&
                   (0, G.jsxs)("div", {
                     className: "bn-reel-who",
                     children: [
@@ -1390,10 +1393,6 @@
                       (0, G.jsx)("span", {
                         className: "bn-reel-chip is-price",
                         children: i(S.price),
-                      }),
-                      (0, G.jsx)("span", {
-                        className: "bn-reel-chip is-sample",
-                        children: n("sampleTag"),
                       }),
                     ],
                   }),
