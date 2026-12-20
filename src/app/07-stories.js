@@ -931,12 +931,39 @@
                         className: "bn-photo-cell",
                         onClick: () => t(O.id),
                         "aria-label": i(O.title),
-                        children: (0, $.jsx)("img", {
-                          src: O.photo,
-                          alt: "",
-                          loading: "lazy",
-                          decoding: "async",
-                        }),
+                        children: /\.(mp4|webm|mov)(\?|$)/i.test(String(O.photo))
+                          ? [
+                              (0, $.jsx)(
+                                "video",
+                                {
+                                  src: O.photo,
+                                  muted: !0,
+                                  playsInline: !0,
+                                  preload: "metadata",
+                                  "aria-hidden": "true",
+                                },
+                                "v",
+                              ),
+                              (0, $.jsx)("span", {
+                                className: "bn-cell-play",
+                                "aria-hidden": "true",
+                                children: (0, $.jsx)("svg", {
+                                  width: 16,
+                                  height: 16,
+                                  viewBox: "0 0 24 24",
+                                  fill: "currentColor",
+                                  children: (0, $.jsx)("path", {
+                                    d: "M8 5.5v13l11-6.5z",
+                                  }),
+                                }),
+                              }),
+                            ]
+                          : (0, $.jsx)("img", {
+                              src: O.photo,
+                              alt: "",
+                              loading: "lazy",
+                              decoding: "async",
+                            }),
                       },
                       O.id,
                     ),
