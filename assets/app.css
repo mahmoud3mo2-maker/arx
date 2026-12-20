@@ -357,3 +357,9 @@ html[data-theme=light] .bn-ed-label{color:#565656}
 .bn-profile-gear:hover{background:rgba(127,127,127,.16)}
 .bn-profile-grid{padding:0}
 .bn-profile-empty{text-align:center;padding:24px 12px}
+.bn-tabs{position:sticky;bottom:0;grid-template-columns:repeat(5,1fr);align-items:center;gap:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));margin:0;border-top:1px solid var(--bn-line-soft)}
+.bn-tab{flex-direction:row;justify-content:center;align-items:center;gap:0;min-height:52px;min-width:52px;padding:6px 0;border-radius:12px;font-size:0}
+.bn-tab svg{width:25px;height:25px;flex:none}
+.bn-fab{margin:0 auto;width:44px;height:44px;border-width:0;box-shadow:none;background:transparent;color:var(--bn-brand)}
+.bn-fab svg{width:26px;height:26px}
+.bn-tabs .bn-tab-badge-wrap{display:grid;place-items:center;position:relative}

@@ -1735,6 +1735,8 @@
                     (0, W.jsxs)("button", {
                       type: "button",
                       className: "bn-tab" + (o === "feed" ? " is-active" : ""),
+                      "aria-label": ue("home"),
+                      "aria-current": o === "feed" ? "page" : void 0,
                       onClick: () => {
                         (o === "feed" && Ro(), U("feed"));
                       },
@@ -1744,24 +1746,28 @@
                           size: 22,
                           filled: o === "feed",
                         }),
-                        (0, W.jsx)("span", { children: ue("home") }),
+                        
                       ],
                     }),
                     (0, W.jsxs)("button", {
                       type: "button",
                       className:
-                        "bn-tab" + (o === "directory" ? " is-active" : ""),
+                        "bn-tab" + (o === "explore" ? " is-active" : ""),
+                      "aria-label": ue("explore"),
+                      "aria-current": o === "explore" ? "page" : void 0,
                       onClick: () => {
-                        (o === "directory" && Ro(), U("directory"));
+                        (o === "explore" && Ro(), U("explore"));
                       },
                       children: [
-                        (0, W.jsx)(f, { name: "grid", size: 21 }),
-                        (0, W.jsx)("span", { children: ue("directory") }),
+                        (0, W.jsx)(f, { name: "search", size: 22 }),
+                        
                       ],
                     }),
                     (0, W.jsxs)("button", {
                       type: "button",
                       className: "bn-tab" + (o === "reels" ? " is-active" : ""),
+                      "aria-label": ue("reels"),
+                      "aria-current": o === "reels" ? "page" : void 0,
                       onClick: () => U("reels"),
                       children: [
                         (0, W.jsx)(f, {
@@ -1769,7 +1775,7 @@
                           size: 21,
                           filled: o === "reels",
                         }),
-                        (0, W.jsx)("span", { children: ue("reels") }),
+                        
                       ],
                     }),
                     (0, W.jsx)("button", {
@@ -1789,6 +1795,8 @@
                       className:
                         "bn-tab" +
                         (o === "chats" || o === "chat" ? " is-active" : ""),
+                      "aria-label": ue("chats"),
+                      "aria-current": o === "chats" ? "page" : void 0,
                       onClick: () => {
                         (o === "chats" && Ro(),
                           U("chats"),
@@ -1816,7 +1824,7 @@
                               ),
                           ],
                         }),
-                        (0, W.jsx)("span", { children: ue("chats") }),
+                        
                       ],
                     }),
                     (0, W.jsxs)("button", {
@@ -1826,12 +1834,15 @@
                         (o === "profile" || o === "signup" || o === "verify"
                           ? " is-active"
                           : ""),
+                      "aria-label": ue("profile"),
+                      "aria-current":
+                        o === "profile" ? "page" : void 0,
                       onClick: () => {
                         (o === "profile" && Ro(), U("profile"));
                       },
                       children: [
                         (0, W.jsx)(f, { name: "user", size: 22 }),
-                        (0, W.jsx)("span", { children: ue("profile") }),
+                        
                       ],
                     }),
                   ],
