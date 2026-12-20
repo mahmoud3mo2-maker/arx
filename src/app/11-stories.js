@@ -965,7 +965,7 @@
         }
       }, []),
       sb = (0, D.useCallback)(async () => {
-        (await en(), U("profile"), Tn(kn.liveMode[t]));
+        (await en(), U("feed"), Tn(kn.liveMode[t]));
       }, [en, t, Tn]),
       Rp = (0, D.useCallback)(async () => {
         try {
