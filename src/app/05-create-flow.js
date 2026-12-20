@@ -994,14 +994,15 @@
       [s, o] = (0, ae.useState)(""),
       U = (0, ae.useMemo)(() => {
         let a = s.trim().toLowerCase();
+        let real = r.filter((c) => !c.sample);
         return a
-          ? r.filter((c) =>
+          ? real.filter((c) =>
               [c.title.en, c.title.ar, c.location.en, c.location.ar]
                 .join(" ")
                 .toLowerCase()
                 .includes(a),
             )
-          : r.slice(0, 8);
+          : real.slice(0, 8);
       }, [r, s]);
     return (0, m.jsxs)("div", {
       className: "bn-screen",
@@ -1053,6 +1054,10 @@
                           })
                         : (0, m.jsx)("span", {
                             className: "bn-result-photo bn-result-photo-empty",
+                            children: (0, m.jsx)(f, {
+                              name: "home",
+                              size: 18,
+                            }),
                           }),
                     (0, m.jsxs)("span", {
                       className: "bn-result-body",
