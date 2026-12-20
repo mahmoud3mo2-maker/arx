@@ -372,7 +372,7 @@
   function pa(e, n, i, _sh, _vw) {
     let r = e.price ?? 0,
       t = Z4.includes(e.category || "") ? e.category : "apartment",
-      s = [e.city, e.area].filter(Boolean),
+      s = [e.area, e.city].filter(Boolean),
       o = s.length === 2 && s[0] === s[1] ? s[0] : s.join(", "),
       U = [];
     (e.bedrooms &&
