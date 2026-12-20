@@ -1095,7 +1095,19 @@
             else V(arxDemoFollows().indexOf(S.authorId) >= 0);
           }
         } catch (Ye) {}
-      }, [r, s, S ? S.id : ""]));
+      }, [r, s, S ? S.id : ""]),
+      (0, Te.useEffect)(() => {
+        try {
+          let te = S && S.id;
+          if (!te || e.mode !== "live") return;
+          let Ye = "arxReelSeen_" + te;
+          if (window[Ye]) return;
+          window[Ye] = 1;
+          window.arxApi &&
+            window.arxApi.recordEvent &&
+            window.arxApi.recordEvent(te, "view");
+        } catch (Ye) {}
+      }, [S ? S.id : ""]));
     function N(te) {
       (h(te), window.setTimeout(() => h(""), 1900));
     }
@@ -1316,6 +1328,11 @@
                         size: 26,
                         filled: !!J.liked[S.id],
                       }),
+                      (0, G.jsx)("span", {
+                        children: Number(B.like_count || 0).toLocaleString(
+                          "ar-EG",
+                        ),
+                      }),
                     ],
                   }),
                   (0, G.jsxs)("button", {
@@ -1327,7 +1344,11 @@
                     "aria-label": n("comment"),
                     children: [
                       (0, G.jsx)(f, { name: "comment", size: 25 }),
-                      (0, G.jsx)("span", { children: B.comment_count }),
+                      (0, G.jsx)("span", {
+                        children: Number(B.comment_count || 0).toLocaleString(
+                          "ar-EG",
+                        ),
+                      }),
                     ],
                   }),
                   (0, G.jsxs)("button", {
@@ -1342,7 +1363,11 @@
                         size: 24,
                         filled: !!J.saved[S.id],
                       }),
-                      (0, G.jsx)("span", { children: B.save_count || 0 }),
+                      (0, G.jsx)("span", {
+                        children: Number(B.save_count || 0).toLocaleString(
+                          "ar-EG",
+                        ),
+                      }),
                     ],
                   }),
                   (0, G.jsxs)("button", {
@@ -1360,7 +1385,9 @@
                     "aria-label": n("share"),
                     children: [
                       (0, G.jsx)(f, { name: "share", size: 25 }),
-                      (0, G.jsx)("span", { children: B.share_count || 0 }),
+                      (0, G.jsx)("span", {
+                        children: Number(S.shares || 0).toLocaleString("ar-EG"),
+                      }),
                     ],
                   }),
                   (0, G.jsx)("button", {
