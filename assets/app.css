@@ -487,3 +487,4 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-bubble.is-emoji{background:transparent;border-color:transparent;box-shadow:none;padding:0}
 .bn-bubble.is-emoji .bn-bubble-text{font-size:34px;line-height:1.15}
 .bn-bubble.is-emoji .bn-bubble-time{color:var(--bn-ink-3)}
+.bn-msg.is-me .bn-bubble.is-emoji{background:transparent;border-color:transparent;box-shadow:none;padding:0}
