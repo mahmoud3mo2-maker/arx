@@ -2830,7 +2830,7 @@
                           "bn-bubble" +
                           (O.photo ? " has-photo" : "") +
                           (/^\p{Extended_Pictographic}+$/u.test(
-                            String(typeof O.text == "string" ? O.text : ""),
+                            String(T(O.text) || ""),
                           )
                             ? " is-emoji"
                             : "") +
