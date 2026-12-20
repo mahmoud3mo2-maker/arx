@@ -831,9 +831,15 @@
                     (0, $.jsx)("b", { children: r.length }),
                     (0, $.jsx)("span", {
                       children: n(
-                        r.length >= 3 && r.length <= 10
+                        r.length === 0
                           ? "postsPl"
-                          : "postsOne",
+                          : r.length === 1
+                            ? "postOne"
+                            : r.length === 2
+                              ? "postTwo"
+                              : r.length <= 10
+                                ? "postFew"
+                                : "postMany",
                       ),
                     }),
                   ],

@@ -336,6 +336,10 @@
       en: "Show more posts",
       ar: "\u0627\u0639\u0631\u0636 \u0625\u0639\u0644\u0627\u0646\u0627\u062A \u0623\u0643\u062B\u0631",
     },
+    postOne: { en: "post", ar: "\u0645\u0646\u0634\u0648\u0631" },
+    postTwo: { en: "posts", ar: "\u0645\u0646\u0634\u0648\u0631\u0627\u0646" },
+    postFew: { en: "posts", ar: "\u0645\u0646\u0634\u0648\u0631\u0627\u062A" },
+    postMany: { en: "posts", ar: "\u0645\u0646\u0634\u0648\u0631\u064B\u0627" },
     postsOne: { en: "post", ar: "\u0645\u0646\u0634\u0648\u0631" },
     postsPl: { en: "posts", ar: "\u0645\u0646\u0634\u0648\u0631\u0627\u062A" },
     myPosts: {
