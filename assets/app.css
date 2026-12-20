@@ -469,18 +469,3 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-map-field-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--bn-line);background:var(--bn-surface);color:inherit;font:inherit;font-size:14px;cursor:pointer;text-align:start}
 .bn-map-field-btn .bn-map-field-ic{display:inline-flex;opacity:.65}
 .bn-profile-map-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px}
-/* Spacing pass: one gutter (14px) and one card gap (12px) across feed, cards,
-   post header, profile header, search results and chat rows. Settings rows keep
-   their 52px height and 14px inset. */
-.bn-screen{padding:14px 14px 20px}
-.bn-top{padding:12px 14px 10px}
-.bn-feed{padding:12px 14px 4px;gap:12px}
-.bn-post-head{padding:12px 14px 8px}
-.bn-post-body{padding:11px 14px 12px}
-.bn-chat-row{padding:12px 14px}
-.bn-chat-head{padding:10px 14px}
-.bn-profile-head{padding:0 14px 16px}
-.bn-result-count{padding:0 14px}
-.bn-section-head{padding:0 14px}
-.bn-deal-row{margin:10px 0 0}
-.bn-cell-empty{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--bn-ink-3)}

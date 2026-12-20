@@ -1011,13 +1011,7 @@
                         className: "bn-photo-cell",
                         onClick: () => t(O.id),
                         "aria-label": i(O.title),
-                        children: !O.photo
-                          ? (0, $.jsx)("span", {
-                              className: "bn-cell-empty",
-                              "aria-hidden": "true",
-                              children: (0, $.jsx)(f, { name: "photo", size: 20 }),
-                            })
-                          : /\.(mp4|webm|mov)(\?|$)/i.test(String(O.photo))
+                        children: /\.(mp4|webm|mov)(\?|$)/i.test(String(O.photo))
                           ? [
                               (0, $.jsx)(
                                 "video",
