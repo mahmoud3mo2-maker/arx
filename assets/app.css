@@ -363,3 +363,13 @@ html[data-theme=light] .bn-ed-label{color:#565656}
 .bn-fab{margin:0 auto;width:44px;height:44px;border-width:0;box-shadow:none;background:transparent;color:var(--bn-brand)}
 .bn-fab svg{width:26px;height:26px}
 .bn-tabs .bn-tab-badge-wrap{display:grid;place-items:center;position:relative}
+.bn-fab{background:transparent;border:0;color:var(--bn-ink);box-shadow:none}
+.bn-fab svg,.bn-fab svg *{stroke:currentColor}
+html[data-bn-theme=dark] .bn-fab{color:#f5f5f5}
+.bn-fab.is-active{background:transparent;color:var(--bn-ink)}
+.bn-search{position:relative;border:1px solid var(--bn-line);border-radius:999px;box-shadow:none;outline:none;overflow:hidden;background:var(--bn-sunken)}
+.bn-search::before,.bn-search::after{display:none;content:none;border:0}
+.bn-search-input{border:0;box-shadow:none;outline:none;background:transparent}
+.bn-search-input:focus,.bn-search-input:focus-visible{outline:none;box-shadow:none;border:0}
+.bn-search-icon{border:0;box-shadow:none}
+.bn-search-clear{border:0;box-shadow:none;background:transparent}
