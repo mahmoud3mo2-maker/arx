@@ -1581,7 +1581,34 @@
               children: t(e.title),
             }),
             (0, $.jsxs)("div", {
-              className: "bn-loc",
+              className:
+                "bn-loc" + (e.lat || e.mapUrl ? " bn-loc-btn" : ""),
+              role: e.lat || e.mapUrl ? "button" : void 0,
+              tabIndex: e.lat || e.mapUrl ? 0 : void 0,
+              onClick:
+                e.lat || e.mapUrl
+                  ? function () {
+                      if (e.lat && e.lng) {
+                        window.arxMapView({
+                          lat: e.lat,
+                          lng: e.lng,
+                          title: t(e.location),
+                          lang: i.lang,
+                        });
+                      } else if (e.mapUrl) {
+                        window.open(e.mapUrl, "_blank", "noopener");
+                      }
+                    }
+                  : void 0,
+              onKeyDown:
+                e.lat || e.mapUrl
+                  ? function (O) {
+                      if (O.key === "Enter" || O.key === " ") {
+                        O.preventDefault();
+                        O.currentTarget.click();
+                      }
+                    }
+                  : void 0,
               children: [
                 (0, $.jsx)(f, { name: "pin", size: 14 }),
                 (0, $.jsx)("span", { children: t(e.location) }),
