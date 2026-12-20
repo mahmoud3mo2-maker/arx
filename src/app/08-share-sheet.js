@@ -1364,15 +1364,14 @@
                         className: "bn-reel-name",
                         children: [i(S.name), S.verified && (0, G.jsx)(dn, {})],
                       }),
-                      !E &&
-                        (0, G.jsx)("button", {
-                          type: "button",
-                          className: "bn-reel-follow",
-                          onClick: (te) => {
-                            (te.stopPropagation(), Ce());
-                          },
-                          children: n("follow"),
-                        }),
+                      (0, G.jsx)("button", {
+                        type: "button",
+                        className: "bn-reel-follow" + (E ? " is-following" : ""),
+                        onClick: (te) => {
+                          (te.stopPropagation(), Ce());
+                        },
+                        children: n(E ? "following" : "follow"),
+                      }),
                     ],
                   }),
                   (0, G.jsx)("p", {
