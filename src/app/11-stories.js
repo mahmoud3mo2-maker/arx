@@ -1786,8 +1786,8 @@
                       "aria-label": ue("create"),
                       children: (0, W.jsx)(f, {
                         name: "plus",
-                        size: 26,
-                        strokeWidth: 2.1,
+                        size: 25,
+                        strokeWidth: 1.8,
                       }),
                     }),
                     (0, W.jsxs)("button", {
