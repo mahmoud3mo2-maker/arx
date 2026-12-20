@@ -1054,7 +1054,7 @@
   function Rq() {
     let e = (0, Te.useContext)(qe),
       { t: n, tr: i } = e,
-      [r, t] = (0, Te.useState)(!1),
+      [r, t] = (0, Te.useState)(!0),
       [s, o] = (0, Te.useState)(!1),
       [U, a] = (0, Te.useState)(0),
       [c, T] = (0, Te.useState)({}),
@@ -1074,7 +1074,7 @@
       de = (0, Te.useRef)(0),
       prog = (0, Te.useRef)(null),
       fe = (0, Te.useMemo)(
-        () => [...(e.myReels || []), ...no].filter((te) => !c[te.id]),
+        () => [...(e.myReels || [])].filter((te) => !c[te.id]),
         [c, e.myReels],
       ),
       S = fe[Math.min(U, Math.max(fe.length - 1, 0))];
@@ -1114,6 +1114,7 @@
     function ce(te) {
       (o(!1), a((Ye) => Math.min(Math.max(Ye + te, 0), fe.length - 1)));
     }
+    let J = Hl();
     if (!S)
       return (0, G.jsx)("div", {
         className: "bn-screen",
@@ -1122,8 +1123,7 @@
           children: n("reelsEmpty"),
         }),
       });
-    let J = Hl(),
-      B = J.stats[S.id] || { like_count: 0, comment_count: 0, save_count: 0 },
+    let B = J.stats[S.id] || { like_count: 0, comment_count: 0, save_count: 0 },
       H = e.mode === "live",
       ie = B.like_count,
       me = (J.comments[S.id] || []).map((te) => ({
