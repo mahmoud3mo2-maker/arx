@@ -326,7 +326,31 @@
         });
         rec.start(250);
         let span = Math.max(0.2, trim1 - trim0);
-        await v.play().catch(function () {});
+        let started = await v
+          .play()
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
+        if (!started) {
+          v.muted = true;
+          started = await v
+            .play()
+            .then(function () {
+              return true;
+            })
+            .catch(function () {
+              return false;
+            });
+        }
+        if (!started) {
+          try {
+            rec.stop();
+          } catch (e8) {}
+          throw new je(s("videoFailed"), 500);
+        }
         await new Promise(function (res2) {
           let guard = setTimeout(res2, Math.round(span * 1000) + 5000);
           let tick = function () {
