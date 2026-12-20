@@ -1080,6 +1080,8 @@
             caption: l.title,
             place: l.location,
             price: l.price,
+            shares: l.shares || 0,
+            views: l.views || 0,
           });
         });
         return b;

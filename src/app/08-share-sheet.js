@@ -588,7 +588,16 @@
           : J.play().catch(() => {
               ((J.muted = !0), U(!0), J.play().catch(() => c(!0)));
             }));
-    }, [o, a]);
+      try {
+        let K = "arxReelSeen_" + e.id;
+        i.mode === "live" &&
+          !window[K] &&
+          ((window[K] = 1),
+          window.arxApi &&
+            window.arxApi.recordEvent &&
+            window.arxApi.recordEvent(e.id, "view"));
+      } catch (K) {}
+    }, [o, a, e.id]);
     function E(J) {
       (d(J), window.setTimeout(() => d(""), 1800));
     }
@@ -775,6 +784,9 @@
                     size: 26,
                     filled: !!V.liked[e.id],
                   }),
+                  (0, G.jsx)("span", {
+                    children: Number(Z.like_count || 0).toLocaleString("ar-EG"),
+                  }),
                 ],
               }),
               (0, G.jsxs)("button", {
@@ -784,7 +796,11 @@
                 "aria-label": r("comment"),
                 children: [
                   (0, G.jsx)(f, { name: "comment", size: 25 }),
-                  (0, G.jsx)("span", { children: Z.comment_count }),
+                  (0, G.jsx)("span", {
+                    children: Number(Z.comment_count || 0).toLocaleString(
+                      "ar-EG",
+                    ),
+                  }),
                 ],
               }),
               (0, G.jsxs)("button", {
@@ -794,7 +810,9 @@
                 "aria-label": r("share"),
                 children: [
                   (0, G.jsx)(f, { name: "share", size: 25 }),
-                  (0, G.jsx)("span", { children: r("share") }),
+                  (0, G.jsx)("span", {
+                    children: Number(e.shares || 0).toLocaleString("ar-EG"),
+                  }),
                 ],
               }),
               (0, G.jsxs)("button", {
@@ -809,7 +827,9 @@
                     size: 24,
                     filled: !!V.saved[e.id],
                   }),
-                  (0, G.jsx)("span", { children: r("reelsSave") }),
+                  (0, G.jsx)("span", {
+                    children: Number(Z.save_count || 0).toLocaleString("ar-EG"),
+                  }),
                 ],
               }),
               (0, G.jsx)("button", {
