@@ -795,17 +795,16 @@
                   }),
                 ],
               }),
+            (0, $.jsx)("button", {
+              type: "button",
+              className: "bn-profile-gear",
+              onClick: () => q("settings"),
+              "aria-label": n("settings"),
+              children: (0, $.jsx)(f, { name: "more", size: 20 }),
+            }),
             (0, $.jsxs)("div", {
               className: "bn-stats",
               children: [
-                (0, $.jsxs)("div", {
-                  className: "bn-stat",
-                  children: [(0, $.jsx)("span", { children: n("followers") })],
-                }),
-                (0, $.jsxs)("div", {
-                  className: "bn-stat",
-                  children: [(0, $.jsx)("span", { children: n("following") })],
-                }),
                 (0, $.jsxs)("div", {
                   className: "bn-stat",
                   children: [
@@ -821,32 +820,28 @@
                 }),
                 (0, $.jsxs)("div", {
                   className: "bn-stat",
-                  children: [(0, $.jsx)("span", { children: n("likedPosts") })],
+                  children: [(0, $.jsx)("span", { children: n("followers") })],
                 }),
                 (0, $.jsxs)("div", {
                   className: "bn-stat",
-                  children: [
-                    (0, $.jsx)("b", { children: o }),
-                    (0, $.jsx)("span", { children: n("chats") }),
-                  ],
+                  children: [(0, $.jsx)("span", { children: n("following") })],
                 }),
               ],
             }),
           ],
         }),
-        r.filter((O) => O.photo).length > 0 &&
-          (0, $.jsxs)("div", {
-            className: "bn-section",
+        (0, $.jsxs)("div", {
+            className: "bn-section bn-profile-grid",
             children: [
-              (0, $.jsx)("h2", {
-                className: "bn-section-title",
-                children: n("myPhotos"),
-              }),
+              r.length === 0 &&
+                (0, $.jsx)("p", {
+                  className: "bn-note bn-profile-empty",
+                  children: n("noPostsYet"),
+                }),
               (0, $.jsx)("div", {
                 className: "bn-photo-grid",
                 children: r
-                  .filter((O) => O.photo)
-                  .slice(0, 9)
+                  .slice(0, 30)
                   .map((O) =>
                     (0, $.jsx)(
                       "button",
@@ -868,34 +863,6 @@
               }),
             ],
           }),
-        (0, $.jsxs)("div", {
-          className: "bn-section",
-          children: [
-            (0, $.jsx)("h2", {
-              className: "bn-section-title",
-              children: n("settings"),
-            }),
-            (0, $.jsxs)("button", {
-              type: "button",
-              className: "bn-set",
-              onClick: () => q("settings"),
-              children: [
-                (0, $.jsx)(f, { name: "shield", size: 18 }),
-                (0, $.jsxs)("span", {
-                  className: "bn-set-label bn-set-label-col",
-                  children: [
-                    (0, $.jsx)("span", { children: n("settings") }),
-                    (0, $.jsx)("span", {
-                      className: "bn-note",
-                      children: n("settingsHint"),
-                    }),
-                  ],
-                }),
-                (0, $.jsx)(f, { name: "chevron", size: 14 }),
-              ],
-            }),
-          ],
-        }),
         (0, $.jsxs)("div", {
           className: "bn-section",
           children: [
@@ -934,63 +901,6 @@
                             (0, $.jsx)("span", {
                               className: "bn-result-title",
                               children: i(O.title),
-                            }),
-                          ],
-                        }),
-                      ],
-                    }),
-                  },
-                  O.id,
-                ),
-              ),
-            }),
-          ],
-        }),
-        (0, $.jsxs)("div", {
-          className: "bn-section",
-          children: [
-            (0, $.jsx)("h2", {
-              className: "bn-section-title",
-              children: n("myPosts"),
-            }),
-            r.length === 0 &&
-              (0, $.jsx)("p", {
-                className: "bn-empty",
-                children: n("noPosts"),
-              }),
-            (0, $.jsx)("ul", {
-              className: "bn-result-list",
-              children: r.map((O) =>
-                (0, $.jsx)(
-                  "li",
-                  {
-                    children: (0, $.jsxs)("button", {
-                      type: "button",
-                      className: "bn-result",
-                      onClick: () => t(O.id),
-                      children: [
-                        (0, $.jsx)("img", {
-                          className: "bn-result-photo",
-                          src: O.photo,
-                          alt: "",
-                        }),
-                        (0, $.jsxs)("span", {
-                          className: "bn-result-body",
-                          children: [
-                            (0, $.jsx)("span", {
-                              className: "bn-result-price",
-                              children: i(O.price),
-                            }),
-                            (0, $.jsx)("span", {
-                              className: "bn-result-title",
-                              children: i(O.title),
-                            }),
-                            (0, $.jsxs)("span", {
-                              className: "bn-result-loc",
-                              children: [
-                                (0, $.jsx)(f, { name: "pin", size: 12 }),
-                                i(O.location),
-                              ],
                             }),
                           ],
                         }),

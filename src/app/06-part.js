@@ -682,6 +682,10 @@
       en: "Verification",
       ar: "\u062D\u0627\u0644\u0629 \u0627\u0644\u062A\u0648\u062B\u064A\u0642",
     },
+    noPostsYet: {
+      en: "Nothing posted yet.",
+      ar: "\u0644\u0633\u0647 \u0645\u0627 \u0646\u0634\u0631\u062a\u0634 \u062d\u0627\u062c\u0629.",
+    },
     settingsHint: {
       en: "Account, privacy, notifications, theme and language",
       ar: "\u0627\u0644\u062d\u0633\u0627\u0628 \u0648\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629 \u0648\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a \u0648\u0627\u0644\u0645\u0638\u0647\u0631 \u0648\u0627\u0644\u0644\u063a\u0629",
