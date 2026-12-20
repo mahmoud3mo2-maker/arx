@@ -1031,62 +1031,7 @@
       document.body,
     );
   }
-  function arxReelFromListing(l) {
-    if (!l) return null;
-    var photos = l.photos || [];
-    var isVid = function (p) {
-      return /\.(mp4|webm|mov)(\?|$)/i.test(String(p || ""));
-    };
-    var vid = photos.filter(isVid)[0];
-    if (!vid) return null;
-    var img = photos.filter(function (p) {
-      return !isVid(p);
-    })[0];
-    var pr = l.owner || {};
-    var nm = pr.display_name || pr.handle || "";
-    var place = [l.area, l.city].filter(Boolean).join("\u060C ");
-    return {
-      id: l.id,
-      src: vid,
-      poster: img || void 0,
-      authorId: l.owner_id,
-      name: { en: nm, ar: nm },
-      initials: { en: "", ar: "" },
-      tint: "#242424",
-      verified: !!pr.is_verified,
-      caption: { en: l.title || "", ar: l.title || "" },
-      place: { en: place, ar: place },
-      price: {
-        en: "EGP " + Number(l.price || 0).toLocaleString("en-US"),
-        ar: Number(l.price || 0).toLocaleString("ar-EG") + " \u062C.\u0645",
-      },
-      likes: 0,
-      comments: [],
-    };
-  }
   function Rq() {
-    let [arxFeed, arxSetFeed] = (0, Te.useState)([]);
-    (0, Te.useEffect)(() => {
-      let dead = !1;
-      (async () => {
-        try {
-          var api = window.arxApi;
-          if (!api || !api.se) return;
-          var rows = await api.se(
-            "/rest/v1/listings?select=id,title,price,currency,city,area,photos,owner_id,owner:profiles!listings_owner_id_fkey(display_name,handle,is_verified)&reel=eq.true&is_hidden=eq.false&order=created_at.desc&limit=30",
-          );
-          if (dead) return;
-          arxSetFeed(
-            (Array.isArray(rows) ? rows : [])
-              .map(arxReelFromListing)
-              .filter(Boolean),
-          );
-        } catch (e) {}
-      })();
-      return () => {
-        dead = !0;
-      };
-    }, []);
     let e = (0, Te.useContext)(qe),
       { t: n, tr: i } = e,
       [r, t] = (0, Te.useState)(!1),
@@ -1109,8 +1054,8 @@
       de = (0, Te.useRef)(0),
       prog = (0, Te.useRef)(null),
       fe = (0, Te.useMemo)(
-        () => [...(e.myReels || []), ...arxFeed].filter((te) => !c[te.id]),
-        [c, e.myReels, arxFeed],
+        () => [...(e.myReels || []), ...no].filter((te) => !c[te.id]),
+        [c, e.myReels],
       ),
       S = fe[Math.min(U, Math.max(fe.length - 1, 0))];
     ((0, Te.useEffect)(() => {
