@@ -1206,7 +1206,27 @@
           l
         );
       }, [nt, fe]),
-      ga = pI[o],
+      zxFeedMore = (0, D.useCallback)(function () {
+        S(function (v) {
+          return v < nt.length ? v + 6 : v;
+        });
+      }, [nt.length]);
+    (0, D.useEffect)(
+      function () {
+        if (o !== "feed") return;
+        var el = document.querySelector(".bn-scroll");
+        if (!el) return;
+        function onScroll() {
+          if (el.scrollHeight - el.scrollTop - el.clientHeight < 420) zxFeedMore();
+        }
+        el.addEventListener("scroll", onScroll, { passive: true });
+        return function () {
+          el.removeEventListener("scroll", onScroll);
+        };
+      },
+      [o, zxFeedMore],
+    );
+    let ga = pI[o],
       yp = ga >= $p.current;
     (0, D.useEffect)(() => {
       $p.current = ga;
