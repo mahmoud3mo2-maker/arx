@@ -824,6 +824,9 @@
           (0, G.jsxs)("div", {
             className: "bn-reel-info",
             children: [
+              !/^(Arx member|\u0639\u0636\u0648 \u0623\u0631\u0643\u0633)$/.test(
+                String(t(e.name) || ""),
+              ) &&
               (0, G.jsxs)("div", {
                 className: "bn-reel-who",
                 children: [
