@@ -463,3 +463,6 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-settings-screen .bn-row-danger .bn-row-label{opacity:.85}
 .bn-settings-screen .bn-switch{margin-inline-start:auto;flex:none}
 .bn-settings-screen .bn-set .bn-mini-btn{flex:none}
+/* nearest-me pill sits with the filters, same height */
+.bn-near-btn{display:inline-flex;align-items:center;gap:6px;flex:none;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--bn-line);background:var(--bn-surface);color:inherit;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.bn-near-btn.is-on{background:var(--bn-text);color:var(--bn-surface);border-color:var(--bn-text)}

@@ -164,6 +164,7 @@
       [o, U] = (0, D.useState)(n && Qf.includes(n.view) ? n.view : e.view),
       [a, c] = (0, D.useState)("feed"),
       [T, b] = (0, D.useState)(n?.filter ?? "all"),
+      [near, setNear] = (0, D.useState)(null),
       [q, F] = (0, D.useState)(xt),
       [Q, y] = (0, D.useState)(!1),
       [K, d] = (0, D.useState)(""),
@@ -1134,6 +1135,21 @@
                 .includes(v)
             : !0
           : !1;
+      }).sort((l, g) => {
+        if (!near || typeof near !== "object") return 0;
+        let dd = (x) => {
+          if (typeof x.lat !== "number" || typeof x.lng !== "number") return 1e12;
+          let R = 6371,
+            t1 = (x.lat * Math.PI) / 180,
+            t2 = (near.lat * Math.PI) / 180,
+            dp = ((near.lat - x.lat) * Math.PI) / 180,
+            dl = ((near.lng - x.lng) * Math.PI) / 180,
+            a2 =
+              Math.sin(dp / 2) * Math.sin(dp / 2) +
+              Math.cos(t1) * Math.cos(t2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+          return 2 * R * Math.asin(Math.min(1, Math.sqrt(a2)));
+        };
+        return dd(l) - dd(g);
       }),
       it = kr.reduce((l, g) => l + g.unread, 0),
       Kt =
@@ -1462,6 +1478,43 @@
                                               l,
                                             ),
                                         ),
+                                      }),
+                                      (0, W.jsxs)("button", {
+                                        type: "button",
+                                        className:
+                                          "bn-near-btn" +
+                                          (near && typeof near === "object"
+                                            ? " is-on"
+                                            : ""),
+                                        onClick: () => {
+                                          if (near && typeof near === "object") {
+                                            setNear(null);
+                                            return;
+                                          }
+                                          if (!navigator.geolocation) {
+                                            setNear("none");
+                                            Tn(t === "en" ? "This browser cannot share a location. Use the place filter instead." : "المتصفح ده مش بيشارك الموقع. استخدم فلتر المكان بدل كده.");
+                                            return;
+                                          }
+                                          setNear("loading");
+                                          navigator.geolocation.getCurrentPosition(
+                                            (p) => setNear({ lat: p.coords.latitude, lng: p.coords.longitude }),
+                                            () => {
+                                              setNear("denied");
+                                              Tn(t === "en" ? "Location is off. The list stays as it is; pick a place from the filters instead." : "الموقع مقفول. القايمة زي ما هي؛ اختار مكان من الفلاتر بدل كده.");
+                                            },
+                                            { timeout: 8000, maximumAge: 60000 },
+                                          );
+                                        },
+                                        children: [
+                                          (0, W.jsx)(f, { name: "pin", size: 15 }),
+                                          (0, W.jsx)("span", {
+                                            children:
+                                              near === "loading"
+                                                ? (t === "en" ? "Locating…" : "بحدد مكانك…")
+                                                : (t === "en" ? "Near me" : "الأقرب إليّ"),
+                                          }),
+                                        ],
                                       }),
                                       (0, W.jsxs)("button", {
                                         type: "button",
