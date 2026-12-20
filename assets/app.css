@@ -414,3 +414,11 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-story-nav.is-next{right:auto;inset-inline-end:0}
 .bn-story-plus{right:auto;inset-inline-end:-2px}
 .bn-cell-play{left:auto;inset-inline-start:8px}
+/* reels: rail and caption pinned to the physical left in both languages */
+.bn-reel-rail{left:4px!important;right:auto!important;inset-inline-end:auto!important;inset-inline-start:auto!important}
+.bn-video-full .bn-reel-rail{left:4px!important;right:auto!important}
+.bn-reel-info{padding-left:62px!important;padding-right:14px!important;padding-inline-start:62px!important;padding-inline-end:14px!important}
+/* floating bottom bar: smaller, lower, same on every screen */
+.bn-shell .bn-tabs{width:min(300px,calc(100% - 40px))!important;height:50px!important;min-height:50px!important;margin:0 auto -14px!important;padding:2px 4px!important;border-radius:16px!important;border-top:0!important;box-shadow:0 6px 18px -8px #00000059,0 1px 0 #1010100f!important;align-self:center!important;background:var(--bn-surface)!important;overflow:hidden}
+.bn-shell .bn-tabs .bn-tab{min-height:44px;height:44px;min-width:40px}
+.bn-shell .bn-tabs .bn-fab{width:44px;height:44px}
