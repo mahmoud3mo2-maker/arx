@@ -172,9 +172,21 @@
         if (r.actorId && ids.indexOf(r.actorId) < 0) ids.push(r.actorId);
       });
       if (ids.length) {
-        var plist = await B.se(
-          "/profiles?select=id,display_name,handle,avatar_url&id=in.(" + ids.join(",") + ")"
-        );
+        var plist = null;
+        for (var attempt = 0; attempt < 3 && !Array.isArray(plist); attempt++) {
+          try {
+            plist = await B.se(
+              "/profiles?select=id,display_name,handle,avatar_url&id=in.(" +
+                ids.join(",") +
+                ")"
+            );
+          } catch (e) {
+            plist = null;
+            await new Promise(function (r) {
+              setTimeout(r, 500);
+            });
+          }
+        }
         (Array.isArray(plist) ? plist : []).forEach(function (p) {
           if (p && p.id) profs[p.id] = p;
         });
