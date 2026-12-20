@@ -1050,75 +1050,99 @@
         place: [r.area, r.city].filter(Boolean).join("\u060C "),
       };
     });
-    return (0, m.jsxs)("div", {
-      className: "bn-screen",
-      children: [
-        (0, m.jsx)("p", {
-          className: "bn-result-count",
-          children: busy ? "" : zxCountText(n, "result", items.length),
-        }),
-        !busy &&
-          items.length === 0 &&
-          (0, m.jsx)("p", { className: "bn-empty", children: n("noResults") }),
-        (0, m.jsx)("ul", {
-          className: "bn-result-list",
-          children: items.map((a) =>
-            (0, m.jsx)(
-              "li",
-              {
-                children: (0, m.jsxs)("button", {
+    let q = String(s || "").trim();
+    if (!q)
+      return (0, m.jsxs)("div", {
+        className: "bn-screen",
+        children: [
+          (0, m.jsx)("p", {
+            className: "bn-result-count",
+            children: busy ? "" : n("exploreNewest"),
+          }),
+          !busy &&
+            items.length === 0 &&
+            (0, m.jsx)("p", {
+              className: "bn-empty",
+              children: n("exploreEmpty"),
+            }),
+          (0, m.jsx)("div", {
+            style: {
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: "4px",
+              padding: "0 0 16px",
+            },
+            children: items.map((a) =>
+              (0, m.jsxs)(
+                "button",
+                {
                   type: "button",
-                  className: "bn-result",
                   onClick: () => t(a.id),
+                  style: {
+                    position: "relative",
+                    border: 0,
+                    padding: 0,
+                    margin: 0,
+                    aspectRatio: "1 / 1",
+                    overflow: "hidden",
+                    background: "var(--bn-sunken)",
+                    cursor: "pointer",
+                  },
                   children: [
                     a.photo
                       ? (0, m.jsx)("img", {
-                          className: "bn-result-photo",
                           src: a.photo,
                           alt: "",
                           loading: "lazy",
+                          style: {
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            display: "block",
+                          },
                         })
                       : a.video
                         ? (0, m.jsx)("video", {
-                            className: "bn-result-photo",
                             src: a.video,
                             muted: true,
                             playsInline: true,
                             preload: "metadata",
+                            style: {
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "cover",
+                              display: "block",
+                            },
                           })
                         : (0, m.jsx)("span", {
-                            className: "bn-result-photo bn-result-photo-empty",
-                            children: (0, m.jsx)(f, { name: "home", size: 18 }),
+                            style: {
+                              width: "100%",
+                              height: "100%",
+                              display: "grid",
+                              placeItems: "center",
+                              color: "var(--bn-ink-3)",
+                            },
+                            children: (0, m.jsx)(f, { name: "home", size: 20 }),
                           }),
-                    (0, m.jsxs)("span", {
-                      className: "bn-result-body",
-                      children: [
-                        (0, m.jsx)("span", {
-                          className: "bn-result-price",
-                          children: a.price,
-                        }),
-                        (0, m.jsx)("span", {
-                          className: "bn-result-title",
-                          children: a.title,
-                        }),
-                        (0, m.jsxs)("span", {
-                          className: "bn-result-loc",
-                          children: [
-                            (0, m.jsx)(f, { name: "pin", size: 12 }),
-                            a.place,
-                          ],
-                        }),
-                      ],
+                    (0, m.jsx)("span", {
+                      style: {
+                        position: "absolute",
+                        insetInlineStart: "6px",
+                        bottom: "6px",
+                        fontSize: "10px",
+                        color: "#fff",
+                        textShadow: "0 1px 2px rgba(0,0,0,.8)",
+                      },
+                      children: a.price,
                     }),
                   ],
-                }),
-              },
-              a.id,
+                },
+                a.id,
+              ),
             ),
-          ),
-        }),
-      ],
-    });
+          }),
+        ],
+      });
   }
   function H1({ intent: e }) {
     let n = (0, ae.useContext)(qe),
