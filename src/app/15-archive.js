@@ -132,6 +132,7 @@
     body.style.cssText = "padding:10px 12px 18px;";
     body.textContent = "بيتحمّل…";
     sheet.appendChild(body);
+    back.appendChild(sheet);
     host.appendChild(back);
     back.addEventListener("click", function (e) {
       if (e.target === back) back.remove();
