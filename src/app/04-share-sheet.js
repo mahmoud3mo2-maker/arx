@@ -125,6 +125,7 @@
       [p, A] = (0, An.useState)(""),
       [k, I] = (0, An.useState)(!1),
       [R, h] = (0, An.useState)(null),
+      [rp, sp] = (0, An.useState)(null),
       M = (0, An.useRef)(null),
       j = (0, An.useRef)(null);
     async function E() {
@@ -162,7 +163,10 @@
         }
         (u(!0), A(""));
         try {
-          (await (kd === "listing" ? MsL(e, S) : Ms(e, S)), K(""), await E());
+          (await (kd === "listing" ? MsL(e, S, rp && rp.id) : Ms(e, S)),
+            K(""),
+            sp(null),
+            await E());
         } catch (N) {
           A(le ? le(N) : o("commentFailed"));
         } finally {
@@ -229,6 +233,22 @@
     let re = c || [],
       de = re.length + n.length,
       fe = (0, An.useMemo)(() => re.slice().reverse(), [c]);
+    let _roots = [],
+      _kids = {};
+    fe.forEach((S) => {
+      S.parent_id
+        ? (_kids[S.parent_id] = _kids[S.parent_id] || []).push(S)
+        : _roots.push(S);
+    });
+    let _ordered = [];
+    _roots.forEach((S) => {
+      _ordered.push({ c: S, r: !1 });
+      (_kids[S.id] || []).forEach((N2) => _ordered.push({ c: N2, r: !0 }));
+    });
+    Object.keys(_kids).forEach((pid) => {
+      _roots.some((S) => S.id === pid) ||
+        _kids[pid].forEach((N2) => _ordered.push({ c: N2, r: !1 }));
+    });
     return (0, h1.createPortal)(
       (0, be.jsx)("div", {
         className: "bn-modal-back is-comments",
@@ -307,8 +327,10 @@
                     S.id,
                   ),
                 ),
-                fe.map((S) => {
-                  let N =
+                _ordered.map((_it) => {
+                  let S = _it.c,
+                    _isRep = _it.r,
+                    N =
                       (S.profile &&
                         (S.profile.display_name || S.profile.handle)) ||
                       o("arxMember"),
@@ -316,7 +338,8 @@
                   return (0, be.jsxs)(
                     "li",
                     {
-                      className: "bn-comment",
+                      className: "bn-comment" + (_isRep ? " is-reply" : ""),
+                      style: _isRep ? { marginInlineStart: "30px" } : void 0,
                       children: [
                         (0, be.jsx)("span", {
                           className: "bn-comment-avatar",
@@ -385,6 +408,22 @@
                                   ),
                                 ),
                               }),
+                            kd === "listing" &&
+                              i &&
+                              (0, be.jsx)("button", {
+                                type: "button",
+                                onClick: () => sp({ id: S.id, name: N }),
+                                style: {
+                                  background: "transparent",
+                                  border: 0,
+                                  padding: "2px 0 0",
+                                  color: "var(--bn-ink-3)",
+                                  fontSize: "11.5px",
+                                  cursor: "pointer",
+                                  textAlign: "start",
+                                },
+                                children: o("reply"),
+                              }),
                           ],
                         }),
                       ],
@@ -394,6 +433,36 @@
                 }),
               ],
             }),
+            rp &&
+              (0, be.jsxs)("div", {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "6px 16px 0",
+                  fontSize: "12px",
+                  color: "var(--bn-ink-3)",
+                },
+                children: [
+                  (0, be.jsx)("span", {
+                    children: o("replyingTo") + rp.name,
+                  }),
+                  (0, be.jsx)("button", {
+                    type: "button",
+                    onClick: () => sp(null),
+                    "aria-label": o("close"),
+                    style: {
+                      background: "transparent",
+                      border: 0,
+                      color: "var(--bn-ink-3)",
+                      fontSize: "15px",
+                      cursor: "pointer",
+                      lineHeight: 1,
+                    },
+                    children: "\xD7",
+                  }),
+                ],
+              }),
             (0, be.jsx)("div", {
               className: "bn-comments-compose",
               children: i
@@ -1075,7 +1144,7 @@
           (0, C.jsx)(Ls, {
             targetId: e.id,
             kind: "listing",
-            seed: V,
+            seed: i.mode === "live" ? [] : V,
             signedIn: i.mode === "live",
             onSignIn: () => {
               (Q(!1), i.go("signin"));

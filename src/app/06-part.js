@@ -533,6 +533,8 @@
       en: "Sent to chat",
       ar: "\u0627\u062A\u0628\u0639\u062A \u0641\u064A \u0627\u0644\u0634\u0627\u062A",
     },
+    reply: { en: "Reply", ar: "\u0631\u062f" },
+    replyingTo: { en: "Replying to ", ar: "\u0628\u062a\u0631\u062f \u0639\u0644\u0649 " },
     signInToReply: {
       en: "Sign in to reply",
       ar: "\u0633\u062C\u0651\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0644\u0644\u0631\u062F.",
