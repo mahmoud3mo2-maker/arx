@@ -403,3 +403,10 @@ html[data-bn-theme=dark] .bn-root .bn-fab{color:#f5f5f5!important}
 html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-root .bn-fab{color:var(--bn-ink-3)!important}
 .bn-root .bn-fab svg{width:25px!important;height:25px!important;stroke-width:1.8}
+/* reels rail: hug the screen edge in both directions, caption clear of the home indicator */
+.bn-reel-rail{width:46px!important;inset-inline-end:4px!important;gap:14px!important;align-items:center!important;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+.bn-reel-rail .bn-reel-act{width:100%;align-items:center;justify-content:center}
+.bn-reel-rail .bn-reel-act svg{width:26px!important;height:26px!important;margin:0 auto}
+.bn-reel-rail .bn-reel-act span{margin:0 auto}
+.bn-video-full .bn-reel-rail{width:46px!important;inset-inline-end:4px!important}
+.bn-reel-meta,.bn-reel-bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
