@@ -434,3 +434,7 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 
 /* reels: caption block clears the physical-left rail in both directions */
 .bn-reel-info{padding-left:70px!important}
+/* bottom bar: shorter from the top edge only, width unchanged */
+.bn-shell .bn-tabs{height:44px!important;min-height:44px!important;border-radius:14px!important;padding-top:0!important;padding-bottom:0!important;align-items:center!important}
+.bn-shell .bn-tabs .bn-tab{height:40px!important;min-height:40px!important}
+.bn-shell .bn-tabs .bn-fab{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
