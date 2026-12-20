@@ -460,6 +460,10 @@
       } = e,
       k = A.filter((O) => p[O.id]),
       I = Object.keys(s).filter((O) => s[O]).length,
+      [_pt, _sp] = (0, Qe.useState)("photos"),
+      _isVid = (O) =>
+        (O.photos || []).some((We) => /\.(mp4|webm|mov)(\?|$)/i.test(String(We))),
+      _shown = _pt === "videos" ? r.filter(_isVid) : r.filter((O) => !_isVid(O)),
       [R, h] = (0, Qe.useState)(!1),
       [M, j] = (0, Qe.useState)(0);
     (0, Qe.useEffect)(() => {
@@ -849,14 +853,75 @@
         (0, $.jsxs)("div", {
             className: "bn-section bn-profile-grid",
             children: [
-              r.length === 0 &&
+              (0, $.jsxs)("div", {
+                className: "bn-prof-tabs",
+                role: "tablist",
+                children: [
+                  (0, $.jsx)("button", {
+                    type: "button",
+                    role: "tab",
+                    "aria-selected": _pt === "photos",
+                    "aria-label": n("postsPl"),
+                    className:
+                      "bn-prof-tab" + (_pt === "photos" ? " is-active" : ""),
+                    onClick: () => _sp("photos"),
+                    children: (0, $.jsx)("svg", {
+                      width: 22,
+                      height: 22,
+                      viewBox: "0 0 24 24",
+                      fill: "none",
+                      stroke: "currentColor",
+                      strokeWidth: 1.7,
+                      strokeLinejoin: "round",
+                      "aria-hidden": "true",
+                      children: [
+                        (0, $.jsx)("rect", { x: 3, y: 3, width: 7.5, height: 7.5, rx: 1.2 }),
+                        (0, $.jsx)("rect", { x: 13.5, y: 3, width: 7.5, height: 7.5, rx: 1.2 }),
+                        (0, $.jsx)("rect", { x: 3, y: 13.5, width: 7.5, height: 7.5, rx: 1.2 }),
+                        (0, $.jsx)("rect", { x: 13.5, y: 13.5, width: 7.5, height: 7.5, rx: 1.2 }),
+                      ],
+                    }),
+                  }),
+                  (0, $.jsx)("button", {
+                    type: "button",
+                    role: "tab",
+                    "aria-selected": _pt === "videos",
+                    "aria-label": n("reels"),
+                    className:
+                      "bn-prof-tab" + (_pt === "videos" ? " is-active" : ""),
+                    onClick: () => _sp("videos"),
+                    children: (0, $.jsx)("svg", {
+                      width: 22,
+                      height: 22,
+                      viewBox: "0 0 24 24",
+                      fill: "none",
+                      stroke: "currentColor",
+                      strokeWidth: 1.7,
+                      strokeLinejoin: "round",
+                      "aria-hidden": "true",
+                      children: [
+                        (0, $.jsx)("rect", { x: 3, y: 3, width: 18, height: 18, rx: 4.5 }),
+                        (0, $.jsx)("path", { d: "M3 8.2h18" }),
+                        (0, $.jsx)("path", { d: "M8 3.2l2.6 5" }),
+                        (0, $.jsx)("path", { d: "M15.4 3.2l2.6 5" }),
+                        (0, $.jsx)("path", { d: "M10.6 12.2v5l4.4-2.5z", fill: "currentColor", stroke: "none" }),
+                      ],
+                    }),
+                  }),
+                  (0, $.jsx)("span", {
+                    className:
+                      "bn-prof-ind" + (_pt === "videos" ? " is-videos" : ""),
+                  }),
+                ],
+              }),
+              _shown.length === 0 &&
                 (0, $.jsx)("p", {
                   className: "bn-note bn-profile-empty",
                   children: n("noPostsYet"),
                 }),
               (0, $.jsx)("div", {
                 className: "bn-photo-grid",
-                children: r
+                children: _shown
                   .slice(0, 30)
                   .map((O) =>
                     (0, $.jsx)(
