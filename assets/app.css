@@ -340,3 +340,10 @@ html[data-theme=light] .bn-ed-label{color:#565656}
 
 .bn-sound-pill{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(12,12,12,.82);color:#fff;font:600 13px/1 inherit;backdrop-filter:blur(6px)}
 .bn-sound-pill svg{display:block}
+
+.bn-post-badge{display:none}
+.bn-post-card{display:flex;align-items:center;gap:9px;width:100%;padding:6px;margin:2px 0 4px;border:0;border-radius:11px;background:rgba(255,255,255,0.08);color:inherit;text-align:start;cursor:pointer;font:inherit}
+.bn-post-card img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:rgba(255,255,255,0.12)}
+.bn-post-card-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bn-post-card-t b{font-size:12.5px;font-weight:700;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bn-post-card-t span{font-size:10.5px;opacity:.75}
