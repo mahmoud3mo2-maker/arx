@@ -62,7 +62,7 @@ let[prog,p]=(0,vn.useState)(0);
 let[err,k]=(0,vn.useState)("");
 let[cover,F]=(0,vn.useState)("");
 let[play,pp]=(0,vn.useState)(false);
-let vref=(0,vn.useRef)(null),cref=(0,vn.useRef)(null),raf=(0,vn.useRef)(0),stop=(0,vn.useRef)(false),drag=(0,vn.useRef)(null);
+let vref=(0,vn.useRef)(null),cref=(0,vn.useRef)(null),raf=(0,vn.useRef)(0),stop=(0,vn.useRef)(false),drag=(0,vn.useRef)(null);let pts=(0,vn.useRef)({}),pinch=(0,vn.useRef)(null);function pdist(){let a2=Object.keys(pts.current).map(function(k){return pts.current[k]});if(a2.length<2)return 0;return Math.hypot(a2[0].x-a2[1].x,a2[0].y-a2[1].y)}
 function clamp(v,a,z){return Math.max(a,Math.min(z,v))}
 function pickMime(){let c=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];for(let m of c){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ""}
 function paint(g,cv,v){
@@ -111,7 +111,7 @@ async function jump(time){
  await seek(v,clamp(time,0,Math.max(0,dur-.02)));
  dr();
 }
-function pan(ev){
+function pan(ev){ if(ev&&ev.pointerId!=null){pts.current[ev.pointerId]={x:ev.clientX,y:ev.clientY};if(Object.keys(pts.current).length>=2){let dd=pdist();if(!pinch.current)pinch.current={d:dd||1,z:zoom};else if(dd>0)pz(clamp(pinch.current.z*dd/pinch.current.d,1,3));return}}
  let d2=drag.current;if(!d2||!cref.current)return;
  let rc=cref.current.getBoundingClientRect();
  if(!rc.width||!rc.height)return;
@@ -201,10 +201,10 @@ return(0,F1.createPortal)((0,Ve.jsx)("div",{className:"bn-modal-back",onClick:fu
 st&&dur>20?(0,Ve.jsx)("p",{className:"bn-note",children:s("storyTrimNote")}):null,(0,Ve.jsxs)("div",{className:"bn-ed-stage",children:[
  (0,Ve.jsx)("video",{ref:vref,src:vurl,playsInline:!0,muted:!0,preload:"auto",style:{display:"none"},onLoadedMetadata:ready}),
  (0,Ve.jsx)("canvas",{ref:cref,className:"bn-ed-canvas",width:360,height:640,
-   onPointerDown:function(ev){drag.current={x:ev.clientX,y:ev.clientY,px:panx,py:pany};try{ev.currentTarget.setPointerCapture(ev.pointerId)}catch(e){}},
+   onPointerDown:function(ev){pts.current[ev.pointerId]={x:ev.clientX,y:ev.clientY};drag.current={x:ev.clientX,y:ev.clientY,px:panx,py:pany};try{ev.currentTarget.setPointerCapture(ev.pointerId)}catch(e){}},
    onPointerMove:pan,
-   onPointerUp:function(){drag.current=null},
-   onPointerCancel:function(){drag.current=null}}),
+   onPointerUp:function(ev){try{delete pts.current[ev.pointerId]}catch(e){}if(Object.keys(pts.current).length<2)pinch.current=null;drag.current=null},
+   onPointerCancel:function(ev){try{delete pts.current[ev.pointerId]}catch(e){}if(Object.keys(pts.current).length<2)pinch.current=null;drag.current=null}}),
  (0,Ve.jsx)("button",{type:"button",className:"bn-ed-play",onClick:function(){togglePlay()},"aria-label":play?"pause":"play",children:(0,Ve.jsx)(f,{name:play?"pause":"play",size:20})})
 ]}),
 (0,Ve.jsxs)("section",{className:"bn-filter-group",children:[
@@ -215,7 +215,7 @@ st&&dur>20?(0,Ve.jsx)("p",{className:"bn-note",children:s("storyTrimNote")}):nul
 ]}),
 (0,Ve.jsxs)("section",{className:"bn-filter-group",children:[
  (0,Ve.jsx)("h3",{children:s("edZoom")}),
- row(s("edZoom")+" "+zoom.toFixed(1)+"x",zoom,1,3,.05,pz),
+ (0,Ve.jsxs)("div",{className:"bn-ed-row",children:[(0,Ve.jsx)("span",{className:"bn-ed-label",children:s("edZoom")+" "+zoom.toFixed(1)+"x"}),(0,Ve.jsx)("button",{type:"button",className:"bn-mini-btn bn-ed-zbtn",disabled:busy,onClick:function(){pz(function(z){return Math.max(1,Math.round((z-.25)*100)/100)})},"aria-label":s("edZoom")+" -",children:"\u2212"}),(0,Ve.jsx)("input",{type:"range",className:"bn-range",min:1,max:3,step:.05,value:zoom,disabled:busy,onChange:function(ev){pz(Number(ev.target.value))},"aria-label":s("edZoom")}),(0,Ve.jsx)("button",{type:"button",className:"bn-mini-btn bn-ed-zbtn",disabled:busy,onClick:function(){pz(function(z){return Math.min(3,Math.round((z+.25)*100)/100)})},"aria-label":s("edZoom")+" +",children:"+"})]}),
  row(s("edPanX"),panx,-1,1,.02,px),
  row(s("edPanY"),pany,-1,1,.02,py)
 ]}),

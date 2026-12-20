@@ -334,3 +334,6 @@ html[data-theme=light] .bn-ed-stage{background:#ffffff}
 .bn-ed-label{flex:none;width:96px;font-size:11px;color:var(--bn-ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bn-ed-row .bn-range{flex:1;min-width:0}
 html[data-theme=light] .bn-ed-label{color:#565656}
+
+.bn-video-prep .bn-ed-row input[type=range]{touch-action:none}
+.bn-ed-zbtn{flex:none;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
