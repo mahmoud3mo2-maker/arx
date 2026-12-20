@@ -1577,11 +1577,7 @@
                                   }),
                                   (0, W.jsxs)("span", {
                                     className: "bn-filter-count",
-                                    children: [
-                                      nt.length,
-                                      " ",
-                                      ue(zxCountKey("result", nt.length)),
-                                    ],
+                                    children: ue(zxCountText(ue, "result", nt.length)),
                                   }),
                                   ke === "live" &&
                                     xe &&

@@ -356,8 +356,9 @@
     followingTwo: { en: "following", ar: "\u064A\u062A\u0627\u0628\u0639\u0627\u0646" },
     followingFew: { en: "following", ar: "\u064A\u062A\u0627\u0628\u0639\u0648\u0646" },
     followingMany: { en: "following", ar: "\u064A\u062A\u0627\u0628\u0639" },
-    resultOne: { en: "result", ar: "\u0646\u062A\u064A\u062C\u0629" },
-    resultTwo: { en: "results", ar: "\u0646\u062A\u064A\u062C\u062A\u0627\u0646" },
+    resultZero: { en: "No results", ar: "\u0644\u0627 \u0646\u062A\u0627\u0626\u062C" },
+    resultOne: { en: "1 result", ar: "\u0646\u062A\u064A\u062C\u0629 \u0648\u0627\u062D\u062F\u0629" },
+    resultTwo: { en: "2 results", ar: "\u0646\u062A\u064A\u062C\u062A\u0627\u0646" },
     resultFew: { en: "results", ar: "\u0646\u062A\u0627\u0626\u062C" },
     resultMany: { en: "results", ar: "\u0646\u062A\u064A\u062C\u0629" },
     myPosts: {
