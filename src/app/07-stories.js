@@ -629,66 +629,6 @@
               children: [H, " ", ie && (0, $.jsx)(dn, { size: 17 })],
             }),
             (0, $.jsx)("p", { className: "bn-meta", children: me }),
-            !(B && (B.lat || B.map_url)) && J
-              ? (0, $.jsx)("button", {
-                  type: "button",
-                  className: "bn-ghost-btn bn-profile-map-btn",
-                  onClick: async () => {
-                    if (!window.arxMapPick) return;
-                    let O = await window.arxMapPick({ lang: T, city: (B && B.city) || "" });
-                    if (!O) return;
-                    try {
-                      await LU({
-                        city: O.city || (B && B.city) || "",
-                        lat: O.lat,
-                        lng: O.lng,
-                        map_url:
-                          O.url ||
-                          "https://www.google.com/maps?q=" + O.lat + "," + O.lng,
-                      });
-                      await e.reloadLive();
-                      e.setFlash(n("profileSaved"));
-                    } catch (We) {
-                      e.setFlash(le(We));
-                    }
-                  },
-                  children: [
-                    (0, $.jsx)(f, { name: "pin", size: 14 }),
-                    (0, $.jsx)("span", {
-                      children:
-                        T === "en"
-                          ? "Set your location on the map"
-                          : "\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643 \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629",
-                    }),
-                  ],
-                })
-              : null,
-            B && B.lat && B.lng
-              ? (0, $.jsx)(MiniMapBlock, { lat: B.lat, lng: B.lng, lang: T })
-              : null,
-            B && (B.lat || B.map_url)
-              ? (0, $.jsx)("button", {
-                  type: "button",
-                  className: "bn-ghost-btn bn-profile-map-btn",
-                  onClick: () => {
-                    if (B.lat && B.lng) {
-                      window.arxMapView({
-                        lat: B.lat,
-                        lng: B.lng,
-                        url: B.map_url,
-                        title: B.city || H,
-                        lang: T,
-                      });
-                    } else if (B.map_url) {
-                      window.open(B.map_url, "_blank", "noopener");
-                    }
-                  },
-                  children:
-                    T === "en"
-                      ? "Location on the map"
-                      : "\u0627\u0644\u0645\u0648\u0642\u0639 \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629",
-                })
-              : null,
             J && B && B.specialty
               ? (0, $.jsx)("p", {
                   className: "bn-profile-specialty",
@@ -810,60 +750,6 @@
                         onChange: (O) => re({ ...Y, phone: O.target.value }),
                         placeholder: "+20 10 2345 6789",
                         inputMode: "tel",
-                      }),
-                    ],
-                  }),
-                  (0, $.jsxs)("label", {
-                    className: "bn-field",
-                    children: [
-                      (0, $.jsx)("span", {
-                        className: "bn-field-label",
-                        children: n("cityLabel"),
-                      }),
-                      (0, $.jsx)("input", {
-                        className: "bn-input",
-                        value: Y.city,
-                        onChange: (O) => re({ ...Y, city: O.target.value }),
-                        placeholder: n("locationHint"),
-                      }),
-                    ],
-                  }),
-                  (0, $.jsxs)("button", {
-                    type: "button",
-                    className: "bn-map-field-btn",
-                    onClick: async () => {
-                      if (!window.arxMapPick) return;
-                      let O = await window.arxMapPick({
-                        lat: Y.lat,
-                        lng: Y.lng,
-                        url: Y.map_url,
-                        city: Y.city,
-                        lang: T,
-                      });
-                      if (!O) return;
-                      re({
-                        ...Y,
-                        lat: O.lat,
-                        lng: O.lng,
-                        map_url:
-                          O.url ||
-                          "https://www.google.com/maps?q=" + O.lat + "," + O.lng,
-                        city: O.city || Y.city,
-                      });
-                    },
-                    children: [
-                      (0, $.jsx)("span", {
-                        className: "bn-map-field-ic",
-                        children: (0, $.jsx)(f, { name: "pin", size: 17 }),
-                      }),
-                      (0, $.jsx)("span", {
-                        children: Y.lat
-                          ? T === "en"
-                            ? "Location set on the map - change"
-                            : "\u0627\u0644\u0645\u0648\u0642\u0639 \u0645\u062a\u0633\u062c\u0644 \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u2014 \u062a\u063a\u064a\u064a\u0631"
-                          : T === "en"
-                            ? "Set your location on the map"
-                            : "\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643 \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629",
                       }),
                     ],
                   }),
