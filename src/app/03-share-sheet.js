@@ -1093,7 +1093,10 @@
     });
   }
   function _U(e) {
-    return qi + "/storage/v1/object/public/listing-photos/" + e;
+    if (!e) return "";
+    return /^https?:\/\//i.test(e)
+      ? e
+      : qi + "/storage/v1/object/public/listing-photos/" + e;
   }
   function Ni(e) {
     return e
