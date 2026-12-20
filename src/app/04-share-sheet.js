@@ -691,9 +691,8 @@
               (0, C.jsx)(f, { name: "comment", size: 19 }),
               (0, C.jsx)("span", {
                 className: "bn-act-label",
-                children: r("comment"),
+                children: zxCountText(r, "comment", Z),
               }),
-              (0, C.jsx)("span", { className: "bn-act-count", children: Z }),
             ],
           }),
           (0, C.jsxs)("button", {

@@ -234,9 +234,7 @@
                 (0, $e.jsx)("span", {
                   className: "bn-note",
                   children: s
-                    ? s === 1
-                      ? T("reviewCountOne")
-                      : T("reviewCount").replace("{n}", String(s))
+                    ? zxCountText(T, "review", s)
                     : T("reviewEmpty"),
                 }),
               ],
@@ -543,9 +541,7 @@
                       children: de
                         ? fe.toFixed(1) +
                           " \xB7 " +
-                          (de === 1
-                            ? i("reviewCountOne")
-                            : i("reviewCount").replace("{n}", String(de)))
+                          zxCountText(i, "review", de)
                         : i("noRating"),
                     }),
                   ],

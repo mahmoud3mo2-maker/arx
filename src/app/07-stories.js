@@ -297,11 +297,19 @@
     return e ? (/^https?:\/\//i.test(e) ? e : _U(e)) : "";
   }
   function zxCountText(t, base, n) {
-    if (n === 0) return t(base + "Zero");
-    if (n === 1) return t(base + "One");
-    if (n === 2) return t(base + "Two");
-    if (n <= 10) return n + " " + t(base + "Few");
-    return n + " " + t(base + "Many");
+    var key =
+      base +
+      (n === 0
+        ? "Zero"
+        : n === 1
+          ? "One"
+          : n === 2
+            ? "Two"
+            : n <= 10
+              ? "Few"
+              : "Many");
+    var s = t(key);
+    return typeof s === "string" ? s.replace("{n}", String(n)) : s;
   }
   function zxCountKey(base, n) {
     return (
