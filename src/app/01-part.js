@@ -334,7 +334,7 @@
         (0, z.jsx)("path", {
           d: "M6.4 10.2l2.4 2.4 4.6-4.8",
           fill: "none",
-          stroke: "#fff",
+          stroke: "currentColor",
           strokeWidth: "1.8",
           strokeLinecap: "round",
           strokeLinejoin: "round",
