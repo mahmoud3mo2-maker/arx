@@ -131,11 +131,11 @@
     head.style.color = "var(--bn-ink, #111)";
     head.style.position = "sticky";
     head.style.top = "0";
+    var h = document.createElement("h2");
+    h.textContent = "النشاط";
     h.style.margin = "0";
     h.style.fontSize = "16px";
     h.style.color = "var(--bn-ink, #111)";
-    var h = document.createElement("h2");
-    h.textContent = "النشاط";
     var x = document.createElement("button");
     x.type = "button";
     x.className = "bn-icon-btn";
