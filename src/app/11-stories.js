@@ -1580,11 +1580,7 @@
                                     children: [
                                       nt.length,
                                       " ",
-                                      ue(
-                                        nt.length >= 3 && nt.length <= 10
-                                          ? "resultsPl"
-                                          : "results",
-                                      ),
+                                      ue(zxCountKey("result", nt.length)),
                                     ],
                                   }),
                                   ke === "live" &&

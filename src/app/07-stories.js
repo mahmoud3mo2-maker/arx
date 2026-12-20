@@ -296,6 +296,20 @@
   function Vi(e) {
     return e ? (/^https?:\/\//i.test(e) ? e : _U(e)) : "";
   }
+  function zxCountKey(base, n) {
+    return (
+      base +
+      (n === 0
+        ? "Pl"
+        : n === 1
+          ? "One"
+          : n === 2
+            ? "Two"
+            : n <= 10
+              ? "Few"
+              : "Many")
+    );
+  }
   function zxRoleLabel(v) {
     let k = "role_" + (v || "");
     return v && kn[k] ? kn[k] : { en: v || "", ar: v || "" };
