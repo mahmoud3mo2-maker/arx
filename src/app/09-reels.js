@@ -1711,7 +1711,7 @@
                               children: [
                                 P.currency || "EGP",
                                 " ",
-                                Number(P.price || 0).toLocaleString("en-US"),
+                                Number(P.price || 0).toLocaleString("ar-EG"),
                               ],
                             }),
                             (0, x.jsx)("span", {

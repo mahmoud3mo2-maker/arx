@@ -595,7 +595,7 @@
       },
     };
   function T$(e) {
-    let n = (e.rent?.deposit || 0).toLocaleString("en-US"),
+    let n = (e.rent?.deposit || 0).toLocaleString("ar-EG"),
       i =
         e.rent?.period === "year"
           ? { en: "year", ar: "\u0633\u0646\u0629" }

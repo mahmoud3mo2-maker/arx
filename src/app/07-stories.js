@@ -411,7 +411,7 @@
       title: { en: e.title, ar: e.title },
       price: {
         en: "EGP " + r.toLocaleString("en-US"),
-        ar: r.toLocaleString("en-US") + " \u062C.\u0645",
+        ar: r.toLocaleString("ar-EG") + " \u062C.\u0645",
       },
       location: { en: o || "Egypt", ar: o || "\u0645\u0635\u0631" },
       lat: typeof e.lat === "number" ? e.lat : null,
