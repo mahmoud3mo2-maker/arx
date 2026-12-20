@@ -990,45 +990,79 @@
   var m = ee(Ie());
   function O1() {
     let e = (0, ae.useContext)(qe),
-      { t: n, tr: i, posts: r, openPost: t } = e,
-      [s, o] = (0, ae.useState)(""),
-      U = (0, ae.useMemo)(() => {
-        let a = s.trim().toLowerCase();
-        let real = r.filter((c) => !c.sample);
-        return a
-          ? real.filter((c) =>
-              [c.title.en, c.title.ar, c.location.en, c.location.ar]
-                .join(" ")
-                .toLowerCase()
-                .includes(a),
-            )
-          : real.slice(0, 8);
-      }, [r, s]);
+      { t: n, openPost: t, searchQuery: q0 } = e,
+      [rows, setRows] = (0, ae.useState)([]),
+      [busy, setBusy] = (0, ae.useState)(!0),
+      s = q0 || "";
+    (0, ae.useEffect)(() => {
+      let dead = !1;
+      let api = window.arxApi;
+      let q = String(s || "").trim();
+      if (!api || !api.se) {
+        setBusy(!1);
+        return;
+      }
+      let timer = window.setTimeout(async () => {
+        setBusy(!0);
+        try {
+          let url =
+            "/rest/v1/listings?select=id,title,price,area,city,photos&is_hidden=eq.false&order=created_at.desc&limit=" +
+            (q ? 30 : 8);
+          if (q) {
+            let enc = encodeURIComponent("*" + q + "*");
+            url +=
+              "&or=(title.ilike." +
+              enc +
+              ",area.ilike." +
+              enc +
+              ",city.ilike." +
+              enc +
+              ")";
+          }
+          let r = await api.se(url);
+          if (dead) return;
+          setRows(Array.isArray(r) ? r : []);
+        } catch (err) {
+          if (!dead) setRows([]);
+        }
+        if (!dead) setBusy(!1);
+      }, q ? 250 : 0);
+      return () => {
+        dead = !0;
+        window.clearTimeout(timer);
+      };
+    }, [s]);
+    let items = rows.map(function (r) {
+      let ps = Array.isArray(r.photos) ? r.photos : [];
+      let isVid = function (u) {
+        return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(String(u || ""));
+      };
+      let photo = ps.filter(function (u) {
+        return u && !isVid(u);
+      })[0];
+      let vid = ps.filter(isVid)[0];
+      return {
+        id: r.id,
+        photo: photo || "",
+        video: photo ? "" : vid || "",
+        price: Number(r.price || 0).toLocaleString("ar-EG") + " \u062C.\u0645",
+        title: r.title || "",
+        place: [r.area, r.city].filter(Boolean).join("\u060C "),
+      };
+    });
     return (0, m.jsxs)("div", {
       className: "bn-screen",
       children: [
-        (0, m.jsxs)("div", {
-          className: "bn-search bn-search-inline",
-          children: [
-            (0, m.jsx)(f, { name: "search", size: 18 }),
-            (0, m.jsx)("input", {
-              className: "bn-search-input",
-              value: s,
-              onChange: (a) => o(a.target.value),
-              placeholder: n("search"),
-              "aria-label": n("search"),
-            }),
-          ],
-        }),
         (0, m.jsx)("p", {
           className: "bn-result-count",
-          children: zxCountText(n, "result", U.length),
+          children: busy ? "" : zxCountText(n, "result", items.length),
         }),
-        U.length === 0 &&
+        !busy &&
+          items.length === 0 &&
           (0, m.jsx)("p", { className: "bn-empty", children: n("noResults") }),
         (0, m.jsx)("ul", {
           className: "bn-result-list",
-          children: U.map((a) =>
+          children: items.map((a) =>
             (0, m.jsx)(
               "li",
               {
@@ -1044,37 +1078,34 @@
                           alt: "",
                           loading: "lazy",
                         })
-                      : a.photos && a.photos[0]
+                      : a.video
                         ? (0, m.jsx)("video", {
                             className: "bn-result-photo",
-                            src: a.photos[0],
+                            src: a.video,
                             muted: true,
                             playsInline: true,
                             preload: "metadata",
                           })
                         : (0, m.jsx)("span", {
                             className: "bn-result-photo bn-result-photo-empty",
-                            children: (0, m.jsx)(f, {
-                              name: "home",
-                              size: 18,
-                            }),
+                            children: (0, m.jsx)(f, { name: "home", size: 18 }),
                           }),
                     (0, m.jsxs)("span", {
                       className: "bn-result-body",
                       children: [
                         (0, m.jsx)("span", {
                           className: "bn-result-price",
-                          children: i(a.price),
+                          children: a.price,
                         }),
                         (0, m.jsx)("span", {
                           className: "bn-result-title",
-                          children: i(a.title),
+                          children: a.title,
                         }),
                         (0, m.jsxs)("span", {
                           className: "bn-result-loc",
                           children: [
                             (0, m.jsx)(f, { name: "pin", size: 12 }),
-                            i(a.location),
+                            a.place,
                           ],
                         }),
                       ],

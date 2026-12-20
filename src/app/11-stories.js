@@ -1095,6 +1095,7 @@
         tr: Fr,
         myReels: rls,
         posts: Qr,
+        searchQuery: K,
         liked: ke === "live" ? fa : I,
         toggleLike: gI,
         openChat: YI,
@@ -1381,7 +1382,7 @@
                                 className: "bn-search-input",
                                 value: K,
                                 onChange: (l) => {
-                                  (d(l.target.value), U("feed"));
+                                  d(l.target.value);
                                 },
                                 placeholder: ue("search"),
                                 "aria-label": ue("search"),
