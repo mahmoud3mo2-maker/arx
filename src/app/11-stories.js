@@ -1231,7 +1231,8 @@
                           children: (0, W.jsxs)("div", {
                             className: "bn-brand",
                             children: [
-                              (0, W.jsxs)("button", {
+                              (o === "feed" || o === "explore") &&
+                                (0, W.jsxs)("button", {
                                 type: "button",
                                 className: "bn-header-icon",
                                 onClick: () => lo(!0),
@@ -1710,6 +1711,8 @@
                                 onBack: () =>
                                   U(ke === "live" ? "profile" : "signup"),
                               }),
+                            o === "settings" &&
+                              (0, W.jsx)(SettingsScreen, {}),
                             o === "post" &&
                               Ap &&
                               (0, W.jsx)(z1, {
