@@ -955,9 +955,44 @@
     });
     return Array.isArray(t) ? t[0] : t;
   }
+  // One switch for every upload in the app. Flip this to false and the next
+  // build sends uploads back to Supabase storage, nothing else changes.
+  var ARX_UPLOADS = true;
+  var ARX_CLOUD = { cloud: "r4xjun86", preset: "arx_unsigned" };
+  function arxCloudUpload(e, onProgress) {
+    return new Promise(function (res, rej) {
+      var isVideo =
+        /^video\//i.test(e.type || "") || /\.(mp4|webm|mov|m4v)$/i.test(e.name || "");
+      var endpoint =
+        "https://api.cloudinary.com/v1_1/" +
+        ARX_CLOUD.cloud +
+        "/" +
+        (isVideo ? "video" : "image") +
+        "/upload";
+      var form = new FormData();
+      form.append("file", e);
+      form.append("upload_preset", ARX_CLOUD.preset);
+      var x = new XMLHttpRequest();
+      x.open("POST", endpoint, true);
+      x.upload.onprogress = function (ev) {
+        if (onProgress && ev.lengthComputable) onProgress(ev.loaded / ev.total);
+      };
+      x.onload = function () {
+        var body = {};
+        try { body = JSON.parse(x.responseText); } catch (err) {}
+        if (x.status >= 200 && x.status < 300 && body.secure_url) res(body.secure_url);
+        else rej(new je((body.error && body.error.message) || "Upload failed (" + x.status + ")", x.status || 500));
+      };
+      x.onerror = function () { rej(new je("Upload failed", 0)); };
+      x.ontimeout = function () { rej(new je("Upload timed out", 408)); };
+      x.send(form);
+    });
+  }
+
   async function CU(e, n, i) {
     let r = He();
     if (!r) throw new je("Not signed in", 401);
+    if (ARX_UPLOADS && e !== "kyc-documents") return await arxCloudUpload(n);
     let t = (n.name || "photo.jpg").replace(/[^a-zA-Z0-9._-]/g, "-").slice(-40),
       s = r + "/" + i + "-" + Date.now() + "-" + t,
       o = await fetch(qi + "/storage/v1/object/" + e + "/" + s, {
@@ -986,6 +1021,10 @@
       let t = He();
       if (!t) {
         rej(new je("Not signed in", 401));
+        return;
+      }
+      if (ARX_UPLOADS) {
+        arxCloudUpload(e, i).then(res, rej);
         return;
       }
       let s = (e.name || "clip.mp4")
