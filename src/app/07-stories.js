@@ -828,8 +828,8 @@
                     (0, $.jsx)("span", {
                       children: n(
                         r.length >= 3 && r.length <= 10
-                          ? "listingsPl"
-                          : "listingsOne",
+                          ? "postsPl"
+                          : "postsOne",
                       ),
                     }),
                   ],
