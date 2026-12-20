@@ -448,3 +448,18 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-shell .bn-tabs.is-search-hidden{transform:translateY(120%)!important;opacity:0!important;pointer-events:none!important}
 /* sample badges: none anywhere */
 .bn-root .bn-name-row .bn-sample,.bn-root .bn-sample{display:none!important}
+/* settings: grouped rows, one rhythm */
+.bn-settings-screen .bn-group{margin:0 0 18px}
+.bn-settings-screen .bn-group-title{font-size:12.5px;font-weight:600;opacity:.55;margin:0 6px 8px;letter-spacing:.2px}
+.bn-settings-screen .bn-group-body{background:var(--bn-surface);border:1px solid var(--bn-line);border-radius:14px;overflow:hidden}
+.bn-settings-screen .bn-row,.bn-settings-screen .bn-set{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%;min-height:52px;padding:8px 14px!important;background:transparent;border:0;border-bottom:1px solid var(--bn-line);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.bn-settings-screen .bn-group-body > *:last-child{border-bottom:0}
+.bn-settings-screen .bn-row-icon{display:flex;flex:none;width:22px;justify-content:center;opacity:.9}
+.bn-settings-screen .bn-row-label,.bn-settings-screen .bn-set-label{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14.5px;font-weight:500}
+.bn-settings-screen .bn-row-sub,.bn-settings-screen .bn-note{font-size:12px;font-weight:400;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn-settings-screen .bn-row-value{font-size:13px;opacity:.6;flex:none}
+.bn-settings-screen .bn-row-value.is-ok{opacity:1}
+.bn-settings-screen .bn-row-tail{display:flex;flex:none;opacity:.45}
+.bn-settings-screen .bn-row-danger .bn-row-label{opacity:.85}
+.bn-settings-screen .bn-switch{margin-inline-start:auto;flex:none}
+.bn-settings-screen .bn-set .bn-mini-btn{flex:none}

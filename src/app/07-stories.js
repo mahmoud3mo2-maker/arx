@@ -1731,242 +1731,177 @@
               children: n("settings"),
             }),
             (0, $.jsxs)("div", {
-              className: "bn-set-list",
+              className: "bn-group",
               children: [
-                (0, $.jsxs)("button", {
-                  type: "button",
-                  className: "bn-set",
-                  onClick: () => {
-                    window.arxOpenActivity && window.arxOpenActivity();
-                  },
-                  children: [
-                    (0, $.jsx)(f, { name: "bell", size: 18 }),
-                    (0, $.jsx)("span", {
-                      className: "bn-set-label",
-                      children: n("activity"),
-                    }),
-                    (0, $.jsx)(f, { name: "forward", size: 16 }),
-                  ],
-                }),
-                (0, $.jsxs)("button", {
-                  type: "button",
-                  className: "bn-set" + (nt ? " is-on" : ""),
-                  onClick: () => {
-                    let v = !nt;
-                    setNt(v);
-                    try {
-                      localStorage.setItem("arx.notify", v ? "1" : "0");
-                    } catch (err) {}
-                  },
-                  "aria-pressed": nt,
-                  children: [
-                    (0, $.jsx)(f, { name: "bell", size: 18 }),
-                    (0, $.jsx)("span", {
-                      className: "bn-set-label",
-                      children: n("notifications"),
-                    }),
-                    (0, $.jsx)("span", {
-                      className: "bn-switch",
-                      "aria-hidden": "true",
-                      children: (0, $.jsx)("span", { className: "bn-knob" }),
-                    }),
-                  ],
-                }),
-                (0, $.jsxs)("button", {
-                  type: "button",
-                  className: "bn-set" + (a === "dark" ? " is-on" : ""),
-                  onClick: () => c(a === "light" ? "dark" : "light"),
-                  "aria-pressed": a === "dark",
-                  children: [
-                    (0, $.jsx)(f, {
-                      name: a === "dark" ? "moon" : "sun",
-                      size: 18,
-                    }),
-                    (0, $.jsx)("span", {
-                      className: "bn-set-label",
-                      children: n("darkMode"),
-                    }),
-                    (0, $.jsx)("span", {
-                      className: "bn-switch",
-                      "aria-hidden": "true",
-                      children: (0, $.jsx)("span", { className: "bn-knob" }),
-                    }),
-                  ],
-                }),
-                (0, $.jsxs)("button", {
-                  type: "button",
-                  className: "bn-set" + (T === "ar" ? " is-on" : ""),
-                  onClick: () => b(T === "en" ? "ar" : "en"),
-                  "aria-pressed": T === "ar",
-                  "aria-label": n("languageLabel"),
-                  children: [
-                    (0, $.jsx)(f, { name: "compass", size: 18 }),
-                    (0, $.jsx)("span", {
-                      className: "bn-set-label",
-                      children: n("languageRow"),
-                    }),
-                    (0, $.jsx)("span", {
-                      className: "bn-set-value",
-                      children: n("langName"),
-                    }),
-                    (0, $.jsx)("span", {
-                      className: "bn-switch",
-                      "aria-hidden": "true",
-                      children: (0, $.jsx)("span", { className: "bn-knob" }),
-                    }),
-                  ],
-                }),
-                (0, $.jsx)(D1, {}),
-                (0, $.jsx)(A1, {}),
-                (0, $.jsxs)("button", {
-                  type: "button",
-                  className: "bn-set",
-                  onClick: () =>
-                    q(e.mode === "live" || ie ? "verify" : "signup"),
-                  children: [
-                    (0, $.jsx)(f, { name: "shield", size: 18 }),
-                    (0, $.jsx)("span", {
-                      className: "bn-set-label",
-                      children: n("verifiedStatus"),
-                    }),
-                    (0, $.jsx)("span", {
-                      className: "bn-set-value" + (ie ? " is-ok" : ""),
-                      children: n(ie ? "verifiedPro" : "notVerified"),
-                    }),
-                  ],
-                }),
-                e.mode === "live"
-                  ? (0, $.jsxs)("div", {
-                      className: "bn-set bn-set-static",
-                      children: [
-                        (0, $.jsx)(f, { name: "shield", size: 18 }),
-                        (0, $.jsxs)("span", {
-                          className: "bn-set-label bn-set-label-col",
-                          children: [
-                            (0, $.jsx)("span", { children: n("liveAccount") }),
-                            (0, $.jsx)("span", {
-                              className: "bn-note",
-                              children: e.liveEmail || n("liveMode"),
-                            }),
-                          ],
-                        }),
-                        (0, $.jsx)("button", {
-                          type: "button",
-                          className: "bn-mini-btn",
-                          onClick: () => {
-                            e.signOutLive();
-                          },
-                          children: n("liveSignOut"),
-                        }),
-                      ],
-                    })
-                  : (0, $.jsxs)("button", {
-                      type: "button",
-                      className: "bn-set",
-                      onClick: () => q("signin"),
-                      children: [
-                        (0, $.jsx)(f, { name: "user", size: 18 }),
-                        (0, $.jsxs)("span", {
-                          className: "bn-set-label bn-set-label-col",
-                          children: [
-                            (0, $.jsx)("span", { children: n("liveSignIn") }),
-                            (0, $.jsx)("span", {
-                              className: "bn-note",
-                              children: n("liveAccountHint"),
-                            }),
-                          ],
-                        }),
-                        (0, $.jsx)(f, { name: "chevron", size: 14 }),
-                      ],
-                    }),
-                e.mode !== "live" &&
-                  (0, $.jsxs)("button", {
-                    type: "button",
-                    className: "bn-set",
-                    onClick: () => q("signup"),
-                    children: [
-                      (0, $.jsx)(f, { name: "user", size: 18 }),
-                      (0, $.jsxs)("span", {
-                        className: "bn-set-label bn-set-label-col",
-                        children: [
-                          (0, $.jsx)("span", { children: n("signUp") }),
-                          (0, $.jsx)("span", {
-                            className: "bn-note",
-                            children: n("signUpHint"),
-                          }),
-                        ],
-                      }),
-                      (0, $.jsx)(f, { name: "chevron", size: 14 }),
-                    ],
-                  }),
-                (0, $.jsxs)("button", {
-                  type: "button",
-                  className: "bn-set",
-                  onClick: () => q("admin"),
-                  children: [
-                    (0, $.jsx)(f, { name: "shield", size: 18 }),
-                    (0, $.jsxs)("span", {
-                      className: "bn-set-label bn-set-label-col",
-                      children: [
-                        (0, $.jsx)("span", { children: n("admin") }),
-                        (0, $.jsx)("span", {
-                          className: "bn-note",
-                          children: n("adminHint"),
-                        }),
-                      ],
-                    }),
-                    (0, $.jsx)(f, { name: "chevron", size: 14 }),
-                  ],
-                }),
+                (0, $.jsx)("h3", { className: "bn-group-title", children: e.lang === "en" ? "Account" : "الحساب" }),
                 (0, $.jsxs)("div", {
-                  className: "bn-set bn-set-static is-off",
-                  "aria-disabled": "true",
+                  className: "bn-group-body",
                   children: [
-                    (0, $.jsx)(f, { name: "shield", size: 18 }),
-                    (0, $.jsxs)("span", {
-                      className: "bn-set-label bn-set-label-col",
+                    (0, $.jsxs)("button", {
+                      type: "button",
+                      className: "bn-row",
+                      onClick: () => q("profile"),
                       children: [
-                        (0, $.jsx)("span", { children: n("twoFA") }),
-                        (0, $.jsx)("span", {
-                          className: "bn-note",
-                          children: n("twoFAUnavailable"),
-                        }),
+                        (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "user", size: 18 }) }),
+                        (0, $.jsx)("span", { className: "bn-row-label", children: e.lang === "en" ? "Edit profile" : "تعديل البروفايل" }),
+                        (0, $.jsx)("span", { className: "bn-row-tail", children: (0, $.jsx)(f, { name: "chevron", size: 14 }) }),
                       ],
                     }),
-                    (0, $.jsx)("span", {
-                      className: "bn-set-value",
-                      children: n("notInPrototype"),
+                    (0, $.jsxs)("button", {
+                      type: "button",
+                      className: "bn-row",
+                      onClick: () => {
+                        if (e.mode === "live") window.arxPassword && window.arxPassword(e.lang);
+                        else q("signin");
+                      },
+                      children: [
+                        (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "shield", size: 18 }) }),
+                        (0, $.jsx)("span", { className: "bn-row-label", children: e.lang === "en" ? "Password" : "كلمة السر" }),
+                        (0, $.jsx)("span", { className: "bn-row-tail", children: (0, $.jsx)(f, { name: "chevron", size: 14 }) }),
+                      ],
+                    }),
+                    (0, $.jsxs)("button", {
+                      type: "button",
+                      className: "bn-row",
+                      onClick: () => q("verify"),
+                      children: [
+                        (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "shield", size: 18 }) }),
+                        (0, $.jsx)("span", { className: "bn-row-label", children: e.lang === "en" ? "Verification" : "حالة التوثيق" }),
+                        (0, $.jsx)("span", { className: "bn-row-value" + (ie ? " is-ok" : ""), children: n(ie ? "verifiedPro" : "notVerified") }),
+                        (0, $.jsx)("span", { className: "bn-row-tail", children: (0, $.jsx)(f, { name: "chevron", size: 14 }) }),
+                      ],
                     }),
                   ],
                 }),
-                e.mode !== "live" &&
-                  (0, $.jsxs)("button", {
-                    type: "button",
-                    className: "bn-set bn-set-danger" + (R ? " is-armed" : ""),
-                    onClick: () => {
-                      R
-                        ? (h(!1), Q())
-                        : (h(!0), window.setTimeout(() => h(!1), 5e3));
-                    },
-                    children: [
-                      (0, $.jsx)(f, { name: "close", size: 18 }),
-                      (0, $.jsxs)("span", {
-                        className: "bn-set-label bn-set-label-col",
-                        children: [
-                          (0, $.jsx)("span", {
-                            children: n(R ? "resetConfirm" : "resetData"),
-                          }),
-                          (0, $.jsx)("span", {
-                            className: "bn-note",
-                            children: n("resetHint"),
-                          }),
-                        ],
-                      }),
-                      (0, $.jsx)(f, { name: "chevron", size: 14 }),
-                    ],
-                  }),
               ],
             }),
+            (0, $.jsxs)("div", {
+              className: "bn-group",
+              children: [
+                (0, $.jsx)("h3", { className: "bn-group-title", children: e.lang === "en" ? "Privacy and security" : "الخصوصية والأمان" }),
+                (0, $.jsx)("div", { className: "bn-group-body", children: (0, $.jsxs)(Qe.Fragment, { children: [(0, $.jsx)(D1, {}), (0, $.jsx)(A1, {})] }) }),
+              ],
+            }),
+            (0, $.jsxs)("div", {
+              className: "bn-group",
+              children: [
+                (0, $.jsx)("h3", { className: "bn-group-title", children: e.lang === "en" ? "Notifications" : "الإشعارات" }),
+                (0, $.jsx)("div", {
+                  className: "bn-group-body",
+                  children: (0, $.jsxs)("button", {
+                    type: "button",
+                    className: "bn-row" + (nt ? " is-on" : ""),
+                    "aria-pressed": nt,
+                    onClick: () => {
+                      let v = !nt;
+                      setNt(v);
+                      try {
+                        localStorage.setItem("arx.notify", v ? "1" : "0");
+                      } catch (err) {}
+                    },
+                    children: [
+                      (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "bell", size: 18 }) }),
+                      (0, $.jsx)("span", { className: "bn-row-label", children: n("notifications") }),
+                      (0, $.jsx)("span", { className: "bn-switch", "aria-hidden": "true", children: (0, $.jsx)("span", { className: "bn-knob" }) }),
+                    ],
+                  }),
+                }),
+              ],
+            }),
+            (0, $.jsxs)("div", {
+              className: "bn-group",
+              children: [
+                (0, $.jsx)("h3", { className: "bn-group-title", children: e.lang === "en" ? "Display" : "العرض" }),
+                (0, $.jsxs)("div", {
+                  className: "bn-group-body",
+                  children: [
+                    (0, $.jsxs)("button", {
+                      type: "button",
+                      className: "bn-row" + (a === "dark" ? " is-on" : ""),
+                      "aria-pressed": a === "dark",
+                      onClick: () => c(a === "light" ? "dark" : "light"),
+                      children: [
+                        (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: a === "dark" ? "moon" : "sun", size: 18 }) }),
+                        (0, $.jsx)("span", { className: "bn-row-label", children: n("darkMode") }),
+                        (0, $.jsx)("span", { className: "bn-switch", "aria-hidden": "true", children: (0, $.jsx)("span", { className: "bn-knob" }) }),
+                      ],
+                    }),
+                    (0, $.jsxs)("button", {
+                      type: "button",
+                      className: "bn-row",
+                      onClick: () =>
+                        window.arxChoice({
+                          title: e.lang === "en" ? "Language" : "اللغة",
+                          options: [
+                            { label: "العربية", on: T === "ar", onClick: () => b("ar") },
+                            { label: "English", on: T === "en", onClick: () => b("en") },
+                          ],
+                        }),
+                      children: [
+                        (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "compass", size: 18 }) }),
+                        (0, $.jsx)("span", { className: "bn-row-label", children: n("languageRow") }),
+                        (0, $.jsx)("span", { className: "bn-row-value", children: n("langName") }),
+                        (0, $.jsx)("span", { className: "bn-row-tail", children: (0, $.jsx)(f, { name: "chevron", size: 14 }) }),
+                      ],
+                    }),
+                  ],
+                }),
+              ],
+            }),
+            (0, $.jsxs)("div", {
+              className: "bn-group",
+              children: [
+                (0, $.jsx)("h3", { className: "bn-group-title", children: e.lang === "en" ? "Support" : "الدعم" }),
+                (0, $.jsxs)("div", {
+                  className: "bn-group-body",
+                  children: [
+                    (0, $.jsxs)("button", {
+                      type: "button",
+                      className: "bn-row",
+                      onClick: () => {
+                        window.arxOpenActivity && window.arxOpenActivity();
+                      },
+                      children: [
+                        (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "bell", size: 18 }) }),
+                        (0, $.jsx)("span", { className: "bn-row-label", children: n("activity") }),
+                        (0, $.jsx)("span", { className: "bn-row-tail", children: (0, $.jsx)(f, { name: "chevron", size: 14 }) }),
+                      ],
+                    }),
+                  ],
+                }),
+              ],
+            }),
+            e.mode === "live" &&
+              (0, $.jsxs)("div", {
+                className: "bn-group",
+                children: [
+                  (0, $.jsx)("h3", { className: "bn-group-title", children: e.lang === "en" ? "Signed in" : "الحساب المسجل" }),
+                  (0, $.jsxs)("div", {
+                    className: "bn-group-body",
+                    children: [
+                      (0, $.jsxs)("div", {
+                        className: "bn-row bn-row-static",
+                        children: [
+                          (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "user", size: 18 }) }),
+                          (0, $.jsxs)("span", { className: "bn-row-label", children: [n("liveAccount"), (0, $.jsx)("span", { className: "bn-row-sub", children: e.liveEmail || n("liveMode") })] }),
+                        ],
+                      }),
+                      (0, $.jsxs)("button", {
+                        type: "button",
+                        className: "bn-row bn-row-danger",
+                        onClick: () => {
+                          e.signOutLive();
+                        },
+                        children: [
+                          (0, $.jsx)("span", { className: "bn-row-icon", children: (0, $.jsx)(f, { name: "close", size: 18 }) }),
+                          (0, $.jsx)("span", { className: "bn-row-label", children: n("liveSignOut") }),
+                          (0, $.jsx)("span", { className: "bn-row-tail", children: (0, $.jsx)(f, { name: "chevron", size: 14 }) }),
+                        ],
+                      }),
+                    ],
+                  }),
+                ],
+              }),
           ],
         }),
         (0, $.jsxs)("div", {
@@ -1975,6 +1910,7 @@
             (0, $.jsx)("h2", {
               className: "bn-section-title",
               children: n("savedSection"),
+
             }),
             k.length === 0 &&
               (0, $.jsx)("p", {

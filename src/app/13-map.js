@@ -88,6 +88,9 @@
       ".arx-map-btn.ghost{background:transparent!important;color:inherit!important;border:1px solid var(--bn-line,#ddd)}",
       ".arx-map-note{font-size:12px;opacity:.7;margin:0}",
       ".arx-map-pin-row{display:flex;gap:8px;justify-content:flex-end}",
+      ".arx-choice-list{display:flex;flex-direction:column;gap:8px}",
+      ".arx-choice{border:1px solid var(--bn-line,#ddd);background:transparent;color:inherit;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;text-align:start;cursor:pointer}",
+      ".arx-choice.is-on{background:var(--bn-text,#111)!important;color:var(--bn-surface,#fff)!important;border-color:var(--bn-text,#111)}",
     ].join("");
     document.head.appendChild(css);
   }
@@ -263,8 +266,62 @@
     return s;
   }
 
+
+  function choiceSheet(opts) {
+    var body = [];
+    var list = el("div", "arx-choice-list");
+    (opts.options || []).forEach(function (o) {
+      var b = el("button", "arx-choice" + (o.on ? " is-on" : ""), o.label);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        s.close();
+        o.onClick && o.onClick();
+      });
+      list.appendChild(b);
+    });
+    body.push(list);
+    var s = sheet(opts.title || "", body);
+    s.onClose(function () { s.close(); });
+  }
+
+  function passwordSheet(lang) {
+    var en = lang === "en";
+    var a = el("input", "arx-map-input");
+    a.type = "password";
+    a.placeholder = en ? "New password" : "كلمة السر الجديدة";
+    a.setAttribute("autocomplete", "new-password");
+    var b = el("input", "arx-map-input");
+    b.type = "password";
+    b.placeholder = en ? "Repeat the password" : "أعد كتابة كلمة السر";
+    b.setAttribute("autocomplete", "new-password");
+    var note = el("p", "arx-map-note", en ? "At least 6 characters." : "٦ حروف على الأقل.");
+    var foot = el("div", "arx-map-pin-row");
+    var save = el("button", "arx-map-btn", en ? "Save" : "حفظ");
+    save.type = "button";
+    foot.appendChild(save);
+    var s = sheet(en ? "Password" : "كلمة السر", [a, b, note, foot]);
+    s.onClose(function () { s.close(); });
+    save.addEventListener("click", function () {
+      var v = a.value || "";
+      if (v.length < 6) { note.textContent = en ? "Too short." : "قصيرة أوي."; return; }
+      if (v !== b.value) { note.textContent = en ? "The two do not match." : "الكلمتين مش زي بعض."; return; }
+      save.disabled = true;
+      (window.arxChangePassword ? window.arxChangePassword(v) : Promise.reject(new Error("no auth")))
+        .then(function () {
+          note.textContent = en ? "Password changed." : "اتغيرت كلمة السر.";
+          setTimeout(function () { s.close(); }, 900);
+        })
+        .catch(function (e) {
+          save.disabled = false;
+          note.textContent = (e && e.message) || (en ? "Could not change it." : "مقدرتش أغيرها.");
+        });
+    });
+  }
+
   window.arxMapCities = CITIES;
   window.arxMapParse = parseCoords;
   window.arxMapPick = openPicker;
   window.arxMapView = openViewer;
+  window.arxChoice = choiceSheet;
+  window.arxPassword = passwordSheet;
 })();

@@ -74,6 +74,12 @@
                     ? "That already exists."
                     : i;
   }
+  async function arxChangePassword(pw) {
+    return await se("/auth/v1/user", { method: "PUT", body: { password: pw } });
+  }
+  try {
+    window.arxChangePassword = arxChangePassword;
+  } catch (e) {}
   async function se(e, n = {}) {
     let i = Fn ? Fn.access_token : Hi,
       r = { apikey: Hi, Authorization: "Bearer " + i, ...(n.headers || {}) };
