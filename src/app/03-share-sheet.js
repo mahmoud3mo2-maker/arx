@@ -770,7 +770,12 @@
     return back;
   };
   window.arxShare = arxShare;
-  window.arxApi = { me: He, se: se, profiles: Tl };
+  window.arxApi = {
+    me: He,
+    se: se,
+    profiles: Tl,
+    recordEvent: recordListingEvent,
+  };
   async function Tl() {
     return await se(
       "/rest/v1/profiles?select=*&order=created_at.desc&limit=200",
@@ -1597,6 +1602,27 @@
       prefer: "return=representation",
     });
     return Array.isArray(t) ? t[0] : t;
+  }
+  async function listingEventCounts() {
+    let n = { share: {}, view: {} };
+    try {
+      let e = await se("/rest/v1/listing_events?select=listing_id,kind&limit=10000");
+      if (Array.isArray(e))
+        for (let r of e) {
+          let t = r.kind === "share" ? n.share : r.kind === "view" ? n.view : null;
+          t && (t[r.listing_id] = (t[r.listing_id] || 0) + 1);
+        }
+    } catch {}
+    return n;
+  }
+  async function recordListingEvent(e, n) {
+    if (!e || !n) return;
+    try {
+      await se("/rest/v1/listing_events", {
+        body: { listing_id: e, user_id: He() || null, kind: n },
+        prefer: "return=minimal",
+      });
+    } catch {}
   }
   async function naL(e) {
     let n = await se(

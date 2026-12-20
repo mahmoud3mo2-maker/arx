@@ -369,7 +369,7 @@
           ar: new Date(e).toLocaleDateString("en-GB"),
         };
   }
-  function pa(e, n, i) {
+  function pa(e, n, i, _sh, _vw) {
     let r = e.price ?? 0,
       t = Z4.includes(e.category || "") ? e.category : "apartment",
       s = [e.city, e.area].filter(Boolean),
@@ -421,6 +421,8 @@
       body: { en: _x, ar: _x },
       time: Ci(e.created_at),
       likes: n,
+      shares: _sh || 0,
+      views: _vw || 0,
       rating: (e.owner && e.owner.rating) || 0,
       reviews: 0,
       comments: i,

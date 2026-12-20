@@ -790,12 +790,21 @@
                 url: window.arxItemUrl("post", e.id),
                 sendLabel: r("sendInChat"),
                 onSend: function () {
-                  (h((Y) => Y + 1), window.arxShare(e.id, "post"));
+                  (h((Y) => Y + 1),
+                    window.arxShare(e.id, "post"),
+                    window.arxApi &&
+                      window.arxApi.recordEvent &&
+                      window.arxApi.recordEvent(e.id, "share"));
                 },
               }),
             "aria-expanded": d,
             children: [
               (0, C.jsx)(f, { name: "share", size: 19 }),
+              (e.shares || 0) > 0 &&
+                (0, C.jsx)("span", {
+                  className: "bn-act-count",
+                  children: e.shares,
+                }),
               (0, C.jsx)("span", {
                 className: "bn-act-label",
                 children: r("share"),
@@ -1099,6 +1108,10 @@
                   (0, C.jsxs)("span", {
                     children: ["(", zxCountText(r, "review", e.reviews || 0), ")"],
                   }),
+                  (e.views || 0) > 0 &&
+                    (0, C.jsx)("span", {
+                      children: " \xB7 " + zxCountText(r, "view", e.views || 0),
+                    }),
                 ],
               }),
             ],

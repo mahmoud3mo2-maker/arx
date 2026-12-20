@@ -200,6 +200,7 @@
       [ya, np] = (0, D.useState)([]),
       [fa, ha] = (0, D.useState)({}),
       [ip, Ea] = (0, D.useState)({}),
+      [evc, Eac] = (0, D.useState)({ share: {}, view: {} }),
       [rp, tp] = (0, D.useState)({}),
       [sp, mo] = (0, D.useState)([]),
       [op, Up] = (0, D.useState)({}),
@@ -231,8 +232,17 @@
       [$o, qo] = (0, D.useState)(null),
       [OI, Io] = (0, D.useState)(!1),
       HI = (0, D.useMemo)(
-        () => ya.map((l) => pa(l, ip[l.id] || 0, rp[l.id] || [])),
-        [ya, ip, rp],
+        () =>
+          ya.map((l) =>
+            pa(
+              l,
+              ip[l.id] || 0,
+              rp[l.id] || [],
+              ((evc && evc.share) || {})[l.id] || 0,
+              ((evc && evc.view) || {})[l.id] || 0,
+            ),
+          ),
+        [ya, ip, rp, evc],
       ),
       Yt = (0, D.useMemo)(() => ({ ...vs, ...op }), [op]),
       WI = (0, D.useMemo)(() => k.map((l) => ({ ...l, sample: !0 })), [k]),
@@ -319,15 +329,19 @@
         (qo(oe), oe && Io(!0));
         let Re = await $l();
         np(Re);
-        let [De, on, Pt, Nn, fp, db] = await Promise.all([
+        let [De, Ev, on, Pt, Nn, fp, db] = await Promise.all([
           L$(),
+          listingEventCounts().catch(() => ({ share: {}, view: {} })),
           N$(),
           C$(),
           _$(),
           Tl(),
           arxStoryFeed().catch(() => []),
         ]);
-        (QI(db), Ea(De), ha(Object.fromEntries(on.map((cn) => [cn, !0]))));
+        (QI(db),
+          Ea(De),
+          Eac(Ev || { share: {}, view: {} }),
+          ha(Object.fromEntries(on.map((cn) => [cn, !0]))));
         let Da = {};
         for (let cn of Pt)
           (Da[cn.listing_id] = Da[cn.listing_id] || []).push(J1(cn));
@@ -519,7 +533,19 @@
       ),
       DI = (0, D.useCallback)(
         (l) => {
-          (Y(l), c(o), U("post"));
+          (Y(l),
+            c(o),
+            U("post"),
+            window.arxApi &&
+              window.arxApi.recordEvent &&
+              window.arxApi.recordEvent(l, "view"),
+            Eac((v) => ({
+              share: v.share || {},
+              view: {
+                ...(v.view || {}),
+                [l]: ((v.view || {})[l] || 0) + 1,
+              },
+            })));
         },
         [o],
       ),
