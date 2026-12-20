@@ -499,7 +499,7 @@
             (0, pe.jsx)("p", {
               className: "bn-meta",
               children: U
-                ? (a && a.role ? a.role : "") +
+                ? (a && a.role ? r(a.role) : "") +
                   (a && a.city ? " \xB7 " + a.city : "")
                 : r(V.role) + (V.location ? " \xB7 " + r(V.location) : ""),
             }),

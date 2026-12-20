@@ -941,10 +941,13 @@
               },
               role: {
                 en:
-                  [oe.role, oe.city].filter(Boolean).join(" \xB7 ") || "Member",
+                  [oe.role ? ue(oe.role) : null, oe.city]
+                    .filter(Boolean)
+                    .join(" \xB7 ") || "Member",
                 ar:
-                  [oe.role, oe.city].filter(Boolean).join(" \xB7 ") ||
-                  "\u0639\u0636\u0648",
+                  [oe.role ? ue(oe.role) : null, oe.city]
+                    .filter(Boolean)
+                    .join(" \xB7 ") || "\u0639\u0636\u0648",
               },
               initials: {
                 en: bi(oe.display_name || oe.handle || "A"),

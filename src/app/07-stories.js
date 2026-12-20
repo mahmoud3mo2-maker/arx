@@ -296,15 +296,18 @@
   function Vi(e) {
     return e ? (/^https?:\/\//i.test(e) ? e : _U(e)) : "";
   }
+  function yr(v) {
+    return v && kn[v] ? kn[v] : { en: v || "", ar: v || "" };
+  }
   function la(e) {
     let n = (e && (e.display_name || e.handle)) || "Arx member";
     return {
       id: (e && e.id) || "unknown",
       name: { en: n, ar: n },
       role: {
-        en: (e && (e.role || e.city)) || "Arx member",
+        en: (e && (yr(e.role).en || e.city)) || "Arx member",
         ar:
-          (e && (e.role || e.city)) ||
+          (e && (yr(e.role).ar || e.city)) ||
           "\u0639\u0636\u0648 \u0623\u0631\u0643\u0633",
       },
       verified: !!(e && e.is_verified),
@@ -562,8 +565,9 @@
         : y || i(ol.name),
       ie = J ? !!(B && B.is_verified) : U,
       me = J
-        ? [B && B.role, B && B.city].filter(Boolean).join(" \xB7 ") ||
-          n("liveAccount")
+        ? [B && B.role ? n(B.role) : null, B && B.city]
+            .filter(Boolean)
+            .join(" \xB7 ") || n("liveAccount")
         : K || "",
       P = J ? (B && B.avatar_url ? Vi(B.avatar_url) : void 0) : (F ?? void 0);
     return (0, $.jsxs)("div", {
