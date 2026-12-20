@@ -309,7 +309,14 @@
               ? "Few"
               : "Many");
     var s = t(key);
-    return typeof s === "string" ? s.replace("{n}", String(n)) : s;
+    if (typeof s !== "string") return s;
+    var num = n;
+    try {
+      num = Number(n || 0).toLocaleString("ar-EG");
+    } catch (e) {
+      num = String(n);
+    }
+    return s.replace("{n}", String(num));
   }
   function zxCountKey(base, n) {
     return (

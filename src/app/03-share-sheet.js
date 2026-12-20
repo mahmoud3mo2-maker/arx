@@ -802,8 +802,12 @@
   async function D$(e) {
     let n = He();
     if (!n) throw new je("Not signed in", 401);
+    let ph = Array.isArray(e.photos) ? e.photos : [];
+    let isReel = ph.some(function (p) {
+      return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(String(p || ""));
+    });
     let i = await se("/rest/v1/listings", {
-      body: { ...e, owner_id: n },
+      body: { ...e, owner_id: n, reel: isReel },
       prefer: "return=representation",
     });
     return Array.isArray(i) ? i[0] : i;
