@@ -1497,14 +1497,27 @@
                                             return;
                                           }
                                           setNear("loading");
-                                          navigator.geolocation.getCurrentPosition(
-                                            (p) => setNear({ lat: p.coords.latitude, lng: p.coords.longitude }),
-                                            () => {
-                                              setNear("denied");
-                                              Tn(t === "en" ? "Location is off. The list stays as it is; pick a place from the filters instead." : "الموقع مقفول. القايمة زي ما هي؛ اختار مكان من الفلاتر بدل كده.");
-                                            },
-                                            { timeout: 8000, maximumAge: 60000 },
-                                          );
+                                          let settled = !1;
+                                          let fail = () => {
+                                            if (settled) return;
+                                            settled = !0;
+                                            setNear("denied");
+                                            Tn(t === "en" ? "Location is off. The list stays as it is; pick a place from the filters instead." : "الموقع مقفول. القايمة زي ما هي؛ اختار مكان من الفلاتر بدل كده.");
+                                          };
+                                          window.setTimeout(fail, 9000);
+                                          try {
+                                            navigator.geolocation.getCurrentPosition(
+                                              (p) => {
+                                                if (settled) return;
+                                                settled = !0;
+                                                setNear({ lat: p.coords.latitude, lng: p.coords.longitude });
+                                              },
+                                              fail,
+                                              { timeout: 8000, maximumAge: 60000 },
+                                            );
+                                          } catch (err) {
+                                            fail();
+                                          }
                                         },
                                         children: [
                                           (0, W.jsx)(f, { name: "pin", size: 15 }),
