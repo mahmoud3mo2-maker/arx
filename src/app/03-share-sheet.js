@@ -770,6 +770,7 @@
     return back;
   };
   window.arxShare = arxShare;
+  window.arxApi = { me: He, se: se, profiles: Tl };
   async function Tl() {
     return await se(
       "/rest/v1/profiles?select=*&order=created_at.desc&limit=200",

@@ -1,6 +1,14 @@
   // Activity: real likes, comments, follows and reviews on the signed-in user's content.
+  var B = window.arxApi || {
+    me: function () {
+      return null;
+    },
+    se: function () {
+      return Promise.resolve([]);
+    },
+  };
   async function arxActivityRows() {
-    var me = He();
+    var me = B.me();
     if (!me) return [];
     var rows = [];
     function push(kind, actorId, at, text, target, listingId) {
@@ -15,7 +23,7 @@
       });
     }
     try {
-      var mine = await se(
+      var mine = await B.se(
         "/rest/v1/listings?select=id,title&owner_id=eq." +
           encodeURIComponent(me) +
           "&limit=200",
@@ -38,7 +46,7 @@
             .join(",") +
           ")";
         var enc = encodeURIComponent(inList);
-        var likes = await se(
+        var likes = await B.se(
           "/rest/v1/likes?select=listing_id,user_id,created_at&listing_id=in." +
             enc +
             "&order=created_at.desc&limit=40",
@@ -46,7 +54,7 @@
         (Array.isArray(likes) ? likes : []).forEach(function (r) {
           push("like", r.user_id, r.created_at, "", titles[r.listing_id], r.listing_id);
         });
-        var comments = await se(
+        var comments = await B.se(
           "/rest/v1/comments?select=listing_id,author_id,body,created_at&listing_id=in." +
             enc +
             "&order=created_at.desc&limit=40",
@@ -55,7 +63,7 @@
           push("comment", r.author_id, r.created_at, r.body, titles[r.listing_id], r.listing_id);
         });
       }
-      var follows = await se(
+      var follows = await B.se(
         "/rest/v1/follows?select=follower_id,created_at&following_id=eq." +
           encodeURIComponent(me) +
           "&order=created_at.desc&limit=40",
@@ -63,7 +71,7 @@
       (Array.isArray(follows) ? follows : []).forEach(function (r) {
         push("follow", r.follower_id, r.created_at, "", "", null);
       });
-      var reviews = await se(
+      var reviews = await B.se(
         "/rest/v1/reviews?select=reviewer_id,rating,comment,created_at&profile_id=eq." +
           encodeURIComponent(me) +
           "&order=created_at.desc&limit=40",
@@ -164,7 +172,7 @@
         if (r.actorId && ids.indexOf(r.actorId) < 0) ids.push(r.actorId);
       });
       if (ids.length) {
-        var plist = await se(
+        var plist = await B.se(
           "/profiles?select=id,display_name,handle&id=in.(" + ids.join(",") + ")"
         );
         (Array.isArray(plist) ? plist : []).forEach(function (p) {
@@ -173,7 +181,7 @@
       }
     } catch (e) {}
     body.textContent = "";
-    if (!He()) {
+    if (!B.me()) {
       var p0 = document.createElement("p");
       p0.className = "bn-empty";
       p0.textContent = "سجّل الدخول عشان تشوف نشاط حسابك.";
