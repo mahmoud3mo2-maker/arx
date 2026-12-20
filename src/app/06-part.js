@@ -682,6 +682,10 @@
       en: "Verification",
       ar: "\u062D\u0627\u0644\u0629 \u0627\u0644\u062A\u0648\u062B\u064A\u0642",
     },
+    noSavedYet: {
+      en: "Nothing saved yet.",
+      ar: "\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u0645\u062d\u0641\u0648\u0638.",
+    },
     noPostsYet: {
       en: "Nothing posted yet.",
       ar: "\u0644\u0633\u0647 \u0645\u0627 \u0646\u0634\u0631\u062a\u0634 \u062d\u0627\u062c\u0629.",

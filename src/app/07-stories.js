@@ -863,77 +863,7 @@
               }),
             ],
           }),
-        (0, $.jsxs)("div", {
-          className: "bn-section",
-          children: [
-            (0, $.jsx)("h2", {
-              className: "bn-section-title",
-              children: n("savedSection"),
-            }),
-            k.length === 0 &&
-              (0, $.jsx)("p", {
-                className: "bn-empty",
-                children: n("noSaved"),
-              }),
-            (0, $.jsx)("ul", {
-              className: "bn-result-list",
-              children: k.map((O) =>
-                (0, $.jsx)(
-                  "li",
-                  {
-                    children: (0, $.jsxs)("button", {
-                      type: "button",
-                      className: "bn-result",
-                      onClick: () => t(O.id),
-                      children: [
-                        (0, $.jsx)("img", {
-                          className: "bn-result-photo",
-                          src: O.photo,
-                          alt: "",
-                        }),
-                        (0, $.jsxs)("span", {
-                          className: "bn-result-body",
-                          children: [
-                            (0, $.jsx)("span", {
-                              className: "bn-result-price",
-                              children: i(O.price),
-                            }),
-                            (0, $.jsx)("span", {
-                              className: "bn-result-title",
-                              children: i(O.title),
-                            }),
-                          ],
-                        }),
-                      ],
-                    }),
-                  },
-                  O.id,
-                ),
-              ),
-            }),
-          ],
-        }),
-        (0, $.jsxs)("div", {
-          className: "bn-section bn-about",
-          children: [
-            (0, $.jsx)("h2", {
-              className: "bn-section-title",
-              children: n("about"),
-            }),
-            (0, $.jsx)("p", {
-              className: "bn-about-body",
-              children: n("aboutBody"),
-            }),
-            (0, $.jsx)("p", {
-              className: "bn-note",
-              children: n("aboutStorage"),
-            }),
-            (0, $.jsx)("p", {
-              className: "bn-note",
-              children: n("aboutPhotos"),
-            }),
-          ],
-        }),
+
       ],
     });
   }
@@ -1629,7 +1559,11 @@
         verified: U,
         twoFA: d,
         setTwoFA: u,
+        saved: p,
+        posts: A,
+        openPost: t,
       } = e,
+      k = A.filter((O) => p[O.id]),
       [R, h] = (0, Qe.useState)(!1),
       [nt, setNt] = (0, Qe.useState)(() => {
         try {
@@ -1882,6 +1816,65 @@
                     ],
                   }),
               ],
+            }),
+          ],
+        }),
+        (0, $.jsxs)("div", {
+          className: "bn-section",
+          children: [
+            (0, $.jsx)("h2", {
+              className: "bn-section-title",
+              children: n("savedSection"),
+            }),
+            k.length === 0 &&
+              (0, $.jsx)("p", {
+                className: "bn-note",
+                children: n("noSavedYet"),
+              }),
+            (0, $.jsx)("div", {
+              className: "bn-photo-grid",
+              children: k.map((O) =>
+                (0, $.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "bn-photo-cell",
+                    onClick: () => {
+                      q("profile");
+                      t(O.id);
+                    },
+                    "aria-label": i(O.title),
+                    children: (0, $.jsx)("img", {
+                      src: O.photo,
+                      alt: "",
+                      loading: "lazy",
+                      decoding: "async",
+                    }),
+                  },
+                  O.id,
+                ),
+              ),
+            }),
+          ],
+        }),
+        (0, $.jsxs)("div", {
+          className: "bn-section bn-about",
+          children: [
+            (0, $.jsx)("h2", {
+              className: "bn-section-title",
+              children: n("about"),
+            }),
+            (0, $.jsx)("p", {
+              className: "bn-about-body",
+              children: n("aboutBody"),
+            }),
+            (0, $.jsx)("p", {
+              className: "bn-note",
+              children: n("aboutStorage"),
+            }),
+            (0, $.jsx)("p", {
+              className: "bn-note",
+              children: n("aboutPhotos"),
             }),
           ],
         }),
