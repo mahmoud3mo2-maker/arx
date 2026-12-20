@@ -1053,7 +1053,7 @@
       }, []),
       kr = ke === "live" ? sp : h,
       rls = (() => {
-        let b = $I.slice();
+        let b = [];
         (Qr || []).forEach((l) => {
           let ps = (l.photos && l.photos.length ? l.photos : [l.photo]) || [];
           let v = ps.find((u) => u && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u));
@@ -1065,9 +1065,15 @@
             poster:
               ps.find((u) => u && !/\.(mp4|webm|mov|m4v)(\?|$)/i.test(u)) || "",
             authorId: l.authorId,
-            name: mine
-              ? { en: xe.display_name || "You", ar: xe.display_name || "أنت" }
-              : { en: "Arx member", ar: "عضو أركس" },
+            name:
+              l.ownerName && l.ownerName.ar
+                ? l.ownerName
+                : mine
+                  ? {
+                      en: xe.display_name || "You",
+                      ar: xe.display_name || "أنت",
+                    }
+                  : { en: "Arx member", ar: "عضو أركس" },
             initials: mine ? { en: "A", ar: "أ" } : { en: "A", ar: "أ" },
             tint: "#3f3f3f",
             verified: !!(mine && xe.is_verified),

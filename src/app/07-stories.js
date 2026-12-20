@@ -423,6 +423,10 @@
       likes: n,
       shares: _sh || 0,
       views: _vw || 0,
+      ownerName: {
+        en: (e.owner && (e.owner.display_name || e.owner.handle)) || "",
+        ar: (e.owner && (e.owner.display_name || e.owner.handle)) || "",
+      },
       rating: (e.owner && e.owner.rating) || 0,
       reviews: 0,
       comments: i,
