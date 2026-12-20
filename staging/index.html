@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" class="arx-splashing">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" id="theme-color" />
+<script>
+// Paint the right surface before the first frame: read the stored theme, then colour html and body.
+(function () {
+  var theme = 'dark';
+  try {
+    var raw = localStorage.getItem('arx.store');
+    if (raw) { var st = JSON.parse(raw); if (st && st.theme === 'light') theme = 'light'; }
+  } catch (e) {}
+  var bg = theme === 'light' ? '#ffffff' : '#000000';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.backgroundColor = bg;
+  document.documentElement.style.colorScheme = theme;
+  document.addEventListener('DOMContentLoaded', function () {
+    document.body.style.backgroundColor = bg;
+    var meta = document.getElementById('theme-color');
+    if (meta) meta.setAttribute('content', bg);
+    var link = document.getElementById('app-manifest');
+    if (link) link.setAttribute('href', theme === 'light' ? './manifest-light.webmanifest' : './manifest.webmanifest');
+  });
+})();
+</script>
+<meta name="description" content="Arx, a working prototype of a property and construction marketplace for Egypt." />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Arx</title>
+<link rel="icon" href="./icons/favicon.ico?v=e4a4e7c960" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png?v=3088dc4607" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=c066b985a7" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/arx-icon-192.png?v=d52bd2f490" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/arx-icon-180.png?v=e111b0abcd" />
+<!-- Light-scheme variants: the mark follows the scheme the person is actually in, so a
+     white-on-black icon never lands on a white home screen or a light tab strip. -->
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16-light.png?v=97b3c33561" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32-light.png?v=cc8738b4db" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/arx-icon-192-light.png?v=5afbec646a" media="(prefers-color-scheme: light)" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/arx-icon-180-light.png?v=20b26a3e05" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="./favicon.ico?v=e4a4e7c960" sizes="any" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=e111b0abcd" />
+<link rel="manifest" href="./manifest.webmanifest?v=ea232aa86f" id="app-manifest" />
+<link rel="stylesheet" href="./assets/app.css?v=0c33d4fe9d" />
+<style>
+/* Launch screen. Inline so it paints with the document, before app.css arrives. */
+html.arx-splashing { overflow: hidden; }
+#arx-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  animation: arx-splash-guard 0s linear 6s forwards;
+}
+html[data-theme="light"] #arx-splash { background: #fff; }
+#arx-splash.is-out { opacity: 0; pointer-events: none; transition: opacity .3s ease; will-change: opacity; }
+#arx-splash .arx-splash-lockup {
+  position: relative;
+  width: min(78vw, 340px);
+  aspect-ratio: 508.41 / 125;
+  direction: ltr;
+}
+#arx-splash img { position: absolute; display: block; height: auto; opacity: 0; }
+#arx-splash .arx-splash-lockup-img { left: 0; top: 0; width: 100%; animation: arx-mark-in .58s cubic-bezier(.22,1,.36,1) .07s both; }
+html[data-theme="light"] #arx-splash .arx-splash-on-dark,
+html:not([data-theme="light"]) #arx-splash .arx-splash-on-light { display: none; }
+.bn-splash { display: none !important; }
+@keyframes arx-mark-in { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes arx-divider-in { from { opacity: 0; transform: scaleY(.04); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes arx-word-in { from { opacity: 0; transform: translate3d(-12px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes arx-splash-guard { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  #arx-splash .arx-splash-lockup-img { animation: arx-fade-in .2s ease both; }
+  @keyframes arx-fade-in { from { opacity: 0; } to { opacity: 1; } }
+}
+</style>
+</head>
+<body>
+<div id="arx-splash" aria-hidden="true">
+  <div class="arx-splash-lockup">
+    <img class="arx-splash-lockup-img arx-splash-on-dark" src="./assets/arx-lockup-white.svg?v=18295e1cd2" alt="" />
+    <img class="arx-splash-lockup-img arx-splash-on-light" src="./assets/arx-lockup.svg?v=18295e1cd2" alt="" />
+  </div>
+</div>
+<noscript><style>#arx-splash { display: none; }</style></noscript>
+<div id="root"></div>
+<script>
+// Hand over to the app once it has painted, never before the mark has landed.
+(function () {
+  var splash = document.getElementById('arx-splash');
+  if (!splash) return;
+  var MIN = 900;
+  var MAX = 4000;
+  var started = (window.performance && performance.now) ? performance.now() : Date.now();
+  var done = false;
+  var poll;
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function appPainted() {
+    var root = document.getElementById('root');
+    if (!root) return false;
+    for (var i = 0; i < root.children.length; i++) { if (root.children[i].nodeType === 1) return true; }
+    return false;
+  }
+  function finish() {
+    if (done) return;
+    done = true;
+    if (poll) clearInterval(poll);
+    splash.classList.add('is-out');
+    document.documentElement.classList.remove('arx-splashing');
+    setTimeout(function () { splash.style.display = 'none'; }, 340);
+  }
+  function attempt() {
+    if (done) return;
+    if (now() - started < MIN) return;
+    if (!appPainted()) return;
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(finish, finish);
+    } else { finish(); }
+  }
+  poll = setInterval(attempt, 70);
+  var root = document.getElementById('root');
+  if (window.MutationObserver && root) new MutationObserver(attempt).observe(root, { childList: true });
+  window.addEventListener('load', attempt);
+  setTimeout(finish, MAX);
+})();
+</script>
+<script src="./assets/app.js?v=c8e9dcdb91"></script>
+</body>
+</html>
