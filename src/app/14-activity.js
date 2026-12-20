@@ -203,10 +203,7 @@
       var row = document.createElement("div");
       row.className = "bn-notif-row";
       var av = document.createElement("span");
-      av.className = "bn-avatar";
-      av.style.width = "34px";
-      av.style.height = "34px";
-      av.style.fontSize = "12px";
+      av.className = "bn-notif-avatar";
       if (p.avatar_url) {
         av.style.backgroundImage = "url(" + p.avatar_url + ")";
         av.style.backgroundSize = "cover";
@@ -214,41 +211,33 @@
       } else {
         av.textContent = (p.display_name || p.handle || "؟").slice(0, 2);
       }
-      var txt = document.createElement("span");
-      txt.className = "bn-notif-text";
-      var who = document.createElement("b");
+      var box = document.createElement("div");
+      box.className = "bn-notif-body";
+      var who = document.createElement("div");
+      who.className = "bn-notif-name";
       who.textContent = p.display_name || p.handle || "عضو أركس";
-      var what = document.createElement("span");
-      what.textContent =
+      var line = document.createElement("div");
+      line.className = "bn-notif-line";
+      var act =
         r.kind === "like"
-          ? " أعجب بإعلانك"
+          ? "أعجب بإعلانك"
           : r.kind === "comment"
-            ? " علّق على إعلانك"
+            ? "علّق على إعلانك"
             : r.kind === "follow"
-              ? " بدأ يتابعك"
-              : " قيّمك";
-      txt.appendChild(who);
-      txt.appendChild(what);
-      if (r.target) {
-        var tgt = document.createElement("span");
-        tgt.className = "bn-notif-sub";
-        tgt.textContent = " · " + r.target;
-        txt.appendChild(tgt);
-      }
-      if (r.text) {
-        var q = document.createElement("span");
-        q.className = "bn-notif-sub";
-        q.textContent = " · " + String(r.text).slice(0, 80);
-        txt.appendChild(q);
-      }
+              ? "بدأ يتابعك"
+              : "قيّمك";
+      var lineTxt = act;
+      if (r.target) lineTxt += " · " + r.target;
+      if (r.text) lineTxt += " · " + String(r.text).slice(0, 80);
+      line.textContent = lineTxt;
+      box.appendChild(who);
+      box.appendChild(line);
       var when = document.createElement("span");
-      when.className = "bn-notif-time";
+      when.className = "bn-notif-line";
       when.style.whiteSpace = "nowrap";
-      when.style.fontSize = "11px";
-      when.style.opacity = ".7";
       when.textContent = arxAgo(r.at);
       row.appendChild(av);
-      row.appendChild(txt);
+      row.appendChild(box);
       row.appendChild(when);
       li.appendChild(row);
       ul.appendChild(li);
