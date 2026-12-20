@@ -1226,6 +1226,7 @@
                     (0, W.jsxs)("header", {
                       className: "bn-top",
                       children: [
+                        ((window.arxOpenActivity = () => lo(!0)), null),
                         (0, W.jsx)("div", {
                           className: "bn-top-row",
                           children: (0, W.jsxs)("div", {

@@ -1229,6 +1229,7 @@
       en: "Could not copy",
       ar: "\u0627\u0644\u0646\u0633\u062E \u0645\u0627\u062D\u0635\u0644\u0634",
     },
+    activity: { en: "Activity", ar: "\u0627\u0644\u0646\u0634\u0627\u0637" },
     notifications: {
       en: "Notifications",
       ar: "\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A",

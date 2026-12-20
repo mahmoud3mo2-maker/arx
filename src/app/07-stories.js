@@ -1714,6 +1714,21 @@
               children: [
                 (0, $.jsxs)("button", {
                   type: "button",
+                  className: "bn-set",
+                  onClick: () => {
+                    window.arxOpenActivity && window.arxOpenActivity();
+                  },
+                  children: [
+                    (0, $.jsx)(f, { name: "bell", size: 18 }),
+                    (0, $.jsx)("span", {
+                      className: "bn-set-label",
+                      children: n("activity"),
+                    }),
+                    (0, $.jsx)(f, { name: "forward", size: 16 }),
+                  ],
+                }),
+                (0, $.jsxs)("button", {
+                  type: "button",
                   className: "bn-set" + (nt ? " is-on" : ""),
                   onClick: () => {
                     let v = !nt;
