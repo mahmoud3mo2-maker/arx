@@ -1074,7 +1074,7 @@
       de = (0, Te.useRef)(0),
       prog = (0, Te.useRef)(null),
       fe = (0, Te.useMemo)(
-        () => [...(e.myReels || [])].filter((te) => !c[te.id]),
+        () => [...(e.myReels || []), ...no].filter((te) => !c[te.id]),
         [c, e.myReels],
       ),
       S = fe[Math.min(U, Math.max(fe.length - 1, 0))];
