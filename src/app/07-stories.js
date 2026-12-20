@@ -935,7 +935,10 @@
                     {
                       type: "button",
                       onClick: () =>
-                        window.arxViewStory && window.arxViewStory(h.cover_url),
+                        window.arxOpenHighlight
+                          ? window.arxOpenHighlight(h)
+                          : window.arxViewStory &&
+                            window.arxViewStory(h.cover_url),
                       style: {
                         flex: "0 0 auto",
                         border: 0,
