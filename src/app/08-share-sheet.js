@@ -865,10 +865,6 @@
                       className: "bn-reel-chip is-price",
                       children: t(e.price),
                     }),
-                  (0, G.jsx)("span", {
-                    className: "bn-reel-chip is-sample",
-                    children: r("sampleTag"),
-                  }),
                 ],
               }),
               (0, G.jsxs)("button", {
