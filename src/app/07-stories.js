@@ -437,6 +437,14 @@
     };
   }
   var $ = ee(Ie());
+  function MiniMapBlock({ lat, lng, lang }) {
+    let ref = (0, Qe.useRef)(null);
+    (0, Qe.useEffect)(() => {
+      if (!ref.current || !window.arxMiniMap) return;
+      return window.arxMiniMap(ref.current, { lat, lng, lang });
+    }, [lat, lng]);
+    return (0, $.jsx)("div", { className: "arx-mini-map", ref: ref });
+  }
   function K1() {
     let e = (0, Qe.useContext)(qe),
       {
@@ -654,6 +662,9 @@
                     }),
                   ],
                 })
+              : null,
+            B && B.lat && B.lng
+              ? (0, $.jsx)(MiniMapBlock, { lat: B.lat, lng: B.lng, lang: T })
               : null,
             B && (B.lat || B.map_url)
               ? (0, $.jsx)("button", {
@@ -1648,6 +1659,13 @@
                 (0, $.jsx)("span", { children: t(e.location) }),
               ],
             }),
+            e.lat && e.lng
+              ? (0, $.jsx)(MiniMapBlock, {
+                  lat: e.lat,
+                  lng: e.lng,
+                  lang: i.lang,
+                })
+              : null,
             (e.lat || e.mapUrl) &&
               (0, $.jsx)("button", {
                 type: "button",

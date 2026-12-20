@@ -71,6 +71,7 @@
       ".arx-map-sheet{background:var(--bn-surface,#fff);color:var(--bn-ink,#111);border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:100%;overflow-y:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}",
       ".arx-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}",
       ".arx-map-close{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}",
+      ".arx-mini-map{height:150px;border-radius:14px;overflow:hidden;background:#e9e9e9;position:relative;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555}",
       ".arx-map-canvas{height:260px;border-radius:14px;overflow:hidden;background:#e9e9e9;position:relative}",
       ".arx-map-canvas.is-no-tiles{background:#e4e4e4}",
       ".arx-map-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;font-size:12.5px;color:#555;z-index:400;pointer-events:none}",
@@ -287,6 +288,39 @@
     });
   }
 
+  function miniMap(container, opts) {
+    if (!container || typeof opts.lat !== "number" || typeof opts.lng !== "number") return function () {};
+    var dead = false;
+    var map = null;
+    container.textContent = "";
+    loadLeaflet().then(function (L) {
+      if (dead) return;
+      map = L.map(container, {
+        zoomControl: false,
+        attributionControl: false,
+        dragging: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
+        touchZoom: false,
+      }).setView([opts.lat, opts.lng], 15);
+      var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
+      tiles.on("tileerror", function () { container.classList.add("is-no-tiles"); });
+      tiles.on("load", function () { container.classList.remove("is-no-tiles"); });
+      tiles.addTo(map);
+      L.marker([opts.lat, opts.lng], { icon: pinIcon(L), interactive: false }).addTo(map);
+      setTimeout(function () { if (map) map.invalidateSize(); }, 80);
+    }).catch(function () {
+      container.classList.add("is-no-tiles");
+      container.textContent = opts.lang === "en" ? "The map could not load" : "الخريطة مش راضية تحمّل";
+    });
+    return function () {
+      dead = true;
+      if (map) { map.remove(); map = null; }
+    };
+  }
+
   function openViewer(opts) {
     opts = opts || {};
     var lang = opts.lang === "en" ? "en" : "ar";
@@ -378,6 +412,7 @@
   window.arxMapParse = parseCoords;
   window.arxMapPick = openPicker;
   window.arxMapView = openViewer;
+  window.arxMiniMap = miniMap;
   window.arxChoice = choiceSheet;
   window.arxPassword = passwordSheet;
 })();
