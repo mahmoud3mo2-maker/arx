@@ -1231,21 +1231,6 @@
                           children: (0, W.jsxs)("div", {
                             className: "bn-brand",
                             children: [
-                              (o === "feed" || o === "explore") &&
-                                (0, W.jsxs)("button", {
-                                type: "button",
-                                className: "bn-header-icon",
-                                onClick: () => lo(!0),
-                                "aria-label": ue("notifications"),
-                                children: [
-                                  (0, W.jsx)(f, { name: "bell", size: 18 }),
-                                  it > 0 &&
-                                    (0, W.jsx)("span", {
-                                      className: "bn-header-dot",
-                                      "aria-hidden": "true",
-                                    }),
-                                ],
-                              }),
                               (0, W.jsx)(gs, {
                                 size: 30,
                                 className: "bn-mark",
