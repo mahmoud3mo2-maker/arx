@@ -717,13 +717,7 @@
                       }),
                     ],
                   }),
-                  B.phone
-                    ? (0, $.jsx)("a", {
-                        className: "bn-phone-link",
-                        href: "tel:" + B.phone.replace(/\s+/g, ""),
-                        children: B.phone,
-                      })
-                    : null,
+                  null,
                 ],
               }),
             J &&
