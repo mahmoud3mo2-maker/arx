@@ -1758,8 +1758,8 @@
                       children: [
                         (0, W.jsx)(f, {
                           name: "reels",
-                          size: 21,
-                          filled: o === "reels",
+                          size: 25,
+                          strokeWidth: 1.7,
                         }),
                         
                       ],
