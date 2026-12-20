@@ -919,15 +919,21 @@
                     }),
                   ],
                 }),
-                (0, $.jsxs)("div", {
+                (0, $.jsxs)("button", {
+                  type: "button",
                   className: "bn-stat",
+                  onClick: () =>
+                    window.arxFollowList && window.arxFollowList("followers"),
                   children: [
                     (0, $.jsx)("b", { children: _fol }),
                     (0, $.jsx)("span", { children: n("followers") }),
                   ],
                 }),
-                (0, $.jsxs)("div", {
+                (0, $.jsxs)("button", {
+                  type: "button",
                   className: "bn-stat",
+                  onClick: () =>
+                    window.arxFollowList && window.arxFollowList("following"),
                   children: [
                     (0, $.jsx)("b", { children: M }),
                     (0, $.jsx)("span", { children: n("following") }),

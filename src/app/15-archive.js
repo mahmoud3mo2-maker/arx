@@ -362,6 +362,75 @@
       input.focus();
     }, 60);
   }
+  async function arxFollowList(kind) {
+    var me = AB.me && AB.me();
+    if (!me) return;
+    var followers = kind === "followers";
+    var title = followers ? "المتابعون" : "يتابع";
+    var s = arxSheet("arx-follows", title);
+    var body = s.body;
+    var loading = arxEl("p", "bn-empty", "بيتحمّل…");
+    body.appendChild(loading);
+    var rows = [];
+    try {
+      rows =
+        (await AB.se(
+          "/rest/v1/follows?select=follower_id,following_id&" +
+            (followers ? "following_id" : "follower_id") +
+            "=eq." +
+            encodeURIComponent(me) +
+            "&limit=300",
+        )) || [];
+    } catch (e) {
+      rows = [];
+    }
+    var ids = rows.map(function (r) {
+      return followers ? r.follower_id : r.following_id;
+    });
+    var profs = [];
+    if (ids.length) {
+      try {
+        profs =
+          (await AB.se(
+            "/rest/v1/profiles?select=id,display_name,handle,avatar_url,is_verified&id=in.(" +
+              ids.map(encodeURIComponent).join(",") +
+              ")",
+          )) || [];
+      } catch (e) {
+        profs = [];
+      }
+    }
+    loading.remove();
+    if (!profs.length) {
+      body.appendChild(
+        arxEl(
+          "p",
+          "bn-empty",
+          followers ? "لسه مفيش متابعين." : "لسه مش متابع حد.",
+        ),
+      );
+      return;
+    }
+    profs.forEach(function (p) {
+      var b = arxEl("button");
+      b.type = "button";
+      b.style.cssText =
+        "display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 16px;border:0;border-bottom:1px solid var(--bn-line,#e6e6e6);background:transparent;text-align:right;cursor:pointer;color:var(--bn-ink,#111);font-size:14px;font-family:inherit;";
+      var av = arxEl("span");
+      av.style.cssText =
+        "width:38px;height:38px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--bn-sunken,#f4f4f4);flex:0 0 auto;display:block;";
+      if (p.avatar_url) av.style.backgroundImage = "url(" + p.avatar_url + ")";
+      var nm = arxEl("span", null, p.display_name || p.handle || "عضو أركس");
+      nm.style.cssText = "flex:1;";
+      b.appendChild(av);
+      b.appendChild(nm);
+      b.onclick = function () {
+        s.back.remove();
+        if (window.arxOpenUser) window.arxOpenUser(p.id);
+      };
+      body.appendChild(b);
+    });
+  }
   async function arxOpenHighlight(hl) {
     if (!hl) return;
     var row = hl;
@@ -580,4 +649,5 @@
     window.arxViewStories = arxViewStories;
     window.arxOpenHighlight = arxOpenHighlight;
     window.arxMyHighlights = arxMyHighlights;
+    window.arxFollowList = arxFollowList;
   } catch (e) {}
