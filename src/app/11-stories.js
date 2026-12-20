@@ -355,6 +355,16 @@
     (0, D.useEffect)(() => {
       (en(), (window.arxRefreshChats = en));
     }, [en]);
+    (0, D.useEffect)(() => {
+      if (!e || e.view !== "chat") return;
+      let l = window.setInterval(() => {
+        if (document.hidden) return;
+        try {
+          en();
+        } catch (err) {}
+      }, 3000);
+      return () => window.clearInterval(l);
+    }, [e ? e.view : "", en]);
     let [GI, VI] = (0, D.useState)(!1),
       [Wa, SI] = (0, D.useState)(null),
       bo = (0, D.useRef)(null),
