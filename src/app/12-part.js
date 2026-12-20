@@ -59,6 +59,8 @@ react/cjs/react-jsx-runtime.production.min.js:
     if (!el || hide === hidden) return;
     hidden = hide;
     el.classList.toggle("is-search-hidden", hide);
+    var tabs = document.querySelector(".bn-tabs");
+    if (tabs) tabs.classList.toggle("is-search-hidden", hide);
   }
   function pos(t) {
     if (!t || t === document || t === window || t === document.documentElement || t === document.body)
