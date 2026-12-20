@@ -106,18 +106,34 @@
     back.style.justifyContent = "center";
     back.style.background = "rgba(0,0,0,.45)";
     var sheet = document.createElement("div");
-    sheet.className = "bn-sheet bn-glass";
+    sheet.className = "bn-sheet";
+    sheet.style.boxSizing = "border-box";
     sheet.style.width = "100%";
     sheet.style.maxWidth = "390px";
     sheet.style.maxHeight = "78%";
     sheet.style.overflow = "auto";
+    sheet.style.background = "var(--bn-surface, #fff)";
+    sheet.style.color = "var(--bn-ink, #111)";
     sheet.style.borderRadius = "18px 18px 0 0";
+    sheet.style.boxShadow = "0 -8px 30px rgba(0,0,0,.28)";
     back.appendChild(sheet);
     back.addEventListener("click", function (e) {
       if (e.target === back) back.remove();
     });
     var head = document.createElement("header");
     head.className = "bn-report-head";
+    head.style.display = "flex";
+    head.style.alignItems = "center";
+    head.style.justifyContent = "space-between";
+    head.style.padding = "14px 16px";
+    head.style.borderBottom = "1px solid var(--bn-line, #e6e6e6)";
+    head.style.background = "var(--bn-surface, #fff)";
+    head.style.color = "var(--bn-ink, #111)";
+    head.style.position = "sticky";
+    head.style.top = "0";
+    h.style.margin = "0";
+    h.style.fontSize = "16px";
+    h.style.color = "var(--bn-ink, #111)";
     var h = document.createElement("h2");
     h.textContent = "النشاط";
     var x = document.createElement("button");
@@ -133,6 +149,7 @@
     sheet.appendChild(head);
     var body = document.createElement("div");
     body.className = "bn-activity-body";
+    body.style.padding = "4px 0 12px";
     body.textContent = "بيتحمّل…";
     sheet.appendChild(body);
     host.appendChild(back);
@@ -142,10 +159,18 @@
     } catch (e) {}
     var profs = {};
     try {
-      var list = await Tl();
-      (Array.isArray(list) ? list : []).forEach(function (p) {
-        if (p && p.id) profs[p.id] = p;
+      var ids = [];
+      rows.forEach(function (r) {
+        if (r.actorId && ids.indexOf(r.actorId) < 0) ids.push(r.actorId);
       });
+      if (ids.length) {
+        var plist = await se(
+          "/profiles?select=id,display_name,handle&id=in.(" + ids.join(",") + ")"
+        );
+        (Array.isArray(plist) ? plist : []).forEach(function (p) {
+          if (p && p.id) profs[p.id] = p;
+        });
+      }
     } catch (e) {}
     body.textContent = "";
     if (!He()) {
