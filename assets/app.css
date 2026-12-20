@@ -446,3 +446,5 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 /* bottom bar leaves and returns with the search field, same motion */
 .bn-shell .bn-tabs{transition:transform .24s cubic-bezier(.4,0,.2,1),opacity .22s ease;will-change:transform}
 .bn-shell .bn-tabs.is-search-hidden{transform:translateY(120%)!important;opacity:0!important;pointer-events:none!important}
+/* sample badges: none anywhere */
+.bn-root .bn-name-row .bn-sample,.bn-root .bn-sample{display:none!important}
