@@ -101,6 +101,22 @@
       return false;
     }
   }
+  async function arxDeleteHighlight(id) {
+    var me = AB.me && AB.me();
+    if (!me || !id) return false;
+    try {
+      await AB.se(
+        "/rest/v1/story_highlights?id=eq." +
+          encodeURIComponent(id) +
+          "&user_id=eq." +
+          encodeURIComponent(me),
+        { method: "DELETE", prefer: "return=minimal" },
+      );
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
   async function arxOpenArchive() {
     var host = document.querySelector(".bn-shell") || document.body;
     var old = document.getElementById("arx-archive");
@@ -139,6 +155,12 @@
     });
     var stories = await arxMyStories();
     var hls = await arxMyHighlights();
+    var hlByStory = {};
+    hls.forEach(function (hl) {
+      (hl.story_ids || []).forEach(function (sid) {
+        hlByStory[sid] = hl;
+      });
+    });
     body.textContent = "";
     if (!stories.length && !hls.length) {
       var empty = arxEl(
@@ -151,6 +173,7 @@
     }
     if (hls.length) {
       var strip = arxEl("div");
+      strip.id = "arx-hl-strip";
       strip.style.cssText =
         "display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;";
       hls.forEach(function (hl) {
@@ -167,6 +190,7 @@
         cap.style.cssText = "font-size:11px;";
         b.appendChild(ring);
         b.appendChild(cap);
+        b.dataset.hl = hl.id;
         b.onclick = function () {
           arxViewStory(hl.cover_url);
         };
@@ -207,15 +231,40 @@
         tile.onclick = function () {
           arxViewStory(st.media_url, st.media_type);
         };
-        var add = arxEl("button", null, "+");
+        var already = hlByStory[st.id];
+        var add = arxEl("button", null, already ? "✓" : "+");
         add.type = "button";
         add.setAttribute("aria-label", "أضف للهايلايت");
         add.style.cssText =
           "position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:15px;line-height:1;cursor:pointer;";
         add.onclick = async function (ev) {
           ev.stopPropagation();
-          var ok = await arxAddHighlight(st);
-          add.textContent = ok ? "✓" : "!";
+          if (add.dataset.busy === "1") return;
+          add.dataset.busy = "1";
+          if (add.textContent === "✓") {
+            var hit = hlByStory[st.id];
+            var gone = hit ? await arxDeleteHighlight(hit.id) : false;
+            if (gone) {
+              delete hlByStory[st.id];
+              add.textContent = "+";
+              add.setAttribute("aria-label", "أضف للهايلايت");
+              var strip0 = document.getElementById("arx-hl-strip");
+              var cell0 = strip0 && strip0.querySelector('[data-hl="' + hit.id + '"]');
+              if (cell0) cell0.remove();
+            } else add.textContent = "!";
+          } else {
+            var ok = await arxAddHighlight(st);
+            if (ok) {
+              add.textContent = "✓";
+              var fresh = await arxMyHighlights();
+              fresh.forEach(function (h2) {
+                (h2.story_ids || []).forEach(function (sid2) {
+                  hlByStory[sid2] = h2;
+                });
+              });
+            } else add.textContent = "!";
+          }
+          add.dataset.busy = "";
         };
         cell.appendChild(tile);
         cell.appendChild(add);
