@@ -421,8 +421,11 @@
         from: o.sender_id === i ? "me" : "them",
         text: { en: o.body, ar: o.body },
         time: Ci(o.created_at),
+        loc: o.attachment_type === "location" ? o.attachment_url : void 0,
         photo:
-          o.attachment_type === "audio" || o.attachment_type === "post"
+          o.attachment_type === "audio" ||
+          o.attachment_type === "post" ||
+          o.attachment_type === "location"
             ? void 0
             : o.attachment_url
               ? Ni(o.attachment_url)

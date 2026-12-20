@@ -1497,6 +1497,12 @@
       prefer: "return=minimal",
     });
   }
+  window.arxSendLocation = async function (conv, lat, lng) {
+    if (!conv) throw new je("No conversation", 400);
+    let url = "https://www.google.com/maps?q=" + lat + "," + lng;
+    await Rl(conv, "", url, "location");
+    return url;
+  };
   async function T1() {
     try {
       let e = await fetch(qi + "/auth/v1/settings", {

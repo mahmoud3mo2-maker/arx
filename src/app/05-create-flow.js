@@ -2930,6 +2930,31 @@
                                 })
                               : null;
                           })(),
+                          O.loc &&
+                            (0, m.jsx)("button", {
+                              type: "button",
+                              className: "bn-loc-msg",
+                              onClick: () => {
+                                let c2 = window.arxMapParse
+                                  ? window.arxMapParse(O.loc)
+                                  : null;
+                                if (c2)
+                                  window.arxMapView({
+                                    lat: c2.lat,
+                                    lng: c2.lng,
+                                    url: O.loc,
+                                    lang: a.lang,
+                                  });
+                                else
+                                  window.open(O.loc, "_blank", "noopener");
+                              },
+                              children: [
+                                (0, m.jsx)(f, { name: "pin", size: 18 }),
+                                (0, m.jsx)("span", {
+                                  children: "\u0627\u0644\u0645\u0648\u0642\u0639",
+                                }),
+                              ],
+                            }),
                           O.photo &&
                             (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(O.photo)
                               ? (0, m.jsx)("video", {
@@ -3084,6 +3109,22 @@
                   onClick: () => K((O) => !O),
                   "aria-label": c("emoji"),
                   children: "\u263A",
+                }),
+                (0, m.jsx)("button", {
+                  type: "button",
+                  className: "bn-icon-btn",
+                  onClick: async () => {
+                    if (!window.arxMapPick || !e || !e.id) return;
+                    let O = await window.arxMapPick({ lang: a.lang });
+                    if (!O) return;
+                    try {
+                      await window.arxSendLocation(e.id, O.lat, O.lng);
+                    } catch (We) {
+                      j(le(We));
+                    }
+                  },
+                  "aria-label": "\u0627\u0628\u0639\u062a \u0645\u0648\u0642\u0639\u0643",
+                  children: (0, m.jsx)(f, { name: "pin", size: 20 }),
                 }),
                 (0, m.jsx)("input", {
                   ref: u,
