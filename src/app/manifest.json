@@ -105,6 +105,13 @@
    "features": [
     "activity"
    ]
+  },
+  {
+   "file": "15-archive.js",
+   "features": [
+    "archive",
+    "highlights"
+   ]
   }
  ]
 }

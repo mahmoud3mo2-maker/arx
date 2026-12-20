@@ -515,7 +515,8 @@
       _shown = _pt === "videos" ? r.filter(_isVid) : r.filter((O) => !_isVid(O)),
       [R, h] = (0, Qe.useState)(!1),
       [M, j] = (0, Qe.useState)(0),
-      [_fol, _setFol] = (0, Qe.useState)(0);
+      [_fol, _setFol] = (0, Qe.useState)(0),
+      [_hl, _setHl] = (0, Qe.useState)([]);
     (0, Qe.useEffect)(() => {
       if (e.mode !== "live") return;
       let O = !0;
@@ -532,6 +533,17 @@
             .se("/rest/v1/follows?select=follower_id&following_id=eq." + _me)
             .then(function (L) {
               O && _setFol(Array.isArray(L) ? L.length : 0);
+            })
+            .catch(function () {});
+        _me &&
+          _api
+            .se(
+              "/rest/v1/story_highlights?select=id,title,cover_url&user_id=eq." +
+                _me +
+                "&order=created_at.desc&limit=20",
+            )
+            .then(function (L) {
+              O && _setHl(Array.isArray(L) ? L : []);
             })
             .catch(function () {});
       } catch (err) {}
@@ -904,6 +916,97 @@
                   children: [
                     (0, $.jsx)("b", { children: M }),
                     (0, $.jsx)("span", { children: n("following") }),
+                  ],
+                }),
+              ],
+            }),
+            (0, $.jsxs)("div", {
+              style: {
+                display: "flex",
+                gap: "12px",
+                overflowX: "auto",
+                padding: "12px 16px 4px",
+                alignItems: "flex-start",
+              },
+              children: [
+                ..._hl.map((h) =>
+                  (0, $.jsxs)(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () =>
+                        window.arxViewStory && window.arxViewStory(h.cover_url),
+                      style: {
+                        flex: "0 0 auto",
+                        border: 0,
+                        background: "transparent",
+                        padding: 0,
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: "6px",
+                        cursor: "pointer",
+                        color: "var(--bn-ink)",
+                      },
+                      children: [
+                        (0, $.jsx)("span", {
+                          style: {
+                            width: "58px",
+                            height: "58px",
+                            borderRadius: "50%",
+                            border: "2px solid var(--bn-line)",
+                            backgroundImage: h.cover_url
+                              ? "url(" + h.cover_url + ")"
+                              : void 0,
+                            backgroundColor: "var(--bn-sunken)",
+                            backgroundSize: "cover",
+                            backgroundPosition: "center",
+                            display: "block",
+                          },
+                        }),
+                        (0, $.jsx)("span", {
+                          style: { fontSize: "11px" },
+                          children: h.title || "هايلايت",
+                        }),
+                      ],
+                    },
+                    h.id,
+                  ),
+                ),
+                (0, $.jsxs)("button", {
+                  type: "button",
+                  onClick: () =>
+                    window.arxOpenArchive && window.arxOpenArchive(),
+                  style: {
+                    flex: "0 0 auto",
+                    border: 0,
+                    background: "transparent",
+                    padding: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "6px",
+                    cursor: "pointer",
+                    color: "var(--bn-ink)",
+                  },
+                  children: [
+                    (0, $.jsx)("span", {
+                      style: {
+                        width: "58px",
+                        height: "58px",
+                        borderRadius: "50%",
+                        border: "1px dashed var(--bn-line)",
+                        display: "grid",
+                        placeItems: "center",
+                        fontSize: "22px",
+                        color: "var(--bn-ink-3)",
+                      },
+                      children: "+",
+                    }),
+                    (0, $.jsx)("span", {
+                      style: { fontSize: "11px" },
+                      children: "الأرشيف",
+                    }),
                   ],
                 }),
               ],
