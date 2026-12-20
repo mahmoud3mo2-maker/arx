@@ -96,16 +96,14 @@
     var back = document.createElement("div");
     back.id = "arx-activity";
     back.className = "bn-modal-back";
-    var frame = host.getBoundingClientRect();
-    back.style.position = "fixed";
+    if (getComputedStyle(host).position === "static")
+      host.style.position = "relative";
+    back.style.position = "absolute";
     back.style.zIndex = "60";
+    back.style.inset = "0";
     back.style.display = "flex";
     back.style.alignItems = "flex-end";
     back.style.justifyContent = "center";
-    back.style.left = frame.left + "px";
-    back.style.top = frame.top + "px";
-    back.style.width = frame.width + "px";
-    back.style.height = frame.height + "px";
     back.style.background = "rgba(0,0,0,.45)";
     var sheet = document.createElement("div");
     sheet.className = "bn-sheet bn-glass";
