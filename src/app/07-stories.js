@@ -621,6 +621,35 @@
               children: [H, " ", ie && (0, $.jsx)(dn, { size: 17 })],
             }),
             (0, $.jsx)("p", { className: "bn-meta", children: me }),
+            !(B && (B.lat || B.map_url)) && J
+              ? (0, $.jsx)("button", {
+                  type: "button",
+                  className: "bn-ghost-btn bn-profile-map-btn",
+                  onClick: async () => {
+                    if (!window.arxMapPick) return;
+                    let O = await window.arxMapPick({ lang: T, city: (B && B.city) || "" });
+                    if (!O) return;
+                    try {
+                      await LU({
+                        city: O.city || (B && B.city) || "",
+                        lat: O.lat,
+                        lng: O.lng,
+                        map_url:
+                          O.url ||
+                          "https://www.google.com/maps?q=" + O.lat + "," + O.lng,
+                      });
+                      await e.reloadLive();
+                      e.setFlash(n("profileSaved"));
+                    } catch (We) {
+                      e.setFlash(le(We));
+                    }
+                  },
+                  children:
+                    T === "en"
+                      ? "Set your location on the map"
+                      : "\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643 \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629",
+                })
+              : null,
             B && (B.lat || B.map_url)
               ? (0, $.jsx)("button", {
                   type: "button",
