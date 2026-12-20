@@ -1577,6 +1577,7 @@
       [o, U] = (0, ae.useState)(""),
       [a, c] = (0, ae.useState)(""),
       [T, b] = (0, ae.useState)(""),
+      [mp, setMp] = (0, ae.useState)(null),
       [q, F] = (0, ae.useState)(""),
       [Q, y] = (0, ae.useState)(""),
       [K, d] = (0, ae.useState)(""),
@@ -1700,6 +1701,7 @@
         kind: t,
         bedrooms: q.trim(),
         sizeSqm: Q.trim(),
+        map: mp,
         details: PR
           ? {
               v: 1,
@@ -1802,6 +1804,43 @@
                   value: T,
                   onChange: (N) => b(N.target.value),
                   placeholder: r("locationHint"),
+                }),
+              ],
+            }),
+          ],
+        }),
+        (0, m.jsxs)("div", {
+          className: "bn-field-row",
+          children: [
+            (0, m.jsxs)("label", {
+              className: "bn-field",
+              children: [
+                (0, m.jsx)("span", {
+                  className: "bn-field-label",
+                  children: e.lang === "en" ? "Location on the map" : "الموقع على الخريطة",
+                }),
+                (0, m.jsx)("button", {
+                  type: "button",
+                  className: "bn-ghost-btn",
+                  onClick: () => {
+                    window.arxMapPick({
+                      lat: mp && mp.lat,
+                      lng: mp && mp.lng,
+                      url: mp && mp.url,
+                      lang: e.lang || "ar",
+                    }).then(function (v) {
+                      if (!v) return;
+                      setMp(v);
+                      if (!T.trim() && v.city) b(v.city);
+                    });
+                  },
+                  children: mp
+                    ? e.lang === "en"
+                      ? "Location pinned"
+                      : "تم تحديد الموقع"
+                    : e.lang === "en"
+                      ? "Pick it on the map"
+                      : "اختار الموقع على الخريطة",
                 }),
               ],
             }),

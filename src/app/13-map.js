@@ -1,0 +1,253 @@
+/* Map and location: free OpenStreetMap tiles through Leaflet, no API key.
+   Vanilla overlay so it can be opened from any screen without touching React. */
+(function () {
+  var CITIES = [
+    { id: "hadayek", ar: "حدائق الأهرام", en: "Hadayek Al Ahram", lat: 29.9413, lng: 31.1272 },
+    { id: "faisal", ar: "فيصل", en: "Faisal", lat: 30.0077, lng: 31.1728 },
+    { id: "october", ar: "أكتوبر", en: "6th of October", lat: 29.9285, lng: 30.9188 },
+    { id: "sheikh-zayed", ar: "الشيخ زايد", en: "Sheikh Zayed", lat: 30.0131, lng: 30.9755 },
+    { id: "tagamoa", ar: "التجمع الخامس", en: "Fifth Settlement", lat: 30.0074, lng: 31.4913 },
+    { id: "riyadh", ar: "الرياض", en: "Riyadh", lat: 24.7136, lng: 46.6753 },
+    { id: "dubai", ar: "دبي", en: "Dubai", lat: 25.2048, lng: 55.2708 },
+    { id: "maadi", ar: "المعادي", en: "Maadi", lat: 29.9602, lng: 31.2569 },
+    { id: "nasr-city", ar: "مدينة نصر", en: "Nasr City", lat: 30.0511, lng: 31.3656 },
+    { id: "new-cairo", ar: "القاهرة الجديدة", en: "New Cairo", lat: 30.0300, lng: 31.4700 },
+  ];
+  var LEAFLET = { js: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", css: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" };
+
+  function loadLeaflet() {
+    if (window.L && window.L.map) return Promise.resolve(window.L);
+    if (window.__arxLeaflet) return window.__arxLeaflet;
+    window.__arxLeaflet = new Promise(function (res, rej) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = LEAFLET.css;
+      document.head.appendChild(css);
+      var s = document.createElement("script");
+      s.src = LEAFLET.js;
+      s.async = true;
+      s.onload = function () { res(window.L); };
+      s.onerror = function () { rej(new Error("map failed to load")); };
+      document.head.appendChild(s);
+    });
+    return window.__arxLeaflet;
+  }
+
+  function parseCoords(text) {
+    if (!text) return null;
+    var s = String(text).trim();
+    var m = s.match(/@(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)/);
+    if (m) return { lat: +m[1], lng: +m[2] };
+    m = s.match(/[?&]q=(-?\d{1,3}\.\d+),\s*(-?\d{1,3}\.\d+)/);
+    if (m) return { lat: +m[1], lng: +m[2] };
+    m = s.match(/!3d(-?\d{1,3}\.\d+)!4d(-?\d{1,3}\.\d+)/);
+    if (m) return { lat: +m[1], lng: +m[2] };
+    m = s.match(/^\s*(-?\d{1,3}\.\d{2,})\s*[, ]\s*(-?\d{1,3}\.\d{2,})\s*$/);
+    if (m) return { lat: +m[1], lng: +m[2] };
+    return null;
+  }
+
+  function cityOf(lat, lng) {
+    var best = null, bd = 1e9;
+    CITIES.forEach(function (c) {
+      var d = Math.pow(c.lat - lat, 2) + Math.pow(c.lng - lng, 2);
+      if (d < bd) { bd = d; best = c; }
+    });
+    return best && bd < 0.35 ? best : null;
+  }
+
+  function style() {
+    if (document.getElementById("arx-map-css")) return;
+    var css = document.createElement("style");
+    css.id = "arx-map-css";
+    css.textContent = [
+      ".arx-map-wrap{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.42)}",
+      ".arx-map-sheet{background:var(--bn-surface,#fff);color:var(--bn-text,#111);border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:88vh;display:flex;flex-direction:column;gap:10px}",
+      ".arx-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}",
+      ".arx-map-close{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}",
+      ".arx-map-canvas{height:260px;border-radius:14px;overflow:hidden;background:#eee;position:relative}",
+      ".arx-map-canvas .leaflet-tile-pane{filter:grayscale(1) contrast(1.06) brightness(1.02)}",
+      ".arx-map-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}",
+      ".arx-map-chip{flex:none;border:1px solid var(--bn-line,#ddd);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}",
+      ".arx-map-chip.is-on{background:var(--bn-text,#111);color:var(--bn-surface,#fff);border-color:var(--bn-text,#111)}",
+      ".arx-map-row{display:flex;gap:8px;align-items:center}",
+      ".arx-map-input{flex:1;border:1px solid var(--bn-line,#ddd);background:var(--bn-sunken,#f5f5f5);color:inherit;border-radius:12px;padding:10px 12px;font:inherit;font-size:13px}",
+      ".arx-map-btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--bn-text,#111);color:var(--bn-surface,#fff)}",
+      ".arx-map-btn.ghost{background:transparent;color:inherit;border:1px solid var(--bn-line,#ddd)}",
+      ".arx-map-note{font-size:12px;opacity:.7;margin:0}",
+      ".arx-map-pin-row{display:flex;gap:8px;justify-content:flex-end}",
+    ].join("");
+    document.head.appendChild(css);
+  }
+
+  function sheet(title, body) {
+    style();
+    var wrap = document.createElement("div");
+    wrap.className = "arx-map-wrap";
+    var box = document.createElement("div");
+    box.className = "arx-map-sheet";
+    var head = document.createElement("div");
+    head.className = "arx-map-head";
+    var h = document.createElement("span");
+    h.textContent = title;
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "arx-map-close";
+    x.setAttribute("aria-label", "إغلاق");
+    x.textContent = "✕";
+    head.appendChild(h);
+    head.appendChild(x);
+    box.appendChild(head);
+    body.forEach(function (n) { box.appendChild(n); });
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
+    return {
+      wrap: wrap,
+      box: box,
+      close: function () { wrap.remove(); },
+      onClose: function (fn) { x.addEventListener("click", fn); wrap.addEventListener("click", function (e) { if (e.target === wrap) fn(); }); },
+    };
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function openPicker(opts) {
+    opts = opts || {};
+    var lang = opts.lang === "en" ? "en" : "ar";
+    var t = function (ar, en) { return lang === "en" ? en : ar; };
+    var canvas = el("div", "arx-map-canvas");
+    var chips = el("div", "arx-map-chips");
+    var input = el("input", "arx-map-input");
+    input.type = "text";
+    input.placeholder = t("الصق لينك جوجل مابس أو إحداثيات", "Paste a Google Maps link or coordinates");
+    var note = el("p", "arx-map-note", t("اضغط على الخريطة لتحديد المكان بالظبط", "Tap the map to drop the pin"));
+    var row = el("div", "arx-map-row");
+    var apply = el("button", "arx-map-btn ghost", t("استخدم اللينك", "Use the link"));
+    apply.type = "button";
+    row.appendChild(input);
+    row.appendChild(apply);
+    var foot = el("div", "arx-map-pin-row");
+    var cancel = el("button", "arx-map-btn ghost", t("إلغاء", "Cancel"));
+    cancel.type = "button";
+    var ok = el("button", "arx-map-btn", t("تأكيد الموقع", "Confirm location"));
+    ok.type = "button";
+    foot.appendChild(cancel);
+    foot.appendChild(ok);
+
+    var s = sheet(t("الموقع على الخريطة", "Location on the map"), [chips, canvas, row, note, foot]);
+    var state = { lat: opts.lat || null, lng: opts.lng || null, url: opts.url || "", city: opts.city || null };
+    var map = null, marker = null, L = null;
+
+    function setPin(lat, lng, url) {
+      state.lat = lat;
+      state.lng = lng;
+      if (url !== undefined) state.url = url;
+      var c = cityOf(lat, lng);
+      state.city = c ? (lang === "en" ? c.en : c.ar) : state.city;
+      if (marker && L) marker.setLatLng([lat, lng]);
+      Array.prototype.forEach.call(chips.children, function (b) {
+        b.classList.toggle("is-on", !!c && b.getAttribute("data-id") === c.id);
+      });
+    }
+
+    loadLeaflet().then(function (lib) {
+      L = lib;
+      map = L.map(canvas, { zoomControl: true, attributionControl: true }).setView(
+        [state.lat || 30.0074, state.lng || 31.4913],
+        state.lat ? 14 : 11
+      );
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "© OpenStreetMap",
+      }).addTo(map);
+      marker = L.marker([state.lat || 30.0074, state.lng || 31.4913], { draggable: true }).addTo(map);
+      if (!state.lat) marker.setOpacity(0.35);
+      marker.on("dragend", function () {
+        var p = marker.getLatLng();
+        marker.setOpacity(1);
+        setPin(p.lat, p.lng, "");
+      });
+      map.on("click", function (e) {
+        marker.setOpacity(1);
+        setPin(e.latlng.lat, e.latlng.lng, "");
+        marker.setLatLng([e.latlng.lat, e.latlng.lng]);
+      });
+      if (state.lat) setPin(state.lat, state.lng, state.url);
+      setTimeout(function () { map.invalidateSize(); }, 60);
+    }).catch(function () {
+      note.textContent = t("الخريطة مش راضية تحمّل. جرّب تلصق لينك جوجل مابس.", "The map could not load. Paste a Google Maps link instead.");
+    });
+
+    CITIES.forEach(function (c) {
+      var b = el("button", "arx-map-chip", lang === "en" ? c.en : c.ar);
+      b.type = "button";
+      b.setAttribute("data-id", c.id);
+      b.addEventListener("click", function () {
+        setPin(c.lat, c.lng, "");
+        if (marker) { marker.setOpacity(1); marker.setLatLng([c.lat, c.lng]); }
+        if (map) map.setView([c.lat, c.lng], 13);
+      });
+      chips.appendChild(b);
+    });
+
+    apply.addEventListener("click", function () {
+      var c = parseCoords(input.value);
+      if (!c) {
+        note.textContent = t("اللينك ده مش فيه إحداثيات. افتحه من جوجل مابس وانسخ اللينك الكامل.", "That link has no coordinates in it. Copy the full Google Maps link.");
+        return;
+      }
+      state.url = input.value.trim();
+      setPin(c.lat, c.lng, state.url);
+      if (marker) { marker.setOpacity(1); marker.setLatLng([c.lat, c.lng]); }
+      if (map) map.setView([c.lat, c.lng], 15);
+      note.textContent = t("تم تحديد الموقع من اللينك", "Location taken from the link");
+    });
+
+    return new Promise(function (resolve) {
+      function done(val) { s.close(); resolve(val); }
+      cancel.addEventListener("click", function () { done(null); });
+      s.onClose(function () { done(null); });
+      ok.addEventListener("click", function () {
+        if (!state.lat) {
+          note.textContent = t("اختار مكان على الخريطة الأول", "Pick a place on the map first");
+          return;
+        }
+        done({ lat: state.lat, lng: state.lng, url: state.url || "", city: state.city || "" });
+      });
+    });
+  }
+
+  function openViewer(opts) {
+    opts = opts || {};
+    var lang = opts.lang === "en" ? "en" : "ar";
+    var t = function (ar, en) { return lang === "en" ? en : ar; };
+    var canvas = el("div", "arx-map-canvas");
+    var foot = el("div", "arx-map-pin-row");
+    var dirs = el("a", "arx-map-btn", t("الاتجاهات", "Directions"));
+    dirs.href = opts.lat
+      ? "https://www.google.com/maps/dir/?api=1&destination=" + opts.lat + "," + opts.lng
+      : opts.url || "#";
+    dirs.target = "_blank";
+    dirs.rel = "noopener";
+    foot.appendChild(dirs);
+    var s = sheet(opts.title || t("الموقع على الخريطة", "Location on the map"), [canvas, foot]);
+    loadLeaflet().then(function (L) {
+      var map = L.map(canvas).setView([opts.lat, opts.lng], 15);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+      L.marker([opts.lat, opts.lng]).addTo(map);
+      setTimeout(function () { map.invalidateSize(); }, 60);
+    }).catch(function () { canvas.textContent = t("الخريطة مش راضية تحمّل", "The map could not load"); });
+    s.onClose(function () { s.close(); });
+    return s;
+  }
+
+  window.arxMapCities = CITIES;
+  window.arxMapParse = parseCoords;
+  window.arxMapPick = openPicker;
+  window.arxMapView = openViewer;
+})();

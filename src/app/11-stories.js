@@ -861,6 +861,9 @@
           currency: "EGP",
           city: l.location || "Cairo",
           area: l.location || "",
+          lat: l.map && l.map.lat ? l.map.lat : null,
+          lng: l.map && l.map.lng ? l.map.lng : null,
+          map_url: (l.map && l.map.url) || null,
           bedrooms:
             Number(String(l.bedrooms || "").replace(/[^0-9]/g, "")) || null,
           size_sqm:

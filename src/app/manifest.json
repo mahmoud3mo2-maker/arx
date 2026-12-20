@@ -93,6 +93,12 @@
   {
    "file": "12-part.js",
    "features": []
+  },
+  {
+   "file": "13-map.js",
+   "features": [
+    "map"
+   ]
   }
  ]
 }
