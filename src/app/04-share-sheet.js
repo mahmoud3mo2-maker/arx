@@ -1011,17 +1011,7 @@
                   (0, C.jsx)(f, { name: "spark", size: 13, filled: !0 }),
                   (0, C.jsx)("b", { children: e.rating.toFixed(1) }),
                   (0, C.jsxs)("span", {
-                    children: [
-                      "(",
-                      e.reviews,
-                      " ",
-                      r(
-                        e.reviews >= 3 && e.reviews <= 10
-                          ? "reviewsPl"
-                          : "reviewsOne",
-                      ),
-                      ")",
-                    ],
+                    children: ["(", zxCountText(r, "review", e.reviews || 0), ")"],
                   }),
                 ],
               }),
