@@ -13,7 +13,7 @@
     { id: "nasr-city", ar: "مدينة نصر", en: "Nasr City", lat: 30.0511, lng: 31.3656 },
     { id: "new-cairo", ar: "القاهرة الجديدة", en: "New Cairo", lat: 30.0300, lng: 31.4700 },
   ];
-  var LEAFLET = { js: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", css: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" };
+  var LEAFLET = { js: "./assets/vendor/leaflet/leaflet.js", css: "./assets/vendor/leaflet/leaflet.css" };
 
   function pinIcon(L) {
     var svg =
@@ -71,7 +71,10 @@
       ".arx-map-sheet{background:var(--bn-surface,#fff);color:var(--bn-ink,#111);border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:100%;overflow-y:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}",
       ".arx-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}",
       ".arx-map-close{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}",
-      ".arx-map-canvas{height:260px;border-radius:14px;overflow:hidden;background:#eee;position:relative}",
+      ".arx-map-canvas{height:260px;border-radius:14px;overflow:hidden;background:#e9e9e9;position:relative}",
+      ".arx-map-canvas.is-no-tiles{background:#e4e4e4}",
+      ".arx-map-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;font-size:12.5px;color:#555;z-index:400;pointer-events:none}",
+      ".arx-map-loading.is-err{color:#111;font-weight:600}",
       ".arx-map-canvas .leaflet-tile-pane{filter:grayscale(1) contrast(1.06) brightness(1.02)}",
       ".arx-map-canvas .leaflet-marker-icon{filter:none}",
       ".arx-pin{background:transparent;border:0}",
@@ -175,16 +178,23 @@
       });
     }
 
+    var loading = el("div", "arx-map-loading", t("بنجهز الخريطة…", "Preparing the map…"));
+    canvas.appendChild(loading);
+
     loadLeaflet().then(function (lib) {
       L = lib;
       map = L.map(canvas, { zoomControl: true, attributionControl: true }).setView(
         [state.lat || 30.0074, state.lng || 31.4913],
         state.lat ? 14 : 11
       );
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "© OpenStreetMap",
-      }).addTo(map);
+      });
+      tiles.on("tileerror", function () { canvas.classList.add("is-no-tiles"); });
+      tiles.on("load", function () { canvas.classList.remove("is-no-tiles"); });
+      tiles.addTo(map);
+      if (loading.parentNode) loading.parentNode.removeChild(loading);
       marker = L.marker([state.lat || 30.0074, state.lng || 31.4913], { draggable: true, icon: pinIcon(L) }).addTo(map);
       if (!state.lat) marker.setOpacity(0.35);
       marker.on("dragend", function () {
@@ -200,7 +210,13 @@
       if (state.lat) setPin(state.lat, state.lng, state.url);
       setTimeout(function () { map.invalidateSize(); }, 60);
     }).catch(function () {
-      note.textContent = t("الخريطة مش راضية تحمّل. جرّب تلصق لينك جوجل مابس.", "The map could not load. Paste a Google Maps link instead.");
+      canvas.classList.add("is-no-tiles");
+      loading.textContent = t(
+        "الخريطة مش راضية تفتح هنا. الصق لينك جوجل مابس تحت، أو اختار مدينة من فوق.",
+        "The map could not open here. Paste a Google Maps link below, or pick a city above."
+      );
+      loading.classList.add("is-err");
+      note.textContent = t("الموقع لسه ينفع يتحدد باللينك أو بالمدينة.", "You can still set the place from the link or a city.");
     });
 
     CITIES.forEach(function (c) {
@@ -256,12 +272,22 @@
     dirs.rel = "noopener";
     foot.appendChild(dirs);
     var s = sheet(opts.title || t("الموقع على الخريطة", "Location on the map"), [canvas, foot]);
+    var loading = el("div", "arx-map-loading", t("بنجهز الخريطة…", "Preparing the map…"));
+    canvas.appendChild(loading);
     loadLeaflet().then(function (L) {
       var map = L.map(canvas).setView([opts.lat, opts.lng], 15);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+      var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
+      tiles.on("tileerror", function () { canvas.classList.add("is-no-tiles"); });
+      tiles.on("load", function () { canvas.classList.remove("is-no-tiles"); });
+      tiles.addTo(map);
       L.marker([opts.lat, opts.lng], { icon: pinIcon(L) }).addTo(map);
+      if (loading.parentNode) loading.parentNode.removeChild(loading);
       setTimeout(function () { map.invalidateSize(); }, 60);
-    }).catch(function () { canvas.textContent = t("الخريطة مش راضية تحمّل", "The map could not load"); });
+    }).catch(function () {
+      canvas.classList.add("is-no-tiles");
+      loading.textContent = t("الخريطة مش راضية تفتح هنا. الاتجاهات تحت بتشتغل.", "The map could not open here. Directions below still work.");
+      loading.classList.add("is-err");
+    });
     s.onClose(function () { s.close(); });
     return s;
   }
@@ -318,6 +344,7 @@
     });
   }
 
+  loadLeaflet().catch(function () {});
   window.arxMapCities = CITIES;
   window.arxMapParse = parseCoords;
   window.arxMapPick = openPicker;
