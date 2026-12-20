@@ -798,7 +798,11 @@
                   (0, C.jsxs)("div", {
                     className: "bn-post-sub",
                     children: [
-                      (0, C.jsx)("span", { children: t(j.role) }),
+                      (0, C.jsx)("span", {
+                        children: t(
+                          kn["role_" + j.role] ? "role_" + j.role : j.role,
+                        ),
+                      }),
                       (0, C.jsx)("span", {
                         className: "bn-dot",
                         "aria-hidden": "true",

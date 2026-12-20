@@ -297,7 +297,8 @@
     return e ? (/^https?:\/\//i.test(e) ? e : _U(e)) : "";
   }
   function zxRoleLabel(v) {
-    return v && kn[v] ? kn[v] : { en: v || "", ar: v || "" };
+    let k = "role_" + (v || "");
+    return v && kn[k] ? kn[k] : { en: v || "", ar: v || "" };
   }
   function la(e) {
     let n = (e && (e.display_name || e.handle)) || "Arx member";

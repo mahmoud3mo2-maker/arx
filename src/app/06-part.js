@@ -1,9 +1,9 @@
 
   var kn = {
-    broker: { en: "Broker", ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a" },
-    contractor: { en: "Contractor", ar: "\u0645\u0642\u0627\u0648\u0644" },
-    engineer: { en: "Engineer", ar: "\u0645\u0647\u0646\u062f\u0633" },
-    worker: { en: "Technician", ar: "\u0635\u0646\u0627\u064a\u0639\u064a" },
+    role_broker: { en: "Broker", ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a" },
+    role_contractor: { en: "Contractor", ar: "\u0645\u0642\u0627\u0648\u0644" },
+    role_engineer: { en: "Engineer", ar: "\u0645\u0647\u0646\u062f\u0633" },
+    role_worker: { en: "Technician", ar: "\u0635\u0646\u0627\u064a\u0639\u064a" },
     appName: { en: "Arx", ar: "\u0623\u0631\u0643\u0633" },
     tagline: {
       en: "Property and construction",
