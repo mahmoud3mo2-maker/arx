@@ -410,3 +410,7 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-reel-rail .bn-reel-act span{margin:0 auto}
 .bn-video-full .bn-reel-rail{width:46px!important;inset-inline-end:4px!important}
 .bn-reel-meta,.bn-reel-bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.bn-story-nav.is-prev{left:auto;inset-inline-start:0}
+.bn-story-nav.is-next{right:auto;inset-inline-end:0}
+.bn-story-plus{right:auto;inset-inline-end:-2px}
+.bn-cell-play{left:auto;inset-inline-start:8px}
