@@ -175,23 +175,19 @@
         if (r.actorId && ids.indexOf(r.actorId) < 0) ids.push(r.actorId);
       });
       if (ids.length) {
-        var plist = null;
-        for (var attempt = 0; attempt < 3 && !Array.isArray(plist); attempt++) {
+        var all = null;
+        for (var attempt = 0; attempt < 3 && !Array.isArray(all); attempt++) {
           try {
-            plist = await B.se(
-              "/profiles?select=id,display_name,handle,avatar_url&id=in.(" +
-                ids.join(",") +
-                ")"
-            );
+            all = await B.profiles();
           } catch (e) {
-            plist = null;
+            all = null;
             await new Promise(function (r) {
-              setTimeout(r, 500);
+              setTimeout(r, 400);
             });
           }
         }
-        (Array.isArray(plist) ? plist : []).forEach(function (p) {
-          if (p && p.id) profs[p.id] = p;
+        (Array.isArray(all) ? all : []).forEach(function (p) {
+          if (p && p.id && ids.indexOf(p.id) >= 0) profs[p.id] = p;
         });
         try {
           var slim = {};
