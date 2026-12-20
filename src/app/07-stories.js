@@ -644,10 +644,15 @@
                       e.setFlash(le(We));
                     }
                   },
-                  children:
-                    T === "en"
-                      ? "Set your location on the map"
-                      : "\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643 \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629",
+                  children: [
+                    (0, $.jsx)(f, { name: "pin", size: 14 }),
+                    (0, $.jsx)("span", {
+                      children:
+                        T === "en"
+                          ? "Set your location on the map"
+                          : "\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643 \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629",
+                    }),
+                  ],
                 })
               : null,
             B && (B.lat || B.map_url)
