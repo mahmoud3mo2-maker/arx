@@ -533,6 +533,11 @@
       en: "Sent to chat",
       ar: "\u0627\u062A\u0628\u0639\u062A \u0641\u064A \u0627\u0644\u0634\u0627\u062A",
     },
+    likeZero: { en: "Like", ar: "\u0625\u0639\u062c\u0627\u0628" },
+    likeOne: { en: "1 like", ar: "\u0625\u0639\u062c\u0627\u0628 \u0648\u0627\u062d\u062f" },
+    likeTwo: { en: "2 likes", ar: "\u0625\u0639\u062c\u0627\u0628\u0627\u0646" },
+    likeFew: { en: "{n} likes", ar: "{n} \u0625\u0639\u062c\u0627\u0628\u0627\u062a" },
+    likeMany: { en: "{n} likes", ar: "{n} \u0625\u0639\u062c\u0627\u0628\u064b\u0627" },
     reply: { en: "Reply", ar: "\u0631\u062f" },
     replyingTo: { en: "Replying to ", ar: "\u0628\u062a\u0631\u062f \u0639\u0644\u0649 " },
     signInToReply: {

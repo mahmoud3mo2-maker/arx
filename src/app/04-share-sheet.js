@@ -754,7 +754,7 @@
               (0, C.jsx)(f, { name: "heart", size: 19, filled: M }),
               (0, C.jsx)("span", {
                 className: "bn-act-label",
-                children: r(M ? "liked" : "like"),
+                children: zxCountText(r, "like", e.likes || 0),
               }),
             ],
           }),
