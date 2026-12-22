@@ -1073,7 +1073,17 @@
         children: [
           (0, m.jsx)("p", {
             className: "bn-result-count",
-            children: busy ? "" : n("exploreNewest"),
+            children: busy
+              ? ""
+              : n(
+                  sort === "cheap"
+                    ? "exploreCheapest"
+                    : sort === "pricey"
+                      ? "explorePriciest"
+                      : sort === "big"
+                        ? "exploreBiggest"
+                        : "exploreNewest",
+                ),
           }),
           (0, m.jsx)("div", {
             className: "bn-pills",
@@ -1156,15 +1166,43 @@
                               display: "block",
                             },
                           })
-                        : (0, m.jsx)("span", {
+                        : (0, m.jsxs)("span", {
                             style: {
-                              width: "100%",
-                              height: "100%",
+                              position: "absolute",
+                              inset: 0,
                               display: "grid",
                               placeItems: "center",
-                              color: "var(--bn-ink-3)",
+                              background:
+                                "linear-gradient(150deg, rgba(var(--bn-brand-rgb),.30) 0%, rgba(var(--bn-brand-rgb),.08) 55%, var(--bn-sunken) 100%)",
+                              color: "var(--bn-ink-2)",
                             },
-                            children: (0, m.jsx)(f, { name: "home", size: 20 }),
+                            children: [
+                              (0, m.jsx)("span", {
+                                style: {
+                                  position: "absolute",
+                                  insetInlineStart: "7px",
+                                  top: "7px",
+                                  maxWidth: "calc(100% - 14px)",
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                  fontSize: "9.5px",
+                                  fontWeight: "600",
+                                  color: "var(--bn-ink-2)",
+                                },
+                                children: a.place,
+                              }),
+                              (0, m.jsx)("span", {
+                                style: {
+                                  fontSize: "10px",
+                                  fontWeight: "600",
+                                  letterSpacing: ".2px",
+                                  paddingTop: "10px",
+                                  color: "var(--bn-ink-3)",
+                                },
+                                children: "بدون صورة",
+                              }),
+                            ],
                           }),
                     (0, m.jsx)("span", {
                       style: {

@@ -1379,6 +1379,9 @@
       ar: "\u0645\u0641\u064A\u0634 \u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A \u062A\u062A\u0639\u0631\u0636.",
     },
     exploreNewest: { en: "Newest listings", ar: "\u0623\u062D\u062F\u062B \u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062A" },
+    exploreCheapest: { en: "Cheapest first", ar: "الأرخص أولًا" },
+    explorePriciest: { en: "Priciest first", ar: "الأغلى أولًا" },
+    exploreBiggest: { en: "Largest first", ar: "الأكبر مساحة أولًا" },
     exploreEmpty: {
       en: "Nothing to show yet.",
       ar: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0627\u062A \u062A\u062A\u0639\u0631\u0636.",
