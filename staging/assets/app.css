@@ -517,3 +517,8 @@ html:not([data-bn-theme=dark]) .bn-root .bn-fab{color:#101010!important}
 .bn-sheet{box-sizing:border-box}
 @media (min-width:620px){.bn-sheet{max-width:390px}}
 html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
+
+/* profile: three tabs (posts, reels, saved) */
+.bn-prof-tabs.is-three{grid-template-columns:repeat(3,1fr)}
+.bn-prof-tabs.is-three .bn-prof-ind{width:33.3333%}
+.bn-prof-ind.is-saved{transform:translateX(-200%)}

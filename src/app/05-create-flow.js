@@ -993,6 +993,7 @@
       { t: n, openPost: t, searchQuery: q0 } = e,
       [rows, setRows] = (0, ae.useState)([]),
       [busy, setBusy] = (0, ae.useState)(!0),
+      [sort, setSort] = (0, ae.useState)("newest"),
       s = q0 || "";
     (0, ae.useEffect)(() => {
       let dead = !1;
@@ -1005,8 +1006,18 @@
       let timer = window.setTimeout(async () => {
         setBusy(!0);
         try {
+          let order =
+            sort === "cheap"
+              ? "price.asc"
+              : sort === "pricey"
+                ? "price.desc"
+                : sort === "big"
+                  ? "size_sqm.desc"
+                  : "created_at.desc";
           let url =
-            "/rest/v1/listings?select=id,title,price,area,city,photos&is_hidden=eq.false&order=created_at.desc&limit=" +
+            "/rest/v1/listings?select=id,title,price,area,city,photos&is_hidden=eq.false&order=" +
+            order +
+            "&limit=" +
             (q ? 30 : 8);
           if (q) {
             let enc = encodeURIComponent("*" + q + "*");
@@ -1031,7 +1042,7 @@
         dead = !0;
         window.clearTimeout(timer);
       };
-    }, [s]);
+    }, [s, sort]);
     let items = rows.map(function (r) {
       let ps = Array.isArray(r.photos) ? r.photos : [];
       let isVid = function (u) {
@@ -1058,6 +1069,32 @@
           (0, m.jsx)("p", {
             className: "bn-result-count",
             children: busy ? "" : n("exploreNewest"),
+          }),
+          (0, m.jsx)("div", {
+            className: "bn-pills",
+            role: "tablist",
+            "aria-label": "ترتيب الإعلانات",
+            children: [
+              ["newest", "الأحدث"],
+              ["cheap", "الأرخص"],
+              ["pricey", "الأغلى"],
+              ["big", "الأكبر مساحة"],
+            ].map(function (it) {
+              return (0, m.jsx)(
+                "button",
+                {
+                  type: "button",
+                  role: "tab",
+                  "aria-selected": sort === it[0],
+                  className: "bn-pill" + (sort === it[0] ? " is-active" : ""),
+                  onClick: function () {
+                    setSort(it[0]);
+                  },
+                  children: it[1],
+                },
+                it[0],
+              );
+            }),
           }),
           !busy &&
             items.length === 0 &&
@@ -1127,11 +1164,19 @@
                     (0, m.jsx)("span", {
                       style: {
                         position: "absolute",
-                        insetInlineStart: "6px",
-                        bottom: "6px",
-                        fontSize: "10px",
+                        insetInlineStart: "5px",
+                        bottom: "5px",
+                        maxWidth: "calc(100% - 10px)",
+                        padding: "2px 6px",
+                        borderRadius: "999px",
+                        background: "rgba(0,0,0,.62)",
+                        fontSize: "9.5px",
+                        fontWeight: "600",
+                        lineHeight: "1.3",
                         color: "#fff",
-                        textShadow: "0 1px 2px rgba(0,0,0,.8)",
+                        whiteSpace: "nowrap",
+                        display: "block",
+                        boxSizing: "border-box",
                       },
                       children: a.price,
                     }),

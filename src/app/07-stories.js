@@ -527,7 +527,12 @@
       [_pt, _sp] = (0, Qe.useState)("photos"),
       _isVid = (O) =>
         (O.photos || []).some((We) => /\.(mp4|webm|mov)(\?|$)/i.test(String(We))),
-      _shown = _pt === "videos" ? r.filter(_isVid) : r.filter((O) => !_isVid(O)),
+      _shown =
+        _pt === "saved"
+          ? k
+          : _pt === "videos"
+            ? r.filter(_isVid)
+            : r.filter((O) => !_isVid(O)),
       [R, h] = (0, Qe.useState)(!1),
       [M, j] = (0, Qe.useState)(0),
       [_fol, _setFol] = (0, Qe.useState)(0),
@@ -1060,7 +1065,7 @@
             className: "bn-section bn-profile-grid",
             children: [
               (0, $.jsxs)("div", {
-                className: "bn-prof-tabs",
+                className: "bn-prof-tabs is-three",
                 role: "tablist",
                 children: [
                   (0, $.jsx)("button", {
@@ -1114,16 +1119,31 @@
                       ],
                     }),
                   }),
+                  (0, $.jsx)("button", {
+                    type: "button",
+                    role: "tab",
+                    "aria-selected": _pt === "saved",
+                    "aria-label": n("savedSection"),
+                    className:
+                      "bn-prof-tab" + (_pt === "saved" ? " is-active" : ""),
+                    onClick: () => _sp("saved"),
+                    children: (0, $.jsx)(f, { name: "bookmark", size: 22 }),
+                  }),
                   (0, $.jsx)("span", {
                     className:
-                      "bn-prof-ind" + (_pt === "videos" ? " is-videos" : ""),
+                      "bn-prof-ind" +
+                      (_pt === "videos"
+                        ? " is-videos"
+                        : _pt === "saved"
+                          ? " is-saved"
+                          : ""),
                   }),
                 ],
               }),
               _shown.length === 0 &&
                 (0, $.jsx)("p", {
                   className: "bn-note bn-profile-empty",
-                  children: n("noPostsYet"),
+                  children: _pt === "saved" ? n("noSavedYet") : n("noPostsYet"),
                 }),
               (0, $.jsx)("div", {
                 className: "bn-photo-grid",

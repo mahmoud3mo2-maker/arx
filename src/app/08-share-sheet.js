@@ -1118,9 +1118,28 @@
     if (!S)
       return (0, G.jsx)("div", {
         className: "bn-screen",
-        children: (0, G.jsx)("p", {
-          className: "bn-empty",
-          children: n("reelsEmpty"),
+        children: (0, G.jsxs)("div", {
+          style: {
+            display: "grid",
+            placeItems: "center",
+            gap: "10px",
+            padding: "48px 16px",
+            textAlign: "center",
+          },
+          children: [
+            (0, G.jsx)("p", {
+              className: "bn-empty",
+              style: { margin: 0 },
+              children: n("reelsEmpty"),
+            }),
+            (0, G.jsx)("button", {
+              type: "button",
+              className: "bn-primary-btn",
+              style: { padding: "0 22px", width: "auto" },
+              onClick: () => e.go("explore"),
+              children: "شوف الإعلانات",
+            }),
+          ],
         }),
       });
     let B = J.stats[S.id] || { like_count: 0, comment_count: 0, save_count: 0 },
