@@ -1234,7 +1234,7 @@
   }
   function H1({ intent: e }) {
     let n = (0, ae.useContext)(qe),
-      { t: i, tr: r, openChat: t, posts: s, openPost: o } = n,
+      { t: i, tr: r, openChat: t, posts: s, openPost: o, go: g } = n,
       [U, a] = (0, ae.useState)(e ? e.section : "choice");
     (0, ae.useEffect)(() => {
       e && (a(e.section), e.trade && Q(e.trade));
@@ -1258,6 +1258,18 @@
     return (0, m.jsxs)("div", {
       className: "bn-screen",
       children: [
+        (0, m.jsxs)("div", {
+          className: "bn-top-row",
+          children: [
+            (0, m.jsx)("button", {
+              type: "button",
+              className: "bn-icon-btn bn-flip",
+              onClick: () => g("explore"),
+              "aria-label": i("back"),
+              children: (0, m.jsx)(f, { name: "back", size: 18 }),
+            }),
+          ],
+        }),
         (0, m.jsx)("h1", {
           className: "bn-screen-title",
           children: i("directory"),

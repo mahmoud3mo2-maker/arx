@@ -248,6 +248,23 @@
       WI = (0, D.useMemo)(() => k.map((l) => ({ ...l, sample: !0 })), [k]),
       Ha = (0, D.useMemo)(() => new Set(p.map((l) => l.id)), [p]),
       Qr = (ke === "live" ? [...HI, ...WI] : k).filter((l) => !up[l.id]);
+    (0, D.useEffect)(() => {
+      try {
+        if (!history.state) history.replaceState({ arxScreen: o }, "");
+        else if (history.state.arxScreen !== o)
+          history.pushState({ arxScreen: o }, "");
+      } catch (e) {}
+    }, [o]);
+    (0, D.useEffect)(() => {
+      function _arxPop(ev) {
+        var st = ev.state;
+        U(st && st.arxScreen ? st.arxScreen : "feed");
+      }
+      window.addEventListener("popstate", _arxPop);
+      return function () {
+        window.removeEventListener("popstate", _arxPop);
+      };
+    }, []);
     ((0, D.useEffect)(() => {
       if (ke !== "demo") return;
       let l = Bq();
@@ -1861,7 +1878,7 @@
                   }),
                 ],
               }),
-              ["feed", "explore", "reels", "chats", "profile"].indexOf(o) >= 0 &&
+              ["feed", "explore", "reels", "chats", "profile", "directory"].indexOf(o) >= 0 &&
                 (0, W.jsxs)("nav", {
                   className: "bn-tabs",
                   "aria-label": ue("home"),
@@ -1886,9 +1903,13 @@
                     (0, W.jsxs)("button", {
                       type: "button",
                       className:
-                        "bn-tab" + (o === "explore" ? " is-active" : ""),
+                        "bn-tab" +
+                        (o === "explore" || o === "directory"
+                          ? " is-active"
+                          : ""),
                       "aria-label": ue("explore"),
-                      "aria-current": o === "explore" ? "page" : void 0,
+                      "aria-current":
+                        o === "explore" || o === "directory" ? "page" : void 0,
                       onClick: () => {
                         (o === "explore" && Ro(), U("explore"));
                       },
