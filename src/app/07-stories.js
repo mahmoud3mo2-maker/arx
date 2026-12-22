@@ -1967,7 +1967,7 @@
           children: [
             (0, $.jsx)("button", {
               type: "button",
-              className: "bn-icon-btn",
+              className: "bn-icon-btn bn-flip",
               onClick: () => q("profile"),
               "aria-label": n("back"),
               children: (0, $.jsx)(f, { name: "back", size: 18 }),

@@ -522,3 +522,6 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 .bn-prof-tabs.is-three{grid-template-columns:repeat(3,1fr)}
 .bn-prof-tabs.is-three .bn-prof-ind{width:33.3333%}
 .bn-prof-ind.is-saved{transform:translateX(-200%)}
+
+/* back glyphs point the way the text runs: mirrored in RTL, as drawn in LTR */
+[dir="rtl"] .bn-flip svg{transform:scaleX(-1)}
