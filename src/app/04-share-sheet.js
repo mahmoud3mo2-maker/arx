@@ -755,7 +755,7 @@
               (e.likes || 0) > 0 &&
                 (0, C.jsx)("span", {
                   className: "bn-act-count",
-                  children: e.likes,
+                  children: Number(e.likes || 0).toLocaleString(arxLocale()),
                 }),
               (0, C.jsx)("span", {
                 className: "bn-act-label",
@@ -773,7 +773,7 @@
               Z > 0 &&
                 (0, C.jsx)("span", {
                   className: "bn-act-count",
-                  children: Z,
+                  children: Number(Z || 0).toLocaleString(arxLocale()),
                 }),
               (0, C.jsx)("span", {
                 className: "bn-act-label",
@@ -799,7 +799,7 @@
               (e.shares || 0) > 0 &&
                 (0, C.jsx)("span", {
                   className: "bn-act-count",
-                  children: e.shares,
+                  children: Number(e.shares || 0).toLocaleString(arxLocale()),
                 }),
               (0, C.jsx)("span", {
                 className: "bn-act-label",
@@ -1100,7 +1100,12 @@
                 className: "bn-rating",
                 children: [
                   (0, C.jsx)(f, { name: "spark", size: 13, filled: !0 }),
-                  (0, C.jsx)("b", { children: e.rating.toFixed(1) }),
+                  (0, C.jsx)("b", {
+                    children: Number(e.rating).toLocaleString(arxLocale(), {
+                      minimumFractionDigits: 1,
+                      maximumFractionDigits: 1,
+                    }),
+                  }),
                   (0, C.jsxs)("span", {
                     children: ["(", zxCountText(r, "review", e.reviews || 0), ")"],
                   }),
