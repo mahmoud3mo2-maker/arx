@@ -538,3 +538,7 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 .bn-chat-head .bn-icon-btn{color:var(--bn-ink)}
 .bn-post-card-t b{color:var(--bn-ink)}
 .bn-post-card-t span{color:var(--bn-ink-3);opacity:1}
+.bn-post-card{background:var(--bn-surface)!important;color:var(--bn-ink)!important;border:1px solid var(--bn-line-soft)!important}
+.bn-post-card-t b{color:var(--bn-ink)!important}
+.bn-post-card-t span{color:var(--bn-ink-3)!important;opacity:1!important}
+.bn-msg.is-me .bn-post-card{background:var(--bn-surface)!important;color:var(--bn-ink)!important}
