@@ -3,7 +3,7 @@
     role_broker: { en: "Broker", ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a" },
     role_contractor: { en: "Contractor", ar: "\u0645\u0642\u0627\u0648\u0644" },
     role_engineer: { en: "Engineer", ar: "\u0645\u0647\u0646\u062f\u0633" },
-    role_worker: { en: "Technician", ar: "\u0635\u0646\u0627\u064a\u0639\u064a" },
+    role_worker: { en: "Worker", ar: "\u0635\u0646\u0627\u064a\u0639\u064a" },
     appName: { en: "Arx", ar: "\u0623\u0631\u0643\u0633" },
     tagline: {
       en: "Property and construction",
@@ -64,7 +64,7 @@
     profile: { en: "Profile", ar: "\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A" },
     create: { en: "Create", ar: "\u0625\u0646\u0634\u0627\u0621" },
     splashTagline: {
-      en: "All Real Estate & Construction in One Place",
+      en: "All real estate and construction in one place",
       ar: "\u0639\u0627\u0644\u0645 \u0627\u0644\u0639\u0642\u0627\u0631\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u0645\u0627\u0631 \u0641\u064A \u0645\u0643\u0627\u0646 \u0648\u0627\u062D\u062F",
     },
     postPhotos: {
@@ -76,7 +76,7 @@
       ar: "\u0635\u0648\u0631\u060C \u0639\u0646\u0648\u0627\u0646\u060C \u0633\u0639\u0631\u060C \u0645\u0643\u0627\u0646\u060C \u0648\u0635\u0641",
     },
     postVideo: {
-      en: "Post video / Reel",
+      en: "Post video / reel",
       ar: "\u0646\u0634\u0631 \u0641\u064A\u062F\u064A\u0648 / \u0631\u064A\u0644\u0632",
     },
     postVideoHint: {
@@ -175,7 +175,7 @@
       ar: "\u0645\u062D\u0627\u062F\u062B\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629",
     },
     liveChat: {
-      en: "Live conversation on the database. Messages are saved.",
+      en: "Live conversation. Messages are saved.",
       ar: "\u0645\u062D\u0627\u062F\u062B\u0629 \u062D\u0642\u064A\u0642\u064A\u0629. \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0628\u062A\u062A\u062D\u0641\u0638.",
     },
     typeMessage: {
@@ -233,7 +233,7 @@
     edWarm: { en: "Warmth", ar: "الدفء" },
     edReset: { en: "Reset", ar: "إعادة ضبط" },
     edSize: { en: "Resolution", ar: "الدقة" },
-    edUpscaled: { en: "upscaled", ar: "مكبرة" },
+    edUpscaled: { en: "Upscaled", ar: "مكبرة" },
     edApply: { en: "Apply", ar: "تطبيق" },
     edEditing: { en: "Editing", ar: "بيتعدل" },
     edCover: { en: "Cover frame", ar: "فريم الغلاف" },
@@ -394,7 +394,7 @@
       ar: "\u0639\u0646 \u0647\u0630\u0647 \u0627\u0644\u0646\u0633\u062E\u0629",
     },
     aboutBody: {
-      en: "Arx is a working prototype of a social marketplace for property and construction in Egypt. Every listing, person, price and message here is demo data: there is no server, no sign-in, no real users and no payments. What you do here is saved in this browser on this device only, so it survives a reload.",
+      en: "Arx is a working prototype of a social marketplace for property and construction in Egypt. Every listing, person, price and message here is demo content, but sign-in and the database are real, and the photos come from stock libraries. What you do here is saved in this browser on this device only, so it survives a reload.",
       ar: "\u0623\u0631\u0643\u0633 \u0646\u0633\u062E\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0634\u063A\u0627\u0644\u0629 \u0644\u0633\u0648\u0642 \u0627\u062C\u062A\u0645\u0627\u0639\u064A \u0644\u0644\u0639\u0642\u0627\u0631\u0627\u062A \u0648\u0627\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A \u0641\u064A \u0645\u0635\u0631. \u0643\u0644 \u0625\u0639\u0644\u0627\u0646 \u0648\u0627\u0633\u0645 \u0648\u0633\u0639\u0631 \u0648\u0631\u0633\u0627\u0644\u0629 \u0647\u0646\u0627 \u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629: \u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0646\u0641\u0633\u0647 \u062A\u062C\u0631\u064A\u0628\u064A\u060C \u0628\u0633 \u0641\u064A \u062A\u0633\u062C\u064A\u0644 \u062F\u062E\u0648\u0644 \u0648\u0642\u0627\u0639\u062F\u0629 \u0628\u064A\u0627\u0646\u0627\u062A \u0634\u063A\u0627\u0644\u0629\u060C \u0648\u0627\u0644\u0635\u0648\u0631 \u0645\u0646 \u0645\u0643\u062A\u0628\u0627\u062A \u0635\u0648\u0631. \u0623\u064A \u062D\u0627\u062C\u0629 \u0628\u062A\u0639\u0645\u0644\u0647\u0627 \u0647\u0646\u0627 \u0628\u062A\u062A\u062D\u0641\u0638 \u0641\u064A \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647 \u0628\u0633\u060C \u0648\u0639\u0634\u0627\u0646 \u0643\u062F\u0647 \u0628\u062A\u0641\u0636\u0644 \u0645\u0648\u062C\u0648\u062F\u0629 \u0628\u0639\u062F \u0627\u0644\u062A\u062D\u062F\u064A\u062B.",
     },
     aboutStorage: {
@@ -402,7 +402,7 @@
       ar: "\u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647 \u0628\u0633\u060C \u062C\u0648\u0647 \u0627\u0644\u0645\u062A\u0635\u0641\u062D. \u0645\u0641\u064A\u0634 \u0623\u064A \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0628\u0639\u062A \u0644\u0633\u064A\u0631\u0641\u0631. \u0632\u0631\u0627\u0631 \u0645\u0633\u062D \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0641\u064A \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0628\u064A\u0645\u0633\u062D\u0647\u0627 \u0648\u064A\u0631\u062C\u0651\u0639 \u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062A \u0627\u0644\u0623\u0635\u0644\u064A\u0629.",
     },
     aboutPhotos: {
-      en: "Photos are generated illustrations, not photographs of real properties.",
+      en: "Photos come from stock libraries: illustrative, not photographs of the units themselves.",
       ar: "\u0627\u0644\u0635\u0648\u0631 \u0645\u0646 \u0645\u0643\u062A\u0628\u0627\u062A \u0635\u0648\u0631 \u062A\u0648\u0636\u064A\u062D\u064A\u0629\u060C \u0645\u0634 \u0635\u0648\u0631 \u0644\u0644\u0648\u062D\u062F\u0627\u062A \u0646\u0641\u0633\u0647\u0627.",
     },
     demoBanner: {
@@ -439,7 +439,7 @@
       ar: "\u0641\u062A\u062D \u0627\u0644\u0645\u0646\u0634\u0648\u0631",
     },
     listingDetails: {
-      en: "Property",
+      en: "Property details",
       ar: "\u062A\u0641\u0627\u0635\u064A\u0644 \u0627\u0644\u0639\u0642\u0627\u0631",
     },
     viewAll: {
@@ -494,7 +494,7 @@
       ar: "\u0644\u0644\u0625\u064A\u062C\u0627\u0631",
     },
     addMusic: {
-      en: "Add music / \u0625\u0636\u0627\u0641\u0629 \u0645\u0648\u0633\u064A\u0642\u0649",
+      en: "Add music",
       ar: "\u0625\u0636\u0627\u0641\u0629 \u0645\u0648\u0633\u064A\u0642\u0649",
     },
     noMusic: {
@@ -867,7 +867,7 @@
       ar: "\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A 1234. \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0623\u062F\u0645\u0646 \u0628\u062A\u062A\u0623\u0643\u062F \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631\u060C \u0645\u0634 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632.",
     },
     adminWrong: {
-      en: "Wrong passcode. Try 1234.",
+      en: "Wrong passcode. Try again.",
       ar: "\u0627\u0644\u0643\u0648\u062F \u063A\u0644\u0637. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A.",
     },
     adminEnter: { en: "Enter", ar: "\u062F\u062E\u0648\u0644" },
@@ -945,7 +945,7 @@
       ar: "\u062D\u0633\u0627\u0628 \u062D\u0642\u064A\u0642\u064A",
     },
     liveAccountHint: {
-      en: "Sign in to use the real database.",
+      en: "Sign in to use your real account.",
       ar: "\u0633\u062C\u0651\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0639\u0634\u0627\u0646 \u062A\u0633\u062A\u062E\u062F\u0645 \u062D\u0633\u0627\u0628\u0643 \u0627\u0644\u062D\u0642\u064A\u0642\u064A.",
     },
     livePassword: {
@@ -953,7 +953,7 @@
       ar: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631",
     },
     liveAuthNote: {
-      en: "Real accounts on the live database. Email and password only.",
+      en: "Real accounts. Email and password only.",
       ar: "\u062D\u0633\u0627\u0628\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629. \u0628\u0627\u0644\u0625\u064A\u0645\u064A\u0644 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0628\u0633.",
     },
     liveGoogle: {
@@ -1037,11 +1037,11 @@
       ar: "\u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0623\u062F\u0645\u0646 \u0628\u062A\u062A\u062D\u062F\u062F \u0641\u064A \u0627\u0644\u0633\u064A\u0631\u0641\u0631\u060C \u0645\u0634 \u0641\u064A \u0627\u0644\u062A\u0637\u0628\u064A\u0642. \u0633\u062C\u0651\u0644 \u0628\u062D\u0633\u0627\u0628 \u0627\u0644\u0645\u0627\u0644\u0643 \u0623\u0648 \u0627\u0637\u0644\u0628 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0623\u062F\u0645\u0646.",
     },
     liveAdminNote: {
-      en: "Signed in to the live database. Hiding, deleting and KYC decisions are written to the real tables.",
+      en: "Signed in with a real account. Hiding, deleting and KYC decisions are written to the tables.",
       ar: "\u0645\u0633\u062C\u0651\u0644 \u0628\u062D\u0633\u0627\u0628 \u062D\u0642\u064A\u0642\u064A. \u0627\u0644\u0625\u062E\u0641\u0627\u0621 \u0648\u0627\u0644\u062D\u0630\u0641 \u0648\u0642\u0631\u0627\u0631\u0627\u062A \u0627\u0644\u062A\u0648\u062B\u064A\u0642 \u0628\u062A\u062A\u0643\u062A\u0628 \u0641\u064A \u0627\u0644\u062C\u062F\u0627\u0648\u0644.",
     },
     liveEmpty: {
-      en: "Nothing in the live database yet.",
+      en: "Nothing here yet.",
       ar: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u0625\u0639\u0644\u0627\u0646\u0627\u062A.",
     },
     follow: { en: "Follow", ar: "\u0645\u062A\u0627\u0628\u0639\u0629" },
@@ -1154,11 +1154,11 @@
       ar: "\u0648\u0636\u0639 \u062A\u062C\u0631\u064A\u0628\u064A: \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0627\u062A\u0628\u0639\u062A\u062A",
     },
     reportDemoThanksBody: {
-      en: "In the live app this goes to the team. Nothing was written to a database here.",
+      en: "In the live app this goes to the team. Nothing was recorded here.",
       ar: "\u0641\u064A \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0627\u0644\u062D\u0642\u064A\u0642\u064A \u0627\u0644\u0628\u0644\u0627\u063A \u0628\u064A\u0631\u0648\u062D \u0644\u0644\u0641\u0631\u064A\u0642. \u0647\u0646\u0627 \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0627\u062A\u0633\u062C\u0644\u062A.",
     },
     reportDemoNote: {
-      en: "Demo mode: nothing is sent to a database.",
+      en: "Demo mode: nothing is sent anywhere.",
       ar: "\u0648\u0636\u0639 \u062A\u062C\u0631\u064A\u0628\u064A: \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0628\u0639\u062A \u0644\u0623\u064A \u0645\u0643\u0627\u0646.",
     },
     reportSupport: {
