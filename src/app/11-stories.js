@@ -78,15 +78,7 @@
     } catch {}
   }
   var W = ee(Ie());
-  var Qf = [
-    "feed",
-    "directory",
-    "reels",
-    "chats",
-    "profile",
-    "explore",
-    "create",
-  ];
+  var Qf = ["feed", "explore", "reels", "chats", "profile"];
   function Ff(e) {
     return e
       ? e.posts.map((n) =>
