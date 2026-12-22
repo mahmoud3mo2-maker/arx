@@ -1056,7 +1056,12 @@
         id: r.id,
         photo: photo || "",
         video: photo ? "" : vid || "",
-        price: Number(r.price || 0).toLocaleString("ar-EG") + " \u062C.\u0645",
+        price:
+          Number(r.price || 0) >= 1000000
+            ? (Number(r.price || 0) / 1000000).toLocaleString("ar-EG", {
+                maximumFractionDigits: 2,
+              }) + " مليون"
+            : Number(r.price || 0).toLocaleString("ar-EG") + " \u062C.\u0645",
         title: r.title || "",
         place: [r.area, r.city].filter(Boolean).join("\u060C "),
       };
