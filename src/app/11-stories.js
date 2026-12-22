@@ -56,7 +56,7 @@
       if (!e) return null;
       let n = JSON.parse(e);
       return !n ||
-        n.schema !== 3 ||
+        n.schema !== 4 ||
         !Array.isArray(n.posts) ||
         !Array.isArray(n.chats)
         ? null
@@ -154,6 +154,7 @@
       [i, r] = (0, D.useState)(n?.theme ?? e.theme),
       [t, s] = (0, D.useState)(n?.lang ?? "ar"),
       [o, U] = (0, D.useState)(n && Qf.includes(n.view) ? n.view : e.view),
+      __arxSetLang = (() => { try { window.arxLang = t; } catch (e) {} })(),
       [a, c] = (0, D.useState)("feed"),
       [T, b] = (0, D.useState)(n?.filter ?? "all"),
       [near, setNear] = (0, D.useState)(null),
@@ -297,6 +298,7 @@
           );
       }, [i]),
       (0, D.useEffect)(() => {
+        (window.arxLang = t),
         ((document.documentElement.lang = t),
           (document.documentElement.dir = t === "ar" ? "rtl" : "ltr"));
       }, [t]),
@@ -463,7 +465,7 @@
       (0, D.useEffect)(() => {
         let l = window.setTimeout(() => {
           uI({
-            schema: 3,
+            schema: 4,
             savedAt: Date.now(),
             lang: t,
             theme: i,

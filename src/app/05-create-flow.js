@@ -1058,10 +1058,10 @@
         video: photo ? "" : vid || "",
         price:
           Number(r.price || 0) >= 1000000
-            ? (Number(r.price || 0) / 1000000).toLocaleString("ar-EG", {
+            ? (Number(r.price || 0) / 1000000).toLocaleString(arxLocale(), {
                 maximumFractionDigits: 2,
-              }) + " مليون"
-            : Number(r.price || 0).toLocaleString("ar-EG") + " \u062C.\u0645",
+              }) + (arxIsEn() ? "M" : " \u0645\u0644\u064a\u0648\u0646")
+            : Number(r.price || 0).toLocaleString(arxLocale()) + (arxIsEn() ? " EGP" : " \u062c.\u0645"),
         title: r.title || "",
         place: [r.area, r.city].filter(Boolean).join("\u060C "),
       };

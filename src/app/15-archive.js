@@ -8,7 +8,7 @@
   }
   function arxNum(n) {
     try {
-      return Number(n || 0).toLocaleString("ar-EG");
+      return Number(n || 0).toLocaleString(arxLocale());
     } catch (e) {
       return String(n || 0);
     }
@@ -56,7 +56,7 @@
     var t = Date.parse(iso || "");
     if (!t) return "";
     try {
-      return new Date(t).toLocaleDateString("ar-EG", {
+      return new Date(t).toLocaleDateString(arxLocale(), {
         day: "numeric",
         month: "long",
       });

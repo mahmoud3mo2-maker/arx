@@ -785,7 +785,7 @@
                     filled: !!V.liked[e.id],
                   }),
                   (0, G.jsx)("span", {
-                    children: Number(Z.like_count || 0).toLocaleString("ar-EG"),
+                    children: Number(Z.like_count || 0).toLocaleString(arxLocale()),
                   }),
                 ],
               }),
@@ -798,7 +798,7 @@
                   (0, G.jsx)(f, { name: "comment", size: 25 }),
                   (0, G.jsx)("span", {
                     children: Number(Z.comment_count || 0).toLocaleString(
-                      "ar-EG",
+                      arxLocale(),
                     ),
                   }),
                 ],
@@ -811,7 +811,7 @@
                 children: [
                   (0, G.jsx)(f, { name: "share", size: 25 }),
                   (0, G.jsx)("span", {
-                    children: Number(e.shares || 0).toLocaleString("ar-EG"),
+                    children: Number(e.shares || 0).toLocaleString(arxLocale()),
                   }),
                 ],
               }),
@@ -828,7 +828,7 @@
                     filled: !!V.saved[e.id],
                   }),
                   (0, G.jsx)("span", {
-                    children: Number(Z.save_count || 0).toLocaleString("ar-EG"),
+                    children: Number(Z.save_count || 0).toLocaleString(arxLocale()),
                   }),
                 ],
               }),
@@ -1349,7 +1349,7 @@
                       }),
                       (0, G.jsx)("span", {
                         children: Number(B.like_count || 0).toLocaleString(
-                          "ar-EG",
+                          arxLocale(),
                         ),
                       }),
                     ],
@@ -1365,7 +1365,7 @@
                       (0, G.jsx)(f, { name: "comment", size: 25 }),
                       (0, G.jsx)("span", {
                         children: Number(B.comment_count || 0).toLocaleString(
-                          "ar-EG",
+                          arxLocale(),
                         ),
                       }),
                     ],
@@ -1384,7 +1384,7 @@
                       }),
                       (0, G.jsx)("span", {
                         children: Number(B.save_count || 0).toLocaleString(
-                          "ar-EG",
+                          arxLocale(),
                         ),
                       }),
                     ],
@@ -1405,7 +1405,7 @@
                     children: [
                       (0, G.jsx)(f, { name: "share", size: 25 }),
                       (0, G.jsx)("span", {
-                        children: Number(S.shares || 0).toLocaleString("ar-EG"),
+                        children: Number(S.shares || 0).toLocaleString(arxLocale()),
                       }),
                     ],
                   }),
