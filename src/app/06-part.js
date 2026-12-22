@@ -99,7 +99,7 @@ function arxLocale() {
     },
     addStoryHint: {
       en: "Photos or video, 24 hours, with music",
-      ar: "\u0635\u0648\u0631 \u0623\u0648 \u0641\u064A\u062F\u064A\u0648\u060C 24 \u0633\u0627\u0639\u0629\u060C \u0645\u0639 \u0645\u0648\u0633\u064A\u0642\u0649",
+      ar: "\u0635\u0648\u0631 \u0623\u0648 \u0641\u064a\u062f\u064a\u0648\u060c \u0662\u0664 \u0633\u0627\u0639\u0629\u060c \u0645\u0639 \u0645\u0648\u0633\u064a\u0642\u0649",
     },
     pickVideo: {
       en: "Pick a video",
@@ -118,8 +118,8 @@ function arxLocale() {
     kindJob: { en: "Job", ar: "\u0648\u0638\u064A\u0641\u0629" },
     title: { en: "Title", ar: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646" },
     titleHint: {
-      en: "3-bedroom flat, 145 m\xB2, Fifth Settlement",
-      ar: "\u0634\u0642\u0629 3 \u063A\u0631\u0641\u060C 145 \u0645\u062A\u0631\u060C \u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633",
+      en: "3-bedroom flat, 145 m\u00b2, Fifth Settlement",
+      ar: "\u0634\u0642\u0629 \u0663 \u063a\u0631\u0641\u060c \u0661\u0664\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u062a\u062c\u0645\u0639 \u0627\u0644\u062e\u0627\u0645\u0633",
     },
     price: {
       en: "Price (EGP)",
@@ -132,8 +132,8 @@ function arxLocale() {
     },
     bedroomsHint: { en: "3", ar: "3" },
     sizeLabel: {
-      en: "Size (m\xB2)",
-      ar: "\u0627\u0644\u0645\u0633\u0627\u062D\u0629 (\u0645\xB2)",
+      en: "Size (m\u00b2)",
+      ar: "\u0627\u0644\u0645\u0633\u0627\u062d\u0629 (\u0645\u00b2)",
     },
     sizeHint: { en: "145", ar: "145" },
     location: { en: "Location", ar: "\u0627\u0644\u0645\u0643\u0627\u0646" },
@@ -251,11 +251,11 @@ function arxLocale() {
     edCancelEdit: { en: "Cancel", ar: "إلغاء" },
     storyPick60: {
       en: "Pick a clip up to 60 seconds. You will trim it to 20 next.",
-      ar: "\u0627\u062e\u062a\u0627\u0631 \u0645\u0642\u0637\u0639 \u0644\u062d\u062f 60 \u062b\u0627\u0646\u064a\u0629\u060c \u0648\u0647\u062a\u0642\u0635\u0647 \u0644\u0640 20 \u0628\u0639\u062f\u064a\u0646.",
+      ar: "\u0627\u062e\u062a\u0627\u0631 \u0645\u0642\u0637\u0639 \u0644\u062d\u062f \u0666\u0660 \u062b\u0627\u0646\u064a\u0629\u060c \u0648\u0647\u062a\u0642\u0635\u0647 \u0644\u0640 \u0662\u0660 \u0628\u0639\u062f\u064a\u0646.",
     },
     storyTrimNote: {
       en: "Stories run up to 20 seconds, so this clip opens trimmed to 20. Trim it further if you like.",
-      ar: "\u0627\u0644\u0633\u062a\u0648\u0631\u064a \u0644\u062d\u062f 20 \u062b\u0627\u0646\u064a\u0629\u060c \u0641\u0627\u0644\u0645\u0642\u0637\u0639 \u0641\u0627\u062a\u062d \u0645\u0642\u0635\u0648\u0635 \u0639\u0644\u0649 20. \u0627\u0642\u0635\u0647 \u0623\u0643\u062a\u0631 \u0644\u0648 \u0639\u0627\u064a\u0632.",
+      ar: "\u0627\u0644\u0633\u062a\u0648\u0631\u064a \u0644\u062d\u062f \u0662\u0660 \u062b\u0627\u0646\u064a\u0629\u060c \u0641\u0627\u0644\u0645\u0642\u0637\u0639 \u0641\u0627\u062a\u062d \u0645\u0642\u0635\u0648\u0635 \u0639\u0644\u0649 \u0662\u0660. \u0627\u0642\u0635\u0647 \u0623\u0643\u062a\u0631 \u0644\u0648 \u0639\u0627\u064a\u0632.",
     },
     storyExportBig: {
       en: "The edited story is too big. Pick a lower resolution or a shorter trim.",
@@ -263,7 +263,7 @@ function arxLocale() {
     },
     videoTooBig: {
       en: "Videos can be up to 45 MB. Trim the clip and try again.",
-      ar: "الفيديو أكبر من 45 ميجا. قصّه وجرّب تاني.",
+      ar: "\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0664\u0665 \u0645\u064a\u062c\u0627. \u0642\u0635\u0651\u0647 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.",
     },
     entryProperty: {
       en: "Property",
@@ -291,7 +291,7 @@ function arxLocale() {
     },
     dirTradesLine: {
       en: "The people who build and finish: 13 trades, their work, and a chat button.",
-      ar: "\u0627\u0644\u0644\u064A \u0628\u064A\u0628\u0646\u0648\u0627 \u0648\u064A\u0634\u0637\u0628\u0648\u0627: 13 \u0635\u0646\u0627\u064A\u0639\u064A\u060C \u0634\u063A\u0644\u0647\u0645\u060C \u0648\u0632\u0631\u0627\u0631 \u062A\u0648\u0627\u0635\u0644.",
+      ar: "\u0627\u0644\u0644\u064a \u0628\u064a\u0628\u0646\u0648\u0627 \u0648\u064a\u0634\u0637\u0628\u0648\u0627: \u0661\u0663 \u0635\u0646\u0627\u064a\u0639\u064a\u060c \u0634\u063a\u0644\u0647\u0645\u060c \u0648\u0632\u0631\u0627\u0631 \u062a\u0648\u0627\u0635\u0644.",
     },
     purpose: { en: "Purpose", ar: "\u0627\u0644\u063A\u0631\u0636" },
     propertyType: {
@@ -437,8 +437,8 @@ function arxLocale() {
       ar: "Switch language to English",
     },
     demoAccount: {
-      en: "Demo account \xB7 Cairo",
-      ar: "\u062D\u0633\u0627\u0628 \u062A\u062C\u0631\u064A\u0628\u064A \xB7 \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
+      en: "Demo account \u00b7 Cairo",
+      ar: "\u062d\u0633\u0627\u0628 \u062a\u062c\u0631\u064a\u0628\u064a \u00b7 \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
     },
     specs: {
       en: "Details",
@@ -480,7 +480,7 @@ function arxLocale() {
     yourStory: { en: "Your story", ar: "\u0642\u0635\u062A\u0643" },
     storyPosted: {
       en: "Story posted, live for 24 hours",
-      ar: "\u0627\u0644\u0642\u0635\u0629 \u0627\u062A\u0646\u0634\u0631\u062A\u060C \u0647\u062A\u0641\u0636\u0644 24 \u0633\u0627\u0639\u0629",
+      ar: "\u0627\u0644\u0642\u0635\u0629 \u0627\u062a\u0646\u0634\u0631\u062a\u060c \u0647\u062a\u0641\u0636\u0644 \u0662\u0664 \u0633\u0627\u0639\u0629",
     },
     next: { en: "Next", ar: "\u0627\u0644\u062A\u0627\u0644\u064A" },
     delete: { en: "Delete", ar: "\u062D\u0630\u0641" },
@@ -525,11 +525,11 @@ function arxLocale() {
     },
     storyTooBig: {
       en: "That file is over 25 MB. Pick a smaller one.",
-      ar: "\u0627\u0644\u0645\u0644\u0641 \u0623\u0643\u0628\u0631 \u0645\u0646 25 \u0645\u064A\u062C\u0627. \u0627\u062E\u062A\u0627\u0631 \u0645\u0644\u0641 \u0623\u0635\u063A\u0631.",
+      ar: "\u0627\u0644\u0645\u0644\u0641 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0662\u0665 \u0645\u064a\u062c\u0627. \u0627\u062e\u062a\u0627\u0631 \u0645\u0644\u0641 \u0623\u0635\u063a\u0631.",
     },
     storyTooLong: {
       en: "Videos can be up to 20 seconds. Trim it and try again.",
-      ar: "\u0623\u0642\u0635\u0649 \u0645\u062F\u0629 \u0644\u0644\u0641\u064A\u062F\u064A\u0648 20 \u062B\u0627\u0646\u064A\u0629. \u0642\u0635\u0651\u0631\u0647 \u0648\u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A.",
+      ar: "\u0623\u0642\u0635\u0649 \u0645\u062f\u0629 \u0644\u0644\u0641\u064a\u062f\u064a\u0648 \u0662\u0660 \u062b\u0627\u0646\u064a\u0629. \u0642\u0635\u0651\u0631\u0647 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.",
     },
     storyBadFile: {
       en: "That video could not be read. Try another file.",
@@ -874,7 +874,7 @@ function arxLocale() {
     },
     adminPassHint: {
       en: "Demo passcode is 1234. In a real deployment the admin role is checked on the server, not on the device.",
-      ar: "\u0627\u0644\u0643\u0648\u062F \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A 1234. \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0623\u062F\u0645\u0646 \u0628\u062A\u062A\u0623\u0643\u062F \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631\u060C \u0645\u0634 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632.",
+      ar: "\u0627\u0644\u0643\u0648\u062f \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a \u0661\u0662\u0663\u0664. \u0641\u064a \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629 \u0635\u0644\u0627\u062d\u064a\u0629 \u0627\u0644\u0623\u062f\u0645\u0646 \u0628\u062a\u062a\u0623\u0643\u062f \u0639\u0644\u0649 \u0627\u0644\u0633\u064a\u0631\u0641\u0631\u060c \u0645\u0634 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632.",
     },
     adminWrong: {
       en: "Wrong passcode. Try again.",
@@ -1007,7 +1007,7 @@ function arxLocale() {
     cancel: { en: "Cancel", ar: "\u0625\u0644\u063A\u0627\u0621" },
     liveNeedFields: {
       en: "Enter your email and a password of at least 6 characters.",
-      ar: "\u0627\u0643\u062A\u0628 \u0627\u0644\u0625\u064A\u0645\u064A\u0644 \u0648\u0643\u0644\u0645\u0629 \u0633\u0631 6 \u062D\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.",
+      ar: "\u0627\u0643\u062a\u0628 \u0627\u0644\u0625\u064a\u0645\u064a\u0644 \u0648\u0643\u0644\u0645\u0629 \u0633\u0631 \u0666 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.",
     },
     liveWorking: { en: "Working...", ar: "\u0644\u062D\u0638\u0629..." },
     liveNeedAccount: {
@@ -1189,13 +1189,13 @@ function arxLocale() {
       ar: "\u0642\u0641\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
     },
     appLockOn: {
-      en: "On \xB7 asks for your PIN when the app opens",
-      ar: "\u0645\u0641\u0639\u0651\u0644 \xB7 \u0628\u064A\u0637\u0644\u0628 \u0627\u0644\u0631\u0642\u0645 \u0644\u0645\u0627 \u062A\u0641\u062A\u062D \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
+      en: "On \u00b7 asks for your PIN when the app opens",
+      ar: "\u0645\u0641\u0639\u0651\u0644 \u00b7 \u0628\u064a\u0637\u0644\u0628 \u0627\u0644\u0631\u0642\u0645 \u0644\u0645\u0627 \u062a\u0641\u062a\u062d \u0627\u0644\u062a\u0637\u0628\u064a\u0642",
     },
     appLockOff: { en: "Off", ar: "\u0645\u0637\u0641\u064A" },
     setPin: {
       en: "Choose a 4-digit PIN",
-      ar: "\u0627\u062E\u062A\u0627\u0631 \u0631\u0642\u0645 \u0633\u0631\u064A 4 \u0623\u0631\u0642\u0627\u0645",
+      ar: "\u0627\u062e\u062a\u0627\u0631 \u0631\u0642\u0645 \u0633\u0631\u064a \u0664 \u0623\u0631\u0642\u0627\u0645",
     },
     setPinHint: {
       en: "You will need it every time Arx opens.",
@@ -1534,7 +1534,7 @@ function arxLocale() {
     },
     photosMax: {
       en: "Up to 10 photos.",
-      ar: "\u0644\u062D\u062F 10 \u0635\u0648\u0631.",
+      ar: "\u0644\u062d\u062f \u0661\u0660 \u0635\u0648\u0631.",
     },
     storyRemove: { en: "Remove", ar: "\u0634\u064A\u0644" },
     storyEdit: { en: "Edit", ar: "\u062A\u0639\u062F\u064A\u0644" },
@@ -1570,7 +1570,7 @@ function arxLocale() {
     },
     downHint: {
       en: "e.g. 500000",
-      ar: "\u0645\u062B\u0644\u0627\u064B 500,000",
+      ar: "\u0645\u062b\u0644\u0627\u064b \u0665\u0660\u0660\u066c\u0660\u0660\u0660",
     },
     negotiableLabel: {
       en: "Price is negotiable",
@@ -1579,7 +1579,7 @@ function arxLocale() {
     floorLabel: { en: "Floor", ar: "\u0627\u0644\u062F\u0648\u0631" },
     floorHint: {
       en: "0 for ground",
-      ar: "0 \u0644\u0644\u0623\u0631\u0636\u064A",
+      ar: "\u0660 \u0644\u0644\u0623\u0631\u0636\u064a",
     },
     groundFloor: { en: "Ground", ar: "\u0623\u0631\u0636\u064A" },
     yes: { en: "Yes", ar: "\u0623\u064A\u0648\u0647" },
@@ -1621,7 +1621,7 @@ function arxLocale() {
     },
     sizeSane: {
       en: "Size has to be between 20 and 5000 m2.",
-      ar: "\u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0644\u0627\u0632\u0645 \u062A\u0643\u0648\u0646 \u0628\u064A\u0646 20 \u06485000 \u0645\u062A\u0631.",
+      ar: "\u0627\u0644\u0645\u0633\u0627\u062d\u0629 \u0644\u0627\u0632\u0645 \u062a\u0643\u0648\u0646 \u0628\u064a\u0646 \u0662\u0660 \u0648\u0665\u0660\u0660\u0660 \u0645\u062a\u0631.",
     },
     ppmSane: {
       en: "Price per square metre is out of range. Check the price and the size.",
@@ -1633,7 +1633,7 @@ function arxLocale() {
     },
     floorSane: {
       en: "Floor has to be between 0 and 60.",
-      ar: "\u0627\u0644\u062F\u0648\u0631 \u0644\u0627\u0632\u0645 \u064A\u0643\u0648\u0646 \u0628\u064A\u0646 0 \u064860.",
+      ar: "\u0627\u0644\u062f\u0648\u0631 \u0644\u0627\u0632\u0645 \u064a\u0643\u0648\u0646 \u0628\u064a\u0646 \u0660 \u0648\u0666\u0660.",
     },
     storyCaptionHint: {
       en: "Story caption",
@@ -1689,7 +1689,7 @@ function arxLocale() {
     },
     musicNotAudio: {
       en: "That file is not audio. Pick an mp3, m4a or wav.",
-      ar: "\u0627\u0644\u0645\u0644\u0641 \u062F\u0647 \u0645\u0634 \u0635\u0648\u062A. \u0627\u062E\u062A\u0627\u0631 mp3 \u0623\u0648 m4a \u0623\u0648 wav.",
+      ar: "\u0627\u0644\u0645\u0644\u0641 \u062f\u0647 \u0645\u0634 \u0635\u0648\u062a. \u0627\u062e\u062a\u0627\u0631 mp\u0663 \u0623\u0648 m\u0664a \u0623\u0648 wav.",
     },
     musicPreviewBlocked: {
       en: "The browser blocked the preview. Tap again.",

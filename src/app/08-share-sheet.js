@@ -40,8 +40,8 @@
       },
       place: { en: "Maadi", ar: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A" },
       price: {
-        en: "EGP 6,500 / m\xB2",
-        ar: "6,500 \u062C.\u0645 / \u0645\u062A\u0631",
+        en: "EGP 6,500 / m\u00b2",
+        ar: "\u0666\u066c\u0665\u0660\u0660 \u062c.\u0645 / \u0645\u062a\u0631",
       },
       likes: 0,
       comments: [],
@@ -68,7 +68,7 @@
       },
       price: {
         en: "from EGP 8,500,000",
-        ar: "\u064A\u0628\u062F\u0623 \u0645\u0646 8,500,000 \u062C.\u0645",
+        ar: "\u064a\u0628\u062f\u0623 \u0645\u0646 \u0668\u066c\u0665\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645",
       },
       likes: 0,
       comments: [],
@@ -93,7 +93,7 @@
         en: "Ain Sokhna",
         ar: "\u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629",
       },
-      price: { en: "EGP 3,200,000", ar: "3,200,000 \u062C.\u0645" },
+      price: { en: "EGP 3,200,000", ar: "\u0663\u066c\u0662\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       likes: 0,
       comments: [],
     },
@@ -111,15 +111,15 @@
       verified: !0,
       caption: {
         en: "Two carpenters at the saw bench cutting door frames for a flat in 6th of October.",
-        ar: "\u0646\u062C\u0627\u0631\u064A\u0646 \u0639\u0644\u0649 \u0645\u0646\u0634\u0627\u0631 \u0627\u0644\u062E\u0634\u0628 \u0628\u064A\u0642\u0635\u0648\u0627 \u062D\u0644\u0648\u0642 \u0623\u0628\u0648\u0627\u0628 \u0644\u0634\u0642\u0629 \u0641\u064A 6 \u0623\u0643\u062A\u0648\u0628\u0631.",
+        ar: "\u0646\u062c\u0627\u0631\u064a\u0646 \u0639\u0644\u0649 \u0645\u0646\u0634\u0627\u0631 \u0627\u0644\u062e\u0634\u0628 \u0628\u064a\u0642\u0635\u0648\u0627 \u062d\u0644\u0648\u0642 \u0623\u0628\u0648\u0627\u0628 \u0644\u0634\u0642\u0629 \u0641\u064a \u0666 \u0623\u0643\u062a\u0648\u0628\u0631.",
       },
       place: {
         en: "6th of October",
-        ar: "6 \u0623\u0643\u062A\u0648\u0628\u0631",
+        ar: "\u0666 \u0623\u0643\u062a\u0648\u0628\u0631",
       },
       price: {
         en: "EGP 1,800 / m",
-        ar: "1,800 \u062C.\u0645 / \u0645\u062A\u0631",
+        ar: "\u0661\u066c\u0668\u0660\u0660 \u062c.\u0645 / \u0645\u062a\u0631",
       },
       likes: 0,
       comments: [],
@@ -142,11 +142,11 @@
       },
       place: {
         en: "6th of October",
-        ar: "6 \u0623\u0643\u062A\u0648\u0628\u0631",
+        ar: "\u0666 \u0623\u0643\u062a\u0648\u0628\u0631",
       },
       price: {
         en: "EGP 1,800 / m",
-        ar: "1,800 \u062C.\u0645 / \u0645\u062A\u0631",
+        ar: "\u0661\u066c\u0668\u0660\u0660 \u062c.\u0645 / \u0645\u062a\u0631",
       },
       likes: 0,
       comments: [],
@@ -173,7 +173,7 @@
       },
       price: {
         en: "EGP 240 / m",
-        ar: "240 \u062C.\u0645 / \u0645\u062A\u0631",
+        ar: "\u0662\u0664\u0660 \u062c.\u0645 / \u0645\u062a\u0631",
       },
       likes: 0,
       comments: [],
@@ -200,7 +200,7 @@
       },
       price: {
         en: "EGP 92 / bag",
-        ar: "92 \u062C.\u0645 / \u0634\u064A\u0643\u0627\u0631\u0629",
+        ar: "\u0669\u0662 \u062c.\u0645 / \u0634\u064a\u0643\u0627\u0631\u0629",
       },
       likes: 0,
       comments: [],
@@ -224,7 +224,7 @@
       place: { en: "Maadi", ar: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A" },
       price: {
         en: "EGP 350 visit",
-        ar: "350 \u062C.\u0645 \u0632\u064A\u0627\u0631\u0629",
+        ar: "\u0663\u0665\u0660 \u062c.\u0645 \u0632\u064a\u0627\u0631\u0629",
       },
       likes: 0,
       comments: [],
@@ -249,7 +249,7 @@
         en: "Ain Sokhna",
         ar: "\u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629",
       },
-      price: { en: "EGP 3,200,000", ar: "3,200,000 \u062C.\u0645" },
+      price: { en: "EGP 3,200,000", ar: "\u0663\u066c\u0662\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       likes: 412,
       comments: [
         {
@@ -291,8 +291,8 @@
       tint: "#4f4f4f",
       verified: !0,
       caption: {
-        en: "Slab poured for the first floor of the 400 m\xB2 villa in Sheikh Zayed, and the crew celebrates on site.",
-        ar: "\u0635\u0628\u0651\u064A\u0646\u0627 \u0633\u0642\u0641 \u0627\u0644\u062F\u0648\u0631 \u0627\u0644\u0623\u0648\u0644 \u0641\u064A \u0641\u064A\u0644\u0627 400 \u0645\u062A\u0631 \u0628\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0648\u0627\u0644\u0641\u0631\u064A\u0642 \u0628\u064A\u062D\u062A\u0641\u0644 \u0641\u064A \u0627\u0644\u0645\u0648\u0642\u0639.",
+        en: "Slab poured for the first floor of the 400 m\u00b2 villa in Sheikh Zayed, and the crew celebrates on site.",
+        ar: "\u0635\u0628\u0651\u064a\u0646\u0627 \u0633\u0642\u0641 \u0627\u0644\u062f\u0648\u0631 \u0627\u0644\u0623\u0648\u0644 \u0641\u064a \u0641\u064a\u0644\u0627 \u0664\u0660\u0660 \u0645\u062a\u0631 \u0628\u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u0648\u0627\u0644\u0641\u0631\u064a\u0642 \u0628\u064a\u062d\u062a\u0641\u0644 \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639.",
       },
       place: {
         en: "Sheikh Zayed",
@@ -300,7 +300,7 @@
       },
       price: {
         en: "from EGP 8,500,000",
-        ar: "\u064A\u0628\u062F\u0623 \u0645\u0646 8,500,000 \u062C.\u0645",
+        ar: "\u064a\u0628\u062f\u0623 \u0645\u0646 \u0668\u066c\u0665\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645",
       },
       likes: 268,
       comments: [
@@ -331,8 +331,8 @@
       tint: "#4a4a4a",
       verified: !0,
       caption: {
-        en: "Walking the furnished 110 m\xB2 flat in Sheikh Zayed: smart intercom and thermostat already live at the entrance.",
-        ar: "\u062F\u062E\u0644\u0646\u0627 \u0627\u0644\u0634\u0642\u0629 \u0627\u0644\u0645\u0641\u0631\u0648\u0634\u0629 110 \u0645\u062A\u0631 \u0641\u064A \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F: \u0627\u0644\u0625\u0646\u062A\u0631\u0643\u0645 \u0648\u0627\u0644\u062B\u0631\u0645\u0648\u0633\u062A\u0627\u062A \u0627\u0644\u0630\u0643\u064A \u0634\u063A\u0627\u0644\u064A\u0646 \u0645\u0646 \u0639\u0646\u062F \u0627\u0644\u0628\u0627\u0628.",
+        en: "Walking the furnished 110 m\u00b2 flat in Sheikh Zayed: smart intercom and thermostat already live at the entrance.",
+        ar: "\u062f\u062e\u0644\u0646\u0627 \u0627\u0644\u0634\u0642\u0629 \u0627\u0644\u0645\u0641\u0631\u0648\u0634\u0629 \u0661\u0661\u0660 \u0645\u062a\u0631 \u0641\u064a \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f: \u0627\u0644\u0625\u0646\u062a\u0631\u0643\u0645 \u0648\u0627\u0644\u062b\u0631\u0645\u0648\u0633\u062a\u0627\u062a \u0627\u0644\u0630\u0643\u064a \u0634\u063a\u0627\u0644\u064a\u0646 \u0645\u0646 \u0639\u0646\u062f \u0627\u0644\u0628\u0627\u0628.",
       },
       place: {
         en: "Sheikh Zayed",
@@ -340,7 +340,7 @@
       },
       price: {
         en: "EGP 18,000 / month",
-        ar: "18,000 \u062C.\u0645 / \u0634\u0647\u0631",
+        ar: "\u0661\u0668\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
       },
       likes: 197,
       comments: [
@@ -962,7 +962,7 @@
                       children: [
                         (0, G.jsx)(zr, {
                           text:
-                            "Arx \xB7 " +
+                            "Arx \u00b7 " +
                             t(e.caption).slice(0, 90) +
                             "\n" +
                             window.arxItemUrl("post", e.id),
@@ -973,7 +973,7 @@
                           className: "bn-primary-btn",
                           onClick: () => {
                             let J =
-                              "Arx \xB7 " +
+                              "Arx \u00b7 " +
                               t(e.caption).slice(0, 80) +
                               "\n" +
                               window.arxItemUrl("post", e.id);
@@ -1001,7 +1001,7 @@
                       children: [
                         (0, G.jsx)(zr, {
                           text:
-                            "Arx \xB7 " +
+                            "Arx \u00b7 " +
                             t(e.caption).slice(0, 90) +
                             "\n" +
                             window.arxItemUrl("post", e.id),
@@ -1523,7 +1523,7 @@
                       children: [
                         (0, G.jsx)(zr, {
                           text:
-                            "Arx \xB7 " +
+                            "Arx \u00b7 " +
                             i(y.reel.caption).slice(0, 90) +
                             "\n" +
                             window.arxItemUrl("post", y.reel.id),
@@ -1535,7 +1535,7 @@
                           onClick: () => {
                             let te = y.reel,
                               Ye =
-                                "Arx \xB7 " +
+                                "Arx \u00b7 " +
                                 i(te.caption).slice(0, 80) +
                                 "\n" +
                                 window.arxItemUrl("post", y.reel.id);
@@ -1562,7 +1562,7 @@
                       children: [
                         (0, G.jsx)(zr, {
                           text:
-                            "Arx \xB7 " +
+                            "Arx \u00b7 " +
                             i(y.reel.caption).slice(0, 90) +
                             "\n" +
                             window.arxItemUrl("post", y.reel.id),
@@ -1671,17 +1671,17 @@
       photos: [$a, Vl, Wl],
       authorId: "a2",
       title: {
-        en: "Furnished flat, 150 m\xB2, New Cairo, Moroccan salon",
-        ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 150 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629\u060C \u0635\u0627\u0644\u0648\u0646 \u0645\u063A\u0631\u0628\u064A",
+        en: "Furnished flat, 150 m\u00b2, New Cairo, Moroccan salon",
+        ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 \u0661\u0665\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629\u060c \u0635\u0627\u0644\u0648\u0646 \u0645\u063a\u0631\u0628\u064a",
       },
-      price: { en: "EGP 6,300,000", ar: "6,300,000 \u062C.\u0645" },
+      price: { en: "EGP 6,300,000", ar: "\u0666\u066c\u0663\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "New Cairo, Cairo",
         ar: "\u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       },
       specs: [
-        { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-        { en: "150 m\xB2", ar: "150 \u0645\u062A\u0631" },
+        { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+        { en: "150 m\u00b2", ar: "\u0661\u0665\u0660 \u0645\u062a\u0631" },
         {
           en: "Moroccan finish",
           ar: "\u062A\u0634\u0637\u064A\u0628 \u0645\u063A\u0631\u0628\u064A",
@@ -1689,11 +1689,11 @@
       ],
       body: {
         en: "Furnished flat with a Moroccan salon, a separate kitchen and three bedrooms. The photos show the reception, the salon and the kitchen as they are today.",
-        ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 \u0641\u064A\u0647\u0627 \u0635\u0627\u0644\u0648\u0646 \u0645\u063A\u0631\u0628\u064A \u0648\u0645\u0637\u0628\u062E \u0645\u0646\u0641\u0635\u0644 \u06483 \u063A\u0631\u0641. \u0627\u0644\u0635\u0648\u0631 \u0644\u0644\u0631\u064A\u0633\u0628\u0634\u0646 \u0648\u0627\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u0627\u0644\u0645\u0637\u0628\u062E \u0632\u064A \u0645\u0627 \u0647\u0645\u0627 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647.",
+        ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 \u0641\u064a\u0647\u0627 \u0635\u0627\u0644\u0648\u0646 \u0645\u063a\u0631\u0628\u064a \u0648\u0645\u0637\u0628\u062e \u0645\u0646\u0641\u0635\u0644 \u0648\u0663 \u063a\u0631\u0641. \u0627\u0644\u0635\u0648\u0631 \u0644\u0644\u0631\u064a\u0633\u0628\u0634\u0646 \u0648\u0627\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u0627\u0644\u0645\u0637\u0628\u062e \u0632\u064a \u0645\u0627 \u0647\u0645\u0627 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 88,
       rating: 4.6,
@@ -1709,17 +1709,17 @@
       photos: [qa, yq, Jl],
       authorId: "a4",
       title: {
-        en: "Flat, 120 m\xB2, Sheikh Zayed, Tunisian-style salon",
-        ar: "\u0634\u0642\u0629 120 \u0645\u062A\u0631\u060C \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0635\u0627\u0644\u0648\u0646 \u0628\u0637\u0631\u0627\u0632 \u062A\u0648\u0646\u0633\u064A",
+        en: "Flat, 120 m\u00b2, Sheikh Zayed, Tunisian-style salon",
+        ar: "\u0634\u0642\u0629 \u0661\u0662\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u0635\u0627\u0644\u0648\u0646 \u0628\u0637\u0631\u0627\u0632 \u062a\u0648\u0646\u0633\u064a",
       },
-      price: { en: "EGP 4,950,000", ar: "4,950,000 \u062C.\u0645" },
+      price: { en: "EGP 4,950,000", ar: "\u0664\u066c\u0669\u0665\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Sheikh Zayed, Giza",
         ar: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
       },
       specs: [
         { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-        { en: "120 m\xB2", ar: "120 \u0645\u062A\u0631" },
+        { en: "120 m\u00b2", ar: "\u0661\u0662\u0660 \u0645\u062a\u0631" },
         {
           en: "Ready",
           ar: "\u0627\u0633\u062A\u0644\u0627\u0645 \u0641\u0648\u0631\u064A",
@@ -1731,7 +1731,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 64,
       rating: 4.5,
@@ -1748,12 +1748,12 @@
       photos: [io, Kl, Fq],
       authorId: "a6",
       title: {
-        en: "Furnished flat, 95 m\xB2, Maadi, garden terrace",
-        ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 95 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u062A\u0631\u0627\u0633 \u0639\u0644\u0649 \u062C\u0646\u064A\u0646\u0629",
+        en: "Furnished flat, 95 m\u00b2, Maadi, garden terrace",
+        ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 \u0669\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a\u060c \u062a\u0631\u0627\u0633 \u0639\u0644\u0649 \u062c\u0646\u064a\u0646\u0629",
       },
       price: {
         en: "EGP 14,000 / month",
-        ar: "14,000 \u062C.\u0645 / \u0634\u0647\u0631",
+        ar: "\u0661\u0664\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
       },
       location: {
         en: "Maadi, Cairo",
@@ -1761,7 +1761,7 @@
       },
       specs: [
         { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-        { en: "95 m\xB2", ar: "95 \u0645\u062A\u0631" },
+        { en: "95 m\u00b2", ar: "\u0669\u0665 \u0645\u062a\u0631" },
         { en: "Terrace", ar: "\u062A\u0631\u0627\u0633" },
       ],
       body: {
@@ -1770,7 +1770,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 51,
       rating: 4.4,
@@ -1786,17 +1786,17 @@
       photos: [ro, gq, Wq],
       authorId: "a1",
       title: {
-        en: "Flat, 175 m\xB2, Fifth Settlement, modern kitchen",
-        ar: "\u0634\u0642\u0629 175 \u0645\u062A\u0631\u060C \u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0645\u0637\u0628\u062E \u0645\u0648\u062F\u0631\u0646",
+        en: "Flat, 175 m\u00b2, Fifth Settlement, modern kitchen",
+        ar: "\u0634\u0642\u0629 \u0661\u0667\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u062a\u062c\u0645\u0639 \u0627\u0644\u062e\u0627\u0645\u0633\u060c \u0645\u0637\u0628\u062e \u0645\u0648\u062f\u0631\u0646",
       },
-      price: { en: "EGP 7,400,000", ar: "7,400,000 \u062C.\u0645" },
+      price: { en: "EGP 7,400,000", ar: "\u0667\u066c\u0664\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Fifth Settlement, New Cairo",
         ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
       },
       specs: [
-        { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-        { en: "175 m\xB2", ar: "175 \u0645\u062A\u0631" },
+        { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+        { en: "175 m\u00b2", ar: "\u0661\u0667\u0665 \u0645\u062a\u0631" },
         {
           en: "Super lux",
           ar: "\u0633\u0648\u0628\u0631 \u0644\u0648\u0643\u0633",
@@ -1804,11 +1804,11 @@
       ],
       body: {
         en: "A wide reception, a kitchen with a full appliance wall and three bedrooms, in a compound with security.",
-        ar: "\u0631\u064A\u0633\u0628\u0634\u0646 \u0648\u0627\u0633\u0639 \u0648\u0645\u0637\u0628\u062E \u0628\u062D\u064A\u0637\u0629 \u0623\u062C\u0647\u0632\u0629 \u0643\u0627\u0645\u0644\u0629 \u06483 \u063A\u0631\u0641\u060C \u0641\u064A \u0643\u0645\u0628\u0648\u0646\u062F \u0628\u0623\u0645\u0646.",
+        ar: "\u0631\u064a\u0633\u0628\u0634\u0646 \u0648\u0627\u0633\u0639 \u0648\u0645\u0637\u0628\u062e \u0628\u062d\u064a\u0637\u0629 \u0623\u062c\u0647\u0632\u0629 \u0643\u0627\u0645\u0644\u0629 \u0648\u0663 \u063a\u0631\u0641\u060c \u0641\u064a \u0643\u0645\u0628\u0648\u0646\u062f \u0628\u0623\u0645\u0646.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 73,
       rating: 4.7,
@@ -1825,25 +1825,25 @@
       authorId: "a5",
       title: {
         en: "Red brick building, 4 flats, Heliopolis",
-        ar: "\u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062D\u0645\u0631\u060C 4 \u0634\u0642\u0642\u060C \u0645\u0635\u0631 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
+        ar: "\u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062d\u0645\u0631\u060c \u0664 \u0634\u0642\u0642\u060c \u0645\u0635\u0631 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
       },
-      price: { en: "EGP 12,800,000", ar: "12,800,000 \u062C.\u0645" },
+      price: { en: "EGP 12,800,000", ar: "\u0661\u0662\u066c\u0668\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Heliopolis, Cairo",
         ar: "\u0645\u0635\u0631 \u0627\u0644\u062C\u062F\u064A\u062F\u0629\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       },
       specs: [
         { en: "Red brick", ar: "\u0637\u0648\u0628 \u0623\u062D\u0645\u0631" },
-        { en: "4 flats", ar: "4 \u0634\u0642\u0642" },
+        { en: "4 flats", ar: "\u0664 \u0634\u0642\u0642" },
         { en: "Facade", ar: "\u0648\u0627\u062C\u0647\u0629" },
       ],
       body: {
         en: "A red brick building with four flats and arched windows, on a corner plot. The facade is original brick, not cladding.",
-        ar: "\u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062D\u0645\u0631 \u0641\u064A\u0647\u0627 4 \u0634\u0642\u0642 \u0648\u0634\u0628\u0627\u0628\u064A\u0643 \u0645\u0642\u0648\u0633\u0629 \u0639\u0644\u0649 \u0646\u0627\u0635\u064A\u0629. \u0627\u0644\u0648\u0627\u062C\u0647\u0629 \u0637\u0648\u0628 \u0623\u0635\u0644\u064A \u0645\u0634 \u062F\u064A\u0643\u0648\u0631.",
+        ar: "\u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062d\u0645\u0631 \u0641\u064a\u0647\u0627 \u0664 \u0634\u0642\u0642 \u0648\u0634\u0628\u0627\u0628\u064a\u0643 \u0645\u0642\u0648\u0633\u0629 \u0639\u0644\u0649 \u0646\u0627\u0635\u064a\u0629. \u0627\u0644\u0648\u0627\u062c\u0647\u0629 \u0637\u0648\u0628 \u0623\u0635\u0644\u064a \u0645\u0634 \u062f\u064a\u0643\u0648\u0631.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 102,
       rating: 4.8,
@@ -1859,18 +1859,18 @@
       photos: [wl, Oq, Jl],
       authorId: "a5",
       title: {
-        en: "Red brick flat, 140 m\xB2, downtown Cairo",
-        ar: "\u0634\u0642\u0629 \u0637\u0648\u0628 \u0623\u062D\u0645\u0631 140 \u0645\u062A\u0631\u060C \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062F",
+        en: "Red brick flat, 140 m\u00b2, downtown Cairo",
+        ar: "\u0634\u0642\u0629 \u0637\u0648\u0628 \u0623\u062d\u0645\u0631 \u0661\u0664\u0660 \u0645\u062a\u0631\u060c \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062f",
       },
-      price: { en: "EGP 5,200,000", ar: "5,200,000 \u062C.\u0645" },
+      price: { en: "EGP 5,200,000", ar: "\u0665\u066c\u0662\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Downtown, Cairo",
         ar: "\u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062F\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       },
       specs: [
         { en: "Red brick", ar: "\u0637\u0648\u0628 \u0623\u062D\u0645\u0631" },
-        { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-        { en: "140 m\xB2", ar: "140 \u0645\u062A\u0631" },
+        { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+        { en: "140 m\u00b2", ar: "\u0661\u0664\u0660 \u0645\u062a\u0631" },
       ],
       body: {
         en: "Third floor in a red brick block downtown, high ceilings and original windows. Needs paint, nothing structural.",
@@ -1878,7 +1878,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 58,
       rating: 4.3,
@@ -1894,17 +1894,17 @@
       photos: [gl, fq, Sl],
       authorId: "a3",
       title: {
-        en: "Villa with pool, 480 m\xB2, Ain Sokhna",
-        ar: "\u0641\u064A\u0644\u0627 \u0628\u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629 480 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629",
+        en: "Villa with pool, 480 m\u00b2, Ain Sokhna",
+        ar: "\u0641\u064a\u0644\u0627 \u0628\u062d\u0645\u0627\u0645 \u0633\u0628\u0627\u062d\u0629 \u0664\u0668\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629",
       },
-      price: { en: "EGP 18,500,000", ar: "18,500,000 \u062C.\u0645" },
+      price: { en: "EGP 18,500,000", ar: "\u0661\u0668\u066c\u0665\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Ain Sokhna",
         ar: "\u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629",
       },
       specs: [
-        { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-        { en: "480 m\xB2", ar: "480 \u0645\u062A\u0631" },
+        { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+        { en: "480 m\u00b2", ar: "\u0664\u0668\u0660 \u0645\u062a\u0631" },
         {
           en: "Pool",
           ar: "\u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629",
@@ -1912,11 +1912,11 @@
       ],
       body: {
         en: "A Mediterranean-style villa with a pool and sea view, four bedrooms and a garden. Handover ready.",
-        ar: "\u0641\u064A\u0644\u0627 \u0639\u0644\u0649 \u0627\u0644\u0637\u0631\u0627\u0632 \u0627\u0644\u0645\u062A\u0648\u0633\u0637\u064A \u0628\u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629 \u0648\u0641\u064A\u0648 \u0628\u062D\u0631\u060C 4 \u063A\u0631\u0641 \u0648\u062C\u0646\u064A\u0646\u0629. \u0627\u0633\u062A\u0644\u0627\u0645 \u0641\u0648\u0631\u064A.",
+        ar: "\u0641\u064a\u0644\u0627 \u0639\u0644\u0649 \u0627\u0644\u0637\u0631\u0627\u0632 \u0627\u0644\u0645\u062a\u0648\u0633\u0637\u064a \u0628\u062d\u0645\u0627\u0645 \u0633\u0628\u0627\u062d\u0629 \u0648\u0641\u064a\u0648 \u0628\u062d\u0631\u060c \u0664 \u063a\u0631\u0641 \u0648\u062c\u0646\u064a\u0646\u0629. \u0627\u0633\u062a\u0644\u0627\u0645 \u0641\u0648\u0631\u064a.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 143,
       rating: 4.9,
@@ -1932,17 +1932,17 @@
       photos: [to, hq, xl],
       authorId: "a7",
       title: {
-        en: "Villa, 400 m\xB2, Sheikh Zayed, garden and courtyard",
-        ar: "\u0641\u064A\u0644\u0627 400 \u0645\u062A\u0631\u060C \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u062C\u0646\u064A\u0646\u0629 \u0648\u062D\u0648\u0634",
+        en: "Villa, 400 m\u00b2, Sheikh Zayed, garden and courtyard",
+        ar: "\u0641\u064a\u0644\u0627 \u0664\u0660\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u062c\u0646\u064a\u0646\u0629 \u0648\u062d\u0648\u0634",
       },
-      price: { en: "EGP 15,200,000", ar: "15,200,000 \u062C.\u0645" },
+      price: { en: "EGP 15,200,000", ar: "\u0661\u0665\u066c\u0662\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Sheikh Zayed, Giza",
         ar: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
       },
       specs: [
-        { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-        { en: "400 m\xB2", ar: "400 \u0645\u062A\u0631" },
+        { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+        { en: "400 m\u00b2", ar: "\u0664\u0660\u0660 \u0645\u062a\u0631" },
         { en: "Garden", ar: "\u062C\u0646\u064A\u0646\u0629" },
       ],
       body: {
@@ -1951,7 +1951,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 97,
       rating: 4.7,
@@ -1967,17 +1967,17 @@
       photos: [Pl, Hq, Sq],
       authorId: "a3",
       title: {
-        en: "Chalet, 110 m\xB2, Ain Sokhna, sea terrace",
-        ar: "\u0634\u0627\u0644\u064A\u0647 110 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u062A\u0631\u0627\u0633 \u0639\u0644\u0649 \u0627\u0644\u0628\u062D\u0631",
+        en: "Chalet, 110 m\u00b2, Ain Sokhna, sea terrace",
+        ar: "\u0634\u0627\u0644\u064a\u0647 \u0661\u0661\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u062a\u0631\u0627\u0633 \u0639\u0644\u0649 \u0627\u0644\u0628\u062d\u0631",
       },
-      price: { en: "EGP 3,900,000", ar: "3,900,000 \u062C.\u0645" },
+      price: { en: "EGP 3,900,000", ar: "\u0663\u066c\u0669\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Ain Sokhna",
         ar: "\u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629",
       },
       specs: [
         { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-        { en: "110 m\xB2", ar: "110 \u0645\u062A\u0631" },
+        { en: "110 m\u00b2", ar: "\u0661\u0661\u0660 \u0645\u062a\u0631" },
         { en: "Sea view", ar: "\u0641\u064A\u0648 \u0628\u062D\u0631" },
       ],
       body: {
@@ -1986,7 +1986,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 81,
       rating: 4.6,
@@ -2003,25 +2003,25 @@
       authorId: "a4",
       title: {
         en: "Apartment block, 6 flats, 6th of October",
-        ar: "\u0639\u0645\u0627\u0631\u0629 6 \u0634\u0642\u0642\u060C 6 \u0623\u0643\u062A\u0648\u0628\u0631",
+        ar: "\u0639\u0645\u0627\u0631\u0629 \u0666 \u0634\u0642\u0642\u060c \u0666 \u0623\u0643\u062a\u0648\u0628\u0631",
       },
-      price: { en: "EGP 10,400,000", ar: "10,400,000 \u062C.\u0645" },
+      price: { en: "EGP 10,400,000", ar: "\u0661\u0660\u066c\u0664\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "6th of October, Giza",
-        ar: "6 \u0623\u0643\u062A\u0648\u0628\u0631\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
+        ar: "\u0666 \u0623\u0643\u062a\u0648\u0628\u0631\u060c \u0627\u0644\u062c\u064a\u0632\u0629",
       },
       specs: [
-        { en: "6 flats", ar: "6 \u0634\u0642\u0642" },
+        { en: "6 flats", ar: "\u0666 \u0634\u0642\u0642" },
         { en: "Balconies", ar: "\u0628\u0644\u0643\u0648\u0646\u0627\u062A" },
         { en: "New", ar: "\u062C\u062F\u064A\u062F" },
       ],
       body: {
         en: "A new block with six flats, each with a balcony and its own meter. Photos are the building and one flat interior.",
-        ar: "\u0639\u0645\u0627\u0631\u0629 \u062C\u062F\u064A\u062F\u0629 \u0641\u064A\u0647\u0627 6 \u0634\u0642\u0642\u060C \u0643\u0644 \u0634\u0642\u0629 \u0628\u0628\u0644\u0643\u0648\u0646\u0629 \u0648\u0639\u062F\u0627\u062F \u0644\u0648\u062D\u062F\u0647\u0627. \u0627\u0644\u0635\u0648\u0631 \u0644\u0644\u0639\u0645\u0627\u0631\u0629 \u0648\u0634\u0642\u0629 \u0645\u0646 \u062C\u0648\u0647.",
+        ar: "\u0639\u0645\u0627\u0631\u0629 \u062c\u062f\u064a\u062f\u0629 \u0641\u064a\u0647\u0627 \u0666 \u0634\u0642\u0642\u060c \u0643\u0644 \u0634\u0642\u0629 \u0628\u0628\u0644\u0643\u0648\u0646\u0629 \u0648\u0639\u062f\u0627\u062f \u0644\u0648\u062d\u062f\u0647\u0627. \u0627\u0644\u0635\u0648\u0631 \u0644\u0644\u0639\u0645\u0627\u0631\u0629 \u0648\u0634\u0642\u0629 \u0645\u0646 \u062c\u0648\u0647.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 66,
       rating: 4.5,
@@ -2038,20 +2038,20 @@
       photos: [ba, Jq, Gq],
       authorId: "a2",
       title: {
-        en: "Apartment, 130 m\xB2, Nasr City, family building",
-        ar: "\u0634\u0642\u0629 130 \u0645\u062A\u0631\u060C \u0645\u062F\u064A\u0646\u0629 \u0646\u0635\u0631\u060C \u0639\u0645\u0627\u0631\u0629 \u0639\u0627\u0626\u0644\u064A\u0629",
+        en: "Apartment, 130 m\u00b2, Nasr City, family building",
+        ar: "\u0634\u0642\u0629 \u0661\u0663\u0660 \u0645\u062a\u0631\u060c \u0645\u062f\u064a\u0646\u0629 \u0646\u0635\u0631\u060c \u0639\u0645\u0627\u0631\u0629 \u0639\u0627\u0626\u0644\u064a\u0629",
       },
       price: {
         en: "EGP 9,500 / month",
-        ar: "9,500 \u062C.\u0645 / \u0634\u0647\u0631",
+        ar: "\u0669\u066c\u0665\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
       },
       location: {
         en: "Nasr City, Cairo",
         ar: "\u0645\u062F\u064A\u0646\u0629 \u0646\u0635\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       },
       specs: [
-        { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-        { en: "130 m\xB2", ar: "130 \u0645\u062A\u0631" },
+        { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+        { en: "130 m\u00b2", ar: "\u0661\u0663\u0660 \u0645\u062a\u0631" },
         {
           en: "Unfurnished",
           ar: "\u0645\u0646 \u063A\u064A\u0631 \u0641\u0631\u0634",
@@ -2059,11 +2059,11 @@
       ],
       body: {
         en: "Third floor in a quiet family building, three bedrooms and a balcony over the street. Unfurnished.",
-        ar: "\u0627\u0644\u062F\u0648\u0631 \u0627\u0644\u062A\u0627\u0644\u062A \u0641\u064A \u0639\u0645\u0627\u0631\u0629 \u0639\u0627\u0626\u0644\u064A\u0629 \u0647\u0627\u062F\u064A\u0629\u060C 3 \u063A\u0631\u0641 \u0648\u0628\u0644\u0643\u0648\u0646\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639. \u0645\u0646 \u063A\u064A\u0631 \u0641\u0631\u0634.",
+        ar: "\u0627\u0644\u062f\u0648\u0631 \u0627\u0644\u062a\u0627\u0644\u062a \u0641\u064a \u0639\u0645\u0627\u0631\u0629 \u0639\u0627\u0626\u0644\u064a\u0629 \u0647\u0627\u062f\u064a\u0629\u060c \u0663 \u063a\u0631\u0641 \u0648\u0628\u0644\u0643\u0648\u0646\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639. \u0645\u0646 \u063a\u064a\u0631 \u0641\u0631\u0634.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 39,
       rating: 4.2,
@@ -2082,10 +2082,10 @@
         en: "Traditional courtyard house, Aswan",
         ar: "\u0628\u064A\u062A \u0628\u062D\u0648\u0634 \u062A\u0642\u0644\u064A\u062F\u064A\u060C \u0623\u0633\u0648\u0627\u0646",
       },
-      price: { en: "EGP 2,750,000", ar: "2,750,000 \u062C.\u0645" },
+      price: { en: "EGP 2,750,000", ar: "\u0662\u066c\u0667\u0665\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: { en: "Aswan", ar: "\u0623\u0633\u0648\u0627\u0646" },
       specs: [
-        { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
+        { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
         { en: "Courtyard", ar: "\u062D\u0648\u0634" },
         { en: "Nile view", ar: "\u0641\u064A\u0648 \u0646\u064A\u0644" },
       ],
@@ -2095,7 +2095,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 118,
       rating: 4.8,
@@ -2112,19 +2112,19 @@
       photos: [so, Qq, $a],
       authorId: "a9",
       title: {
-        en: "Office, 90 m\xB2, New Capital, downtown tower",
-        ar: "\u0645\u0643\u062A\u0628 90 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629\u060C \u0628\u0631\u062C \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062F",
+        en: "Office, 90 m\u00b2, New Capital, downtown tower",
+        ar: "\u0645\u0643\u062a\u0628 \u0669\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062f\u0627\u0631\u064a\u0629\u060c \u0628\u0631\u062c \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062f",
       },
       price: {
         en: "EGP 26,000 / month",
-        ar: "26,000 \u062C.\u0645 / \u0634\u0647\u0631",
+        ar: "\u0662\u0666\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
       },
       location: {
         en: "New Administrative Capital",
         ar: "\u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629",
       },
       specs: [
-        { en: "90 m\xB2", ar: "90 \u0645\u062A\u0631" },
+        { en: "90 m\u00b2", ar: "\u0669\u0660 \u0645\u062a\u0631" },
         { en: "Finished", ar: "\u0645\u062A\u0634\u0637\u0628" },
         { en: "Tower", ar: "\u0628\u0631\u062C" },
       ],
@@ -2134,7 +2134,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 27,
       rating: 4.4,
@@ -2150,16 +2150,16 @@
       photos: [oo, kq],
       authorId: "a10",
       title: {
-        en: "Shop, 45 m\xB2, Maadi, street front",
-        ar: "\u0645\u062D\u0644 45 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639",
+        en: "Shop, 45 m\u00b2, Maadi, street front",
+        ar: "\u0645\u062d\u0644 \u0664\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a\u060c \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639",
       },
-      price: { en: "EGP 2,100,000", ar: "2,100,000 \u062C.\u0645" },
+      price: { en: "EGP 2,100,000", ar: "\u0662\u066c\u0661\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Maadi, Cairo",
         ar: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       },
       specs: [
-        { en: "45 m\xB2", ar: "45 \u0645\u062A\u0631" },
+        { en: "45 m\u00b2", ar: "\u0664\u0665 \u0645\u062a\u0631" },
         {
           en: "Street front",
           ar: "\u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639",
@@ -2172,7 +2172,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 34,
       rating: 4.1,
@@ -2188,16 +2188,16 @@
       photos: [to, ba],
       authorId: "a7",
       title: {
-        en: "Land plot, 600 m\xB2, New Capital, plot 7",
-        ar: "\u0642\u0637\u0639\u0629 \u0623\u0631\u0636 600 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629\u060C \u0642\u0637\u0639\u0629 7",
+        en: "Land plot, 600 m\u00b2, New Capital, plot 7",
+        ar: "\u0642\u0637\u0639\u0629 \u0623\u0631\u0636 \u0666\u0660\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062f\u0627\u0631\u064a\u0629\u060c \u0642\u0637\u0639\u0629 \u0667",
       },
-      price: { en: "EGP 8,900,000", ar: "8,900,000 \u062C.\u0645" },
+      price: { en: "EGP 8,900,000", ar: "\u0668\u066c\u0669\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "New Administrative Capital",
         ar: "\u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629",
       },
       specs: [
-        { en: "600 m\xB2", ar: "600 \u0645\u062A\u0631" },
+        { en: "600 m\u00b2", ar: "\u0666\u0660\u0660 \u0645\u062a\u0631" },
         { en: "Corner", ar: "\u0646\u0627\u0635\u064A\u0629" },
         { en: "Licensed", ar: "\u0645\u0631\u062E\u0635\u0629" },
       ],
@@ -2207,7 +2207,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 41,
       rating: 4.3,
@@ -2223,26 +2223,26 @@
       photos: [io, xq, wq],
       authorId: "a6",
       title: {
-        en: "Flat, 160 m\xB2, Alexandria, sea balcony",
-        ar: "\u0634\u0642\u0629 160 \u0645\u062A\u0631\u060C \u0627\u0644\u0625\u0633\u0643\u0646\u062F\u0631\u064A\u0629\u060C \u0628\u0644\u0643\u0648\u0646\u0629 \u0639\u0644\u0649 \u0627\u0644\u0628\u062D\u0631",
+        en: "Flat, 160 m\u00b2, Alexandria, sea balcony",
+        ar: "\u0634\u0642\u0629 \u0661\u0666\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0625\u0633\u0643\u0646\u062f\u0631\u064a\u0629\u060c \u0628\u0644\u0643\u0648\u0646\u0629 \u0639\u0644\u0649 \u0627\u0644\u0628\u062d\u0631",
       },
-      price: { en: "EGP 5,600,000", ar: "5,600,000 \u062C.\u0645" },
+      price: { en: "EGP 5,600,000", ar: "\u0665\u066c\u0666\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Alexandria",
         ar: "\u0627\u0644\u0625\u0633\u0643\u0646\u062F\u0631\u064A\u0629",
       },
       specs: [
-        { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-        { en: "160 m\xB2", ar: "160 \u0645\u062A\u0631" },
+        { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+        { en: "160 m\u00b2", ar: "\u0661\u0666\u0660 \u0645\u062a\u0631" },
         { en: "Sea view", ar: "\u0641\u064A\u0648 \u0628\u062D\u0631" },
       ],
       body: {
         en: "A flat with a glass balcony on the sea, a kitchen with an island and three bedrooms.",
-        ar: "\u0634\u0642\u0629 \u0628\u0628\u0644\u0643\u0648\u0646\u0629 \u0632\u062C\u0627\u062C \u0639\u0644\u0649 \u0627\u0644\u0628\u062D\u0631\u060C \u0648\u0645\u0637\u0628\u062E \u0628\u062C\u0632\u064A\u0631\u0629\u060C \u06483 \u063A\u0631\u0641.",
+        ar: "\u0634\u0642\u0629 \u0628\u0628\u0644\u0643\u0648\u0646\u0629 \u0632\u062c\u0627\u062c \u0639\u0644\u0649 \u0627\u0644\u0628\u062d\u0631\u060c \u0648\u0645\u0637\u0628\u062e \u0628\u062c\u0632\u064a\u0631\u0629\u060c \u0648\u0663 \u063a\u0631\u0641.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 62,
       rating: 4.6,
@@ -2258,17 +2258,17 @@
       photos: [Yl, Yq],
       authorId: "a1",
       title: {
-        en: "Studio, 60 m\xB2, Maadi, red brick block",
-        ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648 60 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
+        en: "Studio, 60 m\u00b2, Maadi, red brick block",
+        ar: "\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u0666\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a\u060c \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062d\u0645\u0631",
       },
-      price: { en: "EGP 1,950,000", ar: "1,950,000 \u062C.\u0645" },
+      price: { en: "EGP 1,950,000", ar: "\u0661\u066c\u0669\u0665\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Maadi, Cairo",
         ar: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       },
       specs: [
         { en: "Studio", ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648" },
-        { en: "60 m\xB2", ar: "60 \u0645\u062A\u0631" },
+        { en: "60 m\u00b2", ar: "\u0666\u0660 \u0645\u062a\u0631" },
         { en: "Red brick", ar: "\u0637\u0648\u0628 \u0623\u062D\u0645\u0631" },
       ],
       body: {
@@ -2277,7 +2277,7 @@
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 45,
       rating: 4.2,
@@ -2293,17 +2293,17 @@
       photos: [Dl, Eq, xl],
       authorId: "a8",
       title: {
-        en: "Villa, 350 m\xB2, Mediterranean style, North Coast",
-        ar: "\u0641\u064A\u0644\u0627 350 \u0645\u062A\u0631\u060C \u0637\u0631\u0627\u0632 \u0645\u062A\u0648\u0633\u0637\u064A\u060C \u0627\u0644\u0633\u0627\u062D\u0644 \u0627\u0644\u0634\u0645\u0627\u0644\u064A",
+        en: "Villa, 350 m\u00b2, Mediterranean style, North Coast",
+        ar: "\u0641\u064a\u0644\u0627 \u0663\u0665\u0660 \u0645\u062a\u0631\u060c \u0637\u0631\u0627\u0632 \u0645\u062a\u0648\u0633\u0637\u064a\u060c \u0627\u0644\u0633\u0627\u062d\u0644 \u0627\u0644\u0634\u0645\u0627\u0644\u064a",
       },
-      price: { en: "EGP 21,000,000", ar: "21,000,000 \u062C.\u0645" },
+      price: { en: "EGP 21,000,000", ar: "\u0662\u0661\u066c\u0660\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "North Coast",
         ar: "\u0627\u0644\u0633\u0627\u062D\u0644 \u0627\u0644\u0634\u0645\u0627\u0644\u064A",
       },
       specs: [
-        { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-        { en: "350 m\xB2", ar: "350 \u0645\u062A\u0631" },
+        { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+        { en: "350 m\u00b2", ar: "\u0663\u0665\u0660 \u0645\u062a\u0631" },
         {
           en: "Pool",
           ar: "\u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629",
@@ -2311,11 +2311,11 @@
       ],
       body: {
         en: "A Mediterranean villa with palm garden and pool, four bedrooms and a roof terrace.",
-        ar: "\u0641\u064A\u0644\u0627 \u0645\u062A\u0648\u0633\u0637\u064A\u0629 \u0628\u062C\u0646\u064A\u0646\u0629 \u0646\u062E\u0644 \u0648\u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629\u060C 4 \u063A\u0631\u0641 \u0648\u062A\u0631\u0627\u0633 \u0639\u0644\u0649 \u0627\u0644\u0633\u0637\u062D.",
+        ar: "\u0641\u064a\u0644\u0627 \u0645\u062a\u0648\u0633\u0637\u064a\u0629 \u0628\u062c\u0646\u064a\u0646\u0629 \u0646\u062e\u0644 \u0648\u062d\u0645\u0627\u0645 \u0633\u0628\u0627\u062d\u0629\u060c \u0664 \u063a\u0631\u0641 \u0648\u062a\u0631\u0627\u0633 \u0639\u0644\u0649 \u0627\u0644\u0633\u0637\u062d.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 156,
       rating: 4.9,
@@ -2331,17 +2331,17 @@
       photos: [so, qa, Vl],
       authorId: "a4",
       title: {
-        en: "Flat, 145 m\xB2, Cairo, city view",
-        ar: "\u0634\u0642\u0629 145 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629\u060C \u0641\u064A\u0648 \u0639\u0644\u0649 \u0627\u0644\u0645\u062F\u064A\u0646\u0629",
+        en: "Flat, 145 m\u00b2, Cairo, city view",
+        ar: "\u0634\u0642\u0629 \u0661\u0664\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629\u060c \u0641\u064a\u0648 \u0639\u0644\u0649 \u0627\u0644\u0645\u062f\u064a\u0646\u0629",
       },
-      price: { en: "EGP 4,300,000", ar: "4,300,000 \u062C.\u0645" },
+      price: { en: "EGP 4,300,000", ar: "\u0664\u066c\u0663\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Cairo",
         ar: "\u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       },
       specs: [
-        { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-        { en: "145 m\xB2", ar: "145 \u0645\u062A\u0631" },
+        { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+        { en: "145 m\u00b2", ar: "\u0661\u0664\u0665 \u0645\u062a\u0631" },
         {
           en: "City view",
           ar: "\u0641\u064A\u0648 \u0645\u062F\u064A\u0646\u0629",
@@ -2349,11 +2349,11 @@
       ],
       body: {
         en: "A flat in a Cairo block with a city view, three bedrooms and a modern kitchen.",
-        ar: "\u0634\u0642\u0629 \u0641\u064A \u0639\u0645\u0627\u0631\u0629 \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0628\u0641\u064A\u0648 \u0639\u0644\u0649 \u0627\u0644\u0645\u062F\u064A\u0646\u0629\u060C 3 \u063A\u0631\u0641 \u0648\u0645\u0637\u0628\u062E \u0645\u0648\u062F\u0631\u0646.",
+        ar: "\u0634\u0642\u0629 \u0641\u064a \u0639\u0645\u0627\u0631\u0629 \u0641\u064a \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0628\u0641\u064a\u0648 \u0639\u0644\u0649 \u0627\u0644\u0645\u062f\u064a\u0646\u0629\u060c \u0663 \u063a\u0631\u0641 \u0648\u0645\u0637\u0628\u062e \u0645\u0648\u062f\u0631\u0646.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 55,
       rating: 4.4,
@@ -2369,26 +2369,26 @@
       photos: [ro, Wl, Sl],
       authorId: "a2",
       title: {
-        en: "Flat, 200 m\xB2, Sheikh Zayed, duplex",
-        ar: "\u0634\u0642\u0629 200 \u0645\u062A\u0631\u060C \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u062F\u0648\u0628\u0644\u0643\u0633",
+        en: "Flat, 200 m\u00b2, Sheikh Zayed, duplex",
+        ar: "\u0634\u0642\u0629 \u0662\u0660\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u062f\u0648\u0628\u0644\u0643\u0633",
       },
-      price: { en: "EGP 9,700,000", ar: "9,700,000 \u062C.\u0645" },
+      price: { en: "EGP 9,700,000", ar: "\u0669\u066c\u0667\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Sheikh Zayed, Giza",
         ar: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
       },
       specs: [
-        { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-        { en: "200 m\xB2", ar: "200 \u0645\u062A\u0631" },
+        { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+        { en: "200 m\u00b2", ar: "\u0662\u0660\u0660 \u0645\u062a\u0631" },
         { en: "Duplex", ar: "\u062F\u0648\u0628\u0644\u0643\u0633" },
       ],
       body: {
         en: "Duplex with a wide reception, four bedrooms and two terraces. Compound with a pool.",
-        ar: "\u062F\u0648\u0628\u0644\u0643\u0633 \u0628\u0631\u064A\u0633\u0628\u0634\u0646 \u0648\u0627\u0633\u0639 \u06484 \u063A\u0631\u0641 \u0648\u062A\u0631\u0627\u0633\u064A\u0646. \u0643\u0645\u0628\u0648\u0646\u062F \u0641\u064A\u0647 \u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629.",
+        ar: "\u062f\u0648\u0628\u0644\u0643\u0633 \u0628\u0631\u064a\u0633\u0628\u0634\u0646 \u0648\u0627\u0633\u0639 \u0648\u0664 \u063a\u0631\u0641 \u0648\u062a\u0631\u0627\u0633\u064a\u0646. \u0643\u0645\u0628\u0648\u0646\u062f \u0641\u064a\u0647 \u062d\u0645\u0627\u0645 \u0633\u0628\u0627\u062d\u0629.",
       },
       time: {
         en: "3 h",
-        ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+        ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
       },
       likes: 71,
       rating: 4.7,

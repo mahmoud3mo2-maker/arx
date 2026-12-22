@@ -389,7 +389,7 @@
       }),
       e.size_sqm &&
         U.push({
-          en: e.size_sqm + " m\xB2",
+          en: e.size_sqm + " m\u00b2",
           ar: e.size_sqm + " \u0645\u062A\u0631",
         }));
     let a = {
@@ -641,7 +641,7 @@
       me = J
         ? [B && B.role ? n(B.role) : null, B && B.city]
             .filter(Boolean)
-            .join(" \xB7 ") || n("liveAccount")
+            .join(" \u00b7 ") || n("liveAccount")
         : K || "",
       P = J ? (B && B.avatar_url ? Vi(B.avatar_url) : void 0) : (F ?? void 0);
     return (0, $.jsxs)("div", {

@@ -1519,7 +1519,7 @@
                   }),
                   (0, m.jsxs)("p", {
                     className: "bn-trade-count",
-                    children: [r(d), " \xB7 ", K.length],
+                    children: [r(d), " \u00b7 ", K.length],
                   }),
                   (0, m.jsx)("ul", {
                     className: "bn-trade-list",
@@ -1559,7 +1559,7 @@
                                       className: "bn-meta",
                                       children: [
                                         r(p.title),
-                                        " \xB7 ",
+                                        " \u00b7 ",
                                         r(p.location),
                                       ],
                                     }),
@@ -2654,7 +2654,7 @@
                   type: "button",
                   className: "bn-incoming-btn is-decline",
                   onClick: () => {
-                    (o(null), i.setFlash(r("decline") + " \xB7 " + t(s.name)));
+                    (o(null), i.setFlash(r("decline") + " \u00b7 " + t(s.name)));
                   },
                   "aria-label": r("decline"),
                   children: (0, m.jsx)(f, { name: "phone-down", size: 17 }),
@@ -3367,8 +3367,8 @@
               (A(null),
                 a.setFlash(
                   O === "declined"
-                    ? c("decline") + " \xB7 " + T(e.name)
-                    : c("endCall") + " \xB7 " + T(e.name),
+                    ? c("decline") + " \u00b7 " + T(e.name)
+                    : c("endCall") + " \u00b7 " + T(e.name),
                 ));
             },
           }),

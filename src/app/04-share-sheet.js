@@ -66,7 +66,7 @@
               className: "bn-icon-btn",
               onClick: n,
               "aria-label": "Close",
-              children: "\xD7",
+              children: "\u00d7",
             }),
           ],
         }),
@@ -459,7 +459,7 @@
                       cursor: "pointer",
                       lineHeight: 1,
                     },
-                    children: "\xD7",
+                    children: "\u00d7",
                   }),
                 ],
               }),
@@ -900,7 +900,7 @@
                       (0, C.jsx)("span", {
                         className: "bn-dot",
                         "aria-hidden": "true",
-                        children: "\xB7",
+                        children: "\u00b7",
                       }),
                       (0, C.jsx)("span", { children: t(e.time) }),
                     ],
@@ -964,7 +964,7 @@
                     icon: "share",
                     onClick: () => {
                       let Y =
-                        "Arx \xB7 " +
+                        "Arx \u00b7 " +
                         t(e.title) +
                         "\n" +
                         window.arxItemUrl("post", e.id);
@@ -1106,7 +1106,7 @@
                   }),
                   (e.views || 0) > 0 &&
                     (0, C.jsx)("span", {
-                      children: " \xB7 " + zxCountText(r, "view", e.views || 0),
+                      children: " \u00b7 " + zxCountText(r, "view", e.views || 0),
                     }),
                 ],
               }),
@@ -1133,7 +1133,7 @@
                 children: [
                   (0, C.jsx)(zr, {
                     text:
-                      "Arx \xB7 " +
+                      "Arx \u00b7 " +
                       t(e.title) +
                       "\n" +
                       window.arxItemUrl("post", e.id),
@@ -1185,25 +1185,25 @@
       authorId: "a2",
       title: {
         en: "Furnished 3-bedroom with a full photo tour, Fifth Settlement",
-        ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 3 \u063A\u0631\u0641 \u0628\u062C\u0648\u0644\u0629 \u0635\u0648\u0631 \u0643\u0627\u0645\u0644\u0629\u060C \u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633",
+        ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 \u0663 \u063a\u0631\u0641 \u0628\u062c\u0648\u0644\u0629 \u0635\u0648\u0631 \u0643\u0627\u0645\u0644\u0629\u060c \u0627\u0644\u062a\u062c\u0645\u0639 \u0627\u0644\u062e\u0627\u0645\u0633",
       },
-      price: { en: "EGP 4,850,000", ar: "4,850,000 \u062C.\u0645" },
+      price: { en: "EGP 4,850,000", ar: "\u0664\u066c\u0668\u0665\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
       location: {
         en: "Fifth Settlement, New Cairo",
         ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
       },
       specs: [
-        { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-        { en: "145 m\xB2", ar: "145 \u0645\u062A\u0631" },
-        { en: "4 photos", ar: "4 \u0635\u0648\u0631" },
+        { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+        { en: "145 m\u00b2", ar: "\u0661\u0664\u0665 \u0645\u062a\u0631" },
+        { en: "4 photos", ar: "\u0664 \u0635\u0648\u0631" },
       ],
       body: {
         en: "Swipe through the flat: reception, kitchen, two bedrooms and the garden view. Viewing every day from 4 to 8.",
-        ar: "\u0627\u062A\u0646\u0642\u0644 \u0628\u064A\u0646 \u0635\u0648\u0631 \u0627\u0644\u0634\u0642\u0629: \u0627\u0644\u0631\u064A\u0633\u0628\u0634\u0646 \u0648\u0627\u0644\u0645\u0637\u0628\u062E \u0648\u063A\u0631\u0641\u062A\u064A\u0646 \u0648\u0627\u0644\u0641\u064A\u0648 \u0639\u0644\u0649 \u0627\u0644\u062C\u0646\u064A\u0646\u0629. \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0643\u0644 \u064A\u0648\u0645 \u0645\u0646 4 \u0644\u0640 8.",
+        ar: "\u0627\u062a\u0646\u0642\u0644 \u0628\u064a\u0646 \u0635\u0648\u0631 \u0627\u0644\u0634\u0642\u0629: \u0627\u0644\u0631\u064a\u0633\u0628\u0634\u0646 \u0648\u0627\u0644\u0645\u0637\u0628\u062e \u0648\u063a\u0631\u0641\u062a\u064a\u0646 \u0648\u0627\u0644\u0641\u064a\u0648 \u0639\u0644\u0649 \u0627\u0644\u062c\u0646\u064a\u0646\u0629. \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0643\u0644 \u064a\u0648\u0645 \u0645\u0646 \u0664 \u0644\u0640 \u0668.",
       },
       time: {
         en: "35 m",
-        ar: "\u0642\u0628\u0644 35 \u062F\u0642\u064A\u0642\u0629",
+        ar: "\u0642\u0628\u0644 \u0663\u0665 \u062f\u0642\u064a\u0642\u0629",
       },
       likes: 87,
       rating: 4.8,
@@ -1221,7 +1221,7 @@
           },
           time: {
             en: "20 m",
-            ar: "\u0642\u0628\u0644 20 \u062F\u0642\u064A\u0642\u0629",
+            ar: "\u0642\u0628\u0644 \u0662\u0660 \u062f\u0642\u064a\u0642\u0629",
           },
         },
       ],
@@ -1254,8 +1254,8 @@
         photo: Sn,
         tint: "#3f3f3f",
         caption: {
-          en: "Same building, the 145 m\xB2 flat, garden view.",
-          ar: "\u0646\u0641\u0633 \u0627\u0644\u0639\u0645\u0627\u0631\u0629\u060C \u0627\u0644\u0634\u0642\u0629 145 \u0645\u062A\u0631\u060C \u0641\u064A\u0648 \u0639\u0644\u0649 \u0627\u0644\u062C\u0646\u064A\u0646\u0629.",
+          en: "Same building, the 145 m\u00b2 flat, garden view.",
+          ar: "\u0646\u0641\u0633 \u0627\u0644\u0639\u0645\u0627\u0631\u0629\u060c \u0627\u0644\u0634\u0642\u0629 \u0661\u0664\u0665 \u0645\u062a\u0631\u060c \u0641\u064a\u0648 \u0639\u0644\u0649 \u0627\u0644\u062c\u0646\u064a\u0646\u0629.",
         },
         time: {
           en: "2 h",
@@ -1293,7 +1293,7 @@
         },
         time: {
           en: "3 h",
-          ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
         },
       },
       {
@@ -1305,12 +1305,12 @@
         photo: ri,
         tint: "#4a4a4a",
         caption: {
-          en: "And a studio in the same compound, 55 m\xB2.",
-          ar: "\u0648\u0627\u0633\u062A\u0648\u062F\u064A\u0648 \u0641\u064A \u0646\u0641\u0633 \u0627\u0644\u0643\u0645\u0628\u0648\u0646\u062F\u060C 55 \u0645\u062A\u0631.",
+          en: "And a studio in the same compound, 55 m\u00b2.",
+          ar: "\u0648\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u0641\u064a \u0646\u0641\u0633 \u0627\u0644\u0643\u0645\u0628\u0648\u0646\u062f\u060c \u0665\u0665 \u0645\u062a\u0631.",
         },
         time: {
           en: "3 h",
-          ar: "\u0642\u0628\u0644 3 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0663 \u0633\u0627\u0639\u0627\u062a",
         },
       },
       {
@@ -1323,11 +1323,11 @@
         tint: "#4f4f4f",
         caption: {
           en: "Villa in Sheikh Zayed, structure done in 40 days.",
-          ar: "\u0641\u064A\u0644\u0627 \u0641\u064A \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u062E\u0644\u0635\u0646\u0627 \u0627\u0644\u0647\u064A\u0643\u0644 \u0641\u064A 40 \u064A\u0648\u0645.",
+          ar: "\u0641\u064a\u0644\u0627 \u0641\u064a \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u062e\u0644\u0635\u0646\u0627 \u0627\u0644\u0647\u064a\u0643\u0644 \u0641\u064a \u0664\u0660 \u064a\u0648\u0645.",
         },
         time: {
           en: "5 h",
-          ar: "\u0642\u0628\u0644 5 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0665 \u0633\u0627\u0639\u0627\u062a",
         },
       },
       {
@@ -1344,7 +1344,7 @@
         },
         time: {
           en: "6 h",
-          ar: "\u0642\u0628\u0644 6 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0666 \u0633\u0627\u0639\u0627\u062a",
         },
       },
       {
@@ -1356,12 +1356,12 @@
         photo: Zr,
         tint: "#6a6a6a",
         caption: {
-          en: "Finished 90 m\xB2 of porcelain in three days.",
-          ar: "\u062E\u0644\u0635\u0646\u0627 90 \u0645\u062A\u0631 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0641\u064A 3 \u0623\u064A\u0627\u0645.",
+          en: "Finished 90 m\u00b2 of porcelain in three days.",
+          ar: "\u062e\u0644\u0635\u0646\u0627 \u0669\u0660 \u0645\u062a\u0631 \u0628\u0648\u0631\u0633\u0644\u064a\u0646 \u0641\u064a \u0663 \u0623\u064a\u0627\u0645.",
         },
         time: {
           en: "7 h",
-          ar: "\u0642\u0628\u0644 7 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0667 \u0633\u0627\u0639\u0627\u062a",
         },
       },
       {
@@ -1378,7 +1378,7 @@
         },
         time: {
           en: "9 h",
-          ar: "\u0642\u0628\u0644 9 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0669 \u0633\u0627\u0639\u0627\u062a",
         },
       },
       {
@@ -1395,7 +1395,7 @@
         },
         time: {
           en: "11 h",
-          ar: "\u0642\u0628\u0644 11 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0661 \u0633\u0627\u0639\u0629",
         },
       },
       {
@@ -1412,7 +1412,7 @@
         },
         time: {
           en: "14 h",
-          ar: "\u0642\u0628\u0644 14 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0664 \u0633\u0627\u0639\u0629",
         },
       },
     ],
@@ -1453,7 +1453,7 @@
             from: "them",
             text: {
               en: "Sure, sending them now. A viewing is free tomorrow from 11.",
-              ar: "\u062A\u0645\u0627\u0645\u060C \u0647\u0628\u0639\u062A\u0647\u0645 \u062D\u0627\u0644\u064B\u0627. \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0645\u062A\u0627\u062D\u0629 \u0628\u0643\u0631\u0629 \u0627\u0644\u0635\u0628\u062D \u0645\u0646 11.",
+              ar: "\u062a\u0645\u0627\u0645\u060c \u0647\u0628\u0639\u062a\u0647\u0645 \u062d\u0627\u0644\u064b\u0627. \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0645\u062a\u0627\u062d\u0629 \u0628\u0643\u0631\u0629 \u0627\u0644\u0635\u0628\u062d \u0645\u0646 \u0661\u0661.",
             },
             time: "10:12",
           },
@@ -1488,8 +1488,8 @@
             id: "m4",
             from: "me",
             text: {
-              en: "I have a 120 m\xB2 flat in October, I need tiling and skirting.",
-              ar: "\u0639\u0646\u062F\u064A \u0634\u0642\u0629 120 \u0645\u062A\u0631 \u0641\u064A \u0623\u0643\u062A\u0648\u0628\u0631\u060C \u0645\u062D\u062A\u0627\u062C \u0633\u064A\u0631\u0627\u0645\u064A\u0643 \u0648\u0648\u0632\u0631\u0627\u062A.",
+              en: "I have a 120 m\u00b2 flat in October, I need tiling and skirting.",
+              ar: "\u0639\u0646\u062f\u064a \u0634\u0642\u0629 \u0661\u0662\u0660 \u0645\u062a\u0631 \u0641\u064a \u0623\u0643\u062a\u0648\u0628\u0631\u060c \u0645\u062d\u062a\u0627\u062c \u0633\u064a\u0631\u0627\u0645\u064a\u0643 \u0648\u0648\u0632\u0631\u0627\u062a.",
             },
             time: "17:20",
           },
@@ -1498,7 +1498,7 @@
             from: "them",
             text: {
               en: "Fine. 350 a metre including skirting. I can start next week.",
-              ar: "\u062A\u0645\u0627\u0645. 350 \u0644\u0644\u0645\u062A\u0631 \u0634\u0627\u0645\u0644 \u0627\u0644\u0648\u0632\u0631\u0627\u062A. \u0623\u0642\u062F\u0631 \u0623\u0628\u062F\u0623 \u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u0627\u0644\u062C\u0627\u064A.",
+              ar: "\u062a\u0645\u0627\u0645. \u0663\u0665\u0660 \u0644\u0644\u0645\u062a\u0631 \u0634\u0627\u0645\u0644 \u0627\u0644\u0648\u0632\u0631\u0627\u062a. \u0623\u0642\u062f\u0631 \u0623\u0628\u062f\u0623 \u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u0627\u0644\u062c\u0627\u064a.",
             },
             time: "17:34",
           },
@@ -1531,7 +1531,7 @@
             from: "them",
             text: {
               en: "Yes. Morning or after 6?",
-              ar: "\u0623\u064A\u0648\u0647. \u0627\u0644\u0635\u0628\u062D \u0648\u0644\u0627 \u0628\u0639\u062F 6\u061F",
+              ar: "\u0623\u064a\u0648\u0647. \u0627\u0644\u0635\u0628\u062d \u0648\u0644\u0627 \u0628\u0639\u062f \u0666\u061f",
             },
             time: "11:31",
           },
@@ -1563,8 +1563,8 @@
             id: "m9",
             from: "me",
             text: {
-              en: "I need a quote for a 180 m\xB2 finishing job in Sheikh Zayed.",
-              ar: "\u0645\u062D\u062A\u0627\u062C \u0639\u0631\u0636 \u0633\u0639\u0631 \u0644\u062A\u0634\u0637\u064A\u0628 180 \u0645\u062A\u0631 \u0641\u064A \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F.",
+              en: "I need a quote for a 180 m\u00b2 finishing job in Sheikh Zayed.",
+              ar: "\u0645\u062d\u062a\u0627\u062c \u0639\u0631\u0636 \u0633\u0639\u0631 \u0644\u062a\u0634\u0637\u064a\u0628 \u0661\u0668\u0660 \u0645\u062a\u0631 \u0641\u064a \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f.",
             },
             time: "19:10",
           },
@@ -1775,7 +1775,7 @@
                   type: "button",
                   className: "bn-primary-btn",
                   onClick: r,
-                  children: [t("showResults"), " \xB7 ", i],
+                  children: [t("showResults"), " \u00b7 ", i],
                 }),
               ],
             }),
@@ -1812,7 +1812,7 @@
                     type: "button",
                     className: "bn-active-chip",
                     onClick: () => n({ ...e, [t.key]: "all" }),
-                    "aria-label": t.label + " \xD7",
+                    "aria-label": t.label + " \u00d7",
                     children: [
                       t.label,
                       (0, rn.jsx)(f, { name: "close", size: 12 }),

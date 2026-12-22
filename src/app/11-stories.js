@@ -56,7 +56,7 @@
       if (!e) return null;
       let n = JSON.parse(e);
       return !n ||
-        n.schema !== 4 ||
+        n.schema !== 5 ||
         !Array.isArray(n.posts) ||
         !Array.isArray(n.chats)
         ? null
@@ -465,7 +465,7 @@
       (0, D.useEffect)(() => {
         let l = window.setTimeout(() => {
           uI({
-            schema: 4,
+            schema: 5,
             savedAt: Date.now(),
             lang: t,
             theme: i,
@@ -993,11 +993,11 @@
                 en:
                   [oe.role ? ue(oe.role) : null, oe.city]
                     .filter(Boolean)
-                    .join(" \xB7 ") || "Member",
+                    .join(" \u00b7 ") || "Member",
                 ar:
                   [oe.role ? ue(oe.role) : null, oe.city]
                     .filter(Boolean)
-                    .join(" \xB7 ") || "\u0639\u0636\u0648",
+                    .join(" \u00b7 ") || "\u0639\u0636\u0648",
               },
               initials: {
                 en: bi(oe.display_name || oe.handle || "A"),
@@ -1452,7 +1452,7 @@
                               className: "bn-error-x",
                               onClick: () => mn(""),
                               "aria-label": "Dismiss",
-                              children: "\xD7",
+                              children: "\u00d7",
                             }),
                           ],
                         }),
@@ -1729,13 +1729,13 @@
                                       ke === "live"
                                         ? ue("liveMode") +
                                           (xe
-                                            ? " \xB7 " +
+                                            ? " \u00b7 " +
                                               (xe.display_name ||
                                                 xe.handle ||
                                                 "")
                                             : "") +
                                           (ap
-                                            ? " \xB7 " + ue("liveWorking")
+                                            ? " \u00b7 " + ue("liveWorking")
                                             : "")
                                         : ue("demoBanner"),
                                   }),

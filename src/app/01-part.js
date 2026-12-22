@@ -425,8 +425,8 @@
           ar: "\u0623\u062D\u0645\u062F \u0633\u0645\u064A\u0631",
         },
         role: {
-          en: "Broker \xB7 New Cairo",
-          ar: "\u0648\u0633\u064A\u0637 \u0639\u0642\u0627\u0631\u064A \xB7 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
+          en: "Broker \u00b7 New Cairo",
+          ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a \u00b7 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
         },
         verified: !0,
         initials: { en: "AS", ar: "\u0623 \u0633" },
@@ -440,8 +440,8 @@
           ar: "\u0646\u0648\u0631 \u0644\u0644\u0639\u0642\u0627\u0631\u0627\u062A",
         },
         role: {
-          en: "Broker \xB7 Sheikh Zayed",
-          ar: "\u0648\u0633\u064A\u0637 \u0639\u0642\u0627\u0631\u064A \xB7 \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F",
+          en: "Broker \u00b7 Sheikh Zayed",
+          ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a \u00b7 \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f",
         },
         verified: !0,
         initials: { en: "NR", ar: "\u0646 \u0639" },
@@ -455,8 +455,8 @@
           ar: "\u0637\u0627\u0631\u0642 \u0645\u0646\u0635\u0648\u0631",
         },
         role: {
-          en: "Broker \xB7 Ain Sokhna",
-          ar: "\u0648\u0633\u064A\u0637 \u0639\u0642\u0627\u0631\u064A \xB7 \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629",
+          en: "Broker \u00b7 Ain Sokhna",
+          ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a \u00b7 \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629",
         },
         verified: !0,
         initials: { en: "TM", ar: "\u0637 \u0645" },
@@ -470,8 +470,8 @@
           ar: "\u062F\u064A\u0646\u0627 \u0643\u0627\u0645\u0644",
         },
         role: {
-          en: "Broker \xB7 New Cairo",
-          ar: "\u0648\u0633\u064A\u0637 \u0639\u0642\u0627\u0631\u064A \xB7 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
+          en: "Broker \u00b7 New Cairo",
+          ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a \u00b7 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
         },
         verified: !0,
         initials: { en: "DK", ar: "\u062F \u0643" },
@@ -485,8 +485,8 @@
           ar: "\u062D\u0633\u0646 \u0627\u0644\u0634\u0631\u064A\u0641",
         },
         role: {
-          en: "Broker \xB7 Maadi",
-          ar: "\u0648\u0633\u064A\u0637 \u0639\u0642\u0627\u0631\u064A \xB7 \u0627\u0644\u0645\u0639\u0627\u062F\u064A",
+          en: "Broker \u00b7 Maadi",
+          ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a \u00b7 \u0627\u0644\u0645\u0639\u0627\u062f\u064a",
         },
         verified: !0,
         initials: { en: "HS", ar: "\u062D \u0634" },
@@ -500,8 +500,8 @@
           ar: "\u0645\u0646\u0649 \u062D\u0644\u0645\u064A",
         },
         role: {
-          en: "Broker \xB7 6th of October",
-          ar: "\u0648\u0633\u064A\u0637 \u0639\u0642\u0627\u0631\u064A \xB7 6 \u0623\u0643\u062A\u0648\u0628\u0631",
+          en: "Broker \u00b7 6th of October",
+          ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a \u00b7 \u0666 \u0623\u0643\u062a\u0648\u0628\u0631",
         },
         verified: !0,
         initials: { en: "MH", ar: "\u0645 \u062D" },
@@ -515,8 +515,8 @@
           ar: "\u0627\u0644\u0628\u0646\u0627 \u0644\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A",
         },
         role: {
-          en: "Contractor \xB7 Sheikh Zayed",
-          ar: "\u0645\u0642\u0627\u0648\u0644 \xB7 \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F",
+          en: "Contractor \u00b7 Sheikh Zayed",
+          ar: "\u0645\u0642\u0627\u0648\u0644 \u00b7 \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f",
         },
         verified: !0,
         initials: { en: "EB", ar: "\u0628 \u0645" },
@@ -530,8 +530,8 @@
           ar: "\u0645\u0635\u0637\u0641\u0649 \u0627\u0644\u0633\u064A\u062F",
         },
         role: {
-          en: "Contractor \xB7 Maadi",
-          ar: "\u0645\u0642\u0627\u0648\u0644 \xB7 \u0627\u0644\u0645\u0639\u0627\u062F\u064A",
+          en: "Contractor \u00b7 Maadi",
+          ar: "\u0645\u0642\u0627\u0648\u0644 \u00b7 \u0627\u0644\u0645\u0639\u0627\u062f\u064a",
         },
         verified: !0,
         initials: { en: "MS", ar: "\u0645 \u0633" },
@@ -545,8 +545,8 @@
           ar: "\u0633\u0644\u0645\u0649 \u0641\u062A\u062D\u064A",
         },
         role: {
-          en: "Structural engineer \xB7 New Capital",
-          ar: "\u0645\u0647\u0646\u062F\u0633\u0629 \u0625\u0646\u0634\u0627\u0626\u064A\u0629 \xB7 \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629",
+          en: "Structural engineer \u00b7 New Capital",
+          ar: "\u0645\u0647\u0646\u062f\u0633\u0629 \u0625\u0646\u0634\u0627\u0626\u064a\u0629 \u00b7 \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062f\u0627\u0631\u064a\u0629",
         },
         verified: !0,
         initials: { en: "SF", ar: "\u0633 \u0641" },
@@ -560,8 +560,8 @@
           ar: "\u062D\u0633\u0646 \u0639\u0628\u062F \u0627\u0644\u0631\u062D\u0645\u0646",
         },
         role: {
-          en: "Tiler \xB7 6th of October",
-          ar: "\u0645\u0628\u0644\u0637 \xB7 6 \u0623\u0643\u062A\u0648\u0628\u0631",
+          en: "Tiler \u00b7 6th of October",
+          ar: "\u0645\u0628\u0644\u0637 \u00b7 \u0666 \u0623\u0643\u062a\u0648\u0628\u0631",
         },
         verified: !0,
         initials: { en: "HA", ar: "\u062D \u0639" },
@@ -575,8 +575,8 @@
           ar: "\u0645\u0635\u0637\u0641\u0649 \u0639\u0627\u062F\u0644",
         },
         role: {
-          en: "Broker \xB7 Cairo",
-          ar: "\u0648\u0633\u064A\u0637 \u0639\u0642\u0627\u0631\u064A \xB7 \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
+          en: "Broker \u00b7 Cairo",
+          ar: "\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a \u00b7 \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
         },
         verified: !0,
         initials: { en: "MA", ar: "\u0645 \u0639" },
@@ -601,11 +601,11 @@
           ? { en: "year", ar: "\u0633\u0646\u0629" }
           : { en: "month", ar: "\u0634\u0647\u0631" };
     return {
-      en: "Deposit EGP " + n + " \xB7 " + i.en + "ly rent",
+      en: "Deposit EGP " + n + " \u00b7 " + i.en + "ly rent",
       ar:
         "\u062A\u0623\u0645\u064A\u0646 " +
         n +
-        " \u062C.\u0645 \xB7 \u0625\u064A\u062C\u0627\u0631 " +
+        " \u062c.\u0645 \u00b7 \u0625\u064a\u062c\u0627\u0631 " +
         (i.ar === "\u0633\u0646\u0629"
           ? "\u0633\u0646\u0648\u064A"
           : "\u0634\u0647\u0631\u064A"),
@@ -628,17 +628,17 @@
           ar: "\u0642\u0628\u0644 \u0633\u0627\u0639\u062A\u064A\u0646",
         },
         title: {
-          en: "Chalet, 90 m\xB2, Ain Sokhna, furnished, sea view",
-          ar: "\u0634\u0627\u0644\u064A\u0647 90 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0645\u0641\u0631\u0648\u0634\u060C \u0641\u064A\u0648 \u0628\u062D\u0631",
+          en: "Chalet, 90 m\u00b2, Ain Sokhna, furnished, sea view",
+          ar: "\u0634\u0627\u0644\u064a\u0647 \u0669\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0645\u0641\u0631\u0648\u0634\u060c \u0641\u064a\u0648 \u0628\u062d\u0631",
         },
-        price: { en: "EGP 2,900,000", ar: "2,900,000 \u062C.\u0645" },
+        price: { en: "EGP 2,900,000", ar: "\u0662\u066c\u0669\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Ain Sokhna, Suez",
           ar: "\u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0627\u0644\u0633\u0648\u064A\u0633",
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "90 m\xB2", ar: "90 \u0645\u062A\u0631" },
+          { en: "90 m\u00b2", ar: "\u0669\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
@@ -659,16 +659,16 @@
         reviews: 6,
         time: {
           en: "4 h",
-          ar: "\u0642\u0628\u0644 4 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0664 \u0633\u0627\u0639\u0627\u062a",
         },
         rent: { period: "month", deposit: 7e4 },
         title: {
-          en: "Chalet for rent, 85 m\xB2, Ain Sokhna, monthly",
-          ar: "\u0634\u0627\u0644\u064A\u0647 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 85 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0634\u0647\u0631\u064A",
+          en: "Chalet for rent, 85 m\u00b2, Ain Sokhna, monthly",
+          ar: "\u0634\u0627\u0644\u064a\u0647 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0668\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0634\u0647\u0631\u064a",
         },
         price: {
           en: "EGP 35,000 / month",
-          ar: "35,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0663\u0665\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Ain Sokhna, Suez",
@@ -676,7 +676,7 @@
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "85 m\xB2", ar: "85 \u0645\u062A\u0631" },
+          { en: "85 m\u00b2", ar: "\u0668\u0665 \u0645\u062a\u0631" },
           { en: "Sea view", ar: "\u0641\u064A\u0648 \u0628\u062D\u0631" },
         ],
         body: {
@@ -697,20 +697,20 @@
         reviews: 4,
         time: {
           en: "6 h",
-          ar: "\u0642\u0628\u0644 6 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0666 \u0633\u0627\u0639\u0627\u062a",
         },
         title: {
-          en: "Studio, 60 m\xB2, Maadi, red brick building",
-          ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648 60 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
+          en: "Studio, 60 m\u00b2, Maadi, red brick building",
+          ar: "\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u0666\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a\u060c \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062d\u0645\u0631",
         },
-        price: { en: "EGP 1,450,000", ar: "1,450,000 \u062C.\u0645" },
+        price: { en: "EGP 1,450,000", ar: "\u0661\u066c\u0664\u0665\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Maadi, Cairo",
           ar: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
         },
         specs: [
           { en: "Studio", ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648" },
-          { en: "60 m\xB2", ar: "60 \u0645\u062A\u0631" },
+          { en: "60 m\u00b2", ar: "\u0666\u0660 \u0645\u062a\u0631" },
           {
             en: "Semi-furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
@@ -734,16 +734,16 @@
         reviews: 5,
         time: {
           en: "7 h",
-          ar: "\u0642\u0628\u0644 7 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0667 \u0633\u0627\u0639\u0627\u062a",
         },
         rent: { period: "month", deposit: 16e3 },
         title: {
-          en: "Furnished studio, 50 m\xB2, Mohandessin",
-          ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648 \u0645\u0641\u0631\u0648\u0634 50 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0647\u0646\u062F\u0633\u064A\u0646",
+          en: "Furnished studio, 50 m\u00b2, Mohandessin",
+          ar: "\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u0645\u0641\u0631\u0648\u0634 \u0665\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0647\u0646\u062f\u0633\u064a\u0646",
         },
         price: {
           en: "EGP 8,000 / month",
-          ar: "8,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0668\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Mohandessin, Giza",
@@ -751,7 +751,7 @@
         },
         specs: [
           { en: "Studio", ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648" },
-          { en: "50 m\xB2", ar: "50 \u0645\u062A\u0631" },
+          { en: "50 m\u00b2", ar: "\u0665\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
@@ -772,20 +772,20 @@
         reviews: 8,
         time: {
           en: "9 h",
-          ar: "\u0642\u0628\u0644 9 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0669 \u0633\u0627\u0639\u0627\u062a",
         },
         title: {
-          en: "Duplex, 240 m\xB2, Sheikh Zayed, with a roof terrace",
-          ar: "\u062F\u0648\u0628\u0644\u0643\u0633 240 \u0645\u062A\u0631\u060C \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0631\u0648\u0641 \u062E\u0627\u0635",
+          en: "Duplex, 240 m\u00b2, Sheikh Zayed, with a roof terrace",
+          ar: "\u062f\u0648\u0628\u0644\u0643\u0633 \u0662\u0664\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u0631\u0648\u0641 \u062e\u0627\u0635",
         },
-        price: { en: "EGP 6,700,000", ar: "6,700,000 \u062C.\u0645" },
+        price: { en: "EGP 6,700,000", ar: "\u0666\u066c\u0667\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Sheikh Zayed, Giza",
           ar: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "240 m\xB2", ar: "240 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "240 m\u00b2", ar: "\u0662\u0664\u0660 \u0645\u062a\u0631" },
           { en: "Roof", ar: "\u0631\u0648\u0641" },
         ],
         body: {
@@ -806,24 +806,24 @@
         reviews: 5,
         time: {
           en: "10 h",
-          ar: "\u0642\u0628\u0644 10 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0661\u0660 \u0633\u0627\u0639\u0627\u062a",
         },
         rent: { period: "month", deposit: 56e3 },
         title: {
-          en: "Duplex for rent, 210 m\xB2, New Cairo, unfurnished",
-          ar: "\u062F\u0648\u0628\u0644\u0643\u0633 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 210 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629\u060C \u063A\u064A\u0631 \u0645\u0641\u0631\u0648\u0634",
+          en: "Duplex for rent, 210 m\u00b2, New Cairo, unfurnished",
+          ar: "\u062f\u0648\u0628\u0644\u0643\u0633 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0662\u0661\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629\u060c \u063a\u064a\u0631 \u0645\u0641\u0631\u0648\u0634",
         },
         price: {
           en: "EGP 28,000 / month",
-          ar: "28,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0662\u0668\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Fifth Settlement, New Cairo",
           ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "210 m\xB2", ar: "210 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "210 m\u00b2", ar: "\u0662\u0661\u0660 \u0645\u062a\u0631" },
           { en: "Garden", ar: "\u062C\u0646\u064A\u0646\u0629" },
         ],
         body: {
@@ -844,25 +844,25 @@
         reviews: 7,
         time: {
           en: "12 h",
-          ar: "\u0642\u0628\u0644 12 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0662 \u0633\u0627\u0639\u0629",
         },
         title: {
-          en: "Townhouse, 220 m\xB2, New Capital, first use",
-          ar: "\u062A\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 220 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629\u060C \u0623\u0648\u0644 \u0633\u0643\u0646",
+          en: "Townhouse, 220 m\u00b2, New Capital, first use",
+          ar: "\u062a\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0662\u0662\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062f\u0627\u0631\u064a\u0629\u060c \u0623\u0648\u0644 \u0633\u0643\u0646",
         },
-        price: { en: "EGP 5,400,000", ar: "5,400,000 \u062C.\u0645" },
+        price: { en: "EGP 5,400,000", ar: "\u0665\u066c\u0664\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "New Capital, Residential District",
           ar: "\u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629\u060C \u0627\u0644\u062D\u064A \u0627\u0644\u0633\u0643\u0646\u064A",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "220 m\xB2", ar: "220 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "220 m\u00b2", ar: "\u0662\u0662\u0660 \u0645\u062a\u0631" },
           { en: "First use", ar: "\u0623\u0648\u0644 \u0633\u0643\u0646" },
         ],
         body: {
           en: "Corner townhouse with a garden, core and shell done, delivery in six months with a payment plan.",
-          ar: "\u062A\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0646\u0627\u0635\u064A\u0629 \u0628\u062C\u0646\u064A\u0646\u0629\u060C \u0627\u0644\u0647\u064A\u0643\u0644 \u0648\u0627\u0644\u062A\u0634\u0637\u064A\u0628 \u0627\u0644\u0623\u0633\u0627\u0633\u064A \u062E\u0644\u0635\u0648\u0627\u060C \u0627\u0644\u062A\u0633\u0644\u064A\u0645 \u0641\u064A 6 \u0634\u0647\u0648\u0631 \u0628\u062A\u0642\u0633\u064A\u0637.",
+          ar: "\u062a\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0646\u0627\u0635\u064a\u0629 \u0628\u062c\u0646\u064a\u0646\u0629\u060c \u0627\u0644\u0647\u064a\u0643\u0644 \u0648\u0627\u0644\u062a\u0634\u0637\u064a\u0628 \u0627\u0644\u0623\u0633\u0627\u0633\u064a \u062e\u0644\u0635\u0648\u0627\u060c \u0627\u0644\u062a\u0633\u0644\u064a\u0645 \u0641\u064a \u0666 \u0634\u0647\u0648\u0631 \u0628\u062a\u0642\u0633\u064a\u0637.",
         },
       },
       {
@@ -878,24 +878,24 @@
         reviews: 4,
         time: {
           en: "14 h",
-          ar: "\u0642\u0628\u0644 14 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0664 \u0633\u0627\u0639\u0629",
         },
         rent: { period: "month", deposit: 64e3 },
         title: {
-          en: "Townhouse for rent, 200 m\xB2, Rehab City",
-          ar: "\u062A\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 200 \u0645\u062A\u0631\u060C \u0627\u0644\u0631\u062D\u0627\u0628",
+          en: "Townhouse for rent, 200 m\u00b2, Rehab City",
+          ar: "\u062a\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0662\u0660\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0631\u062d\u0627\u0628",
         },
         price: {
           en: "EGP 32,000 / month",
-          ar: "32,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0663\u0662\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Rehab City, New Cairo",
           ar: "\u0627\u0644\u0631\u062D\u0627\u0628\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "200 m\xB2", ar: "200 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "200 m\u00b2", ar: "\u0662\u0660\u0660 \u0645\u062a\u0631" },
           {
             en: "Semi-furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
@@ -919,25 +919,25 @@
         reviews: 3,
         time: {
           en: "16 h",
-          ar: "\u0642\u0628\u0644 16 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0666 \u0633\u0627\u0639\u0629",
         },
         title: {
-          en: "Office, 150 m\xB2, Downtown Cairo, red brick building",
-          ar: "\u0645\u0643\u062A\u0628 150 \u0645\u062A\u0631\u060C \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062F\u060C \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
+          en: "Office, 150 m\u00b2, Downtown Cairo, red brick building",
+          ar: "\u0645\u0643\u062a\u0628 \u0661\u0665\u0660 \u0645\u062a\u0631\u060c \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062f\u060c \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062d\u0645\u0631",
         },
-        price: { en: "EGP 3,100,000", ar: "3,100,000 \u062C.\u0645" },
+        price: { en: "EGP 3,100,000", ar: "\u0663\u066c\u0661\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Downtown, Cairo",
           ar: "\u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062F\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
         },
         specs: [
           { en: "Office", ar: "\u0645\u0643\u062A\u0628" },
-          { en: "150 m\xB2", ar: "150 \u0645\u062A\u0631" },
+          { en: "150 m\u00b2", ar: "\u0661\u0665\u0660 \u0645\u062a\u0631" },
           { en: "Lift", ar: "\u0623\u0633\u0627\u0646\u0633\u064A\u0631" },
         ],
         body: {
           en: "Third floor in a 1930s red brick building, three rooms and a reception, licensed for commercial use.",
-          ar: "\u0627\u0644\u062F\u0648\u0631 \u0627\u0644\u062A\u0627\u0644\u062A \u0641\u064A \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062D\u0645\u0631 \u0645\u0646 \u0627\u0644\u062A\u0644\u0627\u062A\u064A\u0646\u0627\u062A\u060C 3 \u0623\u0648\u0636 \u0648\u0631\u064A\u0633\u0628\u0634\u0646\u060C \u0645\u0631\u062E\u0635 \u062A\u062C\u0627\u0631\u064A.",
+          ar: "\u0627\u0644\u062f\u0648\u0631 \u0627\u0644\u062a\u0627\u0644\u062a \u0641\u064a \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062d\u0645\u0631 \u0645\u0646 \u0627\u0644\u062a\u0644\u0627\u062a\u064a\u0646\u0627\u062a\u060c \u0663 \u0623\u0648\u0636 \u0648\u0631\u064a\u0633\u0628\u0634\u0646\u060c \u0645\u0631\u062e\u0635 \u062a\u062c\u0627\u0631\u064a.",
         },
       },
       {
@@ -953,16 +953,16 @@
         reviews: 4,
         time: {
           en: "18 h",
-          ar: "\u0642\u0628\u0644 18 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0668 \u0633\u0627\u0639\u0629",
         },
         rent: { period: "month", deposit: 9e4 },
         title: {
-          en: "Furnished office, 120 m\xB2, New Capital Downtown",
-          ar: "\u0645\u0643\u062A\u0628 \u0645\u0641\u0631\u0648\u0634 120 \u0645\u062A\u0631\u060C \u062F\u0627\u0648\u0646 \u062A\u0627\u0648\u0646 \u0627\u0644\u0639\u0627\u0635\u0645\u0629",
+          en: "Furnished office, 120 m\u00b2, New Capital Downtown",
+          ar: "\u0645\u0643\u062a\u0628 \u0645\u0641\u0631\u0648\u0634 \u0661\u0662\u0660 \u0645\u062a\u0631\u060c \u062f\u0627\u0648\u0646 \u062a\u0627\u0648\u0646 \u0627\u0644\u0639\u0627\u0635\u0645\u0629",
         },
         price: {
           en: "EGP 45,000 / month",
-          ar: "45,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0664\u0665\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "New Capital, Downtown",
@@ -970,7 +970,7 @@
         },
         specs: [
           { en: "Office", ar: "\u0645\u0643\u062A\u0628" },
-          { en: "120 m\xB2", ar: "120 \u0645\u062A\u0631" },
+          { en: "120 m\u00b2", ar: "\u0661\u0662\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
@@ -991,16 +991,16 @@
         reviews: 2,
         time: {
           en: "20 h",
-          ar: "\u0642\u0628\u0644 20 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0662\u0660 \u0633\u0627\u0639\u0629",
         },
         rent: { period: "month", deposit: 54e3 },
         title: {
-          en: "Shop, 45 m\xB2, Maadi, on the main street",
-          ar: "\u0645\u062D\u0644 45 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639 \u0627\u0644\u0631\u0626\u064A\u0633\u064A",
+          en: "Shop, 45 m\u00b2, Maadi, on the main street",
+          ar: "\u0645\u062d\u0644 \u0664\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a\u060c \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a",
         },
         price: {
           en: "EGP 18,000 / month",
-          ar: "18,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0661\u0668\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Maadi, Cairo",
@@ -1008,7 +1008,7 @@
         },
         specs: [
           { en: "Shop", ar: "\u0645\u062D\u0644" },
-          { en: "45 m\xB2", ar: "45 \u0645\u062A\u0631" },
+          { en: "45 m\u00b2", ar: "\u0664\u0665 \u0645\u062a\u0631" },
           {
             en: "Street front",
             ar: "\u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639",
@@ -1016,7 +1016,7 @@
         ],
         body: {
           en: "Ground floor shop with a glass front and a toilet, three-phase power, suits a pharmacy or a cafe.",
-          ar: "\u0645\u062D\u0644 \u0623\u0631\u0636\u064A \u0628\u0648\u0627\u062C\u0647\u0629 \u0632\u062C\u0627\u062C \u0648\u062D\u0645\u0627\u0645\u060C \u0643\u0647\u0631\u0628\u0627\u0621 3 \u0641\u0627\u0632\u060C \u064A\u0646\u0641\u0639 \u0635\u064A\u062F\u0644\u064A\u0629 \u0623\u0648 \u0643\u0627\u0641\u064A\u0647.",
+          ar: "\u0645\u062d\u0644 \u0623\u0631\u0636\u064a \u0628\u0648\u0627\u062c\u0647\u0629 \u0632\u062c\u0627\u062c \u0648\u062d\u0645\u0627\u0645\u060c \u0643\u0647\u0631\u0628\u0627\u0621 \u0663 \u0641\u0627\u0632\u060c \u064a\u0646\u0641\u0639 \u0635\u064a\u062f\u0644\u064a\u0629 \u0623\u0648 \u0643\u0627\u0641\u064a\u0647.",
         },
       },
       {
@@ -1032,17 +1032,17 @@
         reviews: 2,
         time: { en: "1 d", ar: "\u0642\u0628\u0644 \u064A\u0648\u0645" },
         title: {
-          en: "Shop, 70 m\xB2, 6th of October, commercial mall",
-          ar: "\u0645\u062D\u0644 70 \u0645\u062A\u0631\u060C 6 \u0623\u0643\u062A\u0648\u0628\u0631\u060C \u0645\u0648\u0644 \u062A\u062C\u0627\u0631\u064A",
+          en: "Shop, 70 m\u00b2, 6th of October, commercial mall",
+          ar: "\u0645\u062d\u0644 \u0667\u0660 \u0645\u062a\u0631\u060c \u0666 \u0623\u0643\u062a\u0648\u0628\u0631\u060c \u0645\u0648\u0644 \u062a\u062c\u0627\u0631\u064a",
         },
-        price: { en: "EGP 2,200,000", ar: "2,200,000 \u062C.\u0645" },
+        price: { en: "EGP 2,200,000", ar: "\u0662\u066c\u0662\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "6th of October, Giza",
-          ar: "6 \u0623\u0643\u062A\u0648\u0628\u0631\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
+          ar: "\u0666 \u0623\u0643\u062a\u0648\u0628\u0631\u060c \u0627\u0644\u062c\u064a\u0632\u0629",
         },
         specs: [
           { en: "Shop", ar: "\u0645\u062D\u0644" },
-          { en: "70 m\xB2", ar: "70 \u0645\u062A\u0631" },
+          { en: "70 m\u00b2", ar: "\u0667\u0660 \u0645\u062a\u0631" },
           { en: "Mall", ar: "\u0645\u0648\u0644" },
         ],
         body: {
@@ -1063,17 +1063,17 @@
         reviews: 6,
         time: { en: "1 d", ar: "\u0642\u0628\u0644 \u064A\u0648\u0645" },
         title: {
-          en: "3-bedroom flat, 150 m\xB2, Heliopolis, red brick",
-          ar: "\u0634\u0642\u0629 3 \u063A\u0631\u0641\u060C 150 \u0645\u062A\u0631\u060C \u0645\u0635\u0631 \u0627\u0644\u062C\u062F\u064A\u062F\u0629\u060C \u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
+          en: "3-bedroom flat, 150 m\u00b2, Heliopolis, red brick",
+          ar: "\u0634\u0642\u0629 \u0663 \u063a\u0631\u0641\u060c \u0661\u0665\u0660 \u0645\u062a\u0631\u060c \u0645\u0635\u0631 \u0627\u0644\u062c\u062f\u064a\u062f\u0629\u060c \u0637\u0648\u0628 \u0623\u062d\u0645\u0631",
         },
-        price: { en: "EGP 3,300,000", ar: "3,300,000 \u062C.\u0645" },
+        price: { en: "EGP 3,300,000", ar: "\u0663\u066c\u0663\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Heliopolis, Cairo",
           ar: "\u0645\u0635\u0631 \u0627\u0644\u062C\u062F\u064A\u062F\u0629\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "150 m\xB2", ar: "150 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "150 m\u00b2", ar: "\u0661\u0665\u0660 \u0645\u062a\u0631" },
           {
             en: "Red brick",
             ar: "\u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
@@ -1098,12 +1098,12 @@
         time: { en: "1 d", ar: "\u0642\u0628\u0644 \u064A\u0648\u0645" },
         rent: { period: "month", deposit: 4e4 },
         title: {
-          en: "Furnished flat, 110 m\xB2, Zamalek, red brick",
-          ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 110 \u0645\u062A\u0631\u060C \u0627\u0644\u0632\u0645\u0627\u0644\u0643\u060C \u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
+          en: "Furnished flat, 110 m\u00b2, Zamalek, red brick",
+          ar: "\u0634\u0642\u0629 \u0645\u0641\u0631\u0648\u0634\u0629 \u0661\u0661\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0632\u0645\u0627\u0644\u0643\u060c \u0637\u0648\u0628 \u0623\u062d\u0645\u0631",
         },
         price: {
           en: "EGP 20,000 / month",
-          ar: "20,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0662\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Zamalek, Cairo",
@@ -1111,7 +1111,7 @@
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "110 m\xB2", ar: "110 \u0645\u062A\u0631" },
+          { en: "110 m\u00b2", ar: "\u0661\u0661\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
@@ -1133,20 +1133,20 @@
         time: { en: "1 d", ar: "\u0642\u0628\u0644 \u064A\u0648\u0645" },
         rent: { period: "month", deposit: 13e4 },
         title: {
-          en: "Villa for rent, 350 m\xB2, Maadi, red brick",
-          ar: "\u0641\u064A\u0644\u0627 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 350 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
+          en: "Villa for rent, 350 m\u00b2, Maadi, red brick",
+          ar: "\u0641\u064a\u0644\u0627 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0663\u0665\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a\u060c \u0637\u0648\u0628 \u0623\u062d\u0645\u0631",
         },
         price: {
           en: "EGP 65,000 / month",
-          ar: "65,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0666\u0665\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Maadi, Cairo",
           ar: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
         },
         specs: [
-          { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-          { en: "350 m\xB2", ar: "350 \u0645\u062A\u0631" },
+          { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+          { en: "350 m\u00b2", ar: "\u0663\u0665\u0660 \u0645\u062a\u0631" },
           { en: "Garden", ar: "\u062C\u0646\u064A\u0646\u0629" },
         ],
         body: {
@@ -1170,17 +1170,17 @@
           ar: "\u0642\u0628\u0644 \u064A\u0648\u0645\u064A\u0646",
         },
         title: {
-          en: "Furnished villa, 320 m\xB2, New Cairo, with a pool",
-          ar: "\u0641\u064A\u0644\u0627 \u0645\u0641\u0631\u0648\u0634\u0629 320 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629\u060C \u0628\u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629",
+          en: "Furnished villa, 320 m\u00b2, New Cairo, with a pool",
+          ar: "\u0641\u064a\u0644\u0627 \u0645\u0641\u0631\u0648\u0634\u0629 \u0663\u0662\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629\u060c \u0628\u062d\u0645\u0627\u0645 \u0633\u0628\u0627\u062d\u0629",
         },
-        price: { en: "EGP 12,000,000", ar: "12,000,000 \u062C.\u0645" },
+        price: { en: "EGP 12,000,000", ar: "\u0661\u0662\u066c\u0660\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Fifth Settlement, New Cairo",
           ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
-          { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-          { en: "320 m\xB2", ar: "320 \u0645\u062A\u0631" },
+          { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+          { en: "320 m\u00b2", ar: "\u0663\u0662\u0660 \u0645\u062a\u0631" },
           {
             en: "Pool",
             ar: "\u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629",
@@ -1188,7 +1188,7 @@
         ],
         body: {
           en: "Sold furnished, pool and garden, four bedrooms and a driver room, ready to move.",
-          ar: "\u0628\u062A\u062A\u0628\u0627\u0639 \u0645\u0641\u0631\u0648\u0634\u0629\u060C \u0628\u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629 \u0648\u062C\u0646\u064A\u0646\u0629\u060C 4 \u063A\u0631\u0641 \u0648\u0623\u0648\u0636\u0629 \u0633\u0648\u0627\u0642\u060C \u062C\u0627\u0647\u0632\u0629 \u0644\u0644\u0633\u0643\u0646.",
+          ar: "\u0628\u062a\u062a\u0628\u0627\u0639 \u0645\u0641\u0631\u0648\u0634\u0629\u060c \u0628\u062d\u0645\u0627\u0645 \u0633\u0628\u0627\u062d\u0629 \u0648\u062c\u0646\u064a\u0646\u0629\u060c \u0664 \u063a\u0631\u0641 \u0648\u0623\u0648\u0636\u0629 \u0633\u0648\u0627\u0642\u060c \u062c\u0627\u0647\u0632\u0629 \u0644\u0644\u0633\u0643\u0646.",
         },
       },
       {
@@ -1207,17 +1207,17 @@
           ar: "\u0642\u0628\u0644 \u064A\u0648\u0645\u064A\u0646",
         },
         title: {
-          en: "Chalet, 110 m\xB2, Ain Sokhna, pool view",
-          ar: "\u0634\u0627\u0644\u064A\u0647 110 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0641\u064A\u0648 \u062D\u0645\u0627\u0645 \u0627\u0644\u0633\u0628\u0627\u062D\u0629",
+          en: "Chalet, 110 m\u00b2, Ain Sokhna, pool view",
+          ar: "\u0634\u0627\u0644\u064a\u0647 \u0661\u0661\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0641\u064a\u0648 \u062d\u0645\u0627\u0645 \u0627\u0644\u0633\u0628\u0627\u062d\u0629",
         },
-        price: { en: "EGP 3,600,000", ar: "3,600,000 \u062C.\u0645" },
+        price: { en: "EGP 3,600,000", ar: "\u0663\u066c\u0666\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Ain Sokhna, Suez",
           ar: "\u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0627\u0644\u0633\u0648\u064A\u0633",
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "110 m\xB2", ar: "110 \u0645\u062A\u0631" },
+          { en: "110 m\u00b2", ar: "\u0661\u0661\u0660 \u0645\u062a\u0631" },
           {
             en: "Pool view",
             ar: "\u0641\u064A\u0648 \u062D\u0645\u0627\u0645 \u0633\u0628\u0627\u062D\u0629",
@@ -1245,12 +1245,12 @@
         },
         rent: { period: "month", deposit: 56e3 },
         title: {
-          en: "Chalet for rent, 100 m\xB2, Ain Sokhna, summer",
-          ar: "\u0634\u0627\u0644\u064A\u0647 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 100 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0635\u064A\u0641",
+          en: "Chalet for rent, 100 m\u00b2, Ain Sokhna, summer",
+          ar: "\u0634\u0627\u0644\u064a\u0647 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0661\u0660\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0635\u064a\u0641",
         },
         price: {
           en: "EGP 28,000 / month",
-          ar: "28,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0662\u0668\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Ain Sokhna, Suez",
@@ -1258,7 +1258,7 @@
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "100 m\xB2", ar: "100 \u0645\u062A\u0631" },
+          { en: "100 m\u00b2", ar: "\u0661\u0660\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
@@ -1282,17 +1282,17 @@
           ar: "\u0642\u0628\u0644 \u064A\u0648\u0645\u064A\u0646",
         },
         title: {
-          en: "Studio, 48 m\xB2, Nasr City, red brick",
-          ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648 48 \u0645\u062A\u0631\u060C \u0645\u062F\u064A\u0646\u0629 \u0646\u0635\u0631\u060C \u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
+          en: "Studio, 48 m\u00b2, Nasr City, red brick",
+          ar: "\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u0664\u0668 \u0645\u062a\u0631\u060c \u0645\u062f\u064a\u0646\u0629 \u0646\u0635\u0631\u060c \u0637\u0648\u0628 \u0623\u062d\u0645\u0631",
         },
-        price: { en: "EGP 1,100,000", ar: "1,100,000 \u062C.\u0645" },
+        price: { en: "EGP 1,100,000", ar: "\u0661\u066c\u0661\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Nasr City, Cairo",
           ar: "\u0645\u062F\u064A\u0646\u0629 \u0646\u0635\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
         },
         specs: [
           { en: "Studio", ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648" },
-          { en: "48 m\xB2", ar: "48 \u0645\u062A\u0631" },
+          { en: "48 m\u00b2", ar: "\u0664\u0668 \u0645\u062a\u0631" },
           {
             en: "Red brick",
             ar: "\u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
@@ -1316,16 +1316,16 @@
         reviews: 3,
         time: {
           en: "3 d",
-          ar: "\u0642\u0628\u0644 3 \u0623\u064A\u0627\u0645",
+          ar: "\u0642\u0628\u0644 \u0663 \u0623\u064a\u0627\u0645",
         },
         rent: { period: "month", deposit: 15e3 },
         title: {
-          en: "Studio for rent, 45 m\xB2, Downtown, furnished",
-          ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 45 \u0645\u062A\u0631\u060C \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062F\u060C \u0645\u0641\u0631\u0648\u0634",
+          en: "Studio for rent, 45 m\u00b2, Downtown, furnished",
+          ar: "\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0664\u0665 \u0645\u062a\u0631\u060c \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062f\u060c \u0645\u0641\u0631\u0648\u0634",
         },
         price: {
           en: "EGP 7,500 / month",
-          ar: "7,500 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0667\u066c\u0665\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Downtown, Cairo",
@@ -1333,12 +1333,12 @@
         },
         specs: [
           { en: "Studio", ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648" },
-          { en: "45 m\xB2", ar: "45 \u0645\u062A\u0631" },
+          { en: "45 m\u00b2", ar: "\u0664\u0665 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
           en: "Furnished studio near Talaat Harb, water and electricity included, three months minimum.",
-          ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648 \u0645\u0641\u0631\u0648\u0634 \u062C\u0646\u0628 \u0637\u0644\u0639\u062A \u062D\u0631\u0628\u060C \u0627\u0644\u0645\u064A\u0647 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627 \u062F\u0627\u062E\u0644\u064A\u0646\u060C \u0648\u0623\u0642\u0644 \u0645\u062F\u0629 3 \u0634\u0647\u0648\u0631.",
+          ar: "\u0627\u0633\u062a\u0648\u062f\u064a\u0648 \u0645\u0641\u0631\u0648\u0634 \u062c\u0646\u0628 \u0637\u0644\u0639\u062a \u062d\u0631\u0628\u060c \u0627\u0644\u0645\u064a\u0647 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627 \u062f\u0627\u062e\u0644\u064a\u0646\u060c \u0648\u0623\u0642\u0644 \u0645\u062f\u0629 \u0663 \u0634\u0647\u0648\u0631.",
         },
       },
       {
@@ -1354,24 +1354,24 @@
         reviews: 3,
         time: {
           en: "3 d",
-          ar: "\u0642\u0628\u0644 3 \u0623\u064A\u0627\u0645",
+          ar: "\u0642\u0628\u0644 \u0663 \u0623\u064a\u0627\u0645",
         },
         rent: { period: "month", deposit: 7e4 },
         title: {
-          en: "Duplex for rent, 230 m\xB2, Sheikh Zayed, semi-furnished",
-          ar: "\u062F\u0648\u0628\u0644\u0643\u0633 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 230 \u0645\u062A\u0631\u060C \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+          en: "Duplex for rent, 230 m\u00b2, Sheikh Zayed, semi-furnished",
+          ar: "\u062f\u0648\u0628\u0644\u0643\u0633 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0662\u0663\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
         },
         price: {
           en: "EGP 35,000 / month",
-          ar: "35,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0663\u0665\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Sheikh Zayed, Giza",
           ar: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "230 m\xB2", ar: "230 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "230 m\u00b2", ar: "\u0662\u0663\u0660 \u0645\u062a\u0631" },
           {
             en: "Semi-furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
@@ -1395,24 +1395,24 @@
         reviews: 2,
         time: {
           en: "3 d",
-          ar: "\u0642\u0628\u0644 3 \u0623\u064A\u0627\u0645",
+          ar: "\u0642\u0628\u0644 \u0663 \u0623\u064a\u0627\u0645",
         },
         rent: { period: "month", deposit: 8e4 },
         title: {
-          en: "Townhouse for rent, 240 m\xB2, New Capital",
-          ar: "\u062A\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 240 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629",
+          en: "Townhouse for rent, 240 m\u00b2, New Capital",
+          ar: "\u062a\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0662\u0664\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062f\u0627\u0631\u064a\u0629",
         },
         price: {
           en: "EGP 40,000 / month",
-          ar: "40,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0664\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "New Capital, Residential District",
           ar: "\u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0625\u062F\u0627\u0631\u064A\u0629\u060C \u0627\u0644\u062D\u064A \u0627\u0644\u0633\u0643\u0646\u064A",
         },
         specs: [
-          { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-          { en: "240 m\xB2", ar: "240 \u0645\u062A\u0631" },
+          { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+          { en: "240 m\u00b2", ar: "\u0662\u0664\u0660 \u0645\u062a\u0631" },
           { en: "Garden", ar: "\u062C\u0646\u064A\u0646\u0629" },
         ],
         body: {
@@ -1433,25 +1433,25 @@
         reviews: 2,
         time: {
           en: "3 d",
-          ar: "\u0642\u0628\u0644 3 \u0623\u064A\u0627\u0645",
+          ar: "\u0642\u0628\u0644 \u0663 \u0623\u064a\u0627\u0645",
         },
         title: {
-          en: "Office, 200 m\xB2, New Cairo, business park",
-          ar: "\u0645\u0643\u062A\u0628 200 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629\u060C \u0628\u064A\u0632\u0646\u0633 \u0628\u0627\u0631\u0643",
+          en: "Office, 200 m\u00b2, New Cairo, business park",
+          ar: "\u0645\u0643\u062a\u0628 \u0662\u0660\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629\u060c \u0628\u064a\u0632\u0646\u0633 \u0628\u0627\u0631\u0643",
         },
-        price: { en: "EGP 4,200,000", ar: "4,200,000 \u062C.\u0645" },
+        price: { en: "EGP 4,200,000", ar: "\u0664\u066c\u0662\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Fifth Settlement, New Cairo",
           ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
           { en: "Office", ar: "\u0645\u0643\u062A\u0628" },
-          { en: "200 m\xB2", ar: "200 \u0645\u062A\u0631" },
+          { en: "200 m\u00b2", ar: "\u0662\u0660\u0660 \u0645\u062a\u0631" },
           { en: "Parking", ar: "\u0628\u0627\u0631\u0643\u064A\u0646\u062C" },
         ],
         body: {
           en: "Whole floor in a business park, two lifts, generator and parking for six cars.",
-          ar: "\u062F\u0648\u0631 \u0643\u0627\u0645\u0644 \u0641\u064A \u0628\u064A\u0632\u0646\u0633 \u0628\u0627\u0631\u0643\u060C \u0623\u0633\u0627\u0646\u0633\u064A\u0631\u064A\u0646\u060C \u0645\u0648\u0644\u062F \u0643\u0647\u0631\u0628\u0627\u0621\u060C \u0648\u0628\u0627\u0631\u0643\u064A\u0646\u062C 6 \u0639\u0631\u0628\u064A\u0627\u062A.",
+          ar: "\u062f\u0648\u0631 \u0643\u0627\u0645\u0644 \u0641\u064a \u0628\u064a\u0632\u0646\u0633 \u0628\u0627\u0631\u0643\u060c \u0623\u0633\u0627\u0646\u0633\u064a\u0631\u064a\u0646\u060c \u0645\u0648\u0644\u062f \u0643\u0647\u0631\u0628\u0627\u0621\u060c \u0648\u0628\u0627\u0631\u0643\u064a\u0646\u062c \u0666 \u0639\u0631\u0628\u064a\u0627\u062a.",
         },
       },
       {
@@ -1467,20 +1467,20 @@
         reviews: 2,
         time: {
           en: "3 d",
-          ar: "\u0642\u0628\u0644 3 \u0623\u064A\u0627\u0645",
+          ar: "\u0642\u0628\u0644 \u0663 \u0623\u064a\u0627\u0645",
         },
         title: {
-          en: "Shop, 55 m\xB2, Maadi, red brick building",
-          ar: "\u0645\u062D\u0644 55 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
+          en: "Shop, 55 m\u00b2, Maadi, red brick building",
+          ar: "\u0645\u062d\u0644 \u0665\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a\u060c \u0639\u0645\u0627\u0631\u0629 \u0637\u0648\u0628 \u0623\u062d\u0645\u0631",
         },
-        price: { en: "EGP 1,900,000", ar: "1,900,000 \u062C.\u0645" },
+        price: { en: "EGP 1,900,000", ar: "\u0661\u066c\u0669\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Maadi, Cairo",
           ar: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
         },
         specs: [
           { en: "Shop", ar: "\u0645\u062D\u0644" },
-          { en: "55 m\xB2", ar: "55 \u0645\u062A\u0631" },
+          { en: "55 m\u00b2", ar: "\u0665\u0665 \u0645\u062a\u0631" },
           {
             en: "Street front",
             ar: "\u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0631\u0639",
@@ -1504,24 +1504,24 @@
         reviews: 5,
         time: {
           en: "4 h",
-          ar: "\u0642\u0628\u0644 4 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0664 \u0633\u0627\u0639\u0627\u062a",
         },
         rent: { period: "month", deposit: 16e4 },
         title: {
-          en: "Furnished villa for rent, 380 m\xB2, Sheikh Zayed",
-          ar: "\u0641\u064A\u0644\u0627 \u0645\u0641\u0631\u0648\u0634\u0629 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 380 \u0645\u062A\u0631\u060C \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F",
+          en: "Furnished villa for rent, 380 m\u00b2, Sheikh Zayed",
+          ar: "\u0641\u064a\u0644\u0627 \u0645\u0641\u0631\u0648\u0634\u0629 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0663\u0668\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f",
         },
         price: {
           en: "EGP 80,000 / month",
-          ar: "80,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0668\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Sheikh Zayed, Giza",
           ar: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
         },
         specs: [
-          { en: "5 bedrooms", ar: "5 \u063A\u0631\u0641" },
-          { en: "380 m\xB2", ar: "380 \u0645\u062A\u0631" },
+          { en: "5 bedrooms", ar: "\u0665 \u063a\u0631\u0641" },
+          { en: "380 m\u00b2", ar: "\u0663\u0668\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634\u0629" },
         ],
         body: {
@@ -1542,20 +1542,20 @@
         reviews: 5,
         time: {
           en: "5 h",
-          ar: "\u0642\u0628\u0644 5 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0665 \u0633\u0627\u0639\u0627\u062a",
         },
         title: {
-          en: "Semi-furnished villa, 340 m\xB2, New Cairo",
-          ar: "\u0641\u064A\u0644\u0627 \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629 340 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
+          en: "Semi-furnished villa, 340 m\u00b2, New Cairo",
+          ar: "\u0641\u064a\u0644\u0627 \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629 \u0663\u0664\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
         },
-        price: { en: "EGP 9,800,000", ar: "9,800,000 \u062C.\u0645" },
+        price: { en: "EGP 9,800,000", ar: "\u0669\u066c\u0668\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Fifth Settlement, New Cairo",
           ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
-          { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-          { en: "340 m\xB2", ar: "340 \u0645\u062A\u0631" },
+          { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+          { en: "340 m\u00b2", ar: "\u0663\u0664\u0660 \u0645\u062a\u0631" },
           {
             en: "Semi-furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629",
@@ -1579,16 +1579,16 @@
         reviews: 2,
         time: {
           en: "5 h",
-          ar: "\u0642\u0628\u0644 5 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0665 \u0633\u0627\u0639\u0627\u062a",
         },
         rent: { period: "month", deposit: 3e4 },
         title: {
-          en: "Chalet for rent, 95 m\xB2, Ain Sokhna, unfurnished",
-          ar: "\u0634\u0627\u0644\u064A\u0647 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 95 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u063A\u064A\u0631 \u0645\u0641\u0631\u0648\u0634",
+          en: "Chalet for rent, 95 m\u00b2, Ain Sokhna, unfurnished",
+          ar: "\u0634\u0627\u0644\u064a\u0647 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0669\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u063a\u064a\u0631 \u0645\u0641\u0631\u0648\u0634",
         },
         price: {
           en: "EGP 15,000 / month",
-          ar: "15,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0661\u0665\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Ain Sokhna, Suez",
@@ -1596,7 +1596,7 @@
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "95 m\xB2", ar: "95 \u0645\u062A\u0631" },
+          { en: "95 m\u00b2", ar: "\u0669\u0665 \u0645\u062a\u0631" },
           {
             en: "Unfurnished",
             ar: "\u063A\u064A\u0631 \u0645\u0641\u0631\u0648\u0634",
@@ -1620,20 +1620,20 @@
         reviews: 3,
         time: {
           en: "6 h",
-          ar: "\u0642\u0628\u0644 6 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0666 \u0633\u0627\u0639\u0627\u062a",
         },
         title: {
-          en: "Chalet, 105 m\xB2, Ain Sokhna, semi-furnished",
-          ar: "\u0634\u0627\u0644\u064A\u0647 105 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+          en: "Chalet, 105 m\u00b2, Ain Sokhna, semi-furnished",
+          ar: "\u0634\u0627\u0644\u064a\u0647 \u0661\u0660\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
         },
-        price: { en: "EGP 3,150,000", ar: "3,150,000 \u062C.\u0645" },
+        price: { en: "EGP 3,150,000", ar: "\u0663\u066c\u0661\u0665\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Ain Sokhna, Suez",
           ar: "\u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0627\u0644\u0633\u0648\u064A\u0633",
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "105 m\xB2", ar: "105 \u0645\u062A\u0631" },
+          { en: "105 m\u00b2", ar: "\u0661\u0660\u0665 \u0645\u062a\u0631" },
           {
             en: "Semi-furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
@@ -1657,25 +1657,25 @@
         reviews: 3,
         time: {
           en: "7 h",
-          ar: "\u0642\u0628\u0644 7 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0667 \u0633\u0627\u0639\u0627\u062a",
         },
         title: {
-          en: "Furnished duplex, 260 m\xB2, New Cairo",
-          ar: "\u062F\u0648\u0628\u0644\u0643\u0633 \u0645\u0641\u0631\u0648\u0634 260 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
+          en: "Furnished duplex, 260 m\u00b2, New Cairo",
+          ar: "\u062f\u0648\u0628\u0644\u0643\u0633 \u0645\u0641\u0631\u0648\u0634 \u0662\u0666\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
         },
-        price: { en: "EGP 7,900,000", ar: "7,900,000 \u062C.\u0645" },
+        price: { en: "EGP 7,900,000", ar: "\u0667\u066c\u0669\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Fifth Settlement, New Cairo",
           ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
-          { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-          { en: "260 m\xB2", ar: "260 \u0645\u062A\u0631" },
+          { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+          { en: "260 m\u00b2", ar: "\u0662\u0666\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
           en: "Sold with the furniture, garden and roof, three bathrooms. Ready to move with a suitcase.",
-          ar: "\u0628\u062A\u062A\u0628\u0627\u0639 \u0628\u0627\u0644\u0641\u0631\u0634\u060C \u062C\u0646\u064A\u0646\u0629 \u0648\u0631\u0648\u0641\u060C \u06483 \u062D\u0645\u0627\u0645\u0627\u062A. \u062A\u062A\u0633\u0643\u0646 \u0628\u0634\u0646\u0637\u0629 \u0648\u0627\u062D\u062F\u0629.",
+          ar: "\u0628\u062a\u062a\u0628\u0627\u0639 \u0628\u0627\u0644\u0641\u0631\u0634\u060c \u062c\u0646\u064a\u0646\u0629 \u0648\u0631\u0648\u0641\u060c \u0648\u0663 \u062d\u0645\u0627\u0645\u0627\u062a. \u062a\u062a\u0633\u0643\u0646 \u0628\u0634\u0646\u0637\u0629 \u0648\u0627\u062d\u062f\u0629.",
         },
       },
       {
@@ -1691,20 +1691,20 @@
         reviews: 3,
         time: {
           en: "8 h",
-          ar: "\u0642\u0628\u0644 8 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0668 \u0633\u0627\u0639\u0627\u062a",
         },
         title: {
-          en: "Furnished townhouse, 230 m\xB2, Rehab City",
-          ar: "\u062A\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0645\u0641\u0631\u0648\u0634 230 \u0645\u062A\u0631\u060C \u0627\u0644\u0631\u062D\u0627\u0628",
+          en: "Furnished townhouse, 230 m\u00b2, Rehab City",
+          ar: "\u062a\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0645\u0641\u0631\u0648\u0634 \u0662\u0663\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0631\u062d\u0627\u0628",
         },
-        price: { en: "EGP 6,200,000", ar: "6,200,000 \u062C.\u0645" },
+        price: { en: "EGP 6,200,000", ar: "\u0666\u066c\u0662\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Rehab City, New Cairo",
           ar: "\u0627\u0644\u0631\u062D\u0627\u0628\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "230 m\xB2", ar: "230 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "230 m\u00b2", ar: "\u0662\u0663\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
@@ -1725,16 +1725,16 @@
         reviews: 2,
         time: {
           en: "9 h",
-          ar: "\u0642\u0628\u0644 9 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0669 \u0633\u0627\u0639\u0627\u062a",
         },
         rent: { period: "month", deposit: 4e4 },
         title: {
-          en: "Office for rent, 90 m\xB2, Downtown, empty",
-          ar: "\u0645\u0643\u062A\u0628 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 90 \u0645\u062A\u0631\u060C \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062F\u060C \u0641\u0627\u0636\u064A",
+          en: "Office for rent, 90 m\u00b2, Downtown, empty",
+          ar: "\u0645\u0643\u062a\u0628 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0669\u0660 \u0645\u062a\u0631\u060c \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062f\u060c \u0641\u0627\u0636\u064a",
         },
         price: {
           en: "EGP 20,000 / month",
-          ar: "20,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0662\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Downtown, Cairo",
@@ -1742,7 +1742,7 @@
         },
         specs: [
           { en: "Office", ar: "\u0645\u0643\u062A\u0628" },
-          { en: "90 m\xB2", ar: "90 \u0645\u062A\u0631" },
+          { en: "90 m\u00b2", ar: "\u0669\u0660 \u0645\u062a\u0631" },
           {
             en: "Unfurnished",
             ar: "\u063A\u064A\u0631 \u0645\u0641\u0631\u0648\u0634",
@@ -1766,16 +1766,16 @@
         reviews: 2,
         time: {
           en: "10 h",
-          ar: "\u0642\u0628\u0644 10 \u0633\u0627\u0639\u0627\u062A",
+          ar: "\u0642\u0628\u0644 \u0661\u0660 \u0633\u0627\u0639\u0627\u062a",
         },
         rent: { period: "month", deposit: 45e3 },
         title: {
-          en: "Shop for rent, 50 m\xB2, Mohandessin, fitted out",
-          ar: "\u0645\u062D\u0644 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 50 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0647\u0646\u062F\u0633\u064A\u0646\u060C \u0645\u062C\u0647\u0632",
+          en: "Shop for rent, 50 m\u00b2, Mohandessin, fitted out",
+          ar: "\u0645\u062d\u0644 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0665\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0647\u0646\u062f\u0633\u064a\u0646\u060c \u0645\u062c\u0647\u0632",
         },
         price: {
           en: "EGP 15,000 / month",
-          ar: "15,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0661\u0665\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Mohandessin, Giza",
@@ -1783,7 +1783,7 @@
         },
         specs: [
           { en: "Shop", ar: "\u0645\u062D\u0644" },
-          { en: "50 m\xB2", ar: "50 \u0645\u062A\u0631" },
+          { en: "50 m\u00b2", ar: "\u0665\u0660 \u0645\u062a\u0631" },
           { en: "Fitted out", ar: "\u0645\u062C\u0647\u0632" },
         ],
         body: {
@@ -1804,24 +1804,24 @@
         reviews: 3,
         time: {
           en: "11 h",
-          ar: "\u0642\u0628\u0644 11 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0661 \u0633\u0627\u0639\u0629",
         },
         rent: { period: "month", deposit: 9e4 },
         title: {
-          en: "Semi-furnished villa for rent, 300 m\xB2, New Cairo",
-          ar: "\u0641\u064A\u0644\u0627 \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 300 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
+          en: "Semi-furnished villa for rent, 300 m\u00b2, New Cairo",
+          ar: "\u0641\u064a\u0644\u0627 \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0663\u0660\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
         },
         price: {
           en: "EGP 45,000 / month",
-          ar: "45,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0664\u0665\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Fifth Settlement, New Cairo",
           ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
-          { en: "4 bedrooms", ar: "4 \u063A\u0631\u0641" },
-          { en: "300 m\xB2", ar: "300 \u0645\u062A\u0631" },
+          { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
+          { en: "300 m\u00b2", ar: "\u0663\u0660\u0660 \u0645\u062a\u0631" },
           {
             en: "Semi-furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629",
@@ -1845,20 +1845,20 @@
         reviews: 2,
         time: {
           en: "12 h",
-          ar: "\u0642\u0628\u0644 12 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0662 \u0633\u0627\u0639\u0629",
         },
         title: {
-          en: "Chalet, 85 m\xB2, Ain Sokhna, empty shell finished",
-          ar: "\u0634\u0627\u0644\u064A\u0647 85 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0645\u062A\u0634\u0637\u0628 \u0641\u0627\u0636\u064A",
+          en: "Chalet, 85 m\u00b2, Ain Sokhna, empty shell finished",
+          ar: "\u0634\u0627\u0644\u064a\u0647 \u0668\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0645\u062a\u0634\u0637\u0628 \u0641\u0627\u0636\u064a",
         },
-        price: { en: "EGP 2,100,000", ar: "2,100,000 \u062C.\u0645" },
+        price: { en: "EGP 2,100,000", ar: "\u0662\u066c\u0661\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Ain Sokhna, Suez",
           ar: "\u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0627\u0644\u0633\u0648\u064A\u0633",
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "85 m\xB2", ar: "85 \u0645\u062A\u0631" },
+          { en: "85 m\u00b2", ar: "\u0668\u0665 \u0645\u062a\u0631" },
           {
             en: "Unfurnished",
             ar: "\u063A\u064A\u0631 \u0645\u0641\u0631\u0648\u0634",
@@ -1882,16 +1882,16 @@
         reviews: 2,
         time: {
           en: "13 h",
-          ar: "\u0642\u0628\u0644 13 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0663 \u0633\u0627\u0639\u0629",
         },
         rent: { period: "month", deposit: 38e3 },
         title: {
-          en: "Chalet for rent, 90 m\xB2, Ain Sokhna, semi-furnished",
-          ar: "\u0634\u0627\u0644\u064A\u0647 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 90 \u0645\u062A\u0631\u060C \u0627\u0644\u0639\u064A\u0646 \u0627\u0644\u0633\u062E\u0646\u0629\u060C \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+          en: "Chalet for rent, 90 m\u00b2, Ain Sokhna, semi-furnished",
+          ar: "\u0634\u0627\u0644\u064a\u0647 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0669\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
         },
         price: {
           en: "EGP 19,000 / month",
-          ar: "19,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0661\u0669\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Ain Sokhna, Suez",
@@ -1899,7 +1899,7 @@
         },
         specs: [
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
-          { en: "90 m\xB2", ar: "90 \u0645\u062A\u0631" },
+          { en: "90 m\u00b2", ar: "\u0669\u0660 \u0645\u062a\u0631" },
           {
             en: "Semi-furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
@@ -1923,20 +1923,20 @@
         reviews: 2,
         time: {
           en: "14 h",
-          ar: "\u0642\u0628\u0644 14 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0664 \u0633\u0627\u0639\u0629",
         },
         title: {
-          en: "Duplex, 250 m\xB2, 6th of October, empty",
-          ar: "\u062F\u0648\u0628\u0644\u0643\u0633 250 \u0645\u062A\u0631\u060C 6 \u0623\u0643\u062A\u0648\u0628\u0631\u060C \u0641\u0627\u0636\u064A",
+          en: "Duplex, 250 m\u00b2, 6th of October, empty",
+          ar: "\u062f\u0648\u0628\u0644\u0643\u0633 \u0662\u0665\u0660 \u0645\u062a\u0631\u060c \u0666 \u0623\u0643\u062a\u0648\u0628\u0631\u060c \u0641\u0627\u0636\u064a",
         },
-        price: { en: "EGP 5,900,000", ar: "5,900,000 \u062C.\u0645" },
+        price: { en: "EGP 5,900,000", ar: "\u0665\u066c\u0669\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "6th of October, Giza",
-          ar: "6 \u0623\u0643\u062A\u0648\u0628\u0631\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
+          ar: "\u0666 \u0623\u0643\u062a\u0648\u0628\u0631\u060c \u0627\u0644\u062c\u064a\u0632\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "250 m\xB2", ar: "250 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "250 m\u00b2", ar: "\u0662\u0665\u0660 \u0645\u062a\u0631" },
           {
             en: "Unfurnished",
             ar: "\u063A\u064A\u0631 \u0645\u0641\u0631\u0648\u0634",
@@ -1960,24 +1960,24 @@
         reviews: 2,
         time: {
           en: "15 h",
-          ar: "\u0642\u0628\u0644 15 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0665 \u0633\u0627\u0639\u0629",
         },
         rent: { period: "month", deposit: 76e3 },
         title: {
-          en: "Furnished duplex for rent, 220 m\xB2, Maadi",
-          ar: "\u062F\u0648\u0628\u0644\u0643\u0633 \u0645\u0641\u0631\u0648\u0634 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 220 \u0645\u062A\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A",
+          en: "Furnished duplex for rent, 220 m\u00b2, Maadi",
+          ar: "\u062f\u0648\u0628\u0644\u0643\u0633 \u0645\u0641\u0631\u0648\u0634 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0662\u0662\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a",
         },
         price: {
           en: "EGP 38,000 / month",
-          ar: "38,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0663\u0668\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Maadi, Cairo",
           ar: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "220 m\xB2", ar: "220 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "220 m\u00b2", ar: "\u0662\u0662\u0660 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {
@@ -1998,20 +1998,20 @@
         reviews: 2,
         time: {
           en: "16 h",
-          ar: "\u0642\u0628\u0644 16 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0666 \u0633\u0627\u0639\u0629",
         },
         title: {
-          en: "Townhouse, 210 m\xB2, Sheikh Zayed, semi-furnished",
-          ar: "\u062A\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 210 \u0645\u062A\u0631\u060C \u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+          en: "Townhouse, 210 m\u00b2, Sheikh Zayed, semi-furnished",
+          ar: "\u062a\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0662\u0661\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
         },
-        price: { en: "EGP 5,100,000", ar: "5,100,000 \u062C.\u0645" },
+        price: { en: "EGP 5,100,000", ar: "\u0665\u066c\u0661\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
         location: {
           en: "Sheikh Zayed, Giza",
           ar: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F\u060C \u0627\u0644\u062C\u064A\u0632\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "210 m\xB2", ar: "210 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "210 m\u00b2", ar: "\u0662\u0661\u0660 \u0645\u062a\u0631" },
           {
             en: "Semi-furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
@@ -2035,24 +2035,24 @@
         reviews: 2,
         time: {
           en: "17 h",
-          ar: "\u0642\u0628\u0644 17 \u0633\u0627\u0639\u0629",
+          ar: "\u0642\u0628\u0644 \u0661\u0667 \u0633\u0627\u0639\u0629",
         },
         rent: { period: "month", deposit: 84e3 },
         title: {
-          en: "Furnished townhouse for rent, 225 m\xB2, New Cairo",
-          ar: "\u062A\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0645\u0641\u0631\u0648\u0634 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 225 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
+          en: "Furnished townhouse for rent, 225 m\u00b2, New Cairo",
+          ar: "\u062a\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0645\u0641\u0631\u0648\u0634 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0662\u0662\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
         },
         price: {
           en: "EGP 42,000 / month",
-          ar: "42,000 \u062C.\u0645 / \u0634\u0647\u0631",
+          ar: "\u0664\u0662\u066c\u0660\u0660\u0660 \u062c.\u0645 / \u0634\u0647\u0631",
         },
         location: {
           en: "Fifth Settlement, New Cairo",
           ar: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         specs: [
-          { en: "3 bedrooms", ar: "3 \u063A\u0631\u0641" },
-          { en: "225 m\xB2", ar: "225 \u0645\u062A\u0631" },
+          { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
+          { en: "225 m\u00b2", ar: "\u0662\u0662\u0665 \u0645\u062a\u0631" },
           { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
         ],
         body: {

@@ -498,8 +498,8 @@
               className: "bn-meta",
               children: U
                 ? (a && a.role ? r(a.role) : "") +
-                  (a && a.city ? " \xB7 " + a.city : "")
-                : r(V.role) + (V.location ? " \xB7 " + r(V.location) : ""),
+                  (a && a.city ? " \u00b7 " + a.city : "")
+                : r(V.role) + (V.location ? " \u00b7 " + r(V.location) : ""),
             }),
             (U ? a && a.specialty : V.specialty)
               ? (0, pe.jsx)("p", {
@@ -540,7 +540,7 @@
                       className: "bn-rating-num",
                       children: de
                         ? fe.toFixed(1) +
-                          " \xB7 " +
+                          " \u00b7 " +
                           zxCountText(i, "review", de)
                         : i("noRating"),
                     }),
@@ -1842,7 +1842,7 @@
                               className: "ad-row-meta",
                               children: [
                                 P.doc_type,
-                                " \xB7 ",
+                                " \u00b7 ",
                                 Ci(P.submitted_at || new Date().toISOString())
                                   .en,
                               ],
@@ -1956,9 +1956,9 @@
                               className: "ad-row-meta",
                               children: [
                                 O ? i(O.title) : P.postId,
-                                " \xB7 ",
+                                " \u00b7 ",
                                 i(P.by),
-                                " \xB7 ",
+                                " \u00b7 ",
                                 i(P.time),
                               ],
                             }),

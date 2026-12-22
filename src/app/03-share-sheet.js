@@ -3,8 +3,8 @@
     F$[e.id] = {
       name: e.name,
       role: {
-        en: e.title.en + " \xB7 " + e.location.en,
-        ar: e.title.ar + " \xB7 " + e.location.ar,
+        en: e.title.en + " \u00b7 " + e.location.en,
+        ar: e.title.ar + " \u00b7 " + e.location.ar,
       },
       verified: e.verified,
       initials: e.initials,
@@ -1516,7 +1516,7 @@
   window.arxSendLocation = async function (conv, lat, lng) {
     if (!conv) throw new je("No conversation", 400);
     let url = "https://www.google.com/maps?q=" + lat + "," + lng;
-    await Rl(conv, "\u{1F4CD} \u0645\u0648\u0642\u0639\u064A", url, "location");
+    await Rl(conv, "\u{1F4CD} \u0645\u0648\u0642\u0639\u064a", url, "location");
     return url;
   };
   async function T1() {
@@ -2149,7 +2149,7 @@
                             className: "ad-row-name",
                             children: [
                               c.reason.replace(/_/g, " "),
-                              " \xB7 ",
+                              " \u00b7 ",
                               c.target_type,
                             ],
                           }),
@@ -2157,11 +2157,11 @@
                             className: "ad-row-meta",
                             children: [
                               c.reporter_name || c.reporter_id.slice(0, 8),
-                              " \xB7 ",
+                              " \u00b7 ",
                               c.target_id
                                 ? c.target_id.slice(0, 8)
                                 : "no target",
-                              " \xB7 ",
+                              " \u00b7 ",
                               new Date(c.created_at).toLocaleString(),
                             ],
                           }),
