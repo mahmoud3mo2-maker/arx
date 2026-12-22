@@ -3185,7 +3185,7 @@
                                   Fe.count > 1 &&
                                     (0, m.jsx)("span", {
                                       className: "bn-react-count",
-                                      children: Fe.count,
+                                      children: Number(Fe.count || 0).toLocaleString(arxLocale()),
                                     }),
                                 ],
                               },

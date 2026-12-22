@@ -746,7 +746,10 @@
                       (0, $.jsx)("span", {
                         className: "bn-rating-num",
                         children: B.rating
-                          ? B.rating.toFixed(1)
+                          ? Number(B.rating).toLocaleString(arxLocale(), {
+                              minimumFractionDigits: 1,
+                              maximumFractionDigits: 1,
+                            })
                           : n("noRating"),
                       }),
                     ],

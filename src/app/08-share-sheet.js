@@ -545,7 +545,7 @@
                   size: 19,
                   filled: !!c.liked[e.id],
                 }),
-                (0, G.jsx)("span", { children: b }),
+                (0, G.jsx)("span", { children: Number(b || 0).toLocaleString(arxLocale()) }),
               ],
             }),
             (0, G.jsxs)("button", {
@@ -555,7 +555,7 @@
               "aria-label": r("comment"),
               children: [
                 (0, G.jsx)(f, { name: "comment", size: 19 }),
-                (0, G.jsx)("span", { children: T.comment_count }),
+                (0, G.jsx)("span", { children: Number(T.comment_count || 0).toLocaleString(arxLocale()) }),
               ],
             }),
           ],
