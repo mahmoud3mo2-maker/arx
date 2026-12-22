@@ -220,7 +220,7 @@
         "The map could not open here. Paste a Google Maps link below, or pick a city above."
       );
       loading.classList.add("is-err");
-      note.textContent = t("الموقع لسه ينفع يتحدد باللينك أو بالمدينة.", "You can still set the place from the link or a city.");
+      note.textContent = t("تقدر تحدد الموقع باللينك أو بالمدينة.", "You can still set the place from the link or a city.");
     });
 
     CITIES.forEach(function (c) {

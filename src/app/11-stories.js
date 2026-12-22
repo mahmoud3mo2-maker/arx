@@ -56,7 +56,7 @@
       if (!e) return null;
       let n = JSON.parse(e);
       return !n ||
-        n.schema !== 2 ||
+        n.schema !== 3 ||
         !Array.isArray(n.posts) ||
         !Array.isArray(n.chats)
         ? null
@@ -450,7 +450,7 @@
       (0, D.useEffect)(() => {
         let l = window.setTimeout(() => {
           uI({
-            schema: 2,
+            schema: 3,
             savedAt: Date.now(),
             lang: t,
             theme: i,

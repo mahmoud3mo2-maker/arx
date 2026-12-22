@@ -1093,7 +1093,7 @@
               ["newest", "الأحدث"],
               ["cheap", "الأرخص"],
               ["pricey", "الأغلى"],
-              ["big", "الأكبر مساحة"],
+              ["big", "المساحة الأكبر"],
             ].map(function (it) {
               return (0, m.jsx)(
                 "button",
