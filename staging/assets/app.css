@@ -525,3 +525,7 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 
 /* back glyphs point the way the text runs: mirrored in RTL, as drawn in LTR */
 [dir="rtl"] .bn-flip svg,[dir="rtl"] .bn-dir-back svg{transform:scaleX(-1)}
+
+/* header band: the page colour in both themes, hairline only once content is under it */
+.bn-top{background:var(--bn-bg)!important;border-bottom:1px solid transparent!important;box-shadow:none!important;transition:border-color .18s ease}
+.bn-top.is-stuck{border-bottom-color:var(--bn-line-soft)!important}

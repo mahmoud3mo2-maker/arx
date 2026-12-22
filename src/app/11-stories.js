@@ -248,6 +248,19 @@
       } catch (e) {}
     }, [o]);
     (0, D.useEffect)(() => {
+      var el = bo && bo.current;
+      if (!el) return;
+      function _arxStuck() {
+        var h = el.querySelector(".bn-top");
+        if (h) h.classList.toggle("is-stuck", el.scrollTop > 4);
+      }
+      el.addEventListener("scroll", _arxStuck, { passive: true });
+      _arxStuck();
+      return function () {
+        el.removeEventListener("scroll", _arxStuck);
+      };
+    }, []);
+    (0, D.useEffect)(() => {
       function _arxPop(ev) {
         var st = ev.state;
         U(st && st.arxScreen ? st.arxScreen : "feed");
