@@ -524,4 +524,4 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 .bn-prof-ind.is-saved{transform:translateX(-200%)}
 
 /* back glyphs point the way the text runs: mirrored in RTL, as drawn in LTR */
-[dir="rtl"] .bn-flip svg{transform:scaleX(-1)}
+[dir="rtl"] .bn-flip svg,[dir="rtl"] .bn-dir-back svg{transform:scaleX(-1)}
