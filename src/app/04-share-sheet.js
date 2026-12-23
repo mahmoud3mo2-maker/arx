@@ -105,6 +105,13 @@
     );
   }
   var be = ee(Ie());
+  function _arxTint(s) {
+    var pal = ["#3b5bdb", "#0b7285", "#5f3dc4", "#a61e4d", "#2b8a3e", "#c2410c"],
+      str = String(s || ""),
+      h = 0;
+    for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 997;
+    return pal[h % pal.length];
+  }
   function Ls({
     targetId: e,
     seed: n = [],
@@ -271,10 +278,11 @@
                 (0, be.jsxs)("h2", {
                   children: [
                     U || o("comments"),
-                    (0, be.jsx)("span", {
-                      className: "bn-comments-count",
-                      children: de,
-                    }),
+                    de > 0 &&
+                      (0, be.jsx)("span", {
+                        className: "bn-comments-count",
+                        children: zxCountText(o, "comment", de),
+                      }),
                   ],
                 }),
                 (0, be.jsx)("button", {
@@ -303,6 +311,7 @@
                         (0, be.jsx)("span", {
                           className: "bn-comment-avatar",
                           "aria-hidden": "true",
+                          style: { background: _arxTint(S.name) },
                           children: (S.name || "A").slice(0, 2).toUpperCase(),
                         }),
                         (0, be.jsxs)("span", {
@@ -373,6 +382,7 @@
                         (0, be.jsx)("span", {
                           className: "bn-comment-avatar",
                           "aria-hidden": "true",
+                          style: { background: _arxTint(N) },
                           children: (N || "A").slice(0, 2).toUpperCase(),
                         }),
                         (0, be.jsxs)("span", {
