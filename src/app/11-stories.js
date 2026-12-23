@@ -1124,6 +1124,8 @@
             price: l.price,
             shares: 0,
             views: 0,
+            likes: l.likes || 0,
+            comments: l.comments || [],
           });
         });
         return b;
