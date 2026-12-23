@@ -84,10 +84,14 @@
     content: "";
     display: block;
     flex: none;
+    align-self: stretch;
+    width: auto;
     height: 30px;
-    margin: 0 10px 30px;
-    background: url("arx-lockup.svg") no-repeat left center / contain;
+    margin: 2px 10px 30px;
+    background: url("arx-lockup.svg") no-repeat left center;
+    background-size: auto 26px;
   }
+  .bn-root[dir="rtl"] .bn-shell .bn-tabs::before { background-position: right center; }
   .bn-root[data-theme="dark"] .bn-shell .bn-tabs::before,
   html[data-bn-theme="dark"] .bn-shell .bn-tabs::before {
     background-image: url("arx-lockup-white.svg");
@@ -162,35 +166,33 @@
 
   /* ---------- top bar ---------- */
   .bn-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
     padding: 0 32px;
-    gap: 0;
-  }
-  .bn-top-row {
-    position: relative;
-    justify-content: center;
-    gap: 0;
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
     min-height: 64px;
-    padding: 0;
   }
-  .bn-top .bn-brand {
-    position: absolute;
-    inset-inline-start: 0;
-    top: 50%;
-    transform: translateY(-50%);
+  /* a bar with nothing but a logo in it is not a bar */
+  .bn-top:not(:has(.bn-search)) { display: none; }
+  .bn-top-row {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    min-height: 0;
+    padding: 0;
+    justify-content: flex-start;
     gap: 10px;
   }
-  /* the sidebar already carries the lockup; the bar keeps only the bell */
+  /* the sidebar carries the lockup; the bar keeps the bell */
   .bn-top .bn-mark,
   .bn-top .bn-wordmark { display: none; }
-  .bn-top .bn-header-icon { width: 36px; height: 36px; }
+  .bn-top .bn-header-icon { width: 38px; height: 38px; }
   .bn-top .bn-search {
-    flex: 1;
-    max-width: 620px;
+    flex: 1 1 auto;
+    max-width: 560px;
     height: 42px;
-    margin: 0 auto;
+    margin-inline: auto;
   }
   .bn-top .bn-search-input { font-size: 14px; }
 
@@ -200,19 +202,17 @@
   .bn-view > .bn-feed,
   .bn-view > .bn-detail {
     width: 100%;
-    max-width: 860px;
+    max-width: 924px;
     margin-inline: auto;
-    padding-inline: 0;
   }
-  .bn-view > .bn-screen { padding-block: 20px 72px; }
-  .bn-screen { padding: 20px 0 72px; gap: 14px; }
+  .bn-view > .bn-screen { padding: 22px 32px 72px; }
+  .bn-screen { padding: 22px 32px 72px; gap: 14px; }
   .bn-screen > .bn-screen-head,
   .bn-screen > .bn-screen-title { padding-inline: 0; }
 
   /* grid screens (directory, explore results) use the full canvas */
   .bn-view > .bn-screen:has(> div[style*="grid-template-columns"]) {
-    max-width: 1180px;
-    padding-inline: 0;
+    max-width: 1288px;
   }
   .bn-screen > div[style*="grid-template-columns"] {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -230,9 +230,9 @@
 
   /* ---------- feed ---------- */
   .bn-feed {
-    max-width: 720px;
+    max-width: 780px;
     margin-inline: auto;
-    padding: 24px 0 72px;
+    padding: 24px 32px 72px;
     gap: 16px;
   }
   .bn-feed .bn-entry { padding: 0; gap: 12px; }
