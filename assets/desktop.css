@@ -368,6 +368,26 @@
     color: #fff;
   }
 
+  /* ---------- the search field ---------- */
+  /* the leading magnifier is a phone-sized block pinned to the bar's edge; in a
+     pill-shaped field it reads as a blob hanging off the rounded end, so it
+     becomes a centred disc inset from the border */
+  .bn-top .bn-search { padding: 0 8px 0 7px; gap: 8px; align-items: center; }
+  .bn-top .bn-search .bn-search-icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--bn-brand);
+    color: var(--bn-on-brand);
+  }
+  .bn-top .bn-search .bn-search-icon svg { width: 16px; height: 16px; }
+  .bn-top .bn-search .bn-search-input { height: 100%; padding-inline: 2px; }
+  .bn-top .bn-search .bn-search-filter { flex: none; }
+
   /* ---------- create sits inside the rail ---------- */
   /* app.css pins the phone bar to 4px of side padding; the sidebar needs a real
      gutter so the pill lines up with the nav items and the lockup, and its
