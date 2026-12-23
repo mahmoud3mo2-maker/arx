@@ -9,15 +9,20 @@
 @media (min-width: 1024px) {
 
   /* ---------- canvas ---------- */
+  /* the 620px rule still frames the app as a 390px phone on a table; drop it */
   .bn-root {
     display: block;
     min-height: 100dvh;
+    padding: 0 !important;
     background: var(--bn-bg);
     justify-content: initial;
+    align-items: stretch;
   }
 
   .bn-shell {
     display: grid;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     grid-template-columns: 264px minmax(0, 1fr);
     grid-template-rows: 100dvh;
     width: 100%;
@@ -79,8 +84,8 @@
     content: "";
     display: block;
     flex: none;
-    height: 26px;
-    margin: 0 10px 26px;
+    height: 30px;
+    margin: 0 10px 30px;
     background: url("arx-lockup.svg") no-repeat left center / contain;
   }
   .bn-root[data-theme="dark"] .bn-shell .bn-tabs::before,
@@ -127,7 +132,7 @@
   .bn-shell .bn-tabs .bn-tab.is-active::after { font-weight: 600; }
 
   /* create is the one filled control on the rail */
-  .bn-shell .bn-tabs .bn-fab {
+  .bn-root .bn-shell .bn-tabs .bn-fab {
     order: 0;
     display: flex;
     align-items: center;
@@ -146,14 +151,14 @@
     box-shadow: 0 10px 24px -16px rgba(var(--bn-brand-rgb), .85);
     transition: transform .16s ease, box-shadow .16s ease;
   }
-  .bn-shell .bn-tabs .bn-fab::after {
+  .bn-root .bn-shell .bn-tabs .bn-fab::after {
     content: attr(aria-label);
     font-size: 14.5px;
     font-weight: 600;
     letter-spacing: 0;
   }
-  .bn-shell .bn-tabs .bn-fab svg { width: 20px !important; height: 20px !important; }
-  .bn-shell .bn-tabs .bn-fab:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -16px rgba(var(--bn-brand-rgb), .95); }
+  .bn-root .bn-shell .bn-tabs .bn-fab svg { width: 20px !important; height: 20px !important; }
+  .bn-root .bn-shell .bn-tabs .bn-fab:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -16px rgba(var(--bn-brand-rgb), .95); }
 
   /* ---------- top bar ---------- */
   .bn-top {
