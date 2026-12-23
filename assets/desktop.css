@@ -338,7 +338,11 @@
     border-top: 1px solid var(--bn-line-soft);
     padding: 18px 18px 18px;
   }
-  .bn-comments-sheet { max-width: 520px; }
+  /* the phone sheet is pinned to the bottom edge; on a computer it belongs
+     in the middle of the screen */
+  .bn-modal-back > .bn-sheet {
+    align-self: center;
+  }
 
   /* ---------- pointer polish ---------- */
   .bn-pill:hover { background: var(--bn-brand-wash); }
