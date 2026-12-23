@@ -563,3 +563,7 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 .bn-comments-sheet .bn-comments-head h2{color:#f2f2f2!important}
 .bn-comments-sheet .bn-comments-count{background:#ffffff1f!important;color:#e6e6e6!important}
 .bn-comments-sheet .bn-comment-avatar{color:#fff!important;border-color:#ffffff26!important}
+[dir="ltr"] .bn-prof-ind{left:0;right:auto}
+[dir="ltr"] .bn-prof-ind.is-videos{transform:translateX(100%)}
+[dir="ltr"] .bn-prof-ind.is-saved{transform:translateX(200%)}
+[dir="ltr"] .bn-prof-ind.is-tagged{transform:translateX(300%)}
