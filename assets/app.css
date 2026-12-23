@@ -570,3 +570,4 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 
 .bn-comments-sheet{height:auto!important}
 .bn-comments-sheet .bn-comments-compose{margin-top:0}
+.bn-search-filters ~ .bn-pills,.bn-screen .bn-pills{flex-wrap:wrap;overflow-x:visible}
