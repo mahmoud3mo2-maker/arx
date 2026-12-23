@@ -368,6 +368,39 @@
     color: #fff;
   }
 
+  /* ---------- create sits inside the rail ---------- */
+  /* app.css pins the phone bar to 4px of side padding; the sidebar needs a real
+     gutter so the pill lines up with the nav items and the lockup, and its
+     shadow has to stay off the divider */
+  .bn-shell .bn-tabs { padding: 26px 16px 22px !important; }
+  .bn-root .bn-shell .bn-tabs .bn-fab { box-shadow: 0 6px 16px -14px rgba(var(--bn-brand-rgb), .7); }
+  .bn-root .bn-shell .bn-tabs .bn-fab:hover { box-shadow: 0 8px 18px -14px rgba(var(--bn-brand-rgb), .8); }
+
+  /* ---------- explore: filters belong on the chips row ---------- */
+  /* the screen is a column of stacked blocks on a phone, which pushes Filters
+     onto a line of its own; on a wide screen it shares the row with the chips */
+  .bn-view > .bn-screen:has(> .bn-search-filters) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+  }
+  .bn-view > .bn-screen:has(> .bn-search-filters) > .bn-pills { grid-area: 1 / 1; }
+  .bn-view > .bn-screen:has(> .bn-search-filters) > .bn-search-filters {
+    grid-area: 1 / 2;
+    margin: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+  .bn-view > .bn-screen:has(> .bn-search-filters) > *:not(.bn-pills):not(.bn-search-filters) {
+    grid-column: 1 / -1;
+  }
+
+  /* ---------- one viewport, no page scroll ---------- */
+  /* the app scrolls inside .bn-scroll; the document itself never scrolls, so
+     the entry screen is exactly one screen and no scrollbar sits on it */
+  html, body { overflow: hidden !important; }
+
   /* ---------- pointer polish ---------- */
   .bn-pill:hover { background: var(--bn-brand-wash); }
   .bn-pill.is-active:hover { background: var(--bn-brand); }
