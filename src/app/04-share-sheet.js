@@ -118,6 +118,7 @@
     kind: kd = "reel",
   }) {
     let [c, T] = (0, An.useState)(null),
+      [_sl, _setSl] = (0, An.useState)({}),
       [b, q] = (0, An.useState)({}),
       [F, Q] = (0, An.useState)(new Set()),
       [y, K] = (0, An.useState)(""),
@@ -320,6 +321,34 @@
                                 className: "bn-comment-time",
                                 children: S.time,
                               }),
+                            (0, be.jsx)("span", {
+                              className: "bn-comment-acts",
+                              children: (0, be.jsxs)("button", {
+                                type: "button",
+                                className:
+                                  "bn-comment-like" +
+                                  (_sl[S.id] ? " is-on" : ""),
+                                "aria-pressed": !!_sl[S.id],
+                                "aria-label": _sl[S.id] ? o("unlike") : o("like"),
+                                onClick: () =>
+                                  _setSl((H) => ({ ...H, [S.id]: !H[S.id] })),
+                                children: [
+                                  (0, be.jsx)(f, {
+                                    name: "heart",
+                                    size: 13,
+                                    filled: !!_sl[S.id],
+                                  }),
+                                  (Number(S.likes || 0) + (_sl[S.id] ? 1 : 0) ||
+                                    null) &&
+                                    (0, be.jsx)("span", {
+                                      children: Number(
+                                        Number(S.likes || 0) +
+                                          (_sl[S.id] ? 1 : 0),
+                                      ).toLocaleString(arxLocale()),
+                                    }),
+                                ],
+                              }),
+                            }),
                           ],
                         }),
                       ],
