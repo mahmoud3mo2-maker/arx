@@ -598,7 +598,7 @@
           ],
         }),
       }),
-      document.body,
+      document.querySelector(".bn-root") || document.body,
     );
   }
   var C = ee(Ie());
