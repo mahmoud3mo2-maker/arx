@@ -343,6 +343,13 @@
   .bn-modal-back > .bn-sheet {
     align-self: center;
   }
+  /* the filter sheet is a dark panel; its title and close button inherit the
+     light-theme ink, which makes them invisible */
+  .bn-modal-back > .bn-sheet .bn-report-head,
+  .bn-modal-back > .bn-sheet .bn-report-head h2,
+  .bn-modal-back > .bn-sheet .bn-report-head .bn-icon-btn {
+    color: #fff;
+  }
 
   /* ---------- pointer polish ---------- */
   .bn-pill:hover { background: var(--bn-brand-wash); }
