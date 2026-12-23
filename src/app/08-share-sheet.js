@@ -966,6 +966,7 @@
           T === "comments" &&
             (0, G.jsx)(Ls, {
               targetId: e.id,
+              seed: e.comments || [],
               signedIn: w,
               onSignIn: () => {
                 (b(null), n(), i.go("signin"));
@@ -1524,6 +1525,7 @@
           y.kind === "comments" &&
           (0, G.jsx)(Ls, {
             targetId: y.reel.id,
+            seed: y.reel.comments || [],
             signedIn: H,
             onSignIn: () => {
               (K(null), e.go("signin"));
