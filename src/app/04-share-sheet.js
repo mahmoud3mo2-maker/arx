@@ -364,10 +364,45 @@
                               className: "bn-comment-text",
                               children: S.body,
                             }),
-                            ce.length > 0 &&
+                            (0, be.jsx)("span", {
+                              className: "bn-comment-acts",
+                              children: (0, be.jsxs)("button", {
+                                type: "button",
+                                className:
+                                  "bn-comment-like" +
+                                  (F.has(S.id + "|\u2764\ufe0f")
+                                    ? " is-on"
+                                    : ""),
+                                onClick: () => void Z(S.id, "\u2764\ufe0f"),
+                                "aria-pressed": F.has(S.id + "|\u2764\ufe0f"),
+                                "aria-label": F.has(S.id + "|\u2764\ufe0f")
+                                  ? o("unlike")
+                                  : o("like"),
+                                children: [
+                                  (0, be.jsx)(f, {
+                                    name: "heart",
+                                    size: 13,
+                                    filled: F.has(S.id + "|\u2764\ufe0f"),
+                                  }),
+                                  (() => {
+                                    let _h = ce.find(
+                                      (J) => J.emoji === "\u2764\ufe0f",
+                                    );
+                                    return _h && _h.reaction_count > 0
+                                      ? (0, be.jsx)("span", {
+                                          children: Number(
+                                            _h.reaction_count,
+                                          ).toLocaleString(arxLocale()),
+                                        })
+                                      : null;
+                                  })(),
+                                ],
+                              }),
+                            }),
+                            ce.filter((J) => J.emoji !== "\u2764\ufe0f").length > 0 &&
                               (0, be.jsx)("span", {
                                 className: "bn-react-chips",
-                                children: ce.map((J) =>
+                                children: ce.filter((J) => J.emoji !== "\u2764\ufe0f").map((J) =>
                                   (0, be.jsxs)(
                                     "button",
                                     {

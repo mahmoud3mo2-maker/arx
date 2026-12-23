@@ -1108,6 +1108,24 @@
             views: l.views || 0,
           });
         });
+        (typeof no !== "undefined" ? no : []).forEach((l) => {
+          if (!l || !l.src || b.some((x) => x.id === l.id)) return;
+          b.push({
+            id: l.id,
+            src: l.src,
+            poster: l.poster || "",
+            authorId: l.authorId,
+            name: l.name,
+            initials: l.initials,
+            tint: l.tint,
+            verified: !!l.verified,
+            caption: l.caption,
+            place: l.place,
+            price: l.price,
+            shares: 0,
+            views: 0,
+          });
+        });
         return b;
       })(),
       ab = {

@@ -994,6 +994,10 @@
       [rows, setRows] = (0, ae.useState)([]),
       [busy, setBusy] = (0, ae.useState)(!0),
       [sort, setSort] = (0, ae.useState)("newest"),
+      [_fMin, _setFMin] = (0, ae.useState)(""),
+      [_fMax, _setFMax] = (0, ae.useState)(""),
+      [_fCity, _setFCity] = (0, ae.useState)(""),
+      [_fOpen, _setFOpen] = (0, ae.useState)(!1),
       s = q0 || "";
     (0, ae.useEffect)(() => {
       let dead = !1;
@@ -1030,6 +1034,13 @@
               enc +
               ")";
           }
+          let _min = String(_fMin || "").trim(),
+            _max = String(_fMax || "").trim(),
+            _city = String(_fCity || "").trim();
+          if (_min && !isNaN(Number(_min))) url += "&price=gte." + Number(_min);
+          if (_max && !isNaN(Number(_max))) url += "&price=lte." + Number(_max);
+          if (_city)
+            url += "&city=ilike." + encodeURIComponent("*" + _city + "*");
           let r = await api.se(url);
           if (dead) return;
           setRows(Array.isArray(r) ? r : []);
@@ -1042,7 +1053,7 @@
         dead = !0;
         window.clearTimeout(timer);
       };
-    }, [s, sort]);
+    }, [s, sort, _fMin, _fMax, _fCity]);
     let items = rows.map(function (r) {
       let ps = Array.isArray(r.photos) ? r.photos : [];
       let isVid = function (u) {
@@ -1088,12 +1099,12 @@
           (0, m.jsx)("div", {
             className: "bn-pills",
             role: "tablist",
-            "aria-label": "ترتيب الإعلانات",
+            "aria-label": n("sortListings"),
             children: [
-              ["newest", "الأحدث"],
-              ["cheap", "الأرخص"],
-              ["pricey", "الأغلى"],
-              ["big", "المساحة الأكبر"],
+              ["newest", "exploreNewest"],
+              ["cheap", "exploreCheapest"],
+              ["pricey", "explorePriciest"],
+              ["big", "exploreBiggest"],
             ].map(function (it) {
               return (0, m.jsx)(
                 "button",
@@ -1105,12 +1116,104 @@
                   onClick: function () {
                     setSort(it[0]);
                   },
-                  children: it[1],
+                  children: n(it[1]),
                 },
                 it[0],
               );
             }),
           }),
+          (0, m.jsxs)("div", {
+            className: "bn-search-filters",
+            children: [
+              (0, m.jsxs)("button", {
+                type: "button",
+                className:
+                  "bn-filter-btn" + (_fOpen ? " is-open" : ""),
+                onClick: function () {
+                  _setFOpen(!_fOpen);
+                },
+                "aria-expanded": _fOpen,
+                children: [
+                  n("filters"),
+                  (function () {
+                    let _c =
+                      (String(_fMin || "").trim() ? 1 : 0) +
+                      (String(_fMax || "").trim() ? 1 : 0) +
+                      (String(_fCity || "").trim() ? 1 : 0);
+                    return _c > 0
+                      ? (0, m.jsx)("span", {
+                          className: "bn-filter-n",
+                          children: Number(_c).toLocaleString(arxLocale()),
+                        })
+                      : null;
+                  })(),
+                ],
+              }),
+              (String(_fMin || "").trim() ||
+                String(_fMax || "").trim() ||
+                String(_fCity || "").trim()) &&
+                (0, m.jsx)("button", {
+                  type: "button",
+                  className: "bn-mini-btn",
+                  onClick: function () {
+                    (_setFMin(""), _setFMax(""), _setFCity(""));
+                  },
+                  children: n("clearFilters"),
+                }),
+            ],
+          }),
+          _fOpen &&
+            (0, m.jsxs)("div", {
+              className: "bn-filter-panel",
+              children: [
+                (0, m.jsxs)("label", {
+                  className: "bn-filter-field",
+                  children: [
+                    (0, m.jsx)("span", { children: n("priceMin") }),
+                    (0, m.jsx)("input", {
+                      type: "number",
+                      inputMode: "numeric",
+                      className: "bn-input",
+                      value: _fMin,
+                      placeholder: "0",
+                      onChange: function (ev) {
+                        _setFMin(ev.target.value);
+                      },
+                    }),
+                  ],
+                }),
+                (0, m.jsxs)("label", {
+                  className: "bn-filter-field",
+                  children: [
+                    (0, m.jsx)("span", { children: n("priceMax") }),
+                    (0, m.jsx)("input", {
+                      type: "number",
+                      inputMode: "numeric",
+                      className: "bn-input",
+                      value: _fMax,
+                      placeholder: "—",
+                      onChange: function (ev) {
+                        _setFMax(ev.target.value);
+                      },
+                    }),
+                  ],
+                }),
+                (0, m.jsxs)("label", {
+                  className: "bn-filter-field",
+                  children: [
+                    (0, m.jsx)("span", { children: n("cityField") }),
+                    (0, m.jsx)("input", {
+                      type: "text",
+                      className: "bn-input",
+                      value: _fCity,
+                      onChange: function (ev) {
+                        _setFCity(ev.target.value);
+                      },
+                    }),
+                  ],
+                }),
+              ],
+            }),
           !busy &&
             items.length === 0 &&
             (0, m.jsx)("p", {
@@ -1200,7 +1303,7 @@
                                   paddingTop: "10px",
                                   color: "var(--bn-ink-3)",
                                 },
-                                children: "بدون صورة",
+                                children: n("noPhoto"),
                               }),
                             ],
                           }),

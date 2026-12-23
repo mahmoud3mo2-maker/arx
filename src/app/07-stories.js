@@ -532,7 +532,13 @@
           ? k
           : _pt === "videos"
             ? r.filter(_isVid)
-            : r.filter((O) => !_isVid(O)),
+            : _pt === "tagged"
+              ? A.filter((O) => {
+                  let _cap = String(i(O.title) || ""),
+                    _nm = String(y || "").trim();
+                  return !!_nm && _cap.indexOf(_nm) >= 0;
+                })
+              : r.filter((O) => !_isVid(O)),
       [R, h] = (0, Qe.useState)(!1),
       [M, j] = (0, Qe.useState)(0),
       [_fol, _setFol] = (0, Qe.useState)(0),
@@ -1068,7 +1074,7 @@
             className: "bn-section bn-profile-grid",
             children: [
               (0, $.jsxs)("div", {
-                className: "bn-prof-tabs is-three",
+                className: "bn-prof-tabs is-four",
                 role: "tablist",
                 children: [
                   (0, $.jsx)("button", {
@@ -1132,6 +1138,32 @@
                     onClick: () => _sp("saved"),
                     children: (0, $.jsx)(f, { name: "bookmark", size: 22 }),
                   }),
+                  (0, $.jsx)("button", {
+                    type: "button",
+                    role: "tab",
+                    "aria-selected": _pt === "tagged",
+                    "aria-label": n("taggedSection"),
+                    className:
+                      "bn-prof-tab" + (_pt === "tagged" ? " is-active" : ""),
+                    onClick: () => _sp("tagged"),
+                    children: (0, $.jsx)("svg", {
+                      width: 22,
+                      height: 22,
+                      viewBox: "0 0 24 24",
+                      fill: "none",
+                      stroke: "currentColor",
+                      strokeWidth: 1.7,
+                      strokeLinecap: "round",
+                      strokeLinejoin: "round",
+                      "aria-hidden": "true",
+                      children: [
+                        (0, $.jsx)("path", {
+                          d: "M20.6 13.4 12.8 21.2a2 2 0 0 1-2.8 0L3.4 14.6a2 2 0 0 1-.6-1.4V5.2A2 2 0 0 1 4.8 3.2h8a2 2 0 0 1 1.4.6l6.4 6.4a2 2 0 0 1 0 3.2z",
+                        }),
+                        (0, $.jsx)("circle", { cx: 8, cy: 8, r: 1.4 }),
+                      ],
+                    }),
+                  }),
                   (0, $.jsx)("span", {
                     className:
                       "bn-prof-ind" +
@@ -1139,14 +1171,21 @@
                         ? " is-videos"
                         : _pt === "saved"
                           ? " is-saved"
-                          : ""),
+                          : _pt === "tagged"
+                            ? " is-tagged"
+                            : ""),
                   }),
                 ],
               }),
               _shown.length === 0 &&
                 (0, $.jsx)("p", {
                   className: "bn-note bn-profile-empty",
-                  children: _pt === "saved" ? n("noSavedYet") : n("noPostsYet"),
+                  children:
+                    _pt === "saved"
+                      ? n("noSavedYet")
+                      : _pt === "tagged"
+                        ? n("noTaggedYet")
+                        : n("noPostsYet"),
                 }),
               (0, $.jsx)("div", {
                 className: "bn-photo-grid",

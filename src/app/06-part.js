@@ -326,6 +326,16 @@ function arxLocale() {
       ar: "\u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
     },
     concrete: { en: "Concrete", ar: "\u062E\u0631\u0633\u0627\u0646\u0629" },
+    priceMin: { en: "Min price", ar: "أقل سعر" },
+    priceMax: { en: "Max price", ar: "أعلى سعر" },
+    cityField: { en: "City", ar: "المدينة" },
+    taggedSection: { en: "Tagged", ar: "الإشارات" },
+    noTaggedYet: {
+      en: "Nothing tagged you yet. When someone mentions you in a post, it shows up here.",
+      ar: "مفيش حد علّم عليك لسه. لما حد يذكرك في منشور، هيظهر هنا.",
+    },
+    noPhoto: { en: "No photo", ar: "بدون صورة" },
+    sortListings: { en: "Sort listings", ar: "ترتيب الإعلانات" },
     clearFilters: {
       en: "Clear all",
       ar: "\u0645\u0633\u062D \u0627\u0644\u0643\u0644",
