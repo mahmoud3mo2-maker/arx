@@ -569,3 +569,4 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 [dir="ltr"] .bn-prof-ind.is-tagged{transform:translateX(300%)}
 
 .bn-comments-sheet{height:auto!important}
+.bn-comments-sheet .bn-comments-compose{margin-top:0}
