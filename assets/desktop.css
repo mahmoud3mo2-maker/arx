@@ -9,6 +9,18 @@
 @media (min-width: 1024px) {
 
   /* ---------- canvas ---------- */
+  /* the phone layout centres the app by making <html> a flex row around
+     <body>; on a computer that shrinks the page to its content */
+  html {
+    display: block !important;
+    justify-content: initial !important;
+  }
+  body {
+    display: block;
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0;
+  }
   /* the 620px rule still frames the app as a 390px phone on a table; drop it */
   .bn-root {
     display: block;
