@@ -554,3 +554,8 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 .bn-prof-tabs.is-four{grid-template-columns:repeat(4,1fr)}
 .bn-prof-tabs.is-four .bn-prof-ind{width:25%}
 .bn-prof-ind.is-tagged{transform:translateX(-300%)}
+.bn-comments-sheet .bn-comment-name,.bn-comments-sheet .bn-comment-text{color:#f2f2f2!important}
+.bn-comments-sheet .bn-comment-time,.bn-comments-sheet .bn-comments-empty{color:#c2c2c2!important}
+.bn-comments-sheet .bn-comment-avatar{color:#f2f2f2!important}
+.bn-comments-sheet .bn-comment-like{color:#c9c9c9!important}
+.bn-comments-sheet .bn-comment-like.is-on{color:#ff5b8a!important}
