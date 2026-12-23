@@ -1062,7 +1062,7 @@
                     }),
                     (0, $.jsx)("span", {
                       style: { fontSize: "11px" },
-                      children: "الأرشيف",
+                      children: n("archive"),
                     }),
                   ],
                 }),

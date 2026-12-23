@@ -1016,7 +1016,7 @@
               : sort === "pricey"
                 ? "price.desc"
                 : sort === "big"
-                  ? "size_sqm.desc"
+                  ? "size_sqm.desc.nullslast"
                   : "created_at.desc";
           let url =
             "/rest/v1/listings?select=id,title,price,area,city,photos&is_hidden=eq.false&order=" +
@@ -1074,7 +1074,7 @@
               }) + (arxIsEn() ? "M" : " \u0645\u0644\u064a\u0648\u0646")
             : Number(r.price || 0).toLocaleString(arxLocale()) + (arxIsEn() ? " EGP" : " \u062c.\u0645"),
         title: r.title || "",
-        place: [r.area, r.city].filter(Boolean).join("\u060C "),
+        place: _arxPlace([r.area, r.city].filter(Boolean).join("\u060C ")),
       };
     });
     let q = String(s || "").trim();
@@ -1082,20 +1082,6 @@
       return (0, m.jsxs)("div", {
         className: "bn-screen",
         children: [
-          (0, m.jsx)("p", {
-            className: "bn-result-count",
-            children: busy
-              ? ""
-              : n(
-                  sort === "cheap"
-                    ? "exploreCheapest"
-                    : sort === "pricey"
-                      ? "explorePriciest"
-                      : sort === "big"
-                        ? "exploreBiggest"
-                        : "exploreNewest",
-                ),
-          }),
           (0, m.jsx)("div", {
             className: "bn-pills",
             role: "tablist",
@@ -1223,8 +1209,8 @@
           (0, m.jsx)("div", {
             style: {
               display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "4px",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: "10px",
               padding: "0 0 16px",
             },
             children: items.map((a) =>
@@ -3613,3 +3599,32 @@
   }
   var Y1 = ee(Vn()),
     Qe = ee(Ze());
+var _ARX_PLACES = {
+  "\u0627\u0644\u0645\u0639\u0627\u062f\u064a": "Maadi",
+  "\u0627\u0644\u0642\u0627\u0647\u0631\u0629": "Cairo",
+  "\u0627\u0644\u062a\u062c\u0645\u0639 \u0627\u0644\u062e\u0627\u0645\u0633": "Fifth Settlement",
+  "\u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f": "Sheikh Zayed",
+  "\u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629": "Ain Sokhna",
+  "\u0627\u0644\u0633\u0648\u064a\u0633": "Suez",
+  "\u0627\u0644\u0645\u0647\u0646\u062f\u0633\u064a\u0646": "Mohandessin",
+  "\u0645\u0635\u0631 \u0627\u0644\u062c\u062f\u064a\u062f\u0629": "Heliopolis",
+  "\u0645\u062f\u064a\u0646\u0629 \u0646\u0635\u0631": "Nasr City",
+  "\u0627\u0644\u0632\u0645\u0627\u0644\u0643": "Zamalek",
+  "\u0627\u0644\u062c\u064a\u0632\u0629": "Giza",
+  "\u0627\u0644\u0623\u0647\u0631\u0627\u0645": "Haram",
+  "\u0627\u0644\u0631\u0645\u0633\u064a\u0633": "Rehab",
+  "\u0627\u0644\u0639\u0628\u0648\u0631": "Obour",
+  "\u0627\u0644\u0634\u0631\u0648\u0642": "Shorouk",
+  "\u0627\u0644\u0634\u064a\u0627\u062d": "Sheikh Zayed"
+};
+function _arxPlace(v) {
+  if (!v) return "";
+  if (typeof arxIsEn === "function" && !arxIsEn()) return v;
+  return String(v)
+    .split("\u060C ")
+    .map(function (part) {
+      var k = part.trim();
+      return _ARX_PLACES[k] || k;
+    })
+    .join(", ");
+}

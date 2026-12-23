@@ -567,3 +567,5 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 [dir="ltr"] .bn-prof-ind.is-videos{transform:translateX(100%)}
 [dir="ltr"] .bn-prof-ind.is-saved{transform:translateX(200%)}
 [dir="ltr"] .bn-prof-ind.is-tagged{transform:translateX(300%)}
+
+.bn-comments-sheet{height:auto!important}
