@@ -353,6 +353,13 @@
   .bn-modal-back > .bn-sheet {
     align-self: center;
   }
+  /* the sheet's action bar is a light strip inside a dark panel; round it so
+     it reads as a footer instead of a band that stops short of the corners */
+  .bn-modal-back > .bn-sheet .bn-filter-foot {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
   /* the filter sheet is a dark panel; its title and close button inherit the
      light-theme ink, which makes them invisible */
   .bn-modal-back > .bn-sheet .bn-report-head,
