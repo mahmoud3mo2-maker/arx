@@ -312,7 +312,7 @@
                           className: "bn-comment-avatar",
                           "aria-hidden": "true",
                           style: { background: _arxTint(S.name) },
-                          children: (S.name || "A").slice(0, 2).toUpperCase(),
+                          children: _arxIni(S.name),
                         }),
                         (0, be.jsxs)("span", {
                           className: "bn-comment-body",
@@ -328,7 +328,12 @@
                             S.time &&
                               (0, be.jsx)("span", {
                                 className: "bn-comment-time",
-                                children: S.time,
+                                children:
+                                  S.time && typeof S.time === "object"
+                                    ? arxIsEn()
+                                      ? S.time.en
+                                      : S.time.ar
+                                    : S.time,
                               }),
                             (0, be.jsx)("span", {
                               className: "bn-comment-acts",
@@ -1912,3 +1917,10 @@
   }
   var vn = ee(Ze()),
     F1 = ee(Vn());
+function _arxIni(name) {
+  var v = String(name || "").trim();
+  if (!v) return "A";
+  var parts = v.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase();
+  return (parts[0].slice(0, 1) + " " + parts[1].slice(0, 1)).toUpperCase();
+}
