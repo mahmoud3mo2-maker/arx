@@ -31,6 +31,16 @@
     align-items: stretch;
   }
 
+  /* routes that take the whole canvas (create, a post, a story) drop the tab
+     bar; without the sidebar column the content would sit off-centre behind an
+     empty 264px gutter */
+  .bn-shell:not(:has(.bn-tabs)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bn-shell:not(:has(.bn-tabs)) .bn-scroll {
+    grid-column: 1 / -1;
+  }
+
   .bn-shell {
     display: grid;
     border-radius: 0 !important;
