@@ -139,18 +139,31 @@
     var post = null;
     for (var pi = 0; pi < POSTS.length; pi++) { if (POSTS[pi] && POSTS[pi].id === L1.id) { post = POSTS[pi]; break; } }
     CCY = (post && post.country) || L1.country || "EG";
-    /* the seller belongs to the listing's country: the listing's own author when
-       they are from there, otherwise the first seller from that country */
+    /* the seller belongs to the listing's country, and the same listing always
+       gets the same one: a pool per country, picked off the listing id */
+    var POOL = {
+      EG: [
+        { name: { en: "Karim El Shazly", ar: "كريم الشاذلي" }, agency: { en: "Maadi Properties", ar: "عقارات المعادي" }, reply: { en: "Replies in ~12 min", ar: "يرد خلال ١٢ دقيقة" } },
+        { name: { en: "Mona Abdel Rahman", ar: "منى عبد الرحمن" }, agency: { en: "Cairo House", ar: "دار القاهرة للعقارات" }, reply: { en: "Replies in ~8 min", ar: "يرد خلال ٨ دقائق" } },
+        { name: { en: "Ahmed Fathy", ar: "أحمد فتحي" }, agency: { en: "Nile Property", ar: "النيل للتسويق العقاري" }, reply: { en: "Replies in ~25 min", ar: "يرد خلال ٢٥ دقيقة" } }
+      ],
+      SA: [
+        { name: { en: "Faisal Al Otaibi", ar: "فيصل العتيبي" }, agency: { en: "Riyadh Homes", ar: "رياض هومز" }, reply: { en: "Replies in ~14 min", ar: "يرد خلال ١٤ دقيقة" } },
+        { name: { en: "Noura Al Qahtani", ar: "نورة القحطاني" }, agency: { en: "Olaya Real Estate", ar: "العليا للعقارات" }, reply: { en: "Replies in ~21 min", ar: "يرد خلال ٢١ دقيقة" } },
+        { name: { en: "Saud Al Harbi", ar: "سعود الحربي" }, agency: { en: "Jeddah Homes", ar: "جدة هومز" }, reply: { en: "Replies in ~17 min", ar: "يرد خلال ١٧ دقيقة" } }
+      ],
+      AE: [
+        { name: { en: "Mariam Al Suwaidi", ar: "مريم السويدي" }, agency: { en: "Marina Homes", ar: "مارينا هومز" }, reply: { en: "Replies in ~9 min", ar: "يرد خلال ٩ دقائق" } },
+        { name: { en: "Khalid Al Marzooqi", ar: "خالد المرزوقي" }, agency: { en: "Emirates Property House", ar: "دار الإمارات العقارية" }, reply: { en: "Replies in ~18 min", ar: "يرد خلال ١٨ دقيقة" } },
+        { name: { en: "Hind Al Mansoori", ar: "هند المنصوري" }, agency: { en: "Abu Dhabi Homes", ar: "أبوظبي هومز" }, reply: { en: "Replies in ~11 min", ar: "يرد خلال ١١ دقيقة" } }
+      ]
+    };
+    var pool = POOL[CCY] || POOL.EG;
+    var h = 0;
+    var key = String(L1.id || "");
+    for (var hi = 0; hi < key.length; hi++) h = (h * 31 + key.charCodeAt(hi)) % 100000;
+    var AUTH = L1.mine ? null : pool[h % pool.length];
     var AUTHALL = window.ARX_AUTHORS || {};
-    var AUTH = AUTHALL[(post && post.authorId) || ""] || null;
-    if (!AUTH || (AUTH.country && CCY && AUTH.country !== CCY)) {
-      var pick = null;
-      Object.keys(AUTHALL).forEach(function (k) {
-        var a = AUTHALL[k];
-        if (!pick && a && a.country === CCY) pick = a;
-      });
-      if (pick) AUTH = pick;
-    }
     var posterName = L1.mine ? L("You", "أنت") : AUTH ? L(AUTH.name.en, AUTH.name.ar) : L("Property owner", "مالك العقار");
     var agency = L1.mine ? L("Your listing on Arx", "إعلانك على أركس") : AUTH ? L(AUTH.agency.en, AUTH.agency.ar) : L("Listed on Arx", "معروض على أركس");
     var reply = AUTH ? L(AUTH.reply.en, AUTH.reply.ar) : "";
