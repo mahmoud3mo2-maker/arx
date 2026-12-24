@@ -542,11 +542,12 @@
   .arx-chat-ghost:hover { background: var(--bn-sunken); }
   .arx-chat-msgs {
     flex: 1; min-height: 0; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 10px;
+    display: flex; flex-direction: column; gap: 8px;
     padding: 26px 26px 18px;
+    justify-content: flex-end;
     scroll-behavior: smooth;
   }
-  .arx-msg { display: flex; }
+  .arx-msg { display: flex; margin: 0; }
   .arx-msg.is-me { justify-content: flex-end; }
   .arx-bubble {
     max-width: min(520px, 72%);
