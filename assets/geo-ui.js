@@ -292,7 +292,7 @@
     }
     // the strip belongs to the results column, so it lines up with the tiles
     if (host.parentNode !== home) {
-      if (grid && grid.nextSibling) home.insertBefore(host, grid.nextSibling);
+      if (grid && grid.parentNode === home && grid.nextSibling) home.insertBefore(host, grid.nextSibling);
       else home.appendChild(host);
     }
     var c = window.ARX_COUNTRY(cur());

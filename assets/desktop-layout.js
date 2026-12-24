@@ -45,6 +45,7 @@
     var card = screen.querySelector(":scope > .bn-card");
     var body = screen.querySelector(":scope > .bn-detail-body");
     if (!card || !body) return;
+    if (card.parentNode !== screen || body.parentNode !== screen) return;
 
     if (!screen.querySelector(":scope > .arx-detail-side")) {
       var side = el("div", "arx-detail-side");
