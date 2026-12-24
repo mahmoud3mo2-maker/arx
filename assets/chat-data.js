@@ -107,6 +107,7 @@ window.ARX_CHAT = {
     meta: { en: "3 beds · 2 baths · 180 m²", ar: "٣ غرف · ٢ حمام · ١٨٠ متر" },
     note: { en: "Fifth floor · lift · finished", ar: "الدور الخامس · مصعد · تشطيب كامل" },
     price: { en: "SAR 1,850,000", ar: "١٬٨٥٠٬٠٠٠ ر.س" },
+    photo: "https://mahmoud3mo2-maker.github.io/arx/assets/ext-08-riyadh-olaya.jpg",
     cta: { en: "View listing", ar: "شوف الإعلان" }
   };
   var SA_T = [
@@ -198,6 +199,7 @@ window.ARX_CHAT = {
     meta: { en: "2 beds · 2 baths · 150 m²", ar: "٢ غرف · ٢ حمام · ١٥٠ متر" },
     note: { en: "Third floor · lift · finished", ar: "الدور الثالث · مصعد · تشطيب كامل" },
     price: { en: "AED 2,450,000", ar: "٢٬٤٥٠٬٠٠٠ د.إ" },
+    photo: "https://mahmoud3mo2-maker.github.io/arx/assets/ext-13-dubai-marina.jpg",
     cta: { en: "View listing", ar: "شوف الإعلان" }
   };
   var AE_T = [
