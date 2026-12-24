@@ -464,6 +464,10 @@
     var count = feed.querySelector(".bn-filter-count");
     if (!count) return false;
     var cards = Array.prototype.slice.call(feed.querySelectorAll(":scope > .bn-card"));
+    /* the desktop grid nests its cards one level deeper, so fall back to any
+       descendant card rather than bailing out and leaving the app's own
+       Egyptian posts on screen */
+    if (!cards.length) cards = Array.prototype.slice.call(feed.querySelectorAll(".bn-card"));
     if (!cards.length) return false;
 
     feed.classList.add("arx-search");
