@@ -52,3 +52,13 @@ main div[style*="grid-template-columns"] > button > span{bottom:26px!important}
 
 main div[style*="grid-template-columns"] > button > span{max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:899px){ .arx-ccy{display:flex;justify-content:flex-end;margin:6px 0 0} }
+
+/* the count above the results, where the filters rail is not on screen */
+.arx-countline{display:block;margin:0 0 10px;font-size:12.5px;line-height:1.4;opacity:.62;text-align:start}
+@media(min-width:1100px){.arx-countline{display:none}}
+
+/* The strip belongs to the results, so the results container ends at its last row:
+   the screen's trailing padding was leaving a dead band under a short grid. */
+main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
+.arx-more { margin-top: 0; padding-bottom: 64px; }
+@media (min-width: 900px) { .arx-more { padding-bottom: 32px; } }

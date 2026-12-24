@@ -185,6 +185,40 @@
     });
   }
 
+  /* ---- one place name and one count, wherever they are read ---- */
+  function placeLabel(post) {
+    var place = placeOf(post);
+    var name = "";
+    if (place) {
+      var ar = lang() === "ar";
+      name = place.d ? (ar ? place.d.ar : place.d.en) : (ar ? place.name.ar : place.name.en);
+    }
+    if (!name && post && post.location) name = (lang() === "ar" ? post.location.ar : post.location.en) || "";
+    return name || "";
+  }
+  function countText(n) {
+    var num = window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n);
+    return num + " " + L("listings", "إعلان");
+  }
+  function setCount(n) {
+    var txt = countText(n);
+    var rail = document.querySelector("[data-arx-count]");
+    if (rail) rail.textContent = txt;
+    var line = document.querySelector("[data-arx-countline]");
+    if (line) line.textContent = txt;
+  }
+  /* above the grid, where the rail is not on screen to carry the number */
+  function countLine(main, grid) {
+    var line = main.querySelector("[data-arx-countline]");
+    if (!line) {
+      line = document.createElement("div");
+      line.className = "arx-countline";
+      line.setAttribute("data-arx-countline", "1");
+      grid.parentNode.insertBefore(line, grid);
+    }
+    return line;
+  }
+
   /* ---- apply the taxonomy to the app's own tile grid ---- */
   function mapTiles(grid) {
     var tiles = Array.prototype.slice.call(grid.children);
@@ -228,11 +262,9 @@
         ok = false;
       }
       if (post) {
-        var place = placeOf(post);
         var lab = tile.querySelector(".arx-tile-place");
         if (!lab) { lab = document.createElement("i"); lab.className = "arx-tile-place"; tile.appendChild(lab); }
-        lab.textContent = state.district || (place ? (lang() === "ar" ? place.d.ar || place.name : place.d ? place.d.en : place.name) : "");
-        if (!lab.textContent) lab.textContent = (post.location && (lang() === "ar" ? post.location.ar : post.location.en)) || "";
+        lab.textContent = state.district || placeLabel(post);
       }
       if (post && window.ARX_MONEY) {
         var span = tile.querySelector("span");
@@ -244,20 +276,25 @@
       tile.style.display = ok ? "" : "none";
       if (ok) shown++;
     }
-    var counter = document.querySelector("[data-arx-count]");
-    if (counter) counter.textContent = window.ARX_DIGITS ? window.ARX_DIGITS(String(shown), lang()) + " " + L("listings", "إعلان") : shown + " listings";
+    setCount(shown);
     return shown;
   }
 
 
   /* ---- what sits under the results: the rest of the country ---- */
   function more(main, shown) {
+    var grid = main.querySelector('div[style*="grid-template-columns"]');
+    var home = (grid && grid.parentNode) || main;
     var host = main.querySelector("[data-arx-more]");
     if (!host) {
       host = document.createElement("section");
       host.setAttribute("data-arx-more", "1");
       host.className = "arx-more";
-      main.appendChild(host);
+    }
+    // the strip belongs to the results column, so it lines up with the tiles
+    if (host.parentNode !== home) {
+      if (grid && grid.nextSibling) home.insertBefore(host, grid.nextSibling);
+      else home.appendChild(host);
     }
     var c = window.ARX_COUNTRY(cur());
     var cname = lang() === "ar" ? c.name.ar : c.name.en;
@@ -270,23 +307,12 @@
         var n = lang() === "ar" ? r.name.ar : r.name.en;
         return '<button type="button" data-r="' + r.id + '" class="' + (state.region === r.id ? "is-on" : "") + '">' + esc(n) + "</button>";
       }).join("") + "</div>";
+    main.classList.add("arx-has-more");
     try {
       requestAnimationFrame(function () {
         var grid = main.querySelector('div[style*="grid-template-columns"]');
         if (!grid) return;
-        var bottom = 0;
-        Array.prototype.forEach.call(grid.children, function (t) {
-          if (t.style.display === "none") return;
-          var r = t.getBoundingClientRect();
-          if (r.bottom > bottom) bottom = r.bottom;
-        });
-        var gr = grid.getBoundingClientRect();
-        host.style.marginTop = Math.round(bottom + 18 - gr.bottom) + "px";
-        var counter2 = document.querySelector("[data-arx-count]");
-        if (counter2) {
-          var shownNow = Array.prototype.filter.call(grid.children, function (t) { return t.style.display !== "none"; }).length;
-          counter2.textContent = window.ARX_DIGITS ? window.ARX_DIGITS(String(shownNow), lang()) + " " + L("listings", "إعلان") : shownNow + " listings";
-        }
+        setCount(Array.prototype.filter.call(grid.children, function (t) { return t.style.display !== "none"; }).length);
       });
     } catch (e) {}
     Array.prototype.forEach.call(host.querySelectorAll("[data-r]"), function (b) {
@@ -350,7 +376,12 @@
         switcher();
         suggest();
         var main = exploreMain();
-        if (main) { rail(main); more(main, applyTiles(main)); }
+        if (main) {
+          rail(main);
+          var grid = main.querySelector('div[style*="grid-template-columns"]');
+          if (grid) countLine(main, grid);
+          more(main, applyTiles(main));
+        }
       } catch (e) {}
     });
   }

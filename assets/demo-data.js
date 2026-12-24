@@ -9,692 +9,872 @@
   var LISTINGS = [
   {
     "id": "demo-l-01",
-    "title": "فيلا مستقلة ٤٢٠ متر في المعادي",
-    "price": 13400000,
-    "area": "المعادي",
-    "city": "القاهرة",
+    "title": "شاليه ٢ غرف ١٢٠ متر في العلمين",
+    "price": 7200000,
+    "area": "العلمين",
+    "city": "مطروح",
     "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg"
     ],
-    "size_sqm": 420,
-    "created_at": "2026-12-24T03:24:00.000+00:00"
+    "size_sqm": 120,
+    "created_at": "2026-12-24T03:59:00.000+00:00",
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
     "id": "demo-l-02",
-    "title": "شقة ٢ غرف ١١٠ متر في التجمع الخامس",
-    "price": 5700000,
-    "area": "التجمع الخامس",
-    "city": "القاهرة الجديدة",
+    "title": "فيلا مستقلة ٢٦٠ متر في العلمين",
+    "price": 12500000,
+    "area": "العلمين",
+    "city": "مطروح",
     "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa3-ZHXRX64P.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg"
     ],
-    "size_sqm": 110,
-    "created_at": "2026-12-24T03:07:00.000+00:00"
+    "size_sqm": 260,
+    "created_at": "2026-12-24T03:52:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
   },
   {
     "id": "demo-l-03",
-    "title": "فيلا مستقلة ٢٤٠ متر في الشيخ زايد",
-    "price": 21200000,
-    "area": "الشيخ زايد",
-    "city": "الجيزة",
+    "title": "شاليه ٢ غرف ٩٥ متر في سيدي حنيش",
+    "price": 5400000,
+    "area": "سيدي حنيش",
+    "city": "مطروح",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg"
     ],
-    "size_sqm": 240,
-    "created_at": "2026-12-24T02:50:00.000+00:00"
+    "size_sqm": 95,
+    "created_at": "2026-12-24T03:45:00.000+00:00",
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
     "id": "demo-l-04",
-    "title": "فيلا مستقلة ٣٢٠ متر في مدينة نصر",
-    "price": 10000000,
-    "area": "مدينة نصر",
-    "city": "القاهرة",
+    "title": "شاليه ٣ غرف ١٤٠ متر في مرسى مطروح",
+    "price": 6100000,
+    "area": "مرسى مطروح",
+    "city": "مطروح",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa6-FWKRU4UF.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg"
     ],
-    "size_sqm": 320,
-    "created_at": "2026-12-24T02:33:00.000+00:00"
+    "size_sqm": 140,
+    "created_at": "2026-12-24T03:38:00.000+00:00",
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
     "id": "demo-l-05",
-    "title": "فيلا مستقلة ٢٤٠ متر في مصر الجديدة",
-    "price": 23500000,
-    "area": "مصر الجديدة",
-    "city": "القاهرة",
+    "title": "فيلا مستقلة ٢٢٠ متر في الغردقة",
+    "price": 8900000,
+    "area": "الغردقة",
+    "city": "البحر الأحمر",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa2-FWUCRQX5.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
     ],
-    "size_sqm": 240,
-    "created_at": "2026-12-24T02:16:00.000+00:00"
+    "size_sqm": 220,
+    "created_at": "2026-12-24T03:31:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
   },
   {
     "id": "demo-l-06",
-    "title": "فيلا مستقلة ٢٤٠ متر في الزمالك",
-    "price": 13000000,
-    "area": "الزمالك",
-    "city": "القاهرة",
+    "title": "شاليه ٢ غرف ١٣٠ متر في الجونة",
+    "price": 6800000,
+    "area": "الجونة",
+    "city": "البحر الأحمر",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg"
     ],
-    "size_sqm": 240,
-    "created_at": "2026-12-24T01:59:00.000+00:00"
+    "size_sqm": 130,
+    "created_at": "2026-12-24T03:24:00.000+00:00",
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
     "id": "demo-l-07",
-    "title": "شقة ٣ غرف ١٧٥ متر في المهندسين",
-    "price": 5450000,
-    "area": "المهندسين",
-    "city": "الجيزة",
+    "title": "شاليه ٣ غرف ١٤٥ متر في سهل حشيش",
+    "price": 7500000,
+    "area": "سهل حشيش",
+    "city": "البحر الأحمر",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-8-MVK4QLN4.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
     ],
-    "size_sqm": 175,
-    "created_at": "2026-12-24T01:42:00.000+00:00"
+    "size_sqm": 145,
+    "created_at": "2026-12-24T03:17:00.000+00:00",
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
     "id": "demo-l-08",
-    "title": "شقة ٣ غرف ١٤٥ متر في الدقي",
-    "price": 4900000,
-    "area": "الدقي",
-    "city": "الجيزة",
+    "title": "شقة ٢ غرف ١٠٥ متر في الغردقة",
+    "price": 2900000,
+    "area": "الغردقة",
+    "city": "البحر الأحمر",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/tower-cairo-BFCTTZDT.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg"
     ],
-    "size_sqm": 145,
-    "created_at": "2026-12-24T01:25:00.000+00:00"
+    "size_sqm": 105,
+    "created_at": "2026-12-24T03:10:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
     "id": "demo-l-09",
-    "title": "شاليه ٨٥ متر بفيو مفتوح في الهرم",
-    "price": 4150000,
-    "area": "الهرم",
-    "city": "الجيزة",
+    "title": "شاليه ٢ غرف ٩٥ متر في سفاجا",
+    "price": 2600000,
+    "area": "سفاجا",
+    "city": "البحر الأحمر",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg"
     ],
-    "size_sqm": 85,
-    "created_at": "2026-12-24T01:08:00.000+00:00"
+    "size_sqm": 95,
+    "created_at": "2026-12-24T03:53:00.000+00:00",
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
     "id": "demo-l-10",
-    "title": "شاليه ١٢٥ متر بفيو مفتوح في الرحاب",
-    "price": 4350000,
-    "area": "الرحاب",
-    "city": "القاهرة الجديدة",
+    "title": "شاليه ٢ غرف ١٠٥ متر في العين السخنة",
+    "price": 4800000,
+    "area": "العين السخنة",
+    "city": "السويس",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/chalet-BG5IS7A7.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg"
     ],
-    "size_sqm": 125,
-    "created_at": "2026-12-24T00:51:00.000+00:00"
+    "size_sqm": 105,
+    "created_at": "2026-12-24T03:46:00.000+00:00",
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
     "id": "demo-l-11",
-    "title": "استوديو ٥٠ متر في العبور",
-    "price": 3575000,
-    "area": "العبور",
-    "city": "القليوبية",
+    "title": "فيلا مستقلة ٢٤٠ متر في العين السخنة",
+    "price": 9500000,
+    "area": "العين السخنة",
+    "city": "السويس",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa4-MFNQ7TCR.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
     ],
-    "size_sqm": 50,
-    "created_at": "2026-12-24T00:34:00.000+00:00"
+    "size_sqm": 240,
+    "created_at": "2026-12-24T03:39:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
   },
   {
     "id": "demo-l-12",
-    "title": "فيلا مستقلة ٢٤٠ متر في الشروق",
-    "price": 16000000,
-    "area": "الشروق",
-    "city": "القاهرة الجديدة",
+    "title": "شقة ٢ غرف ١٠٠ متر في مدينة السويس",
+    "price": 2100000,
+    "area": "مدينة السويس",
+    "city": "السويس",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p43-2ZJ7DW6E.jpg"
     ],
-    "size_sqm": 240,
-    "created_at": "2026-12-24T00:17:00.000+00:00"
+    "size_sqm": 100,
+    "created_at": "2026-12-24T03:32:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
     "id": "demo-l-13",
-    "title": "دوبلكس ٣ غرف ٢٢٠ متر في العين السخنة",
-    "price": 11500000,
-    "area": "العين السخنة",
-    "city": "السويس",
+    "title": "فيلا مستقلة ٢٨٠ متر في شرم الشيخ",
+    "price": 11000000,
+    "area": "شرم الشيخ",
+    "city": "جنوب سيناء",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p45-2LGGAN2Q.jpg"
     ],
-    "size_sqm": 220,
-    "created_at": "2026-12-24T00:00:00.000+00:00"
+    "size_sqm": 280,
+    "created_at": "2026-12-24T03:25:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
   },
   {
     "id": "demo-l-14",
-    "title": "شقة ٢ غرف ١١٠ متر في السادس من أكتوبر",
-    "price": 2900000,
-    "area": "السادس من أكتوبر",
-    "city": "الجيزة",
+    "title": "شاليه ٢ غرف ١٢٥ متر في شرم الشيخ",
+    "price": 6500000,
+    "area": "شرم الشيخ",
+    "city": "جنوب سيناء",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-6-74OGGKB2.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p47-C7DYOLHK.jpg"
     ],
-    "size_sqm": 110,
-    "created_at": "2026-12-23T23:43:00.000+00:00"
+    "size_sqm": 125,
+    "created_at": "2026-12-24T03:18:00.000+00:00",
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
     "id": "demo-l-15",
-    "title": "شقة ٢ غرف ٩٥ متر في وسط البلد",
-    "price": 7850000,
-    "area": "وسط البلد",
-    "city": "القاهرة",
+    "title": "شقة ٣ غرف ١٣٠ متر في سيدي جابر",
+    "price": 3400000,
+    "area": "سيدي جابر",
+    "city": "الإسكندرية",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p48-DH2TLUEZ.jpg"
     ],
-    "size_sqm": 95,
-    "created_at": "2026-12-23T23:26:00.000+00:00"
+    "size_sqm": 130,
+    "created_at": "2026-12-24T03:11:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
     "id": "demo-l-16",
-    "title": "شقة ٢ غرف ١١٠ متر في حدائق أكتوبر",
-    "price": 3100000,
-    "area": "حدائق أكتوبر",
-    "city": "الجيزة",
+    "title": "شقة ٢ غرف ١٢٠ متر في سموحة",
+    "price": 2800000,
+    "area": "سموحة",
+    "city": "الإسكندرية",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/brick-2-6LF4UZGC.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/apt-furnished-TZHE3KW3.jpg"
     ],
-    "size_sqm": 110,
-    "created_at": "2026-12-23T23:09:00.000+00:00"
+    "size_sqm": 120,
+    "created_at": "2026-12-24T03:54:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
     "id": "demo-l-17",
-    "title": "شاليه ٨٥ متر بفيو مفتوح في المعادي",
-    "price": 6650000,
-    "area": "المعادي",
-    "city": "القاهرة",
+    "title": "شقة ٢ غرف ١٢٥ متر في المنتزه",
+    "price": 3100000,
+    "area": "المنتزه",
+    "city": "الإسكندرية",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/apt-newcairo-M74ZUYGB.jpg"
     ],
-    "size_sqm": 85,
-    "created_at": "2026-12-23T22:52:00.000+00:00"
+    "size_sqm": 125,
+    "created_at": "2026-12-24T03:47:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
     "id": "demo-l-18",
-    "title": "دوبلكس ٣ غرف ٢٥٠ متر في التجمع الخامس",
-    "price": 10500000,
-    "area": "التجمع الخامس",
-    "city": "القاهرة الجديدة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg"
-    ],
-    "size_sqm": 250,
-    "created_at": "2026-12-23T22:35:00.000+00:00"
-  },
-  {
-    "id": "demo-l-19",
-    "title": "استوديو ٥٠ متر في الشيخ زايد",
+    "title": "شقة ٢ غرف ١١٠ متر في ميامي",
     "price": 2400000,
-    "area": "الشيخ زايد",
-    "city": "الجيزة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg"
-    ],
-    "size_sqm": 50,
-    "created_at": "2026-12-23T22:18:00.000+00:00"
-  },
-  {
-    "id": "demo-l-20",
-    "title": "شقة ٣ غرف ١٣٠ متر في مدينة نصر",
-    "price": 3700000,
-    "area": "مدينة نصر",
-    "city": "القاهرة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg"
-    ],
-    "size_sqm": 130,
-    "created_at": "2026-12-23T22:01:00.000+00:00"
-  },
-  {
-    "id": "demo-l-21",
-    "title": "استوديو ٦٢ متر في مصر الجديدة",
-    "price": 3400000,
-    "area": "مصر الجديدة",
-    "city": "القاهرة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg"
-    ],
-    "size_sqm": 62,
-    "created_at": "2026-12-23T21:44:00.000+00:00"
-  },
-  {
-    "id": "demo-l-22",
-    "title": "فيلا مستقلة ٢٤٠ متر في الزمالك",
-    "price": 11300000,
-    "area": "الزمالك",
-    "city": "القاهرة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg"
-    ],
-    "size_sqm": 240,
-    "created_at": "2026-12-23T21:27:00.000+00:00"
-  },
-  {
-    "id": "demo-l-23",
-    "title": "شقة ٣ غرف ١٧٥ متر في المهندسين",
-    "price": 4350000,
-    "area": "المهندسين",
-    "city": "الجيزة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg"
-    ],
-    "size_sqm": 175,
-    "created_at": "2026-12-23T21:10:00.000+00:00"
-  },
-  {
-    "id": "demo-l-24",
-    "title": "شقة ٣ غرف ١٢٠ متر في الدقي",
-    "price": 8900000,
-    "area": "الدقي",
-    "city": "الجيزة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg"
-    ],
-    "size_sqm": 120,
-    "created_at": "2026-12-23T20:53:00.000+00:00"
-  },
-  {
-    "id": "demo-l-25",
-    "title": "شقة ٢ غرف ١١٠ متر في الهرم",
-    "price": 4500000,
-    "area": "الهرم",
-    "city": "الجيزة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg"
-    ],
-    "size_sqm": 110,
-    "created_at": "2026-12-23T20:36:00.000+00:00"
-  },
-  {
-    "id": "demo-l-26",
-    "title": "شقة ٣ غرف ١٤٥ متر في الرحاب",
-    "price": 5400000,
-    "area": "الرحاب",
-    "city": "القاهرة الجديدة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg"
-    ],
-    "size_sqm": 145,
-    "created_at": "2026-12-23T20:19:00.000+00:00"
-  },
-  {
-    "id": "demo-l-27",
-    "title": "شقة ٣ غرف ١٤٥ متر في العبور",
-    "price": 5100000,
-    "area": "العبور",
-    "city": "القليوبية",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
-    ],
-    "size_sqm": 145,
-    "created_at": "2026-12-23T20:02:00.000+00:00"
-  },
-  {
-    "id": "demo-l-28",
-    "title": "شقة ٣ غرف ١٦٠ متر في الشروق",
-    "price": 3550000,
-    "area": "الشروق",
-    "city": "القاهرة الجديدة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg"
-    ],
-    "size_sqm": 160,
-    "created_at": "2026-12-23T19:45:00.000+00:00"
-  },
-  {
-    "id": "demo-l-29",
-    "title": "شاليه ١٤٠ متر بفيو مفتوح في العين السخنة",
-    "price": 6550000,
-    "area": "العين السخنة",
-    "city": "السويس",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg"
-    ],
-    "size_sqm": 140,
-    "created_at": "2026-12-23T19:28:00.000+00:00"
-  },
-  {
-    "id": "demo-l-30",
-    "title": "فيلا مستقلة ٣٦٠ متر في السادس من أكتوبر",
-    "price": 24500000,
-    "area": "السادس من أكتوبر",
-    "city": "الجيزة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
-    ],
-    "size_sqm": 360,
-    "created_at": "2026-12-23T19:11:00.000+00:00"
-  },
-  {
-    "id": "demo-l-31",
-    "title": "فيلا مستقلة ٤٢٠ متر في وسط البلد",
-    "price": 20000000,
-    "area": "وسط البلد",
-    "city": "القاهرة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
-    ],
-    "size_sqm": 420,
-    "created_at": "2026-12-23T18:54:00.000+00:00"
-  },
-  {
-    "id": "demo-l-32",
-    "title": "شاليه ١١٠ متر بفيو مفتوح في حدائق أكتوبر",
-    "price": 4150000,
-    "area": "حدائق أكتوبر",
-    "city": "الجيزة",
+    "area": "ميامي",
+    "city": "الإسكندرية",
     "photos": [
       "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-23T18:37:00.000+00:00"
+    "created_at": "2026-12-24T03:40:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-33",
-    "title": "دوبلكس ٣ غرف ٢٢٠ متر في المعادي",
-    "price": 9900000,
-    "area": "المعادي",
-    "city": "القاهرة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg"
-    ],
-    "size_sqm": 220,
-    "created_at": "2026-12-23T18:20:00.000+00:00"
-  },
-  {
-    "id": "demo-l-34",
-    "title": "شقة ٣ غرف ١٦٠ متر في التجمع الخامس",
-    "price": 3200000,
-    "area": "التجمع الخامس",
-    "city": "القاهرة الجديدة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
-    ],
-    "size_sqm": 160,
-    "created_at": "2026-12-23T18:03:00.000+00:00"
-  },
-  {
-    "id": "demo-l-35",
-    "title": "شقة ٢ غرف ٩٥ متر في الشيخ زايد",
-    "price": 8450000,
-    "area": "الشيخ زايد",
-    "city": "الجيزة",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg"
-    ],
-    "size_sqm": 95,
-    "created_at": "2026-12-23T17:46:00.000+00:00"
-  },
-  {
-    "id": "demo-l-36",
-    "title": "استوديو ٦٢ متر في مدينة نصر",
-    "price": 2525000,
+    "id": "demo-l-19",
+    "title": "شقة ٣ غرف ١٤٠ متر في مدينة نصر",
+    "price": 4600000,
     "area": "مدينة نصر",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-1-6YDFGYYW.jpg"
     ],
-    "size_sqm": 62,
-    "created_at": "2026-12-23T17:29:00.000+00:00"
+    "size_sqm": 140,
+    "created_at": "2026-12-24T03:33:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-37",
-    "title": "دوبلكس ٣ غرف ١٨٠ متر في مصر الجديدة",
-    "price": 9350000,
+    "id": "demo-l-20",
+    "title": "شقة ٢ غرف ١١٥ متر في حلوان",
+    "price": 2200000,
+    "area": "حلوان",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-2-2RP2XUZI.jpg"
+    ],
+    "size_sqm": 115,
+    "created_at": "2026-12-24T03:26:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-21",
+    "title": "شقة ٢ غرف ١٠٠ متر في شبرا",
+    "price": 1800000,
+    "area": "شبرا",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-3-6XKUYBRE.jpg"
+    ],
+    "size_sqm": 100,
+    "created_at": "2026-12-24T02:19:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-22",
+    "title": "شقة ٣ غرف ١٣٥ متر في مصر الجديدة",
+    "price": 3900000,
     "area": "مصر الجديدة",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p43-2ZJ7DW6E.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/brick-1-5VRL6ZLX.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-4-2ZB6I4OA.jpg"
     ],
-    "size_sqm": 180,
-    "created_at": "2026-12-23T17:12:00.000+00:00"
+    "size_sqm": 135,
+    "created_at": "2026-12-24T02:12:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-38",
-    "title": "شاليه ١١٠ متر بفيو مفتوح في الزمالك",
-    "price": 5500000,
+    "id": "demo-l-23",
+    "title": "شقة ٣ غرف ١٥٠ متر في وسط البلد",
+    "price": 5200000,
+    "area": "وسط البلد",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-7-4IOYHXRY.jpg"
+    ],
+    "size_sqm": 150,
+    "created_at": "2026-12-24T02:55:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-24",
+    "title": "شقة ٢ غرف ١٣٠ متر في وسط البلد",
+    "price": 4400000,
+    "area": "وسط البلد",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-apt2-RDDVVETI.jpg"
+    ],
+    "size_sqm": 130,
+    "created_at": "2026-12-24T02:48:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-25",
+    "title": "شقة ٢ غرف ١٢٠ متر في وسط البلد",
+    "price": 3600000,
+    "area": "وسط البلد",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-bed-ITDQ7U7B.jpg"
+    ],
+    "size_sqm": 120,
+    "created_at": "2026-12-24T02:41:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-26",
+    "title": "فيلا مستقلة ٤٢٠ متر في الزمالك",
+    "price": 18000000,
     "area": "الزمالك",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p44-YW44WIHH.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/villa-XBZRACNE.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-studio-CXFY4FQN.jpg"
     ],
-    "size_sqm": 110,
-    "created_at": "2026-12-23T16:55:00.000+00:00"
+    "size_sqm": 420,
+    "created_at": "2026-12-24T02:34:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-39",
-    "title": "استوديو ٧٠ متر في المهندسين",
-    "price": 2000000,
-    "area": "المهندسين",
+    "id": "demo-l-27",
+    "title": "فيلا مستقلة ٣٢٠ متر في القاهرة الجديدة",
+    "price": 12800000,
+    "area": "القاهرة الجديدة",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa5-2FDKRQIB.jpg"
+    ],
+    "size_sqm": 320,
+    "created_at": "2026-12-24T02:27:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-28",
+    "title": "فيلا مستقلة ٤٠٠ متر في القاهرة الجديدة",
+    "price": 15500000,
+    "area": "القاهرة الجديدة",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/site-interior-YSUIJJSG.jpg"
+    ],
+    "size_sqm": 400,
+    "created_at": "2026-12-24T02:20:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-29",
+    "title": "شقة ٣ غرف ١٧٥ متر في القاهرة الجديدة",
+    "price": 5900000,
+    "area": "القاهرة الجديدة",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg"
+    ],
+    "size_sqm": 175,
+    "created_at": "2026-12-24T02:13:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-30",
+    "title": "فيلا مستقلة ٣٠٠ متر في المعادي",
+    "price": 9800000,
+    "area": "المعادي",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/brick-3-PPKKTUZC.jpg"
+    ],
+    "size_sqm": 300,
+    "created_at": "2026-12-24T02:56:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-31",
+    "title": "شقة ٣ غرف ١٤٥ متر في المعادي",
+    "price": 4700000,
+    "area": "المعادي",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
+    ],
+    "size_sqm": 145,
+    "created_at": "2026-12-24T02:49:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-32",
+    "title": "شقة ٢ غرف ١٢٠ متر في مدينة نصر",
+    "price": 3200000,
+    "area": "مدينة نصر",
+    "city": "القاهرة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg"
+    ],
+    "size_sqm": 120,
+    "created_at": "2026-12-24T02:42:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-33",
+    "title": "فيلا مستقلة ٣٠٠ متر في مدينة الشيخ زايد",
+    "price": 9400000,
+    "area": "مدينة الشيخ زايد",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p45-2LGGAN2Q.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg"
     ],
-    "size_sqm": 70,
-    "created_at": "2026-12-23T16:38:00.000+00:00"
+    "size_sqm": 300,
+    "created_at": "2026-12-24T02:35:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-40",
-    "title": "شاليه ٨٥ متر بفيو مفتوح في الدقي",
-    "price": 6000000,
+    "id": "demo-l-34",
+    "title": "فيلا مستقلة ٣٤٠ متر في مدينة الشيخ زايد",
+    "price": 10600000,
+    "area": "مدينة الشيخ زايد",
+    "city": "الجيزة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-5-FGT7GFQV.jpg"
+    ],
+    "size_sqm": 340,
+    "created_at": "2026-12-24T02:28:00.000+00:00",
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-35",
+    "title": "شقة ٢ غرف ١٣٠ متر في مدينة ٦ أكتوبر",
+    "price": 2600000,
+    "area": "مدينة ٦ أكتوبر",
+    "city": "الجيزة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
+    ],
+    "size_sqm": 130,
+    "created_at": "2026-12-24T02:21:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-36",
+    "title": "شقة ٣ غرف ١٤٠ متر في الدقي",
+    "price": 3800000,
     "area": "الدقي",
     "city": "الجيزة",
     "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
+    ],
+    "size_sqm": 140,
+    "created_at": "2026-12-24T02:14:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-37",
+    "title": "شقة ٣ غرف ١٥٠ متر في المهندسين",
+    "price": 4900000,
+    "area": "المهندسين",
+    "city": "الجيزة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p44-YW44WIHH.jpg"
+    ],
+    "size_sqm": 150,
+    "created_at": "2026-12-24T02:57:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-38",
+    "title": "شقة ٢ غرف ١١٠ متر في الهرم",
+    "price": 1900000,
+    "area": "الهرم",
+    "city": "الجيزة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-site2-SACFZEE7.jpg"
+    ],
+    "size_sqm": 110,
+    "created_at": "2026-12-24T02:50:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-39",
+    "title": "شقة ٢ غرف ١١٥ متر في فيصل",
+    "price": 2300000,
+    "area": "فيصل",
+    "city": "الجيزة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
+    ],
+    "size_sqm": 115,
+    "created_at": "2026-12-24T02:43:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-40",
+    "title": "شقة ٢ غرف ١١٠ متر في شبرا الخيمة",
+    "price": 2400000,
+    "area": "شبرا الخيمة",
+    "city": "القليوبية",
+    "photos": [
       "https://mahmoud3mo2-maker.github.io/arx/assets/p46-FTUQOGGL.jpg"
     ],
-    "size_sqm": 85,
-    "created_at": "2026-12-23T16:21:00.000+00:00"
+    "size_sqm": 110,
+    "created_at": "2026-12-24T02:36:00.000+00:00",
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
-{
-  "id": "demo-sa-01",
-  "title": "شقة ١٨٠ متر في العليا، الرياض",
-  "price": 1850000,
-  "area": "العليا",
-  "city": "الرياض",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg"
-  ],
-  "size_sqm": 180,
-  "created_at": "2026-12-24T02:00:00.000+00:00",
-  "country": "SA"
-},
-{
-  "id": "demo-sa-02",
-  "title": "فيلا ٣٨٠ متر في حي الملقا",
-  "price": 4200000,
-  "area": "الملقا",
-  "city": "الرياض",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg"
-  ],
-  "size_sqm": 380,
-  "created_at": "2026-12-24T02:01:00.000+00:00",
-  "country": "SA"
-},
-{
-  "id": "demo-sa-03",
-  "title": "شقة مفروشة للإيجار في الحمراء، جدة",
-  "price": 8500,
-  "area": "الحمراء",
-  "city": "جدة",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg"
-  ],
-  "size_sqm": 140,
-  "created_at": "2026-12-24T02:02:00.000+00:00",
-  "country": "SA"
-},
-{
-  "id": "demo-sa-04",
-  "title": "فيلا ٣٠٠ متر في الروضة، جدة",
-  "price": 3100000,
-  "area": "الروضة",
-  "city": "جدة",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg"
-  ],
-  "size_sqm": 300,
-  "created_at": "2026-12-24T02:03:00.000+00:00",
-  "country": "SA"
-},
-{
-  "id": "demo-sa-05",
-  "title": "شقة ١٢٠ متر في الخبر",
-  "price": 1250000,
-  "area": "الخبر",
-  "city": "الخبر",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
-  ],
-  "size_sqm": 120,
-  "created_at": "2026-12-24T02:04:00.000+00:00",
-  "country": "SA"
-},
-{
-  "id": "demo-sa-06",
-  "title": "فيلا ٢٦٠ متر في الدمام",
-  "price": 2650000,
-  "area": "الدمام",
-  "city": "الدمام",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
-  ],
-  "size_sqm": 260,
-  "created_at": "2026-12-24T02:05:00.000+00:00",
-  "country": "SA"
-},
-{
-  "id": "demo-sa-07",
-  "title": "شقة للإيجار في النرجس، الرياض",
-  "price": 6200,
-  "area": "النرجس",
-  "city": "الرياض",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg"
-  ],
-  "size_sqm": 110,
-  "created_at": "2026-12-24T02:06:00.000+00:00",
-  "country": "SA"
-},
-{
-  "id": "demo-sa-08",
-  "title": "شاليه ١٦٠ متر على البحر في أملج",
-  "price": 1900000,
-  "area": "أملج",
-  "city": "تبوك",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
-  ],
-  "size_sqm": 160,
-  "created_at": "2026-12-24T02:07:00.000+00:00",
-  "country": "SA"
-},
-{
-  "id": "demo-ae-01",
-  "title": "شقة ١٥٠ متر في دبي مارينا",
-  "price": 2450000,
-  "area": "دبي مارينا",
-  "city": "دبي",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg"
-  ],
-  "size_sqm": 150,
-  "created_at": "2026-12-24T02:08:00.000+00:00",
-  "country": "AE"
-},
-{
-  "id": "demo-ae-02",
-  "title": "شقة ١٢٠ متر في وسط دبي",
-  "price": 3800000,
-  "area": "وسط دبي",
-  "city": "دبي",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg"
-  ],
-  "size_sqm": 120,
-  "created_at": "2026-12-24T02:09:00.000+00:00",
-  "country": "AE"
-},
-{
-  "id": "demo-ae-03",
-  "title": "فيلا ٤٢٠ متر على نخلة جميرا",
-  "price": 7200000,
-  "area": "نخلة جميرا",
-  "city": "دبي",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg"
-  ],
-  "size_sqm": 420,
-  "created_at": "2026-12-24T02:10:00.000+00:00",
-  "country": "AE"
-},
-{
-  "id": "demo-ae-04",
-  "title": "شقة مفروشة للإيجار في الخليج التجاري",
-  "price": 9500,
-  "area": "الخليج التجاري",
-  "city": "دبي",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg"
-  ],
-  "size_sqm": 95,
-  "created_at": "2026-12-24T02:11:00.000+00:00",
-  "country": "AE"
-},
-{
-  "id": "demo-ae-05",
-  "title": "شقة ١١٠ متر في جزيرة الريم",
-  "price": 1650000,
-  "area": "جزيرة الريم",
-  "city": "أبوظبي",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
-  ],
-  "size_sqm": 110,
-  "created_at": "2026-12-24T02:12:00.000+00:00",
-  "country": "AE"
-},
-{
-  "id": "demo-ae-06",
-  "title": "فيلا ٣٥٠ متر في مدينة خليفة",
-  "price": 4300000,
-  "area": "مدينة خليفة",
-  "city": "أبوظبي",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
-  ],
-  "size_sqm": 350,
-  "created_at": "2026-12-24T02:13:00.000+00:00",
-  "country": "AE"
-},
-{
-  "id": "demo-ae-07",
-  "title": "شقة ٨٥ متر في المجاز، الشارقة",
-  "price": 980000,
-  "area": "المجاز",
-  "city": "الشارقة",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg"
-  ],
-  "size_sqm": 85,
-  "created_at": "2026-12-24T02:14:00.000+00:00",
-  "country": "AE"
-},
-{
-  "id": "demo-ae-08",
-  "title": "شاليه للإيجار في جزيرة المرجان",
-  "price": 14000,
-  "area": "جزيرة المرجان",
-  "city": "رأس الخيمة",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
-  ],
-  "size_sqm": 130,
-  "created_at": "2026-12-24T02:15:00.000+00:00",
-  "country": "AE"
-}
+  {
+    "id": "demo-sa-01",
+    "title": "شقة ٣ غرف ١٨٠ متر في العليا",
+    "price": 1850000,
+    "area": "العليا",
+    "city": "الرياض",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg"
+    ],
+    "size_sqm": 180,
+    "created_at": "2026-12-24T01:29:00.000+00:00",
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-02",
+    "title": "فيلا مستقلة ٣٨٠ متر في الملقا",
+    "price": 4200000,
+    "area": "الملقا",
+    "city": "الرياض",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
+    ],
+    "size_sqm": 380,
+    "created_at": "2026-12-24T01:22:00.000+00:00",
+    "country": "SA",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-03",
+    "title": "شقة ٣ غرف ١٤٠ متر في النرجس للإيجار",
+    "price": 6200,
+    "area": "النرجس",
+    "city": "الرياض",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg"
+    ],
+    "size_sqm": 140,
+    "created_at": "2026-12-24T01:15:00.000+00:00",
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "rent"
+  },
+  {
+    "id": "demo-sa-04",
+    "title": "فيلا مستقلة ٤٠٠ متر في حطين",
+    "price": 4600000,
+    "area": "حطين",
+    "city": "الرياض",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
+    ],
+    "size_sqm": 400,
+    "created_at": "2026-12-24T01:58:00.000+00:00",
+    "country": "SA",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-05",
+    "title": "شقة ٢ غرف ١٣٠ متر في الحمراء للإيجار",
+    "price": 8500,
+    "area": "الحمراء",
+    "city": "مكة المكرمة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg"
+    ],
+    "size_sqm": 130,
+    "created_at": "2026-12-24T01:51:00.000+00:00",
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "rent"
+  },
+  {
+    "id": "demo-sa-06",
+    "title": "شقة ٣ غرف ١٥٠ متر في الروضة",
+    "price": 1600000,
+    "area": "الروضة",
+    "city": "مكة المكرمة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg"
+    ],
+    "size_sqm": 150,
+    "created_at": "2026-12-24T01:44:00.000+00:00",
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-07",
+    "title": "شقة ٢ غرف ١٢٠ متر في الخبر",
+    "price": 1250000,
+    "area": "الخبر",
+    "city": "المنطقة الشرقية",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg"
+    ],
+    "size_sqm": 120,
+    "created_at": "2026-12-24T01:37:00.000+00:00",
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-08",
+    "title": "شاليه ٣ غرف ١٦٠ متر في أملج",
+    "price": 1900000,
+    "area": "أملج",
+    "city": "تبوك",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
+    ],
+    "size_sqm": 160,
+    "created_at": "2026-12-24T01:30:00.000+00:00",
+    "country": "SA",
+    "kind": "chalet",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-01",
+    "title": "شقة ٢ غرف ١٥٠ متر في دبي مارينا",
+    "price": 2450000,
+    "area": "دبي مارينا",
+    "city": "دبي",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg"
+    ],
+    "size_sqm": 150,
+    "created_at": "2026-12-24T01:23:00.000+00:00",
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-02",
+    "title": "شقة ٢ غرف ١٢٠ متر في وسط دبي",
+    "price": 3800000,
+    "area": "وسط دبي",
+    "city": "دبي",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg"
+    ],
+    "size_sqm": 120,
+    "created_at": "2026-12-24T01:16:00.000+00:00",
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-03",
+    "title": "فيلا مستقلة ٤٢٠ متر في نخلة جميرا",
+    "price": 7200000,
+    "area": "نخلة جميرا",
+    "city": "دبي",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
+    ],
+    "size_sqm": 420,
+    "created_at": "2026-12-24T01:59:00.000+00:00",
+    "country": "AE",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-04",
+    "title": "شقة ١ غرف ١١٠ متر في الخليج التجاري للإيجار",
+    "price": 9500,
+    "area": "الخليج التجاري",
+    "city": "دبي",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg"
+    ],
+    "size_sqm": 110,
+    "created_at": "2026-12-24T01:52:00.000+00:00",
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "rent"
+  },
+  {
+    "id": "demo-ae-05",
+    "title": "فيلا مستقلة ٣٨٠ متر في دبي هيلز",
+    "price": 6400000,
+    "area": "دبي هيلز",
+    "city": "دبي",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
+    ],
+    "size_sqm": 380,
+    "created_at": "2026-12-24T01:45:00.000+00:00",
+    "country": "AE",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-06",
+    "title": "شقة ٢ غرف ١١٠ متر في جزيرة الريم",
+    "price": 1650000,
+    "area": "جزيرة الريم",
+    "city": "أبوظبي",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg"
+    ],
+    "size_sqm": 110,
+    "created_at": "2026-12-24T01:38:00.000+00:00",
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-07",
+    "title": "شقة ٣ غرف ١٢٠ متر في مدينة خليفة",
+    "price": 1300000,
+    "area": "مدينة خليفة",
+    "city": "أبوظبي",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg"
+    ],
+    "size_sqm": 120,
+    "created_at": "2026-12-24T01:31:00.000+00:00",
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-08",
+    "title": "شاليه ٢ غرف ١٣٠ متر في جزيرة المرجان للإيجار",
+    "price": 14000,
+    "area": "جزيرة المرجان",
+    "city": "رأس الخيمة",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
+    ],
+    "size_sqm": 130,
+    "created_at": "2026-12-24T01:24:00.000+00:00",
+    "country": "AE",
+    "kind": "chalet",
+    "deal": "rent"
+  }
 ];
   try { window.ARX_LISTINGS = LISTINGS; } catch (e) {}
 
@@ -915,698 +1095,130 @@
   var POSTS = [
   {
     "id": "demo-l-01",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg",
     "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg"
-    ],
-    "authorId": "a2",
-    "title": {
-      "en": "Detached villa, 420 m², Maadi",
-      "ar": "فيلا مستقلة ٤٢٠ متر في المعادي"
-    },
-    "price": {
-      "en": "EGP 13.4M",
-      "ar": "١٣.٤ مليون ج.م"
-    },
-    "location": {
-      "en": "Maadi, Cairo",
-      "ar": "المعادي، القاهرة"
-    },
-    "specs": [
-      {
-        "en": "5 bedrooms",
-        "ar": "٥ غرف"
-      },
-      {
-        "en": "420 m²",
-        "ar": "٤٢٠ متر"
-      },
-      {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
-      }
-    ],
-    "body": {
-      "en": "420 m² built on 840 m² of land, 5 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٤٢٠ متر على أرض ٨٤٠ متر، ٥ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
-    },
-    "time": {
-      "en": "12 m",
-      "ar": "قبل ١٢ دقيقة"
-    },
-    "likes": 79,
-    "rating": 4.6,
-    "reviews": 21,
-    "comments": []
-  },
-  {
-    "id": "demo-l-02",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg"
-    ],
-    "authorId": "a3",
-    "title": {
-      "en": "2-bedroom flat, 110 m², Fifth Settlement",
-      "ar": "شقة ٢ غرف ١١٠ متر في التجمع الخامس"
-    },
-    "price": {
-      "en": "EGP 5.7M",
-      "ar": "٥.٧ مليون ج.م"
-    },
-    "location": {
-      "en": "Fifth Settlement, New Cairo",
-      "ar": "التجمع الخامس، القاهرة الجديدة"
-    },
-    "specs": [
-      {
-        "en": "2 bedrooms",
-        "ar": "٢ غرف"
-      },
-      {
-        "en": "110 m²",
-        "ar": "١١٠ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "110 m² flat with 2 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١١٠ متر، ٢ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "35 m",
-      "ar": "قبل ٣٥ دقيقة"
-    },
-    "likes": 75,
-    "rating": 4.5,
-    "reviews": 17,
-    "comments": []
-  },
-  {
-    "id": "demo-l-03",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg"
     ],
     "authorId": "a1",
     "title": {
-      "en": "Detached villa, 240 m², Sheikh Zayed",
-      "ar": "فيلا مستقلة ٢٤٠ متر في الشيخ زايد"
+      "en": "Chalet, 2 bedrooms, 120 m², El Alamein",
+      "ar": "شاليه ٢ غرف ١٢٠ متر في العلمين"
     },
     "price": {
-      "en": "EGP 21.2M",
-      "ar": "٢١.٢ مليون ج.م"
+      "en": "7.2 M EGP",
+      "ar": "٧٫٢ مليون ج.م"
     },
     "location": {
-      "en": "Sheikh Zayed, Giza",
-      "ar": "الشيخ زايد، الجيزة"
+      "en": "El Alamein, Matrouh",
+      "ar": "العلمين، مطروح"
     },
     "specs": [
       {
-        "en": "4 bedrooms",
-        "ar": "٤ غرف"
+        "en": "Chalet",
+        "ar": "شاليه"
       },
       {
-        "en": "240 m²",
-        "ar": "٢٤٠ متر"
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
       },
       {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
+        "en": "120 m²",
+        "ar": "١٢٠ متر"
+      },
+      {
+        "en": "Sea view",
+        "ar": "فيو بحر"
       }
     ],
     "body": {
-      "en": "240 m² built on 480 m² of land, 4 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٢٤٠ متر على أرض ٤٨٠ متر، ٤ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
+      "en": "Chalet in El Alamein, Matrouh. Sea view.",
+      "ar": "شاليه في العلمين، مطروح. فيو بحر."
     },
     "time": {
       "en": "1 h",
-      "ar": "قبل ساعة"
+      "ar": "قبل ١ ساعة"
     },
-    "likes": 84,
+    "likes": 87,
     "rating": 4.8,
-    "reviews": 16,
-    "comments": []
+    "reviews": 3,
+    "comments": [],
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-04",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg",
+    "id": "demo-l-02",
     "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa3-ZHXRX64P.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg"
+    ],
+    "authorId": "a2",
+    "title": {
+      "en": "Detached villa, 260 m², El Alamein",
+      "ar": "فيلا مستقلة ٢٦٠ متر في العلمين"
+    },
+    "price": {
+      "en": "12.5 M EGP",
+      "ar": "١٢٫٥ مليون ج.م"
+    },
+    "location": {
+      "en": "El Alamein, Matrouh",
+      "ar": "العلمين، مطروح"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "260 m²",
+        "ar": "٢٦٠ متر"
+      },
+      {
+        "en": "Private pool",
+        "ar": "مسبح خاص"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in El Alamein, Matrouh. Private pool.",
+      "ar": "فيلا مستقلة في العلمين، مطروح. مسبح خاص."
+    },
+    "time": {
+      "en": "2 h",
+      "ar": "قبل ٢ ساعة"
+    },
+    "likes": 64,
+    "rating": 4.6,
+    "reviews": 8,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-03",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg"
     ],
-    "authorId": "a4",
+    "authorId": "a3",
     "title": {
-      "en": "Detached villa, 320 m², Nasr City",
-      "ar": "فيلا مستقلة ٣٢٠ متر في مدينة نصر"
+      "en": "Chalet, 2 bedrooms, 95 m², Sidi Heneish",
+      "ar": "شاليه ٢ غرف ٩٥ متر في سيدي حنيش"
     },
     "price": {
-      "en": "EGP 10M",
-      "ar": "١٠ مليون ج.م"
+      "en": "5.4 M EGP",
+      "ar": "٥٫٤ مليون ج.م"
     },
     "location": {
-      "en": "Nasr City, Cairo",
-      "ar": "مدينة نصر، القاهرة"
+      "en": "Sidi Heneish, Matrouh",
+      "ar": "سيدي حنيش، مطروح"
     },
     "specs": [
       {
-        "en": "4 bedrooms",
-        "ar": "٤ غرف"
+        "en": "Chalet",
+        "ar": "شاليه"
       },
-      {
-        "en": "320 m²",
-        "ar": "٣٢٠ متر"
-      },
-      {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
-      }
-    ],
-    "body": {
-      "en": "320 m² built on 640 m² of land, 4 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٣٢٠ متر على أرض ٦٤٠ متر، ٤ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
-    },
-    "time": {
-      "en": "2 h",
-      "ar": "قبل ساعتين"
-    },
-    "likes": 148,
-    "rating": 4.8,
-    "reviews": 12,
-    "comments": []
-  },
-  {
-    "id": "demo-l-05",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg"
-    ],
-    "authorId": "a5",
-    "title": {
-      "en": "Detached villa, 240 m², Heliopolis",
-      "ar": "فيلا مستقلة ٢٤٠ متر في مصر الجديدة"
-    },
-    "price": {
-      "en": "EGP 23.5M",
-      "ar": "٢٣.٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Heliopolis, Cairo",
-      "ar": "مصر الجديدة، القاهرة"
-    },
-    "specs": [
-      {
-        "en": "4 bedrooms",
-        "ar": "٤ غرف"
-      },
-      {
-        "en": "240 m²",
-        "ar": "٢٤٠ متر"
-      },
-      {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
-      }
-    ],
-    "body": {
-      "en": "240 m² built on 480 m² of land, 4 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٢٤٠ متر على أرض ٤٨٠ متر، ٤ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
-    },
-    "time": {
-      "en": "3 h",
-      "ar": "قبل ٣ ساعات"
-    },
-    "likes": 102,
-    "rating": 4.3,
-    "reviews": 0,
-    "comments": []
-  },
-  {
-    "id": "demo-l-06",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg"
-    ],
-    "authorId": "a6",
-    "title": {
-      "en": "Detached villa, 240 m², Zamalek",
-      "ar": "فيلا مستقلة ٢٤٠ متر في الزمالك"
-    },
-    "price": {
-      "en": "EGP 13M",
-      "ar": "١٣ مليون ج.م"
-    },
-    "location": {
-      "en": "Zamalek, Cairo",
-      "ar": "الزمالك، القاهرة"
-    },
-    "specs": [
-      {
-        "en": "4 bedrooms",
-        "ar": "٤ غرف"
-      },
-      {
-        "en": "240 m²",
-        "ar": "٢٤٠ متر"
-      },
-      {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
-      }
-    ],
-    "body": {
-      "en": "240 m² built on 480 m² of land, 4 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٢٤٠ متر على أرض ٤٨٠ متر، ٤ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
-    },
-    "time": {
-      "en": "5 h",
-      "ar": "قبل ٥ ساعات"
-    },
-    "likes": 17,
-    "rating": 4.6,
-    "reviews": 22,
-    "comments": []
-  },
-  {
-    "id": "demo-l-07",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
-    ],
-    "authorId": "a7",
-    "title": {
-      "en": "3-bedroom flat, 175 m², Mohandessin",
-      "ar": "شقة ٣ غرف ١٧٥ متر في المهندسين"
-    },
-    "price": {
-      "en": "EGP 5.45M",
-      "ar": "٥.٤٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Mohandessin, Giza",
-      "ar": "المهندسين، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "175 m²",
-        "ar": "١٧٥ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "175 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٧٥ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "8 h",
-      "ar": "قبل ٨ ساعات"
-    },
-    "likes": 148,
-    "rating": 4.7,
-    "reviews": 24,
-    "comments": []
-  },
-  {
-    "id": "demo-l-08",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg"
-    ],
-    "authorId": "a8",
-    "title": {
-      "en": "3-bedroom flat, 145 m², Dokki",
-      "ar": "شقة ٣ غرف ١٤٥ متر في الدقي"
-    },
-    "price": {
-      "en": "EGP 4.9M",
-      "ar": "٤.٩ مليون ج.م"
-    },
-    "location": {
-      "en": "Dokki, Giza",
-      "ar": "الدقي، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "145 m²",
-        "ar": "١٤٥ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "145 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٤٥ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "Yesterday",
-      "ar": "أمس"
-    },
-    "likes": 83,
-    "rating": 4.5,
-    "reviews": 13,
-    "comments": []
-  },
-  {
-    "id": "demo-l-09",
-    "kind": "chalet",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg"
-    ],
-    "authorId": "a9",
-    "title": {
-      "en": "Open-view chalet, 85 m², Haram",
-      "ar": "شاليه ٨٥ متر بفيو مفتوح في الهرم"
-    },
-    "price": {
-      "en": "EGP 4.15M",
-      "ar": "٤.١٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Haram, Giza",
-      "ar": "الهرم، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "2 bedrooms",
-        "ar": "٢ غرف"
-      },
-      {
-        "en": "85 m²",
-        "ar": "٨٥ متر"
-      },
-      {
-        "en": "Sea view",
-        "ar": "فيو بحر"
-      }
-    ],
-    "body": {
-      "en": "85 m² chalet in a beach village, 2 bedrooms and an open-view terrace. Fully furnished.",
-      "ar": "شاليه ٨٥ متر في قرية على البحر، ٢ غرف وتراس بفيو مفتوح. مفروش بالكامل."
-    },
-    "time": {
-      "en": "12 m",
-      "ar": "قبل ١٢ دقيقة"
-    },
-    "likes": 29,
-    "rating": 4.2,
-    "reviews": 14,
-    "comments": []
-  },
-  {
-    "id": "demo-l-10",
-    "kind": "chalet",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
-    ],
-    "authorId": "e1",
-    "title": {
-      "en": "Open-view chalet, 125 m², Rehab",
-      "ar": "شاليه ١٢٥ متر بفيو مفتوح في الرحاب"
-    },
-    "price": {
-      "en": "EGP 4.35M",
-      "ar": "٤.٣٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Rehab, New Cairo",
-      "ar": "الرحاب، القاهرة الجديدة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "125 m²",
-        "ar": "١٢٥ متر"
-      },
-      {
-        "en": "Sea view",
-        "ar": "فيو بحر"
-      }
-    ],
-    "body": {
-      "en": "125 m² chalet in a beach village, 3 bedrooms and an open-view terrace. Fully furnished.",
-      "ar": "شاليه ١٢٥ متر في قرية على البحر، ٣ غرف وتراس بفيو مفتوح. مفروش بالكامل."
-    },
-    "time": {
-      "en": "35 m",
-      "ar": "قبل ٣٥ دقيقة"
-    },
-    "likes": 147,
-    "rating": 4.4,
-    "reviews": 16,
-    "comments": []
-  },
-  {
-    "id": "demo-l-11",
-    "kind": "studio",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg"
-    ],
-    "authorId": "e2",
-    "title": {
-      "en": "Studio, 50 m², Obour",
-      "ar": "استوديو ٥٠ متر في العبور"
-    },
-    "price": {
-      "en": "EGP 3.58M",
-      "ar": "٣.٥٨ مليون ج.م"
-    },
-    "location": {
-      "en": "Obour, Qalyubia",
-      "ar": "العبور، القليوبية"
-    },
-    "specs": [
-      {
-        "en": "1 room",
-        "ar": "غرفة واحدة"
-      },
-      {
-        "en": "50 m²",
-        "ar": "٥٠ متر"
-      },
-      {
-        "en": "Furnished",
-        "ar": "مفروش"
-      }
-    ],
-    "body": {
-      "en": "50 m² studio with a bathroom and open kitchen, good for living or letting. Separate meters.",
-      "ar": "استوديو ٥٠ متر، حمام ومطبخ أمريكي، يصلح للسكن أو التأجير. عدادات مستقلة."
-    },
-    "time": {
-      "en": "1 h",
-      "ar": "قبل ساعة"
-    },
-    "likes": 37,
-    "rating": 4.5,
-    "reviews": 12,
-    "comments": []
-  },
-  {
-    "id": "demo-l-12",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg"
-    ],
-    "authorId": "c1",
-    "title": {
-      "en": "Detached villa, 240 m², Shorouk",
-      "ar": "فيلا مستقلة ٢٤٠ متر في الشروق"
-    },
-    "price": {
-      "en": "EGP 16M",
-      "ar": "١٦ مليون ج.م"
-    },
-    "location": {
-      "en": "Shorouk, New Cairo",
-      "ar": "الشروق، القاهرة الجديدة"
-    },
-    "specs": [
-      {
-        "en": "4 bedrooms",
-        "ar": "٤ غرف"
-      },
-      {
-        "en": "240 m²",
-        "ar": "٢٤٠ متر"
-      },
-      {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
-      }
-    ],
-    "body": {
-      "en": "240 m² built on 480 m² of land, 4 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٢٤٠ متر على أرض ٤٨٠ متر، ٤ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
-    },
-    "time": {
-      "en": "2 h",
-      "ar": "قبل ساعتين"
-    },
-    "likes": 58,
-    "rating": 4.2,
-    "reviews": 18,
-    "comments": []
-  },
-  {
-    "id": "demo-l-13",
-    "kind": "duplex",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg"
-    ],
-    "authorId": "c2",
-    "title": {
-      "en": "Duplex, 3 bedrooms, 220 m², Ain Sokhna",
-      "ar": "دوبلكس ٣ غرف ٢٢٠ متر في العين السخنة"
-    },
-    "price": {
-      "en": "EGP 11.5M",
-      "ar": "١١.٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Ain Sokhna, Suez",
-      "ar": "العين السخنة، السويس"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "220 m²",
-        "ar": "٢٢٠ متر"
-      },
-      {
-        "en": "Private roof",
-        "ar": "روف خاص"
-      }
-    ],
-    "body": {
-      "en": "220 m² duplex with 3 bedrooms and a private roof, two entrances. Viewing by appointment.",
-      "ar": "دوبلكس ٢٢٠ متر بـ ٣ غرف وروف خاص، مدخلين. المعاينة بموعد."
-    },
-    "time": {
-      "en": "3 h",
-      "ar": "قبل ٣ ساعات"
-    },
-    "likes": 9,
-    "rating": 4.4,
-    "reviews": 12,
-    "comments": []
-  },
-  {
-    "id": "demo-l-14",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg"
-    ],
-    "authorId": "w1",
-    "title": {
-      "en": "2-bedroom flat, 110 m², 6th of October",
-      "ar": "شقة ٢ غرف ١١٠ متر في السادس من أكتوبر"
-    },
-    "price": {
-      "en": "EGP 2.9M",
-      "ar": "٢.٩ مليون ج.م"
-    },
-    "location": {
-      "en": "6th of October, Giza",
-      "ar": "السادس من أكتوبر، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "2 bedrooms",
-        "ar": "٢ غرف"
-      },
-      {
-        "en": "110 m²",
-        "ar": "١١٠ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "110 m² flat with 2 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١١٠ متر، ٢ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "5 h",
-      "ar": "قبل ٥ ساعات"
-    },
-    "likes": 41,
-    "rating": 4.4,
-    "reviews": 8,
-    "comments": []
-  },
-  {
-    "id": "demo-l-15",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg"
-    ],
-    "authorId": "w5",
-    "title": {
-      "en": "2-bedroom flat, 95 m², Downtown",
-      "ar": "شقة ٢ غرف ٩٥ متر في وسط البلد"
-    },
-    "price": {
-      "en": "EGP 7.85M",
-      "ar": "٧.٨٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Downtown, Cairo",
-      "ar": "وسط البلد، القاهرة"
-    },
-    "specs": [
       {
         "en": "2 bedrooms",
         "ar": "٢ غرف"
@@ -1616,669 +1228,50 @@
         "ar": "٩٥ متر"
       },
       {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "95 m² flat with 2 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ٩٥ متر، ٢ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "8 h",
-      "ar": "قبل ٨ ساعات"
-    },
-    "likes": 88,
-    "rating": 4.9,
-    "reviews": 12,
-    "comments": []
-  },
-  {
-    "id": "demo-l-16",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg"
-    ],
-    "authorId": "a2",
-    "title": {
-      "en": "2-bedroom flat, 110 m², Hadayek October",
-      "ar": "شقة ٢ غرف ١١٠ متر في حدائق أكتوبر"
-    },
-    "price": {
-      "en": "EGP 3.1M",
-      "ar": "٣.١ مليون ج.م"
-    },
-    "location": {
-      "en": "Hadayek October, Giza",
-      "ar": "حدائق أكتوبر، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "2 bedrooms",
-        "ar": "٢ غرف"
-      },
-      {
-        "en": "110 m²",
-        "ar": "١١٠ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "110 m² flat with 2 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١١٠ متر، ٢ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "Yesterday",
-      "ar": "أمس"
-    },
-    "likes": 57,
-    "rating": 4.7,
-    "reviews": 7,
-    "comments": []
-  },
-  {
-    "id": "demo-l-17",
-    "kind": "chalet",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg"
-    ],
-    "authorId": "a3",
-    "title": {
-      "en": "Open-view chalet, 85 m², Maadi",
-      "ar": "شاليه ٨٥ متر بفيو مفتوح في المعادي"
-    },
-    "price": {
-      "en": "EGP 6.65M",
-      "ar": "٦.٦٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Maadi, Cairo",
-      "ar": "المعادي، القاهرة"
-    },
-    "specs": [
-      {
-        "en": "2 bedrooms",
-        "ar": "٢ غرف"
-      },
-      {
-        "en": "85 m²",
-        "ar": "٨٥ متر"
-      },
-      {
         "en": "Sea view",
         "ar": "فيو بحر"
       }
     ],
     "body": {
-      "en": "85 m² chalet in a beach village, 2 bedrooms and an open-view terrace. Fully furnished.",
-      "ar": "شاليه ٨٥ متر في قرية على البحر، ٢ غرف وتراس بفيو مفتوح. مفروش بالكامل."
-    },
-    "time": {
-      "en": "12 m",
-      "ar": "قبل ١٢ دقيقة"
-    },
-    "likes": 99,
-    "rating": 4.7,
-    "reviews": 4,
-    "comments": []
-  },
-  {
-    "id": "demo-l-18",
-    "kind": "duplex",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg"
-    ],
-    "authorId": "a1",
-    "title": {
-      "en": "Duplex, 3 bedrooms, 250 m², Fifth Settlement",
-      "ar": "دوبلكس ٣ غرف ٢٥٠ متر في التجمع الخامس"
-    },
-    "price": {
-      "en": "EGP 10.5M",
-      "ar": "١٠.٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Fifth Settlement, New Cairo",
-      "ar": "التجمع الخامس، القاهرة الجديدة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "250 m²",
-        "ar": "٢٥٠ متر"
-      },
-      {
-        "en": "Private roof",
-        "ar": "روف خاص"
-      }
-    ],
-    "body": {
-      "en": "250 m² duplex with 3 bedrooms and a private roof, two entrances. Viewing by appointment.",
-      "ar": "دوبلكس ٢٥٠ متر بـ ٣ غرف وروف خاص، مدخلين. المعاينة بموعد."
-    },
-    "time": {
-      "en": "35 m",
-      "ar": "قبل ٣٥ دقيقة"
-    },
-    "likes": 38,
-    "rating": 4.9,
-    "reviews": 5,
-    "comments": []
-  },
-  {
-    "id": "demo-l-19",
-    "kind": "studio",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg"
-    ],
-    "authorId": "a4",
-    "title": {
-      "en": "Studio, 50 m², Sheikh Zayed",
-      "ar": "استوديو ٥٠ متر في الشيخ زايد"
-    },
-    "price": {
-      "en": "EGP 2.4M",
-      "ar": "٢.٤ مليون ج.م"
-    },
-    "location": {
-      "en": "Sheikh Zayed, Giza",
-      "ar": "الشيخ زايد، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "1 room",
-        "ar": "غرفة واحدة"
-      },
-      {
-        "en": "50 m²",
-        "ar": "٥٠ متر"
-      },
-      {
-        "en": "Furnished",
-        "ar": "مفروش"
-      }
-    ],
-    "body": {
-      "en": "50 m² studio with a bathroom and open kitchen, good for living or letting. Separate meters.",
-      "ar": "استوديو ٥٠ متر، حمام ومطبخ أمريكي، يصلح للسكن أو التأجير. عدادات مستقلة."
-    },
-    "time": {
-      "en": "1 h",
-      "ar": "قبل ساعة"
-    },
-    "likes": 62,
-    "rating": 4.9,
-    "reviews": 7,
-    "comments": []
-  },
-  {
-    "id": "demo-l-20",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg"
-    ],
-    "authorId": "a5",
-    "title": {
-      "en": "3-bedroom flat, 130 m², Nasr City",
-      "ar": "شقة ٣ غرف ١٣٠ متر في مدينة نصر"
-    },
-    "price": {
-      "en": "EGP 3.7M",
-      "ar": "٣.٧ مليون ج.م"
-    },
-    "location": {
-      "en": "Nasr City, Cairo",
-      "ar": "مدينة نصر، القاهرة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "130 m²",
-        "ar": "١٣٠ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "130 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٣٠ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "2 h",
-      "ar": "قبل ساعتين"
-    },
-    "likes": 165,
-    "rating": 5.0,
-    "reviews": 6,
-    "comments": []
-  },
-  {
-    "id": "demo-l-21",
-    "kind": "studio",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg"
-    ],
-    "authorId": "a6",
-    "title": {
-      "en": "Studio, 62 m², Heliopolis",
-      "ar": "استوديو ٦٢ متر في مصر الجديدة"
-    },
-    "price": {
-      "en": "EGP 3.4M",
-      "ar": "٣.٤ مليون ج.م"
-    },
-    "location": {
-      "en": "Heliopolis, Cairo",
-      "ar": "مصر الجديدة، القاهرة"
-    },
-    "specs": [
-      {
-        "en": "1 room",
-        "ar": "غرفة واحدة"
-      },
-      {
-        "en": "62 m²",
-        "ar": "٦٢ متر"
-      },
-      {
-        "en": "Furnished",
-        "ar": "مفروش"
-      }
-    ],
-    "body": {
-      "en": "62 m² studio with a bathroom and open kitchen, good for living or letting. Separate meters.",
-      "ar": "استوديو ٦٢ متر، حمام ومطبخ أمريكي، يصلح للسكن أو التأجير. عدادات مستقلة."
+      "en": "Chalet in Sidi Heneish, Matrouh. Sea view.",
+      "ar": "شاليه في سيدي حنيش، مطروح. فيو بحر."
     },
     "time": {
       "en": "3 h",
-      "ar": "قبل ٣ ساعات"
+      "ar": "قبل ٣ ساعة"
     },
-    "likes": 158,
-    "rating": 4.3,
-    "reviews": 1,
-    "comments": []
-  },
-  {
-    "id": "demo-l-22",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg"
-    ],
-    "authorId": "a7",
-    "title": {
-      "en": "Detached villa, 240 m², Zamalek",
-      "ar": "فيلا مستقلة ٢٤٠ متر في الزمالك"
-    },
-    "price": {
-      "en": "EGP 11.3M",
-      "ar": "١١.٣ مليون ج.م"
-    },
-    "location": {
-      "en": "Zamalek, Cairo",
-      "ar": "الزمالك، القاهرة"
-    },
-    "specs": [
-      {
-        "en": "4 bedrooms",
-        "ar": "٤ غرف"
-      },
-      {
-        "en": "240 m²",
-        "ar": "٢٤٠ متر"
-      },
-      {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
-      }
-    ],
-    "body": {
-      "en": "240 m² built on 480 m² of land, 4 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٢٤٠ متر على أرض ٤٨٠ متر، ٤ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
-    },
-    "time": {
-      "en": "5 h",
-      "ar": "قبل ٥ ساعات"
-    },
-    "likes": 135,
-    "rating": 5.0,
-    "reviews": 7,
-    "comments": []
-  },
-  {
-    "id": "demo-l-23",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg"
-    ],
-    "authorId": "a8",
-    "title": {
-      "en": "3-bedroom flat, 175 m², Mohandessin",
-      "ar": "شقة ٣ غرف ١٧٥ متر في المهندسين"
-    },
-    "price": {
-      "en": "EGP 4.35M",
-      "ar": "٤.٣٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Mohandessin, Giza",
-      "ar": "المهندسين، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "175 m²",
-        "ar": "١٧٥ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "175 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٧٥ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "8 h",
-      "ar": "قبل ٨ ساعات"
-    },
-    "likes": 156,
-    "rating": 4.6,
-    "reviews": 16,
-    "comments": []
-  },
-  {
-    "id": "demo-l-24",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg"
-    ],
-    "authorId": "a9",
-    "title": {
-      "en": "3-bedroom flat, 120 m², Dokki",
-      "ar": "شقة ٣ غرف ١٢٠ متر في الدقي"
-    },
-    "price": {
-      "en": "EGP 8.9M",
-      "ar": "٨.٩ مليون ج.م"
-    },
-    "location": {
-      "en": "Dokki, Giza",
-      "ar": "الدقي، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "120 m²",
-        "ar": "١٢٠ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "120 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٢٠ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "Yesterday",
-      "ar": "أمس"
-    },
-    "likes": 21,
-    "rating": 4.3,
-    "reviews": 15,
-    "comments": []
-  },
-  {
-    "id": "demo-l-25",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg"
-    ],
-    "authorId": "e1",
-    "title": {
-      "en": "2-bedroom flat, 110 m², Haram",
-      "ar": "شقة ٢ غرف ١١٠ متر في الهرم"
-    },
-    "price": {
-      "en": "EGP 4.5M",
-      "ar": "٤.٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Haram, Giza",
-      "ar": "الهرم، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "2 bedrooms",
-        "ar": "٢ غرف"
-      },
-      {
-        "en": "110 m²",
-        "ar": "١١٠ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "110 m² flat with 2 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١١٠ متر، ٢ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "12 m",
-      "ar": "قبل ١٢ دقيقة"
-    },
-    "likes": 56,
-    "rating": 4.8,
-    "reviews": 2,
-    "comments": []
-  },
-  {
-    "id": "demo-l-26",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg"
-    ],
-    "authorId": "e2",
-    "title": {
-      "en": "3-bedroom flat, 145 m², Rehab",
-      "ar": "شقة ٣ غرف ١٤٥ متر في الرحاب"
-    },
-    "price": {
-      "en": "EGP 5.4M",
-      "ar": "٥.٤ مليون ج.م"
-    },
-    "location": {
-      "en": "Rehab, New Cairo",
-      "ar": "الرحاب، القاهرة الجديدة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "145 m²",
-        "ar": "١٤٥ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "145 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٤٥ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "35 m",
-      "ar": "قبل ٣٥ دقيقة"
-    },
-    "likes": 67,
-    "rating": 4.2,
-    "reviews": 5,
-    "comments": []
-  },
-  {
-    "id": "demo-l-27",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
-    ],
-    "authorId": "c1",
-    "title": {
-      "en": "3-bedroom flat, 145 m², Obour",
-      "ar": "شقة ٣ غرف ١٤٥ متر في العبور"
-    },
-    "price": {
-      "en": "EGP 5.1M",
-      "ar": "٥.١ مليون ج.م"
-    },
-    "location": {
-      "en": "Obour, Qalyubia",
-      "ar": "العبور، القليوبية"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "145 m²",
-        "ar": "١٤٥ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "145 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٤٥ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "1 h",
-      "ar": "قبل ساعة"
-    },
-    "likes": 150,
-    "rating": 5.0,
-    "reviews": 2,
-    "comments": []
-  },
-  {
-    "id": "demo-l-28",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg"
-    ],
-    "authorId": "c2",
-    "title": {
-      "en": "3-bedroom flat, 160 m², Shorouk",
-      "ar": "شقة ٣ غرف ١٦٠ متر في الشروق"
-    },
-    "price": {
-      "en": "EGP 3.55M",
-      "ar": "٣.٥٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Shorouk, New Cairo",
-      "ar": "الشروق، القاهرة الجديدة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "160 m²",
-        "ar": "١٦٠ متر"
-      },
-      {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
-      }
-    ],
-    "body": {
-      "en": "160 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٦٠ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
-    },
-    "time": {
-      "en": "2 h",
-      "ar": "قبل ساعتين"
-    },
-    "likes": 119,
-    "rating": 5.0,
-    "reviews": 21,
-    "comments": []
-  },
-  {
-    "id": "demo-l-29",
+    "likes": 41,
+    "rating": 4.5,
+    "reviews": 13,
+    "comments": [],
+    "country": "EG",
     "kind": "chalet",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-04",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa6-FWKRU4UF.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg"
     ],
-    "authorId": "w1",
+    "authorId": "a4",
     "title": {
-      "en": "Open-view chalet, 140 m², Ain Sokhna",
-      "ar": "شاليه ١٤٠ متر بفيو مفتوح في العين السخنة"
+      "en": "Chalet, 3 bedrooms, 140 m², Marsa Matrouh",
+      "ar": "شاليه ٣ غرف ١٤٠ متر في مرسى مطروح"
     },
     "price": {
-      "en": "EGP 6.55M",
-      "ar": "٦.٥٥ مليون ج.م"
+      "en": "6.1 M EGP",
+      "ar": "٦٫١ مليون ج.م"
     },
     "location": {
-      "en": "Ain Sokhna, Suez",
-      "ar": "العين السخنة، السويس"
+      "en": "Marsa Matrouh, Matrouh",
+      "ar": "مرسى مطروح، مطروح"
     },
     "specs": [
+      {
+        "en": "Chalet",
+        "ar": "شاليه"
+      },
       {
         "en": "3 bedrooms",
         "ar": "٣ غرف"
@@ -2288,285 +1281,258 @@
         "ar": "١٤٠ متر"
       },
       {
-        "en": "Sea view",
-        "ar": "فيو بحر"
+        "en": "Garden",
+        "ar": "حديقة"
       }
     ],
     "body": {
-      "en": "140 m² chalet in a beach village, 3 bedrooms and an open-view terrace. Fully furnished.",
-      "ar": "شاليه ١٤٠ متر في قرية على البحر، ٣ غرف وتراس بفيو مفتوح. مفروش بالكامل."
+      "en": "Chalet in Marsa Matrouh, Matrouh. Garden.",
+      "ar": "شاليه في مرسى مطروح، مطروح. حديقة."
     },
     "time": {
-      "en": "3 h",
-      "ar": "قبل ٣ ساعات"
+      "en": "4 h",
+      "ar": "قبل ٤ ساعة"
     },
-    "likes": 39,
-    "rating": 4.7,
-    "reviews": 0,
-    "comments": []
-  },
-  {
-    "id": "demo-l-30",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
-    ],
-    "authorId": "w5",
-    "title": {
-      "en": "Detached villa, 360 m², 6th of October",
-      "ar": "فيلا مستقلة ٣٦٠ متر في السادس من أكتوبر"
-    },
-    "price": {
-      "en": "EGP 24.5M",
-      "ar": "٢٤.٥ مليون ج.م"
-    },
-    "location": {
-      "en": "6th of October, Giza",
-      "ar": "السادس من أكتوبر، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "5 bedrooms",
-        "ar": "٥ غرف"
-      },
-      {
-        "en": "360 m²",
-        "ar": "٣٦٠ متر"
-      },
-      {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
-      }
-    ],
-    "body": {
-      "en": "360 m² built on 720 m² of land, 5 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٣٦٠ متر على أرض ٧٢٠ متر، ٥ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
-    },
-    "time": {
-      "en": "5 h",
-      "ar": "قبل ٥ ساعات"
-    },
-    "likes": 83,
-    "rating": 5.0,
-    "reviews": 0,
-    "comments": []
-  },
-  {
-    "id": "demo-l-31",
-    "kind": "villa",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
-    ],
-    "authorId": "a2",
-    "title": {
-      "en": "Detached villa, 420 m², Downtown",
-      "ar": "فيلا مستقلة ٤٢٠ متر في وسط البلد"
-    },
-    "price": {
-      "en": "EGP 20M",
-      "ar": "٢٠ مليون ج.م"
-    },
-    "location": {
-      "en": "Downtown, Cairo",
-      "ar": "وسط البلد، القاهرة"
-    },
-    "specs": [
-      {
-        "en": "5 bedrooms",
-        "ar": "٥ غرف"
-      },
-      {
-        "en": "420 m²",
-        "ar": "٤٢٠ متر"
-      },
-      {
-        "en": "Private garden",
-        "ar": "حديقة خاصة"
-      }
-    ],
-    "body": {
-      "en": "420 m² built on 840 m² of land, 5 master bedrooms and a private garden. Ready to move in.",
-      "ar": "فيلا ٤٢٠ متر على أرض ٨٤٠ متر، ٥ غرف ماستر وحديقة خاصة. جاهزة للتسليم."
-    },
-    "time": {
-      "en": "8 h",
-      "ar": "قبل ٨ ساعات"
-    },
-    "likes": 127,
-    "rating": 4.3,
-    "reviews": 9,
-    "comments": []
-  },
-  {
-    "id": "demo-l-32",
+    "likes": 128,
+    "rating": 4.9,
+    "reviews": 4,
+    "comments": [],
+    "country": "EG",
     "kind": "chalet",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg"
-    ],
-    "authorId": "a3",
-    "title": {
-      "en": "Open-view chalet, 110 m², Hadayek October",
-      "ar": "شاليه ١١٠ متر بفيو مفتوح في حدائق أكتوبر"
-    },
-    "price": {
-      "en": "EGP 4.15M",
-      "ar": "٤.١٥ مليون ج.م"
-    },
-    "location": {
-      "en": "Hadayek October, Giza",
-      "ar": "حدائق أكتوبر، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
-      },
-      {
-        "en": "110 m²",
-        "ar": "١١٠ متر"
-      },
-      {
-        "en": "Sea view",
-        "ar": "فيو بحر"
-      }
-    ],
-    "body": {
-      "en": "110 m² chalet in a beach village, 3 bedrooms and an open-view terrace. Fully furnished.",
-      "ar": "شاليه ١١٠ متر في قرية على البحر، ٣ غرف وتراس بفيو مفتوح. مفروش بالكامل."
-    },
-    "time": {
-      "en": "Yesterday",
-      "ar": "أمس"
-    },
-    "likes": 22,
-    "rating": 4.3,
-    "reviews": 17,
-    "comments": []
+    "deal": "sale"
   },
   {
-    "id": "demo-l-33",
-    "kind": "duplex",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg",
+    "id": "demo-l-05",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa2-FWUCRQX5.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
     ],
-    "authorId": "a1",
+    "authorId": "a5",
     "title": {
-      "en": "Duplex, 3 bedrooms, 220 m², Maadi",
-      "ar": "دوبلكس ٣ غرف ٢٢٠ متر في المعادي"
+      "en": "Detached villa, 220 m², Hurghada",
+      "ar": "فيلا مستقلة ٢٢٠ متر في الغردقة"
     },
     "price": {
-      "en": "EGP 9.9M",
-      "ar": "٩.٩ مليون ج.م"
+      "en": "8.9 M EGP",
+      "ar": "٨٫٩ مليون ج.م"
     },
     "location": {
-      "en": "Maadi, Cairo",
-      "ar": "المعادي، القاهرة"
+      "en": "Hurghada, Red Sea",
+      "ar": "الغردقة، البحر الأحمر"
     },
     "specs": [
       {
-        "en": "3 bedrooms",
-        "ar": "٣ غرف"
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
       },
       {
         "en": "220 m²",
         "ar": "٢٢٠ متر"
       },
       {
-        "en": "Private roof",
-        "ar": "روف خاص"
+        "en": "Private pool",
+        "ar": "مسبح خاص"
       }
     ],
     "body": {
-      "en": "220 m² duplex with 3 bedrooms and a private roof, two entrances. Viewing by appointment.",
-      "ar": "دوبلكس ٢٢٠ متر بـ ٣ غرف وروف خاص، مدخلين. المعاينة بموعد."
+      "en": "Detached villa in Hurghada, Red Sea. Private pool.",
+      "ar": "فيلا مستقلة في الغردقة، البحر الأحمر. مسبح خاص."
     },
     "time": {
-      "en": "12 m",
-      "ar": "قبل ١٢ دقيقة"
+      "en": "5 h",
+      "ar": "قبل ٥ ساعة"
     },
-    "likes": 37,
-    "rating": 4.8,
-    "reviews": 10,
-    "comments": []
+    "likes": 53,
+    "rating": 4.4,
+    "reviews": 9,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-34",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg",
+    "id": "demo-l-06",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg"
     ],
-    "authorId": "a4",
+    "authorId": "a6",
     "title": {
-      "en": "3-bedroom flat, 160 m², Fifth Settlement",
-      "ar": "شقة ٣ غرف ١٦٠ متر في التجمع الخامس"
+      "en": "Chalet, 2 bedrooms, 130 m², El Gouna",
+      "ar": "شاليه ٢ غرف ١٣٠ متر في الجونة"
     },
     "price": {
-      "en": "EGP 3.2M",
-      "ar": "٣.٢ مليون ج.م"
+      "en": "6.8 M EGP",
+      "ar": "٦٫٨ مليون ج.م"
     },
     "location": {
-      "en": "Fifth Settlement, New Cairo",
-      "ar": "التجمع الخامس، القاهرة الجديدة"
+      "en": "El Gouna, Red Sea",
+      "ar": "الجونة، البحر الأحمر"
     },
     "specs": [
+      {
+        "en": "Chalet",
+        "ar": "شاليه"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "130 m²",
+        "ar": "١٣٠ متر"
+      },
+      {
+        "en": "Sea view",
+        "ar": "فيو بحر"
+      }
+    ],
+    "body": {
+      "en": "Chalet in El Gouna, Red Sea. Sea view.",
+      "ar": "شاليه في الجونة، البحر الأحمر. فيو بحر."
+    },
+    "time": {
+      "en": "6 h",
+      "ar": "قبل ٦ ساعة"
+    },
+    "likes": 92,
+    "rating": 4.7,
+    "reviews": 14,
+    "comments": [],
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-07",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-8-MVK4QLN4.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
+    ],
+    "authorId": "a7",
+    "title": {
+      "en": "Chalet, 3 bedrooms, 145 m², Sahl Hasheesh",
+      "ar": "شاليه ٣ غرف ١٤٥ متر في سهل حشيش"
+    },
+    "price": {
+      "en": "7.5 M EGP",
+      "ar": "٧٫٥ مليون ج.م"
+    },
+    "location": {
+      "en": "Sahl Hasheesh, Red Sea",
+      "ar": "سهل حشيش، البحر الأحمر"
+    },
+    "specs": [
+      {
+        "en": "Chalet",
+        "ar": "شاليه"
+      },
       {
         "en": "3 bedrooms",
         "ar": "٣ غرف"
       },
       {
-        "en": "160 m²",
-        "ar": "١٦٠ متر"
+        "en": "145 m²",
+        "ar": "١٤٥ متر"
       },
       {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
+        "en": "Sea view",
+        "ar": "فيو بحر"
       }
     ],
     "body": {
-      "en": "160 m² flat with 3 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ١٦٠ متر، ٣ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
+      "en": "Chalet in Sahl Hasheesh, Red Sea. Sea view.",
+      "ar": "شاليه في سهل حشيش، البحر الأحمر. فيو بحر."
     },
     "time": {
-      "en": "35 m",
-      "ar": "قبل ٣٥ دقيقة"
+      "en": "7 h",
+      "ar": "قبل ٧ ساعة"
     },
-    "likes": 125,
-    "rating": 4.9,
-    "reviews": 13,
-    "comments": []
+    "likes": 36,
+    "rating": 4.3,
+    "reviews": 5,
+    "comments": [],
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-35",
-    "kind": "apartment",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg",
+    "id": "demo-l-08",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/tower-cairo-BFCTTZDT.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg"
     ],
-    "authorId": "a5",
+    "authorId": "a8",
     "title": {
-      "en": "2-bedroom flat, 95 m², Sheikh Zayed",
-      "ar": "شقة ٢ غرف ٩٥ متر في الشيخ زايد"
+      "en": "Flat, 2 bedrooms, 105 m², Hurghada",
+      "ar": "شقة ٢ غرف ١٠٥ متر في الغردقة"
     },
     "price": {
-      "en": "EGP 8.45M",
-      "ar": "٨.٤٥ مليون ج.م"
+      "en": "2.9 M EGP",
+      "ar": "٢٫٩ مليون ج.م"
     },
     "location": {
-      "en": "Sheikh Zayed, Giza",
-      "ar": "الشيخ زايد، الجيزة"
+      "en": "Hurghada, Red Sea",
+      "ar": "الغردقة، البحر الأحمر"
     },
     "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "105 m²",
+        "ar": "١٠٥ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Hurghada, Red Sea. Fully finished.",
+      "ar": "شقة في الغردقة، البحر الأحمر. تشطيب كامل."
+    },
+    "time": {
+      "en": "8 h",
+      "ar": "قبل ٨ ساعة"
+    },
+    "likes": 71,
+    "rating": 4.6,
+    "reviews": 10,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-09",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg"
+    ],
+    "authorId": "a9",
+    "title": {
+      "en": "Chalet, 2 bedrooms, 95 m², Safaga",
+      "ar": "شاليه ٢ غرف ٩٥ متر في سفاجا"
+    },
+    "price": {
+      "en": "2.6 M EGP",
+      "ar": "٢٫٦ مليون ج.م"
+    },
+    "location": {
+      "en": "Safaga, Red Sea",
+      "ar": "سفاجا، البحر الأحمر"
+    },
+    "specs": [
+      {
+        "en": "Chalet",
+        "ar": "شاليه"
+      },
       {
         "en": "2 bedrooms",
         "ar": "٢ غرف"
@@ -2576,39 +1542,508 @@
         "ar": "٩٥ متر"
       },
       {
-        "en": "Super lux",
-        "ar": "سوبر لوكس"
+        "en": "Sea view",
+        "ar": "فيو بحر"
       }
     ],
     "body": {
-      "en": "95 m² flat with 2 bedrooms and a large reception, super-lux finish and an open kitchen. Viewing daily 4 to 8.",
-      "ar": "شقة ٩٥ متر، ٢ غرف وريسبشن كبير، تشطيب سوبر لوكس ومطبخ أمريكي. المعاينة يوميًا من ٤ لـ ٨."
+      "en": "Chalet in Safaga, Red Sea. Sea view.",
+      "ar": "شاليه في سفاجا، البحر الأحمر. فيو بحر."
+    },
+    "time": {
+      "en": "9 h",
+      "ar": "قبل ٩ ساعة"
+    },
+    "likes": 118,
+    "rating": 4.8,
+    "reviews": 15,
+    "comments": [],
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-10",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/chalet-BG5IS7A7.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg"
+    ],
+    "authorId": "c1",
+    "title": {
+      "en": "Chalet, 2 bedrooms, 105 m², Ain Sokhna",
+      "ar": "شاليه ٢ غرف ١٠٥ متر في العين السخنة"
+    },
+    "price": {
+      "en": "4.8 M EGP",
+      "ar": "٤٫٨ مليون ج.م"
+    },
+    "location": {
+      "en": "Ain Sokhna, Suez",
+      "ar": "العين السخنة، السويس"
+    },
+    "specs": [
+      {
+        "en": "Chalet",
+        "ar": "شاليه"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "105 m²",
+        "ar": "١٠٥ متر"
+      },
+      {
+        "en": "Sea view",
+        "ar": "فيو بحر"
+      }
+    ],
+    "body": {
+      "en": "Chalet in Ain Sokhna, Suez. Sea view.",
+      "ar": "شاليه في العين السخنة، السويس. فيو بحر."
     },
     "time": {
       "en": "1 h",
-      "ar": "قبل ساعة"
+      "ar": "قبل ١ ساعة"
     },
-    "likes": 150,
-    "rating": 4.2,
-    "reviews": 21,
-    "comments": []
+    "likes": 45,
+    "rating": 4.5,
+    "reviews": 6,
+    "comments": [],
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-36",
-    "kind": "studio",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg",
+    "id": "demo-l-11",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa4-MFNQ7TCR.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
     ],
-    "authorId": "a6",
+    "authorId": "c2",
     "title": {
-      "en": "Studio, 62 m², Nasr City",
-      "ar": "استوديو ٦٢ متر في مدينة نصر"
+      "en": "Detached villa, 240 m², Ain Sokhna",
+      "ar": "فيلا مستقلة ٢٤٠ متر في العين السخنة"
     },
     "price": {
-      "en": "EGP 2.52M",
-      "ar": "٢.٥٢ مليون ج.م"
+      "en": "9.5 M EGP",
+      "ar": "٩٫٥ مليون ج.م"
+    },
+    "location": {
+      "en": "Ain Sokhna, Suez",
+      "ar": "العين السخنة، السويس"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "240 m²",
+        "ar": "٢٤٠ متر"
+      },
+      {
+        "en": "Private pool",
+        "ar": "مسبح خاص"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Ain Sokhna, Suez. Private pool.",
+      "ar": "فيلا مستقلة في العين السخنة، السويس. مسبح خاص."
+    },
+    "time": {
+      "en": "2 h",
+      "ar": "قبل ٢ ساعة"
+    },
+    "likes": 84,
+    "rating": 4.7,
+    "reviews": 11,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-12",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p43-2ZJ7DW6E.jpg"
+    ],
+    "authorId": "e1",
+    "title": {
+      "en": "Flat, 2 bedrooms, 100 m², Suez City",
+      "ar": "شقة ٢ غرف ١٠٠ متر في مدينة السويس"
+    },
+    "price": {
+      "en": "2.1 M EGP",
+      "ar": "٢٫١ مليون ج.م"
+    },
+    "location": {
+      "en": "Suez City, Suez",
+      "ar": "مدينة السويس، السويس"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "100 m²",
+        "ar": "١٠٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Suez City, Suez. Fully finished.",
+      "ar": "شقة في مدينة السويس، السويس. تشطيب كامل."
+    },
+    "time": {
+      "en": "3 h",
+      "ar": "قبل ٣ ساعة"
+    },
+    "likes": 27,
+    "rating": 4.2,
+    "reviews": 16,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-13",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p45-2LGGAN2Q.jpg"
+    ],
+    "authorId": "e2",
+    "title": {
+      "en": "Detached villa, 280 m², Sharm El Sheikh",
+      "ar": "فيلا مستقلة ٢٨٠ متر في شرم الشيخ"
+    },
+    "price": {
+      "en": "11.0 M EGP",
+      "ar": "١١٫٠ مليون ج.م"
+    },
+    "location": {
+      "en": "Sharm El Sheikh, South Sinai",
+      "ar": "شرم الشيخ، جنوب سيناء"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "280 m²",
+        "ar": "٢٨٠ متر"
+      },
+      {
+        "en": "Garden",
+        "ar": "حديقة"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Sharm El Sheikh, South Sinai. Garden.",
+      "ar": "فيلا مستقلة في شرم الشيخ، جنوب سيناء. حديقة."
+    },
+    "time": {
+      "en": "4 h",
+      "ar": "قبل ٤ ساعة"
+    },
+    "likes": 66,
+    "rating": 4.6,
+    "reviews": 7,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-14",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-6-74OGGKB2.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p47-C7DYOLHK.jpg"
+    ],
+    "authorId": "w1",
+    "title": {
+      "en": "Chalet, 2 bedrooms, 125 m², Sharm El Sheikh",
+      "ar": "شاليه ٢ غرف ١٢٥ متر في شرم الشيخ"
+    },
+    "price": {
+      "en": "6.5 M EGP",
+      "ar": "٦٫٥ مليون ج.م"
+    },
+    "location": {
+      "en": "Sharm El Sheikh, South Sinai",
+      "ar": "شرم الشيخ، جنوب سيناء"
+    },
+    "specs": [
+      {
+        "en": "Chalet",
+        "ar": "شاليه"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "125 m²",
+        "ar": "١٢٥ متر"
+      },
+      {
+        "en": "Private pool",
+        "ar": "مسبح خاص"
+      }
+    ],
+    "body": {
+      "en": "Chalet in Sharm El Sheikh, South Sinai. Private pool.",
+      "ar": "شاليه في شرم الشيخ، جنوب سيناء. مسبح خاص."
+    },
+    "time": {
+      "en": "5 h",
+      "ar": "قبل ٥ ساعة"
+    },
+    "likes": 103,
+    "rating": 4.9,
+    "reviews": 12,
+    "comments": [],
+    "country": "EG",
+    "kind": "chalet",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-15",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p48-DH2TLUEZ.jpg"
+    ],
+    "authorId": "w5",
+    "title": {
+      "en": "Flat, 3 bedrooms, 130 m², Sidi Gaber",
+      "ar": "شقة ٣ غرف ١٣٠ متر في سيدي جابر"
+    },
+    "price": {
+      "en": "3.4 M EGP",
+      "ar": "٣٫٤ مليون ج.م"
+    },
+    "location": {
+      "en": "Sidi Gaber, Alexandria",
+      "ar": "سيدي جابر، الإسكندرية"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "130 m²",
+        "ar": "١٣٠ متر"
+      },
+      {
+        "en": "Heritage building",
+        "ar": "عقار تراثي"
+      }
+    ],
+    "body": {
+      "en": "Flat in Sidi Gaber, Alexandria. Heritage building.",
+      "ar": "شقة في سيدي جابر، الإسكندرية. عقار تراثي."
+    },
+    "time": {
+      "en": "6 h",
+      "ar": "قبل ٦ ساعة"
+    },
+    "likes": 59,
+    "rating": 4.4,
+    "reviews": 3,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-16",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/brick-2-6LF4UZGC.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/apt-furnished-TZHE3KW3.jpg"
+    ],
+    "authorId": "a1",
+    "title": {
+      "en": "Flat, 2 bedrooms, 120 m², Smouha",
+      "ar": "شقة ٢ غرف ١٢٠ متر في سموحة"
+    },
+    "price": {
+      "en": "2.8 M EGP",
+      "ar": "٢٫٨ مليون ج.م"
+    },
+    "location": {
+      "en": "Smouha, Alexandria",
+      "ar": "سموحة، الإسكندرية"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "120 m²",
+        "ar": "١٢٠ متر"
+      },
+      {
+        "en": "Heritage building",
+        "ar": "عقار تراثي"
+      }
+    ],
+    "body": {
+      "en": "Flat in Smouha, Alexandria. Heritage building.",
+      "ar": "شقة في سموحة، الإسكندرية. عقار تراثي."
+    },
+    "time": {
+      "en": "7 h",
+      "ar": "قبل ٧ ساعة"
+    },
+    "likes": 87,
+    "rating": 4.8,
+    "reviews": 8,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-17",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/apt-newcairo-M74ZUYGB.jpg"
+    ],
+    "authorId": "a2",
+    "title": {
+      "en": "Flat, 2 bedrooms, 125 m², Montazah",
+      "ar": "شقة ٢ غرف ١٢٥ متر في المنتزه"
+    },
+    "price": {
+      "en": "3.1 M EGP",
+      "ar": "٣٫١ مليون ج.م"
+    },
+    "location": {
+      "en": "Montazah, Alexandria",
+      "ar": "المنتزه، الإسكندرية"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "125 m²",
+        "ar": "١٢٥ متر"
+      },
+      {
+        "en": "Heritage building",
+        "ar": "عقار تراثي"
+      }
+    ],
+    "body": {
+      "en": "Flat in Montazah, Alexandria. Heritage building.",
+      "ar": "شقة في المنتزه، الإسكندرية. عقار تراثي."
+    },
+    "time": {
+      "en": "8 h",
+      "ar": "قبل ٨ ساعة"
+    },
+    "likes": 64,
+    "rating": 4.6,
+    "reviews": 13,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-18",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg"
+    ],
+    "authorId": "a3",
+    "title": {
+      "en": "Flat, 2 bedrooms, 110 m², Miami",
+      "ar": "شقة ٢ غرف ١١٠ متر في ميامي"
+    },
+    "price": {
+      "en": "2.4 M EGP",
+      "ar": "٢٫٤ مليون ج.م"
+    },
+    "location": {
+      "en": "Miami, Alexandria",
+      "ar": "ميامي، الإسكندرية"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "110 m²",
+        "ar": "١١٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Miami, Alexandria. Fully finished.",
+      "ar": "شقة في ميامي، الإسكندرية. تشطيب كامل."
+    },
+    "time": {
+      "en": "9 h",
+      "ar": "قبل ٩ ساعة"
+    },
+    "likes": 41,
+    "rating": 4.5,
+    "reviews": 4,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-19",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-1-6YDFGYYW.jpg"
+    ],
+    "authorId": "a4",
+    "title": {
+      "en": "Flat, 3 bedrooms, 140 m², Nasr City",
+      "ar": "شقة ٣ غرف ١٤٠ متر في مدينة نصر"
+    },
+    "price": {
+      "en": "4.6 M EGP",
+      "ar": "٤٫٦ مليون ج.م"
     },
     "location": {
       "en": "Nasr City, Cairo",
@@ -2616,53 +2051,1139 @@
     },
     "specs": [
       {
-        "en": "1 room",
-        "ar": "غرفة واحدة"
+        "en": "Flat",
+        "ar": "شقة"
       },
       {
-        "en": "62 m²",
-        "ar": "٦٢ متر"
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
       },
       {
-        "en": "Furnished",
-        "ar": "مفروش"
+        "en": "140 m²",
+        "ar": "١٤٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
       }
     ],
     "body": {
-      "en": "62 m² studio with a bathroom and open kitchen, good for living or letting. Separate meters.",
-      "ar": "استوديو ٦٢ متر، حمام ومطبخ أمريكي، يصلح للسكن أو التأجير. عدادات مستقلة."
+      "en": "Flat in Nasr City, Cairo. Fully finished.",
+      "ar": "شقة في مدينة نصر، القاهرة. تشطيب كامل."
+    },
+    "time": {
+      "en": "1 h",
+      "ar": "قبل ١ ساعة"
+    },
+    "likes": 128,
+    "rating": 4.9,
+    "reviews": 9,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-20",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-2-2RP2XUZI.jpg"
+    ],
+    "authorId": "a5",
+    "title": {
+      "en": "Flat, 2 bedrooms, 115 m², Helwan",
+      "ar": "شقة ٢ غرف ١١٥ متر في حلوان"
+    },
+    "price": {
+      "en": "2.2 M EGP",
+      "ar": "٢٫٢ مليون ج.م"
+    },
+    "location": {
+      "en": "Helwan, Cairo",
+      "ar": "حلوان، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "115 m²",
+        "ar": "١١٥ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Helwan, Cairo. Fully finished.",
+      "ar": "شقة في حلوان، القاهرة. تشطيب كامل."
     },
     "time": {
       "en": "2 h",
-      "ar": "قبل ساعتين"
+      "ar": "قبل ٢ ساعة"
     },
-    "likes": 7,
-    "rating": 4.7,
-    "reviews": 2,
-    "comments": []
+    "likes": 53,
+    "rating": 4.4,
+    "reviews": 14,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-37",
-    "kind": "duplex",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p43-2ZJ7DW6E.jpg",
+    "id": "demo-l-21",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p43-2ZJ7DW6E.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-3-6XKUYBRE.jpg"
+    ],
+    "authorId": "a6",
+    "title": {
+      "en": "Flat, 2 bedrooms, 100 m², Shubra",
+      "ar": "شقة ٢ غرف ١٠٠ متر في شبرا"
+    },
+    "price": {
+      "en": "1.8 M EGP",
+      "ar": "١٫٨ مليون ج.م"
+    },
+    "location": {
+      "en": "Shubra, Cairo",
+      "ar": "شبرا، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "100 m²",
+        "ar": "١٠٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Shubra, Cairo. Fully finished.",
+      "ar": "شقة في شبرا، القاهرة. تشطيب كامل."
+    },
+    "time": {
+      "en": "3 h",
+      "ar": "قبل ٣ ساعة"
+    },
+    "likes": 92,
+    "rating": 4.7,
+    "reviews": 5,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-22",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/brick-1-5VRL6ZLX.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-4-2ZB6I4OA.jpg"
     ],
     "authorId": "a7",
     "title": {
-      "en": "Duplex, 3 bedrooms, 180 m², Heliopolis",
-      "ar": "دوبلكس ٣ غرف ١٨٠ متر في مصر الجديدة"
+      "en": "Flat, 3 bedrooms, 135 m², Heliopolis",
+      "ar": "شقة ٣ غرف ١٣٥ متر في مصر الجديدة"
     },
     "price": {
-      "en": "EGP 9.35M",
-      "ar": "٩.٣٥ مليون ج.م"
+      "en": "3.9 M EGP",
+      "ar": "٣٫٩ مليون ج.م"
     },
     "location": {
       "en": "Heliopolis, Cairo",
       "ar": "مصر الجديدة، القاهرة"
     },
     "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "135 m²",
+        "ar": "١٣٥ متر"
+      },
+      {
+        "en": "Heritage building",
+        "ar": "عقار تراثي"
+      }
+    ],
+    "body": {
+      "en": "Flat in Heliopolis, Cairo. Heritage building.",
+      "ar": "شقة في مصر الجديدة، القاهرة. عقار تراثي."
+    },
+    "time": {
+      "en": "4 h",
+      "ar": "قبل ٤ ساعة"
+    },
+    "likes": 36,
+    "rating": 4.3,
+    "reviews": 10,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-23",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-7-4IOYHXRY.jpg"
+    ],
+    "authorId": "a8",
+    "title": {
+      "en": "Flat, 3 bedrooms, 150 m², Downtown",
+      "ar": "شقة ٣ غرف ١٥٠ متر في وسط البلد"
+    },
+    "price": {
+      "en": "5.2 M EGP",
+      "ar": "٥٫٢ مليون ج.م"
+    },
+    "location": {
+      "en": "Downtown, Cairo",
+      "ar": "وسط البلد، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "150 m²",
+        "ar": "١٥٠ متر"
+      },
+      {
+        "en": "Heritage building",
+        "ar": "عقار تراثي"
+      }
+    ],
+    "body": {
+      "en": "Flat in Downtown, Cairo. Heritage building.",
+      "ar": "شقة في وسط البلد، القاهرة. عقار تراثي."
+    },
+    "time": {
+      "en": "5 h",
+      "ar": "قبل ٥ ساعة"
+    },
+    "likes": 71,
+    "rating": 4.6,
+    "reviews": 15,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-24",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-apt2-RDDVVETI.jpg"
+    ],
+    "authorId": "a9",
+    "title": {
+      "en": "Flat, 2 bedrooms, 130 m², Downtown",
+      "ar": "شقة ٢ غرف ١٣٠ متر في وسط البلد"
+    },
+    "price": {
+      "en": "4.4 M EGP",
+      "ar": "٤٫٤ مليون ج.م"
+    },
+    "location": {
+      "en": "Downtown, Cairo",
+      "ar": "وسط البلد، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "130 m²",
+        "ar": "١٣٠ متر"
+      },
+      {
+        "en": "Heritage building",
+        "ar": "عقار تراثي"
+      }
+    ],
+    "body": {
+      "en": "Flat in Downtown, Cairo. Heritage building.",
+      "ar": "شقة في وسط البلد، القاهرة. عقار تراثي."
+    },
+    "time": {
+      "en": "6 h",
+      "ar": "قبل ٦ ساعة"
+    },
+    "likes": 118,
+    "rating": 4.8,
+    "reviews": 6,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-25",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-bed-ITDQ7U7B.jpg"
+    ],
+    "authorId": "c1",
+    "title": {
+      "en": "Flat, 2 bedrooms, 120 m², Downtown",
+      "ar": "شقة ٢ غرف ١٢٠ متر في وسط البلد"
+    },
+    "price": {
+      "en": "3.6 M EGP",
+      "ar": "٣٫٦ مليون ج.م"
+    },
+    "location": {
+      "en": "Downtown, Cairo",
+      "ar": "وسط البلد، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "120 m²",
+        "ar": "١٢٠ متر"
+      },
+      {
+        "en": "Heritage building",
+        "ar": "عقار تراثي"
+      }
+    ],
+    "body": {
+      "en": "Flat in Downtown, Cairo. Heritage building.",
+      "ar": "شقة في وسط البلد، القاهرة. عقار تراثي."
+    },
+    "time": {
+      "en": "7 h",
+      "ar": "قبل ٧ ساعة"
+    },
+    "likes": 45,
+    "rating": 4.5,
+    "reviews": 11,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-26",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/villa-XBZRACNE.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-studio-CXFY4FQN.jpg"
+    ],
+    "authorId": "c2",
+    "title": {
+      "en": "Detached villa, 420 m², Zamalek",
+      "ar": "فيلا مستقلة ٤٢٠ متر في الزمالك"
+    },
+    "price": {
+      "en": "18.0 M EGP",
+      "ar": "١٨٫٠ مليون ج.م"
+    },
+    "location": {
+      "en": "Zamalek, Cairo",
+      "ar": "الزمالك، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "420 m²",
+        "ar": "٤٢٠ متر"
+      },
+      {
+        "en": "Garden",
+        "ar": "حديقة"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Zamalek, Cairo. Garden.",
+      "ar": "فيلا مستقلة في الزمالك، القاهرة. حديقة."
+    },
+    "time": {
+      "en": "8 h",
+      "ar": "قبل ٨ ساعة"
+    },
+    "likes": 84,
+    "rating": 4.7,
+    "reviews": 16,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-27",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa5-2FDKRQIB.jpg"
+    ],
+    "authorId": "e1",
+    "title": {
+      "en": "Detached villa, 320 m², New Cairo",
+      "ar": "فيلا مستقلة ٣٢٠ متر في القاهرة الجديدة"
+    },
+    "price": {
+      "en": "12.8 M EGP",
+      "ar": "١٢٫٨ مليون ج.م"
+    },
+    "location": {
+      "en": "New Cairo, Cairo",
+      "ar": "القاهرة الجديدة، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "320 m²",
+        "ar": "٣٢٠ متر"
+      },
+      {
+        "en": "Private pool",
+        "ar": "مسبح خاص"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in New Cairo, Cairo. Private pool.",
+      "ar": "فيلا مستقلة في القاهرة الجديدة، القاهرة. مسبح خاص."
+    },
+    "time": {
+      "en": "9 h",
+      "ar": "قبل ٩ ساعة"
+    },
+    "likes": 27,
+    "rating": 4.2,
+    "reviews": 7,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-28",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/site-interior-YSUIJJSG.jpg"
+    ],
+    "authorId": "e2",
+    "title": {
+      "en": "Detached villa, 400 m², New Cairo",
+      "ar": "فيلا مستقلة ٤٠٠ متر في القاهرة الجديدة"
+    },
+    "price": {
+      "en": "15.5 M EGP",
+      "ar": "١٥٫٥ مليون ج.م"
+    },
+    "location": {
+      "en": "New Cairo, Cairo",
+      "ar": "القاهرة الجديدة، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "400 m²",
+        "ar": "٤٠٠ متر"
+      },
+      {
+        "en": "Inside a compound",
+        "ar": "داخل كمبوند"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in New Cairo, Cairo. Inside a compound.",
+      "ar": "فيلا مستقلة في القاهرة الجديدة، القاهرة. داخل كمبوند."
+    },
+    "time": {
+      "en": "1 h",
+      "ar": "قبل ١ ساعة"
+    },
+    "likes": 66,
+    "rating": 4.6,
+    "reviews": 12,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-29",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg"
+    ],
+    "authorId": "w1",
+    "title": {
+      "en": "Flat, 3 bedrooms, 175 m², New Cairo",
+      "ar": "شقة ٣ غرف ١٧٥ متر في القاهرة الجديدة"
+    },
+    "price": {
+      "en": "5.9 M EGP",
+      "ar": "٥٫٩ مليون ج.م"
+    },
+    "location": {
+      "en": "New Cairo, Cairo",
+      "ar": "القاهرة الجديدة، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "175 m²",
+        "ar": "١٧٥ متر"
+      },
+      {
+        "en": "Inside a compound",
+        "ar": "داخل كمبوند"
+      }
+    ],
+    "body": {
+      "en": "Flat in New Cairo, Cairo. Inside a compound.",
+      "ar": "شقة في القاهرة الجديدة، القاهرة. داخل كمبوند."
+    },
+    "time": {
+      "en": "2 h",
+      "ar": "قبل ٢ ساعة"
+    },
+    "likes": 103,
+    "rating": 4.9,
+    "reviews": 3,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-30",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/brick-3-PPKKTUZC.jpg"
+    ],
+    "authorId": "w5",
+    "title": {
+      "en": "Detached villa, 300 m², Maadi",
+      "ar": "فيلا مستقلة ٣٠٠ متر في المعادي"
+    },
+    "price": {
+      "en": "9.8 M EGP",
+      "ar": "٩٫٨ مليون ج.م"
+    },
+    "location": {
+      "en": "Maadi, Cairo",
+      "ar": "المعادي، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "300 m²",
+        "ar": "٣٠٠ متر"
+      },
+      {
+        "en": "Garden",
+        "ar": "حديقة"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Maadi, Cairo. Garden.",
+      "ar": "فيلا مستقلة في المعادي، القاهرة. حديقة."
+    },
+    "time": {
+      "en": "3 h",
+      "ar": "قبل ٣ ساعة"
+    },
+    "likes": 59,
+    "rating": 4.4,
+    "reviews": 8,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-31",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
+    ],
+    "authorId": "a1",
+    "title": {
+      "en": "Flat, 3 bedrooms, 145 m², Maadi",
+      "ar": "شقة ٣ غرف ١٤٥ متر في المعادي"
+    },
+    "price": {
+      "en": "4.7 M EGP",
+      "ar": "٤٫٧ مليون ج.م"
+    },
+    "location": {
+      "en": "Maadi, Cairo",
+      "ar": "المعادي، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "145 m²",
+        "ar": "١٤٥ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Maadi, Cairo. Fully finished.",
+      "ar": "شقة في المعادي، القاهرة. تشطيب كامل."
+    },
+    "time": {
+      "en": "4 h",
+      "ar": "قبل ٤ ساعة"
+    },
+    "likes": 87,
+    "rating": 4.8,
+    "reviews": 13,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-32",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg"
+    ],
+    "authorId": "a2",
+    "title": {
+      "en": "Flat, 2 bedrooms, 120 m², Nasr City",
+      "ar": "شقة ٢ غرف ١٢٠ متر في مدينة نصر"
+    },
+    "price": {
+      "en": "3.2 M EGP",
+      "ar": "٣٫٢ مليون ج.م"
+    },
+    "location": {
+      "en": "Nasr City, Cairo",
+      "ar": "مدينة نصر، القاهرة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "120 m²",
+        "ar": "١٢٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Nasr City, Cairo. Fully finished.",
+      "ar": "شقة في مدينة نصر، القاهرة. تشطيب كامل."
+    },
+    "time": {
+      "en": "5 h",
+      "ar": "قبل ٥ ساعة"
+    },
+    "likes": 64,
+    "rating": 4.6,
+    "reviews": 4,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-33",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg"
+    ],
+    "authorId": "a3",
+    "title": {
+      "en": "Detached villa, 300 m², Sheikh Zayed City",
+      "ar": "فيلا مستقلة ٣٠٠ متر في مدينة الشيخ زايد"
+    },
+    "price": {
+      "en": "9.4 M EGP",
+      "ar": "٩٫٤ مليون ج.م"
+    },
+    "location": {
+      "en": "Sheikh Zayed City, Giza",
+      "ar": "مدينة الشيخ زايد، الجيزة"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "300 m²",
+        "ar": "٣٠٠ متر"
+      },
+      {
+        "en": "Garden",
+        "ar": "حديقة"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Sheikh Zayed City, Giza. Garden.",
+      "ar": "فيلا مستقلة في مدينة الشيخ زايد، الجيزة. حديقة."
+    },
+    "time": {
+      "en": "6 h",
+      "ar": "قبل ٦ ساعة"
+    },
+    "likes": 41,
+    "rating": 4.5,
+    "reviews": 9,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-34",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-5-FGT7GFQV.jpg"
+    ],
+    "authorId": "a4",
+    "title": {
+      "en": "Detached villa, 340 m², Sheikh Zayed City",
+      "ar": "فيلا مستقلة ٣٤٠ متر في مدينة الشيخ زايد"
+    },
+    "price": {
+      "en": "10.6 M EGP",
+      "ar": "١٠٫٦ مليون ج.م"
+    },
+    "location": {
+      "en": "Sheikh Zayed City, Giza",
+      "ar": "مدينة الشيخ زايد، الجيزة"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "340 m²",
+        "ar": "٣٤٠ متر"
+      },
+      {
+        "en": "Garden",
+        "ar": "حديقة"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Sheikh Zayed City, Giza. Garden.",
+      "ar": "فيلا مستقلة في مدينة الشيخ زايد، الجيزة. حديقة."
+    },
+    "time": {
+      "en": "7 h",
+      "ar": "قبل ٧ ساعة"
+    },
+    "likes": 128,
+    "rating": 4.9,
+    "reviews": 14,
+    "comments": [],
+    "country": "EG",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-35",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
+    ],
+    "authorId": "a5",
+    "title": {
+      "en": "Flat, 2 bedrooms, 130 m², 6th of October City",
+      "ar": "شقة ٢ غرف ١٣٠ متر في مدينة ٦ أكتوبر"
+    },
+    "price": {
+      "en": "2.6 M EGP",
+      "ar": "٢٫٦ مليون ج.م"
+    },
+    "location": {
+      "en": "6th of October City, Giza",
+      "ar": "مدينة ٦ أكتوبر، الجيزة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "130 m²",
+        "ar": "١٣٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in 6th of October City, Giza. Fully finished.",
+      "ar": "شقة في مدينة ٦ أكتوبر، الجيزة. تشطيب كامل."
+    },
+    "time": {
+      "en": "8 h",
+      "ar": "قبل ٨ ساعة"
+    },
+    "likes": 53,
+    "rating": 4.4,
+    "reviews": 5,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-36",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
+    ],
+    "authorId": "a6",
+    "title": {
+      "en": "Flat, 3 bedrooms, 140 m², Dokki",
+      "ar": "شقة ٣ غرف ١٤٠ متر في الدقي"
+    },
+    "price": {
+      "en": "3.8 M EGP",
+      "ar": "٣٫٨ مليون ج.م"
+    },
+    "location": {
+      "en": "Dokki, Giza",
+      "ar": "الدقي، الجيزة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "140 m²",
+        "ar": "١٤٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Dokki, Giza. Fully finished.",
+      "ar": "شقة في الدقي، الجيزة. تشطيب كامل."
+    },
+    "time": {
+      "en": "9 h",
+      "ar": "قبل ٩ ساعة"
+    },
+    "likes": 92,
+    "rating": 4.7,
+    "reviews": 10,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-37",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p44-YW44WIHH.jpg"
+    ],
+    "authorId": "a7",
+    "title": {
+      "en": "Flat, 3 bedrooms, 150 m², Mohandessin",
+      "ar": "شقة ٣ غرف ١٥٠ متر في المهندسين"
+    },
+    "price": {
+      "en": "4.9 M EGP",
+      "ar": "٤٫٩ مليون ج.م"
+    },
+    "location": {
+      "en": "Mohandessin, Giza",
+      "ar": "المهندسين، الجيزة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "150 m²",
+        "ar": "١٥٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Mohandessin, Giza. Fully finished.",
+      "ar": "شقة في المهندسين، الجيزة. تشطيب كامل."
+    },
+    "time": {
+      "en": "1 h",
+      "ar": "قبل ١ ساعة"
+    },
+    "likes": 36,
+    "rating": 4.3,
+    "reviews": 15,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-38",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p-site2-SACFZEE7.jpg"
+    ],
+    "authorId": "a8",
+    "title": {
+      "en": "Flat, 2 bedrooms, 110 m², Haram",
+      "ar": "شقة ٢ غرف ١١٠ متر في الهرم"
+    },
+    "price": {
+      "en": "1.9 M EGP",
+      "ar": "١٫٩ مليون ج.م"
+    },
+    "location": {
+      "en": "Haram, Giza",
+      "ar": "الهرم، الجيزة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "110 m²",
+        "ar": "١١٠ متر"
+      },
+      {
+        "en": "Off-plan",
+        "ar": "تحت الإنشاء"
+      }
+    ],
+    "body": {
+      "en": "Flat in Haram, Giza. Off-plan.",
+      "ar": "شقة في الهرم، الجيزة. تحت الإنشاء."
+    },
+    "time": {
+      "en": "2 h",
+      "ar": "قبل ٢ ساعة"
+    },
+    "likes": 71,
+    "rating": 4.6,
+    "reviews": 6,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-39",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
+    ],
+    "authorId": "a9",
+    "title": {
+      "en": "Flat, 2 bedrooms, 115 m², Faisal",
+      "ar": "شقة ٢ غرف ١١٥ متر في فيصل"
+    },
+    "price": {
+      "en": "2.3 M EGP",
+      "ar": "٢٫٣ مليون ج.م"
+    },
+    "location": {
+      "en": "Faisal, Giza",
+      "ar": "فيصل، الجيزة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "115 m²",
+        "ar": "١١٥ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Faisal, Giza. Fully finished.",
+      "ar": "شقة في فيصل، الجيزة. تشطيب كامل."
+    },
+    "time": {
+      "en": "3 h",
+      "ar": "قبل ٣ ساعة"
+    },
+    "likes": 118,
+    "rating": 4.8,
+    "reviews": 11,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-l-40",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p46-FTUQOGGL.jpg"
+    ],
+    "authorId": "c1",
+    "title": {
+      "en": "Flat, 2 bedrooms, 110 m², Shubra El Kheima",
+      "ar": "شقة ٢ غرف ١١٠ متر في شبرا الخيمة"
+    },
+    "price": {
+      "en": "2.4 M EGP",
+      "ar": "٢٫٤ مليون ج.م"
+    },
+    "location": {
+      "en": "Shubra El Kheima, Qalyubia",
+      "ar": "شبرا الخيمة، القليوبية"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "110 m²",
+        "ar": "١١٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Shubra El Kheima, Qalyubia. Fully finished.",
+      "ar": "شقة في شبرا الخيمة، القليوبية. تشطيب كامل."
+    },
+    "time": {
+      "en": "4 h",
+      "ar": "قبل ٤ ساعة"
+    },
+    "likes": 45,
+    "rating": 4.5,
+    "reviews": 16,
+    "comments": [],
+    "country": "EG",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-01",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg"
+    ],
+    "authorId": "c2",
+    "title": {
+      "en": "Flat, 3 bedrooms, 180 m², Olaya",
+      "ar": "شقة ٣ غرف ١٨٠ متر في العليا"
+    },
+    "price": {
+      "en": "1.9 M SAR",
+      "ar": "١٫٩ مليون ر.س"
+    },
+    "location": {
+      "en": "Olaya, Riyadh",
+      "ar": "العليا، الرياض"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
       {
         "en": "3 bedrooms",
         "ar": "٣ غرف"
@@ -2672,100 +3193,104 @@
         "ar": "١٨٠ متر"
       },
       {
-        "en": "Private roof",
-        "ar": "روف خاص"
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
       }
     ],
     "body": {
-      "en": "180 m² duplex with 3 bedrooms and a private roof, two entrances. Viewing by appointment.",
-      "ar": "دوبلكس ١٨٠ متر بـ ٣ غرف وروف خاص، مدخلين. المعاينة بموعد."
+      "en": "Flat in Olaya, Riyadh. Fully finished.",
+      "ar": "شقة في العليا، الرياض. تشطيب كامل."
     },
     "time": {
-      "en": "3 h",
-      "ar": "قبل ٣ ساعات"
+      "en": "5 h",
+      "ar": "قبل ٥ ساعة"
     },
-    "likes": 69,
-    "rating": 4.9,
-    "reviews": 23,
-    "comments": []
+    "likes": 84,
+    "rating": 4.7,
+    "reviews": 7,
+    "comments": [],
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-38",
-    "kind": "chalet",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p44-YW44WIHH.jpg",
+    "id": "demo-sa-02",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p44-YW44WIHH.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
     ],
-    "authorId": "a8",
+    "authorId": "e1",
     "title": {
-      "en": "Open-view chalet, 110 m², Zamalek",
-      "ar": "شاليه ١١٠ متر بفيو مفتوح في الزمالك"
+      "en": "Detached villa, 380 m², Malqa",
+      "ar": "فيلا مستقلة ٣٨٠ متر في الملقا"
     },
     "price": {
-      "en": "EGP 5.5M",
-      "ar": "٥.٥ مليون ج.م"
+      "en": "4.2 M SAR",
+      "ar": "٤٫٢ مليون ر.س"
     },
     "location": {
-      "en": "Zamalek, Cairo",
-      "ar": "الزمالك، القاهرة"
+      "en": "Malqa, Riyadh",
+      "ar": "الملقا، الرياض"
     },
     "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "380 m²",
+        "ar": "٣٨٠ متر"
+      },
+      {
+        "en": "Garden",
+        "ar": "حديقة"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Malqa, Riyadh. Garden.",
+      "ar": "فيلا مستقلة في الملقا، الرياض. حديقة."
+    },
+    "time": {
+      "en": "6 h",
+      "ar": "قبل ٦ ساعة"
+    },
+    "likes": 27,
+    "rating": 4.2,
+    "reviews": 12,
+    "comments": [],
+    "country": "SA",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-03",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg"
+    ],
+    "authorId": "e2",
+    "title": {
+      "en": "Flat, 3 bedrooms, 140 m², Narjis for rent",
+      "ar": "شقة ٣ غرف ١٤٠ متر في النرجس للإيجار"
+    },
+    "price": {
+      "en": "6.2 K SAR /mo",
+      "ar": "٦٫٢ ألف ر.س / شهر"
+    },
+    "location": {
+      "en": "Narjis, Riyadh",
+      "ar": "النرجس، الرياض"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
       {
         "en": "3 bedrooms",
         "ar": "٣ غرف"
       },
       {
-        "en": "110 m²",
-        "ar": "١١٠ متر"
-      },
-      {
-        "en": "Sea view",
-        "ar": "فيو بحر"
-      }
-    ],
-    "body": {
-      "en": "110 m² chalet in a beach village, 3 bedrooms and an open-view terrace. Fully furnished.",
-      "ar": "شاليه ١١٠ متر في قرية على البحر، ٣ غرف وتراس بفيو مفتوح. مفروش بالكامل."
-    },
-    "time": {
-      "en": "5 h",
-      "ar": "قبل ٥ ساعات"
-    },
-    "likes": 152,
-    "rating": 4.6,
-    "reviews": 14,
-    "comments": []
-  },
-  {
-    "id": "demo-l-39",
-    "kind": "studio",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p45-2LGGAN2Q.jpg",
-    "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p45-2LGGAN2Q.jpg"
-    ],
-    "authorId": "a9",
-    "title": {
-      "en": "Studio, 70 m², Mohandessin",
-      "ar": "استوديو ٧٠ متر في المهندسين"
-    },
-    "price": {
-      "en": "EGP 2M",
-      "ar": "٢ مليون ج.م"
-    },
-    "location": {
-      "en": "Mohandessin, Giza",
-      "ar": "المهندسين، الجيزة"
-    },
-    "specs": [
-      {
-        "en": "1 room",
-        "ar": "غرفة واحدة"
-      },
-      {
-        "en": "70 m²",
-        "ar": "٧٠ متر"
+        "en": "140 m²",
+        "ar": "١٤٠ متر"
       },
       {
         "en": "Furnished",
@@ -2773,47 +3298,255 @@
       }
     ],
     "body": {
-      "en": "70 m² studio with a bathroom and open kitchen, good for living or letting. Separate meters.",
-      "ar": "استوديو ٧٠ متر، حمام ومطبخ أمريكي، يصلح للسكن أو التأجير. عدادات مستقلة."
+      "en": "Flat in Narjis, Riyadh. Furnished.",
+      "ar": "شقة في النرجس، الرياض. مفروش."
+    },
+    "time": {
+      "en": "7 h",
+      "ar": "قبل ٧ ساعة"
+    },
+    "likes": 66,
+    "rating": 4.6,
+    "reviews": 3,
+    "comments": [],
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "rent"
+  },
+  {
+    "id": "demo-sa-04",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
+    ],
+    "authorId": "w1",
+    "title": {
+      "en": "Detached villa, 400 m², Hittin",
+      "ar": "فيلا مستقلة ٤٠٠ متر في حطين"
+    },
+    "price": {
+      "en": "4.6 M SAR",
+      "ar": "٤٫٦ مليون ر.س"
+    },
+    "location": {
+      "en": "Hittin, Riyadh",
+      "ar": "حطين، الرياض"
+    },
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "400 m²",
+        "ar": "٤٠٠ متر"
+      },
+      {
+        "en": "Private pool",
+        "ar": "مسبح خاص"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Hittin, Riyadh. Private pool.",
+      "ar": "فيلا مستقلة في حطين، الرياض. مسبح خاص."
     },
     "time": {
       "en": "8 h",
-      "ar": "قبل ٨ ساعات"
+      "ar": "قبل ٨ ساعة"
     },
-    "likes": 135,
-    "rating": 4.2,
-    "reviews": 19,
-    "comments": []
+    "likes": 103,
+    "rating": 4.9,
+    "reviews": 8,
+    "comments": [],
+    "country": "SA",
+    "kind": "villa",
+    "deal": "sale"
   },
   {
-    "id": "demo-l-40",
-    "kind": "chalet",
-    "deal": "sale",
-    "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p46-FTUQOGGL.jpg",
+    "id": "demo-sa-05",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p46-FTUQOGGL.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg"
     ],
-    "authorId": "e1",
+    "authorId": "w5",
     "title": {
-      "en": "Open-view chalet, 85 m², Dokki",
-      "ar": "شاليه ٨٥ متر بفيو مفتوح في الدقي"
+      "en": "Flat, 2 bedrooms, 130 m², Al Hamra for rent",
+      "ar": "شقة ٢ غرف ١٣٠ متر في الحمراء للإيجار"
     },
     "price": {
-      "en": "EGP 6M",
-      "ar": "٦ مليون ج.م"
+      "en": "8.5 K SAR /mo",
+      "ar": "٨٫٥ ألف ر.س / شهر"
     },
     "location": {
-      "en": "Dokki, Giza",
-      "ar": "الدقي، الجيزة"
+      "en": "Al Hamra, Makkah",
+      "ar": "الحمراء، مكة المكرمة"
     },
     "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
       {
         "en": "2 bedrooms",
         "ar": "٢ غرف"
       },
       {
-        "en": "85 m²",
-        "ar": "٨٥ متر"
+        "en": "130 m²",
+        "ar": "١٣٠ متر"
+      },
+      {
+        "en": "Furnished",
+        "ar": "مفروش"
+      }
+    ],
+    "body": {
+      "en": "Flat in Al Hamra, Makkah. Furnished.",
+      "ar": "شقة في الحمراء، مكة المكرمة. مفروش."
+    },
+    "time": {
+      "en": "9 h",
+      "ar": "قبل ٩ ساعة"
+    },
+    "likes": 59,
+    "rating": 4.4,
+    "reviews": 13,
+    "comments": [],
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "rent"
+  },
+  {
+    "id": "demo-sa-06",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg"
+    ],
+    "authorId": "a1",
+    "title": {
+      "en": "Flat, 3 bedrooms, 150 m², Al Rawdah",
+      "ar": "شقة ٣ غرف ١٥٠ متر في الروضة"
+    },
+    "price": {
+      "en": "1.6 M SAR",
+      "ar": "١٫٦ مليون ر.س"
+    },
+    "location": {
+      "en": "Al Rawdah, Makkah",
+      "ar": "الروضة، مكة المكرمة"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "150 m²",
+        "ar": "١٥٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Al Rawdah, Makkah. Fully finished.",
+      "ar": "شقة في الروضة، مكة المكرمة. تشطيب كامل."
+    },
+    "time": {
+      "en": "1 h",
+      "ar": "قبل ١ ساعة"
+    },
+    "likes": 87,
+    "rating": 4.8,
+    "reviews": 4,
+    "comments": [],
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-07",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg"
+    ],
+    "authorId": "a2",
+    "title": {
+      "en": "Flat, 2 bedrooms, 120 m², Khobar",
+      "ar": "شقة ٢ غرف ١٢٠ متر في الخبر"
+    },
+    "price": {
+      "en": "1.3 M SAR",
+      "ar": "١٫٣ مليون ر.س"
+    },
+    "location": {
+      "en": "Khobar, Eastern Province",
+      "ar": "الخبر، المنطقة الشرقية"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "120 m²",
+        "ar": "١٢٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Khobar, Eastern Province. Fully finished.",
+      "ar": "شقة في الخبر، المنطقة الشرقية. تشطيب كامل."
+    },
+    "time": {
+      "en": "2 h",
+      "ar": "قبل ٢ ساعة"
+    },
+    "likes": 64,
+    "rating": 4.6,
+    "reviews": 9,
+    "comments": [],
+    "country": "SA",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-sa-08",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
+    ],
+    "authorId": "a3",
+    "title": {
+      "en": "Chalet, 3 bedrooms, 160 m², Umluj",
+      "ar": "شاليه ٣ غرف ١٦٠ متر في أملج"
+    },
+    "price": {
+      "en": "1.9 M SAR",
+      "ar": "١٫٩ مليون ر.س"
+    },
+    "location": {
+      "en": "Umluj, Tabuk",
+      "ar": "أملج، تبوك"
+    },
+    "specs": [
+      {
+        "en": "Chalet",
+        "ar": "شاليه"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "160 m²",
+        "ar": "١٦٠ متر"
       },
       {
         "en": "Sea view",
@@ -2821,802 +3554,429 @@
       }
     ],
     "body": {
-      "en": "85 m² chalet in a beach village, 2 bedrooms and an open-view terrace. Fully furnished.",
-      "ar": "شاليه ٨٥ متر في قرية على البحر، ٢ غرف وتراس بفيو مفتوح. مفروش بالكامل."
+      "en": "Chalet in Umluj, Tabuk. Sea view.",
+      "ar": "شاليه في أملج، تبوك. فيو بحر."
     },
     "time": {
-      "en": "Yesterday",
-      "ar": "أمس"
+      "en": "3 h",
+      "ar": "قبل ٣ ساعة"
     },
-    "likes": 62,
-    "rating": 5.0,
-    "reviews": 3,
-    "comments": []
+    "likes": 41,
+    "rating": 4.5,
+    "reviews": 14,
+    "comments": [],
+    "country": "SA",
+    "kind": "chalet",
+    "deal": "sale"
   },
-{
-  "id": "demo-sa-01",
-  "kind": "apartment",
-  "deal": "sale",
-  "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg"
-  ],
-  "authorId": "c1",
-  "title": {
-    "en": "180 m² apartment, Olaya, Riyadh",
-    "ar": "شقة ١٨٠ متر في العليا، الرياض"
-  },
-  "price": {
-    "en": "SAR 1.9M",
-    "ar": "١.٩ مليون ر.س"
-  },
-  "location": {
-    "en": "Olaya, Riyadh",
-    "ar": "العليا، الرياض"
-  },
-  "specs": [
-    {
-      "en": "3 bedrooms",
-      "ar": "٣ غرف"
+  {
+    "id": "demo-ae-01",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg"
+    ],
+    "authorId": "a4",
+    "title": {
+      "en": "Flat, 2 bedrooms, 150 m², Dubai Marina",
+      "ar": "شقة ٢ غرف ١٥٠ متر في دبي مارينا"
     },
-    {
-      "en": "180 m²",
-      "ar": "١٨٠ متر"
+    "price": {
+      "en": "2.5 M AED",
+      "ar": "٢٫٥ مليون د.إ"
     },
-    {
-      "en": "Shared pool",
-      "ar": "مسبح مشترك"
-    }
-  ],
-  "body": {
-    "en": "3 bedrooms in a residential tower in Olaya, premium finishing and a shared pool.",
-    "ar": "شقة ٣ غرف في برج سكني بالعليا، تشطيب فاخر ومسبح مشترك."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-sa-02",
-  "kind": "villa",
-  "deal": "sale",
-  "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg"
-  ],
-  "authorId": "c1",
-  "title": {
-    "en": "380 m² villa, Malqa district",
-    "ar": "فيلا ٣٨٠ متر في حي الملقا"
-  },
-  "price": {
-    "en": "SAR 4.2M",
-    "ar": "٤.٢ مليون ر.س"
-  },
-  "location": {
-    "en": "Malqa, Riyadh",
-    "ar": "الملقا، الرياض"
-  },
-  "specs": [
-    {
-      "en": "5 bedrooms",
-      "ar": "٥ غرف"
+    "location": {
+      "en": "Dubai Marina, Dubai",
+      "ar": "دبي مارينا، دبي"
     },
-    {
-      "en": "380 m²",
-      "ar": "٣٨٠ متر"
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "150 m²",
+        "ar": "١٥٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Dubai Marina, Dubai. Fully finished.",
+      "ar": "شقة في دبي مارينا، دبي. تشطيب كامل."
     },
-    {
-      "en": "Lift",
-      "ar": "مصعد"
-    }
-  ],
-  "body": {
-    "en": "Detached two-storey villa with annex, 5 bedrooms, lift and garden.",
-    "ar": "فيلا مستقلة دورين وملحق، ٥ غرف ومصعد وحديقة."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-sa-03",
-  "kind": "apartment",
-  "deal": "rent",
-  "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg"
-  ],
-  "authorId": "c2",
-  "title": {
-    "en": "Furnished apartment for rent, Al Hamra, Jeddah",
-    "ar": "شقة مفروشة للإيجار في الحمراء، جدة"
-  },
-  "price": {
-    "en": "SAR 8,500/mo",
-    "ar": "٨,٥٠٠ ر.س/شهر"
-  },
-  "location": {
-    "en": "Al Hamra, Jeddah",
-    "ar": "الحمراء، جدة"
-  },
-  "specs": [
-    {
-      "en": "Furnished",
-      "ar": "مفروشة"
+    "time": {
+      "en": "4 h",
+      "ar": "قبل ٤ ساعة"
     },
-    {
-      "en": "140 m²",
-      "ar": "١٤٠ متر"
+    "likes": 128,
+    "rating": 4.9,
+    "reviews": 5,
+    "comments": [],
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-02",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg"
+    ],
+    "authorId": "a5",
+    "title": {
+      "en": "Flat, 2 bedrooms, 120 m², Downtown Dubai",
+      "ar": "شقة ٢ غرف ١٢٠ متر في وسط دبي"
     },
-    {
-      "en": "Monthly rent",
-      "ar": "إيجار شهري"
-    }
-  ],
-  "body": {
-    "en": "Fully furnished, monthly rent, close to the Corniche.",
-    "ar": "شقة مفروشة بالكامل، إيجار شهري، قريبة من الكورنيش."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-sa-04",
-  "kind": "villa",
-  "deal": "sale",
-  "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg"
-  ],
-  "authorId": "c2",
-  "title": {
-    "en": "300 m² villa, Al Rawdah, Jeddah",
-    "ar": "فيلا ٣٠٠ متر في الروضة، جدة"
-  },
-  "price": {
-    "en": "SAR 3.1M",
-    "ar": "٣.١ مليون ر.س"
-  },
-  "location": {
-    "en": "Al Rawdah, Jeddah",
-    "ar": "الروضة، جدة"
-  },
-  "specs": [
-    {
-      "en": "4 bedrooms",
-      "ar": "٤ غرف"
+    "price": {
+      "en": "3.8 M AED",
+      "ar": "٣٫٨ مليون د.إ"
     },
-    {
-      "en": "300 m²",
-      "ar": "٣٠٠ متر"
+    "location": {
+      "en": "Downtown Dubai, Dubai",
+      "ar": "وسط دبي، دبي"
     },
-    {
-      "en": "Two parking spaces",
-      "ar": "موقفان"
-    }
-  ],
-  "body": {
-    "en": "New villa, 4 bedrooms with an external annex and two parking spaces.",
-    "ar": "فيلا حديثة ٤ غرف مع ملحق خارجي وموقفين."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-sa-05",
-  "kind": "apartment",
-  "deal": "sale",
-  "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
-  ],
-  "authorId": "c1",
-  "title": {
-    "en": "120 m² apartment, Khobar",
-    "ar": "شقة ١٢٠ متر في الخبر"
-  },
-  "price": {
-    "en": "SAR 1.2M",
-    "ar": "١.٢ مليون ر.س"
-  },
-  "location": {
-    "en": "Khobar, Khobar",
-    "ar": "الخبر، الخبر"
-  },
-  "specs": [
-    {
-      "en": "2 bedrooms",
-      "ar": "غرفتان"
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "120 m²",
+        "ar": "١٢٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Downtown Dubai, Dubai. Fully finished.",
+      "ar": "شقة في وسط دبي، دبي. تشطيب كامل."
     },
-    {
-      "en": "120 m²",
-      "ar": "١٢٠ متر"
+    "time": {
+      "en": "5 h",
+      "ar": "قبل ٥ ساعة"
     },
-    {
-      "en": "Sea view",
-      "ar": "إطلالة بحرية"
-    }
-  ],
-  "body": {
-    "en": "Sea-view apartment, two bedrooms and a large living room.",
-    "ar": "شقة مطلة على البحر، غرفتين وصالة واسعة."
+    "likes": 53,
+    "rating": 4.4,
+    "reviews": 10,
+    "comments": [],
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "sale"
   },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-sa-06",
-  "kind": "villa",
-  "deal": "sale",
-  "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
-  ],
-  "authorId": "c1",
-  "title": {
-    "en": "260 m² villa, Dammam",
-    "ar": "فيلا ٢٦٠ متر في الدمام"
-  },
-  "price": {
-    "en": "SAR 2.6M",
-    "ar": "٢.٦ مليون ر.س"
-  },
-  "location": {
-    "en": "Dammam, Dammam",
-    "ar": "الدمام، الدمام"
-  },
-  "specs": [
-    {
-      "en": "4 bedrooms",
-      "ar": "٤ غرف"
+  {
+    "id": "demo-ae-03",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
+    ],
+    "authorId": "a6",
+    "title": {
+      "en": "Detached villa, 420 m², Palm Jumeirah",
+      "ar": "فيلا مستقلة ٤٢٠ متر في نخلة جميرا"
     },
-    {
-      "en": "260 m²",
-      "ar": "٢٦٠ متر"
+    "price": {
+      "en": "7.2 M AED",
+      "ar": "٧٫٢ مليون د.إ"
     },
-    {
-      "en": "Ready to move in",
-      "ar": "جاهزة للتسليم"
-    }
-  ],
-  "body": {
-    "en": "Two-storey villa, 4 bedrooms, finished and ready to move in.",
-    "ar": "فيلا دورين، ٤ غرف، تشطيب جاهز للتسليم."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-sa-07",
-  "kind": "apartment",
-  "deal": "rent",
-  "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg"
-  ],
-  "authorId": "c2",
-  "title": {
-    "en": "Apartment for rent, Narjis, Riyadh",
-    "ar": "شقة للإيجار في النرجس، الرياض"
-  },
-  "price": {
-    "en": "SAR 6,200/mo",
-    "ar": "٦,٢٠٠ ر.س/شهر"
-  },
-  "location": {
-    "en": "Narjis, Riyadh",
-    "ar": "النرجس، الرياض"
-  },
-  "specs": [
-    {
-      "en": "3 bedrooms",
-      "ar": "٣ غرف"
+    "location": {
+      "en": "Palm Jumeirah, Dubai",
+      "ar": "نخلة جميرا، دبي"
     },
-    {
-      "en": "110 m²",
-      "ar": "١١٠ متر"
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "420 m²",
+        "ar": "٤٢٠ متر"
+      },
+      {
+        "en": "Private pool",
+        "ar": "مسبح خاص"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Palm Jumeirah, Dubai. Private pool.",
+      "ar": "فيلا مستقلة في نخلة جميرا، دبي. مسبح خاص."
     },
-    {
-      "en": "Fitted kitchen",
-      "ar": "مطبخ راكب"
-    }
-  ],
-  "body": {
-    "en": "New 3-bedroom apartment in Narjis with a fitted kitchen.",
-    "ar": "شقة جديدة ٣ غرف في حي النرجس، مطبخ راكب."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-sa-08",
-  "kind": "chalet",
-  "deal": "sale",
-  "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
-  ],
-  "authorId": "c1",
-  "title": {
-    "en": "160 m² beach chalet, Umluj",
-    "ar": "شاليه ١٦٠ متر على البحر في أملج"
-  },
-  "price": {
-    "en": "SAR 1.9M",
-    "ar": "١.٩ مليون ر.س"
-  },
-  "location": {
-    "en": "Umluj, Tabuk",
-    "ar": "أملج، تبوك"
-  },
-  "specs": [
-    {
-      "en": "Chalet",
-      "ar": "شاليه"
+    "time": {
+      "en": "6 h",
+      "ar": "قبل ٦ ساعة"
     },
-    {
-      "en": "160 m²",
-      "ar": "١٦٠ متر"
+    "likes": 92,
+    "rating": 4.7,
+    "reviews": 15,
+    "comments": [],
+    "country": "AE",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-04",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg"
+    ],
+    "authorId": "a7",
+    "title": {
+      "en": "Flat, 1 bedrooms, 110 m², Business Bay for rent",
+      "ar": "شقة ١ غرف ١١٠ متر في الخليج التجاري للإيجار"
     },
-    {
-      "en": "Private pool",
-      "ar": "مسبح خاص"
-    }
-  ],
-  "body": {
-    "en": "Beach chalet with a private pool and terrace, set up for summer.",
-    "ar": "شاليه على البحر بمسبح خاص وتراس، مناسب للمصيف."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-ae-01",
-  "kind": "apartment",
-  "deal": "sale",
-  "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg"
-  ],
-  "authorId": "e1",
-  "title": {
-    "en": "150 m² apartment, Dubai Marina",
-    "ar": "شقة ١٥٠ متر في دبي مارينا"
-  },
-  "price": {
-    "en": "AED 2.5M",
-    "ar": "٢.٥ مليون د.إ"
-  },
-  "location": {
-    "en": "Dubai Marina, Dubai",
-    "ar": "دبي مارينا، دبي"
-  },
-  "specs": [
-    {
-      "en": "2 bedrooms",
-      "ar": "غرفتان"
+    "price": {
+      "en": "9.5 K AED /mo",
+      "ar": "٩٫٥ ألف د.إ / شهر"
     },
-    {
-      "en": "150 m²",
-      "ar": "١٥٠ متر"
+    "location": {
+      "en": "Business Bay, Dubai",
+      "ar": "الخليج التجاري، دبي"
     },
-    {
-      "en": "Marina view",
-      "ar": "إطلالة مارينا"
-    }
-  ],
-  "body": {
-    "en": "Two-bedroom with a marina view in a full-service tower.",
-    "ar": "شقة بغرفتين بإطلالة على المارينا، برج بخدمات كاملة."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-ae-02",
-  "kind": "apartment",
-  "deal": "sale",
-  "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg"
-  ],
-  "authorId": "e1",
-  "title": {
-    "en": "120 m² apartment, Downtown Dubai",
-    "ar": "شقة ١٢٠ متر في وسط دبي"
-  },
-  "price": {
-    "en": "AED 3.8M",
-    "ar": "٣.٨ مليون د.إ"
-  },
-  "location": {
-    "en": "Downtown Dubai, Dubai",
-    "ar": "وسط دبي، دبي"
-  },
-  "specs": [
-    {
-      "en": "1 bedroom",
-      "ar": "غرفة واحدة"
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "1 bedrooms",
+        "ar": "١ غرف"
+      },
+      {
+        "en": "110 m²",
+        "ar": "١١٠ متر"
+      },
+      {
+        "en": "Furnished",
+        "ar": "مفروش"
+      }
+    ],
+    "body": {
+      "en": "Flat in Business Bay, Dubai. Furnished.",
+      "ar": "شقة في الخليج التجاري، دبي. مفروش."
     },
-    {
-      "en": "120 m²",
-      "ar": "١٢٠ متر"
+    "time": {
+      "en": "7 h",
+      "ar": "قبل ٧ ساعة"
     },
-    {
-      "en": "Burj Khalifa view",
-      "ar": "إطلالة برج خليفة"
-    }
-  ],
-  "body": {
-    "en": "One-bedroom with a Burj Khalifa view.",
-    "ar": "شقة بغرفة واحدة بإطلالة على برج خليفة."
+    "likes": 36,
+    "rating": 4.3,
+    "reviews": 6,
+    "comments": [],
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "rent"
   },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-ae-03",
-  "kind": "villa",
-  "deal": "sale",
-  "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg"
-  ],
-  "authorId": "e1",
-  "title": {
-    "en": "420 m² villa, Palm Jumeirah",
-    "ar": "فيلا ٤٢٠ متر على نخلة جميرا"
-  },
-  "price": {
-    "en": "AED 7.2M",
-    "ar": "٧.٢ مليون د.إ"
-  },
-  "location": {
-    "en": "Palm Jumeirah, Dubai",
-    "ar": "نخلة جميرا، دبي"
-  },
-  "specs": [
-    {
-      "en": "5 bedrooms",
-      "ar": "٥ غرف"
+  {
+    "id": "demo-ae-05",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
+    ],
+    "authorId": "a8",
+    "title": {
+      "en": "Detached villa, 380 m², Dubai Hills",
+      "ar": "فيلا مستقلة ٣٨٠ متر في دبي هيلز"
     },
-    {
-      "en": "420 m²",
-      "ar": "٤٢٠ متر"
+    "price": {
+      "en": "6.4 M AED",
+      "ar": "٦٫٤ مليون د.إ"
     },
-    {
-      "en": "Private pool",
-      "ar": "مسبح خاص"
-    }
-  ],
-  "body": {
-    "en": "Beachfront villa, 5 bedrooms and a private pool.",
-    "ar": "فيلا على الشاطئ، ٥ غرف ومسبح خاص."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-ae-04",
-  "kind": "apartment",
-  "deal": "rent",
-  "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg"
-  ],
-  "authorId": "e2",
-  "title": {
-    "en": "Furnished apartment for rent, Business Bay",
-    "ar": "شقة مفروشة للإيجار في الخليج التجاري"
-  },
-  "price": {
-    "en": "AED 9,500/mo",
-    "ar": "٩,٥٠٠ د.إ/شهر"
-  },
-  "location": {
-    "en": "Business Bay, Dubai",
-    "ar": "الخليج التجاري، دبي"
-  },
-  "specs": [
-    {
-      "en": "Furnished",
-      "ar": "مفروشة"
+    "location": {
+      "en": "Dubai Hills, Dubai",
+      "ar": "دبي هيلز، دبي"
     },
-    {
-      "en": "95 m²",
-      "ar": "٩٥ متر"
+    "specs": [
+      {
+        "en": "Detached villa",
+        "ar": "فيلا مستقلة"
+      },
+      {
+        "en": "380 m²",
+        "ar": "٣٨٠ متر"
+      },
+      {
+        "en": "Garden",
+        "ar": "حديقة"
+      }
+    ],
+    "body": {
+      "en": "Detached villa in Dubai Hills, Dubai. Garden.",
+      "ar": "فيلا مستقلة في دبي هيلز، دبي. حديقة."
     },
-    {
-      "en": "Monthly rent",
-      "ar": "إيجار شهري"
-    }
-  ],
-  "body": {
-    "en": "Fully furnished, monthly rent, close to the metro.",
-    "ar": "شقة مفروشة بالكامل، إيجار شهري، قريبة من المترو."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-ae-05",
-  "kind": "apartment",
-  "deal": "sale",
-  "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
-  ],
-  "authorId": "e2",
-  "title": {
-    "en": "110 m² apartment, Al Reem Island",
-    "ar": "شقة ١١٠ متر في جزيرة الريم"
-  },
-  "price": {
-    "en": "AED 1.6M",
-    "ar": "١.٦ مليون د.إ"
-  },
-  "location": {
-    "en": "Al Reem Island, Abu Dhabi",
-    "ar": "جزيرة الريم، أبوظبي"
-  },
-  "specs": [
-    {
-      "en": "2 bedrooms",
-      "ar": "غرفتان"
+    "time": {
+      "en": "8 h",
+      "ar": "قبل ٨ ساعة"
     },
-    {
-      "en": "110 m²",
-      "ar": "١١٠ متر"
+    "likes": 71,
+    "rating": 4.6,
+    "reviews": 11,
+    "comments": [],
+    "country": "AE",
+    "kind": "villa",
+    "deal": "sale"
+  },
+  {
+    "id": "demo-ae-06",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg"
+    ],
+    "authorId": "a9",
+    "title": {
+      "en": "Flat, 2 bedrooms, 110 m², Al Reem Island",
+      "ar": "شقة ٢ غرف ١١٠ متر في جزيرة الريم"
     },
-    {
-      "en": "Sea view",
-      "ar": "إطلالة بحرية"
-    }
-  ],
-  "body": {
-    "en": "Two-bedroom sea view in Shams towers.",
-    "ar": "شقة بغرفتين بإطلالة على البحر، أبراج شمس."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-ae-06",
-  "kind": "villa",
-  "deal": "sale",
-  "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
-  ],
-  "authorId": "e2",
-  "title": {
-    "en": "350 m² villa, Khalifa City",
-    "ar": "فيلا ٣٥٠ متر في مدينة خليفة"
-  },
-  "price": {
-    "en": "AED 4.3M",
-    "ar": "٤.٣ مليون د.إ"
-  },
-  "location": {
-    "en": "Khalifa City, Abu Dhabi",
-    "ar": "مدينة خليفة، أبوظبي"
-  },
-  "specs": [
-    {
-      "en": "5 bedrooms",
-      "ar": "٥ غرف"
+    "price": {
+      "en": "1.6 M AED",
+      "ar": "١٫٦ مليون د.إ"
     },
-    {
-      "en": "350 m²",
-      "ar": "٣٥٠ متر"
+    "location": {
+      "en": "Al Reem Island, Abu Dhabi",
+      "ar": "جزيرة الريم، أبوظبي"
     },
-    {
-      "en": "Garden",
-      "ar": "حديقة"
-    }
-  ],
-  "body": {
-    "en": "Detached villa, 5 bedrooms with a garden and annex.",
-    "ar": "فيلا مستقلة ٥ غرف مع حديقة وملحق."
-  },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-ae-07",
-  "kind": "apartment",
-  "deal": "sale",
-  "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg"
-  ],
-  "authorId": "e1",
-  "title": {
-    "en": "85 m² apartment, Al Majaz, Sharjah",
-    "ar": "شقة ٨٥ متر في المجاز، الشارقة"
-  },
-  "price": {
-    "en": "AED 1M",
-    "ar": "١ مليون د.إ"
-  },
-  "location": {
-    "en": "Al Majaz, Sharjah",
-    "ar": "المجاز، الشارقة"
-  },
-  "specs": [
-    {
-      "en": "2 bedrooms",
-      "ar": "غرفتان"
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "110 m²",
+        "ar": "١١٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Al Reem Island, Abu Dhabi. Fully finished.",
+      "ar": "شقة في جزيرة الريم، أبوظبي. تشطيب كامل."
     },
-    {
-      "en": "85 m²",
-      "ar": "٨٥ متر"
+    "time": {
+      "en": "9 h",
+      "ar": "قبل ٩ ساعة"
     },
-    {
-      "en": "Lagoon view",
-      "ar": "إطلالة بحيرة"
-    }
-  ],
-  "body": {
-    "en": "Lagoon-view apartment, two bedrooms, ready to live in.",
-    "ar": "شقة مطلة على البحيرة، غرفتان، جاهزة للسكن."
+    "likes": 118,
+    "rating": 4.8,
+    "reviews": 16,
+    "comments": [],
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "sale"
   },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-},
-{
-  "id": "demo-ae-08",
-  "kind": "chalet",
-  "deal": "rent",
-  "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg",
-  "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
-  ],
-  "authorId": "e2",
-  "title": {
-    "en": "Chalet for rent, Marjan Island",
-    "ar": "شاليه للإيجار في جزيرة المرجان"
-  },
-  "price": {
-    "en": "AED 14,000/mo",
-    "ar": "١٤,٠٠٠ د.إ/شهر"
-  },
-  "location": {
-    "en": "Marjan Island, Ras Al Khaimah",
-    "ar": "جزيرة المرجان، رأس الخيمة"
-  },
-  "specs": [
-    {
-      "en": "Chalet",
-      "ar": "شاليه"
+  {
+    "id": "demo-ae-07",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg"
+    ],
+    "authorId": "c1",
+    "title": {
+      "en": "Flat, 3 bedrooms, 120 m², Khalifa City",
+      "ar": "شقة ٣ غرف ١٢٠ متر في مدينة خليفة"
     },
-    {
-      "en": "130 m²",
-      "ar": "١٣٠ متر"
+    "price": {
+      "en": "1.3 M AED",
+      "ar": "١٫٣ مليون د.إ"
     },
-    {
-      "en": "Pool",
-      "ar": "مسبح"
-    }
-  ],
-  "body": {
-    "en": "Beach chalet with a pool, monthly rent.",
-    "ar": "شاليه على البحر بمسبح، إيجار شهري."
+    "location": {
+      "en": "Khalifa City, Abu Dhabi",
+      "ar": "مدينة خليفة، أبوظبي"
+    },
+    "specs": [
+      {
+        "en": "Flat",
+        "ar": "شقة"
+      },
+      {
+        "en": "3 bedrooms",
+        "ar": "٣ غرف"
+      },
+      {
+        "en": "120 m²",
+        "ar": "١٢٠ متر"
+      },
+      {
+        "en": "Fully finished",
+        "ar": "تشطيب كامل"
+      }
+    ],
+    "body": {
+      "en": "Flat in Khalifa City, Abu Dhabi. Fully finished.",
+      "ar": "شقة في مدينة خليفة، أبوظبي. تشطيب كامل."
+    },
+    "time": {
+      "en": "1 h",
+      "ar": "قبل ١ ساعة"
+    },
+    "likes": 45,
+    "rating": 4.5,
+    "reviews": 7,
+    "comments": [],
+    "country": "AE",
+    "kind": "apartment",
+    "deal": "sale"
   },
-  "time": {
-    "en": "2 h",
-    "ar": "قبل ٢ ساعة"
-  },
-  "likes": 60,
-  "rating": 4.4,
-  "reviews": 9,
-  "comments": []
-}
+  {
+    "id": "demo-ae-08",
+    "photos": [
+      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
+    ],
+    "authorId": "c2",
+    "title": {
+      "en": "Chalet, 2 bedrooms, 130 m², Marjan Island for rent",
+      "ar": "شاليه ٢ غرف ١٣٠ متر في جزيرة المرجان للإيجار"
+    },
+    "price": {
+      "en": "14.0 K AED /mo",
+      "ar": "١٤٫٠ ألف د.إ / شهر"
+    },
+    "location": {
+      "en": "Marjan Island, Ras Al Khaimah",
+      "ar": "جزيرة المرجان، رأس الخيمة"
+    },
+    "specs": [
+      {
+        "en": "Chalet",
+        "ar": "شاليه"
+      },
+      {
+        "en": "2 bedrooms",
+        "ar": "٢ غرف"
+      },
+      {
+        "en": "130 m²",
+        "ar": "١٣٠ متر"
+      },
+      {
+        "en": "Sea view",
+        "ar": "فيو بحر"
+      }
+    ],
+    "body": {
+      "en": "Chalet in Marjan Island, Ras Al Khaimah. Sea view.",
+      "ar": "شاليه في جزيرة المرجان، رأس الخيمة. فيو بحر."
+    },
+    "time": {
+      "en": "2 h",
+      "ar": "قبل ٢ ساعة"
+    },
+    "likes": 84,
+    "rating": 4.7,
+    "reviews": 12,
+    "comments": [],
+    "country": "AE",
+    "kind": "chalet",
+    "deal": "rent"
+  }
 ];
 
     window.__ARX_DEMO_LISTINGS = LISTINGS;
