@@ -232,6 +232,13 @@ html[data-lang="ar"] .arx-tag-en { display: none; }
   #arx-splash .arx-splash-meter i { transform: none; }
   #arx-splash .arx-splash-reveal { transform: none; opacity: 1; }
 }
+/* Phone widths: the shell fills the window instead of hugging its content, so nothing is cut off. */
+@media (max-width: 619px) {
+  html { display: block; }
+  body { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
+  .bn-root { display: block; min-height: 100dvh; }
+  .bn-shell { width: 100%; max-width: 100%; }
+}
 </style>
 </head>
 <body>
