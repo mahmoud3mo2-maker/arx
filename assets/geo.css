@@ -111,3 +111,8 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
   .bn-feed.arx-search > .bn-card.bn-post .bn-post-body { padding: 8px 10px 12px; }
   .bn-feed.arx-search > .bn-card.bn-post .bn-post-body p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
+@media (min-width: 900px) {
+  .bn-feed.arx-search > .bn-card.bn-post .bn-post-head,
+  .bn-feed.arx-search > .bn-card.bn-post .bn-actions { display: none; }
+  .bn-feed.arx-search > .arx-mine-note { display: none; }
+}
