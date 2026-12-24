@@ -475,6 +475,7 @@
     var host = document.getElementById("arx-cf");
     if (c === "EG") {
       document.documentElement.classList.remove("arx-cf-on");
+      Array.prototype.forEach.call(document.querySelectorAll(".arx-cf-count"), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
       if (host) host.parentNode.removeChild(host);
       return;
     }
@@ -516,8 +517,15 @@
       });
     }
     host.style.display = "";
-    var cnt = feed.querySelector(".bn-filter-count") || document.querySelector(".bn-filter-count");
-    if (cnt) cnt.textContent = (lang() === "ar" ? arNum(pool.length) + " نتيجة" : pool.length + " results");
+    var cnt = document.querySelector(".arx-cf-count");
+    if (!cnt) {
+      cnt = document.createElement("div");
+      cnt.className = "arx-cf-count";
+      var anchor = feed.querySelector(".bn-filter-count") || document.querySelector(".bn-filter-count");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(cnt, anchor);
+      else feed.insertBefore(cnt, feed.firstChild);
+    }
+    cnt.textContent = (lang() === "ar" ? arNum(pool.length) + " نتيجة" : pool.length + " results");
   }
 
   function filterSearchFeed() {
