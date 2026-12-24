@@ -186,3 +186,22 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
   .arx-mlistempty { margin: 40px 24px; text-align: center; font-size: 13.5px; line-height: 1.9; color: var(--bn-ink-3); }
   .arx-mthread { position: fixed; inset: 0; z-index: 70; background: var(--bn-bg); }
 }
+
+/* the same count on the rail as on the phone tab: a red pill with the number,
+   not a bare dot */
+.arx-unread-badge {
+  background: linear-gradient(180deg, #ff5a5a, #d92020) !important;
+  color: #fff !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  min-width: 17px !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  border-radius: 999px !important;
+  border: 1px solid #141414 !important;
+  display: grid !important;
+  place-items: center !important;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 3px #00000073;
+}
