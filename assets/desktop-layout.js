@@ -1,33 +1,143 @@
-/* Desktop build: a few screens need a real two-column layout, and the app renders
-   them as a single column of siblings. This groups the side column so the gallery
-   and the facts can sit beside each other, and re-applies it if the screen re-renders. */
+/* Desktop build: the listing page is a real page, not a photo over a phone column.
+   The app renders it as a single column of siblings, so this groups the side column
+   and adds the blocks a listing page needs: a gallery strip, the facts, the broker,
+   the place, and similar listings. Re-applied if the screen re-renders. */
 (function () {
   if (window.innerWidth < 900) return;
 
-  function wrapDetail() {
+  var FIN = { "تشطيب سوبر لوكس": "Super lux finishing", "تشطيب كامل": "Fully finished", "نصف تشطيب": "Semi finished", "تشطيب لوكس": "Lux finishing" };
+  var DEL = { "جاهز للتسليم": "Ready to move in", "التسليم بعد ٦ شهور": "Delivery in 6 months" };
+  var KIND = { "كمبوند": "Compound", "شارع رئيسي": "Main street" };
+  var AG = { "نور للعقارات": "Nour Real Estate", "Arx Direct": "Arx Direct", "عقارات المعادي": "Maadi Properties", "سكنة": "Sakna", "البنا للتطوير": "El-Banna Development" };
+  var LM = { "مترو المعادي": "Maadi metro", "كارفور المعادي": "Carrefour Maadi", "النادي الأهلي": "Ahly club", "مدرسة النيل": "Nile school", "مول العرب": "Mall of Arabia", "حديقة الأسرة": "Family park", "مستشفى السلام": "Salam hospital", "بنك مصر": "Banque Misr", "مسجد الرحمة": "Rahma mosque" };
+
+  function lang() { return document.documentElement.getAttribute("data-lang") === "ar" ? "ar" : "en"; }
+  function L(en, ar) { return lang() === "ar" ? ar : en; }
+  function tr(map, v) { return lang() === "ar" ? v : (map[v] || v); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function money(n) {
+    var s = Math.round(Number(n) || 0).toLocaleString(lang() === "ar" ? "ar-EG" : "en-US");
+    return L("EGP " + s, s + " ج.م");
+  }
+
+  function listingFor(text) {
+    var all = window.ARX_LISTINGS || [];
+    var best = null;
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].title && text.indexOf(all[i].title) !== -1) { best = all[i]; break; }
+    }
+    return best;
+  }
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  function build() {
     var photo = document.querySelector(".bn-screen > .bn-detail-photo");
     if (!photo) return;
     var screen = photo.parentNode;
-    if (screen.querySelector(":scope > .arx-detail-side")) return;
     var card = screen.querySelector(":scope > .bn-card");
     var body = screen.querySelector(":scope > .bn-detail-body");
     if (!card || !body) return;
-    var side = document.createElement("div");
-    side.className = "arx-detail-side";
-    screen.insertBefore(side, card);
-    side.appendChild(card);
-    side.appendChild(body);
+
+    if (!screen.querySelector(":scope > .arx-detail-side")) {
+      var side = el("div", "arx-detail-side");
+      screen.insertBefore(side, card);
+      side.appendChild(card);
+      side.appendChild(body);
+    }
+    var sideEl = screen.querySelector(":scope > .arx-detail-side");
+    var L1 = listingFor(body.innerText || "");
+    if (!L1 || sideEl.getAttribute("data-built") === L1.id) return;
+
+    // gallery: strip of the listing's photos + count
+    var img = photo.querySelector("img");
+    if (img && L1.photos && L1.photos.length > 1 && !photo.querySelector(".arx-gallery")) {
+      var strip = el("div", "arx-gallery");
+      var count = el("span", "arx-gallery-count", L1.photos.length + " " + L("photos", "صور"));
+      strip.appendChild(count);
+      L1.photos.forEach(function (src, i) {
+        var b = el("button", "arx-thumb" + (i === 0 ? " is-on" : ""));
+        b.type = "button";
+        b.innerHTML = '<img src="' + esc(src) + '" alt="" loading="lazy" />';
+        b.addEventListener("click", function () {
+          img.src = src;
+          strip.querySelectorAll(".arx-thumb").forEach(function (x) { x.classList.remove("is-on"); });
+          b.classList.add("is-on");
+        });
+        strip.appendChild(b);
+      });
+      photo.appendChild(strip);
+    }
+
+    // facts + broker + place
+    var facts = el("section", "arx-facts");
+    var rows = [
+      [L("Finishing", "التشطيب"), tr(FIN, L1.finishing)],
+      [L("Floor", "الدور"), String(L1.floor)],
+      [L("Lift", "أسانسير"), L1.lift ? L("Yes", "فيه") : L("No", "مفيش")],
+      [L("Parking", "باركينج"), L1.parking ? L("Yes", "فيه") : L("No", "مفيش")],
+      [L("Furnished", "مفروش"), L1.furnished ? L("Yes", "مفروش") : L("No", "غير مفروش")],
+      [L("Delivery", "التسليم"), tr(DEL, L1.delivery)],
+      [L("Setting", "الموقع"), tr(KIND, L1.kind)],
+      [L("Area", "المساحة"), (L1.size_sqm || "") + " " + L("m²", "متر")]
+    ];
+    facts.innerHTML = "<h2>" + L("The facts", "التفاصيل") + "</h2>" +
+      rows.map(function (r) { return '<div class="arx-fact"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
+
+    var broker = el("section", "arx-broker");
+    broker.innerHTML =
+      '<span class="arx-broker-av">' + esc((L1.broker && L1.broker.name || "AX").slice(0, 2)) + "</span>" +
+      '<div class="arx-broker-body"><b>' + esc(L1.broker ? L1.broker.name : "") + "</b>" +
+      "<i>" + esc(L1.broker ? tr(AG, L1.broker.agency) : "") + "</i>" +
+      '<em>' + L("Replies", "بيرد خلال") + " " + esc(L1.broker ? L1.broker.response : "") + "</em></div>" +
+      '<div class="arx-broker-actions">' +
+      '<button type="button" class="arx-broker-msg">' + L("Message", "رسالة") + "</button>" +
+      '<button type="button" class="arx-broker-call">' + L("Call", "اتصال") + "</button></div>";
+
+    var place = el("section", "arx-place");
+    place.innerHTML = "<h2>" + L("The place", "المكان") + "</h2>" +
+      '<div class="arx-place-head"><b>' + esc(L1.area || "") + "</b><span>" + esc(L1.city || "") + "</span></div>" +
+      '<div class="arx-landmarks">' + (L1.landmarks || []).map(function (m) {
+        return '<span class="arx-landmark">' + esc(tr(LM, m)) + "</span>";
+      }).join("") + "</div>";
+
+    sideEl.appendChild(facts);
+    sideEl.appendChild(broker);
+    sideEl.appendChild(place);
+
+    // similar listings across the bottom
+    var all = (window.ARX_LISTINGS || []).filter(function (x) { return x.id !== L1.id && (x.city === L1.city || x.area === L1.area); }).slice(0, 4);
+    if (all.length && !screen.querySelector(":scope > .arx-similar")) {
+      var sim = el("section", "arx-similar");
+      sim.innerHTML = "<h2>" + L("Similar listings", "عقارات مشابهة") + "</h2><div class='arx-similar-row'>" +
+        all.map(function (x) {
+          return '<article class="arx-sim"><img src="' + esc(x.photos && x.photos[0] || "") + '" alt="" loading="lazy" />' +
+            "<b>" + esc(x.title) + "</b><span>" + esc(x.area) + "</span><strong>" + money(x.price) + "</strong></article>";
+        }).join("") + "</div>";
+      screen.appendChild(sim);
+    }
+
+    var msg = sideEl.querySelector(".arx-broker-msg");
+    if (msg) msg.addEventListener("click", function () {
+      var t = Array.prototype.slice.call(document.querySelectorAll(".bn-tab")).filter(function (x) { return /Messages|رسائل/.test(x.getAttribute("aria-label") || ""); })[0];
+      if (t) t.click();
+    });
+
+    sideEl.setAttribute("data-built", L1.id);
   }
 
   var queued = false;
   function schedule() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; try { wrapDetail(); } catch (e) {} });
+    requestAnimationFrame(function () { queued = false; try { build(); } catch (e) {} });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule, { once: true });
   else schedule();
-  try {
-    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
-  } catch (e) {}
+  try { new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();

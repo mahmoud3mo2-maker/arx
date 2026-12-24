@@ -650,3 +650,80 @@
     line-height: 23px;
   }
 }
+
+/* the rest of a listing page: gallery strip, facts, broker, place, similar listings */
+@media (min-width: 900px) {
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .arx-detail-side > .bn-detail-body p {
+    font-size: 15.5px;
+    line-height: 25px;
+    color: var(--bn-ink);
+  }
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-detail-photo { position: relative; }
+  .arx-gallery {
+    position: absolute; inset-inline: 0; bottom: 0;
+    display: flex; gap: 8px; padding: 10px;
+    background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0));
+  }
+  .arx-thumb {
+    width: 74px; height: 54px; padding: 0; border: 2px solid transparent;
+    border-radius: 8px; overflow: hidden; background: none; cursor: pointer;
+  }
+  .arx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .arx-thumb.is-on { border-color: #fff; }
+  .arx-gallery-count {
+    position: absolute; inset-inline-end: 14px; top: -34px;
+    font-size: 11.5px; color: #fff; background: rgba(0,0,0,.55);
+    padding: 4px 9px; border-radius: 20px;
+  }
+  .arx-facts, .arx-broker, .arx-place {
+    border: 1px solid var(--bn-line);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .arx-facts h2, .arx-place h2, .arx-similar h2 {
+    margin: 0 0 12px; font-size: 13px; font-weight: 600;
+    letter-spacing: .02em; text-transform: uppercase; color: var(--bn-ink-3);
+  }
+  .arx-fact {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 7px 0; border-bottom: 1px solid var(--bn-line-soft);
+    font-size: 14px;
+  }
+  .arx-fact:last-child { border-bottom: 0; }
+  .arx-fact span { color: var(--bn-ink-3); }
+  .arx-fact b { font-weight: 600; }
+  .arx-broker { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 12px; }
+  .arx-broker-av {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--bn-brand); color: var(--bn-on-brand); font-size: 13px; font-weight: 600;
+  }
+  .arx-broker-body { display: flex; flex-direction: column; min-width: 0; }
+  .arx-broker-body b { font-size: 14.5px; font-weight: 600; }
+  .arx-broker-body i { font-style: normal; font-size: 12.5px; color: var(--bn-ink-3); }
+  .arx-broker-body em { font-style: normal; font-size: 12px; color: var(--bn-ink-3); margin-top: 2px; }
+  .arx-broker-actions { display: flex; gap: 8px; }
+  .arx-broker-actions button {
+    height: 36px; padding: 0 16px; border-radius: 9px; cursor: pointer;
+    font: inherit; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--bn-line); background: transparent; color: var(--bn-ink);
+  }
+  .arx-broker-actions .arx-broker-msg { background: var(--bn-brand); color: var(--bn-on-brand); border-color: transparent; }
+  .arx-place-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .arx-place-head b { font-size: 15px; font-weight: 600; }
+  .arx-place-head span { font-size: 13px; color: var(--bn-ink-3); }
+  .arx-landmarks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .arx-landmark {
+    font-size: 12.5px; padding: 6px 11px; border-radius: 20px;
+    border: 1px solid var(--bn-line); color: var(--bn-ink-2);
+  }
+  .arx-similar { grid-column: 1 / -1; margin-top: 28px; }
+  .arx-similar-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .arx-sim {
+    border: 1px solid var(--bn-line); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .arx-sim img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .arx-sim b { font-size: 13px; font-weight: 600; padding: 10px 12px 2px; }
+  .arx-sim span { font-size: 12px; color: var(--bn-ink-3); padding: 0 12px; }
+  .arx-sim strong { font-size: 13px; font-weight: 600; padding: 6px 12px 12px; }
+}
