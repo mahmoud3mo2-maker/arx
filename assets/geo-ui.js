@@ -348,6 +348,47 @@
 
 
   /* ---- search results on either build: only the selected country ---- */
+  /* a conversation opened from a listing must preview that listing, not fall back */
+  function fixChatPreview() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".arx-mcard"));
+    if (!cards.length) return;
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return; }
+    var act = st.activeChat;
+    var chats = st.chats || [];
+    var ch = null;
+    for (var i = 0; i < chats.length; i++) if (chats[i] && chats[i].id === act) { ch = chats[i]; break; }
+    if (!ch || !ch.postId) return;
+    var L = null;
+    (window.ARX_LISTINGS || []).forEach(function (x) { if (x && x.id === ch.postId) L = x; });
+    var mine = null;
+    if (!L) {
+      (st.posts || []).forEach(function (p) { if (p && p.id === ch.postId) mine = p; });
+    }
+    if (!L && !mine) return;
+
+    var title = L ? (L.title || "") : ((mine.title && (mine.title.ar || mine.title.en)) || "");
+    var place = L ? [(L.area || ""), (L.city || "")].filter(Boolean).join("، ") : ((mine.location && (mine.location.ar || mine.location.en)) || "");
+    var country = L ? (L.country || "EG") : (mine.country || "EG");
+    var price = L ? (Number(L.price) || 0) : (Number(mine.numPrice) || 0);
+    var photo = L ? ((L.photos && L.photos[0]) || "") : ((mine.photos && mine.photos[0]) || mine.photo || "");
+    var money = window.ARX_MONEY ? window.ARX_MONEY(price, country, lang(), L && L.deal) : String(price);
+
+    cards.forEach(function (card) {
+      var img = card.querySelector("img");
+      if (img && photo && img.getAttribute("src") !== photo) img.setAttribute("src", photo);
+      var leaves = Array.prototype.slice.call(card.querySelectorAll("b, strong, span, i, em, div")).filter(function (n) { return !n.children.length && (n.textContent || "").trim(); });
+      var setTitle = false, setSpec = false, setPrice = false;
+      leaves.forEach(function (n) {
+        var t = (n.textContent || "").trim();
+        if (/(ج\.م|د\.إ|ر\.س|EGP|AED|SAR)/.test(t) && !setPrice) { n.textContent = money; setPrice = true; return; }
+        if (t.indexOf("·") >= 0 && !setSpec) { n.textContent = place; setSpec = true; return; }
+        if (!setTitle) { n.textContent = title; setTitle = true; }
+      });
+      if (!setPrice && leaves.length) leaves[leaves.length - 1].textContent = money;
+    });
+  }
+
   function filterSearchFeed() {
     var feed = document.querySelector(".bn-feed");
     if (!feed) return false;
@@ -528,6 +569,7 @@
         wordmark();
         switcher();
         suggest();
+        fixChatPreview();
         filterSearchFeed();
         var main = exploreMain();
         if (main) {
