@@ -2541,6 +2541,75 @@
   /* --- reels: a video that has to be tapped, or that waits to fetch its first
          frame, stalls on the way in; give every player inline playback and a
          preload hint as soon as it appears --- */
+
+  /* --- the reel captions describe the footage the app shipped with. The reels
+         now carry property shots, so the words follow the picture: matched by
+         the original caption text, rewritten in whichever language is showing. --- */
+  var REEL_COPY = {
+    "Drilling into a brick wall next to an exposed pipe: how a renovation starts on a 1970s flat.":
+      { en: "The reception of a furnished flat in Maadi: cove lighting, full-height joinery, and a balcony over the trees.",
+        ar: "ريسبشن شقة مفروشة في المعادي: إضاءة مخفية ودواليب بارتفاع الحيطة وبلكونة على الشجر.",
+        place: { en: "Maadi", ar: "المعادي" }, price: { en: "EGP 6,500 / m²", ar: "٦٬٥٠٠ ج.م / متر" } },
+    "Roofer on a tiled roof, shot from above. Tile work in progress on a villa in Sheikh Zayed.":
+      { en: "Open kitchen with a stone island in a villa in Sheikh Zayed. Handed over fully finished.",
+        ar: "مطبخ أمريكي بجزيرة من الحجر في فيلا بالشيخ زايد، والتسليم كامل التشطيب.",
+        place: { en: "Sheikh Zayed", ar: "الشيخ زايد" }, price: { en: "from EGP 8,500,000", ar: "يبدأ من ٨٬٥٠٠٬٠٠٠ ج.م" } },
+    "Furnished flat opening onto a balcony with a sea view. This is the listing shot, not a render.":
+      { en: "Master bedroom of a furnished chalet in Ain Sokhna, two minutes from the beach.",
+        ar: "غرفة ماستر في شاليه مفروش في العين السخنة، على دقيقتين من البحر.",
+        place: { en: "Ain Sokhna", ar: "العين السخنة" }, price: { en: "EGP 3,200,000", ar: "٣٬٢٠٠٬٠٠٠ ج.م" } },
+    "Two carpenters at the saw bench cutting door frames for a flat in 6th of October.":
+      { en: "A living room with a full-width window in a flat in 6th of October. Third floor, with a lift.",
+        ar: "ريسبشن بشباك بعرض الحيطة في شقة في ٦ أكتوبر، الدور التالت وبهاسنسير.",
+        place: { en: "6th of October", ar: "٦ أكتوبر" }, price: { en: "EGP 4,900,000", ar: "٤٬٩٠٠٬٠٠٠ ج.م" } },
+    "Cutting timber frames to size. Every frame on this job is measured on site first.":
+      { en: "A corner villa in Nasr City: white render, deep balconies and its own roof terrace.",
+        ar: "فيلا على الناصية في مدينة نصر: واجهة بيضاء وبلكونات واسعة وروف خاص.",
+        place: { en: "Nasr City", ar: "مدينة نصر" }, price: { en: "EGP 12,000,000", ar: "١٢٬٠٠٠٬٠٠٠ ج.م" } },
+    "A worker on ropes drilling the facade of a building, floor by floor.":
+      { en: "Villa with a pool in the New Capital, shot at dusk. Handover in six months.",
+        ar: "فيلا بحمام سباحة في العاصمة الإدارية، تصوير وقت المغرب. التسليم بعد ٦ شهور.",
+        place: { en: "New Capital", ar: "العاصمة الإدارية" }, price: { en: "EGP 18,500,000", ar: "١٨٬٥٠٠٬٠٠٠ ج.م" } },
+    "Cement bags coming off a truck with a forklift, straight onto the site.":
+      { en: "Terrace of a chalet in Ain Sokhna with an open sea view. Furnished, ready to rent out.",
+        ar: "تراس شاليه في العين السخنة بفيو بحر مفتوح، مفروش وجاهز للتأجير.",
+        place: { en: "Ain Sokhna", ar: "العين السخنة" }, price: { en: "EGP 5,200,000", ar: "٥٬٢٠٠٬٠٠٠ ج.م" } },
+    "Repairing a tap close up: the cartridge, not the whole mixer, is what usually needs changing.":
+      { en: "Sun loungers on the terrace of a beach chalet in Ain Sokhna, first row to the water.",
+        ar: "شيزلونج على تراس شاليه على البحر في العين السخنة، الصف الأول على الماية.",
+        place: { en: "Ain Sokhna", ar: "العين السخنة" }, price: { en: "EGP 4,300,000", ar: "٤٬٣٠٠٬٠٠٠ ج.م" } }
+  };
+  var AR_TO_KEY = {};
+  for (var k in REEL_COPY) { if (Object.prototype.hasOwnProperty.call(REEL_COPY, k)) AR_TO_KEY[REEL_COPY[k].ar] = k; }
+
+  function setChip(chip, text) {
+    var nodes = chip.childNodes;
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].nodeType === 3 && String(nodes[i].textContent).trim()) {
+        nodes[i].textContent = text;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function patchReels() {
+    var caps = document.querySelectorAll(".bn-reel-caption");
+    for (var i = 0; i < caps.length; i++) {
+      var el = caps[i];
+      var text = String(el.textContent || "").trim();
+      var key = REEL_COPY[text] ? text : AR_TO_KEY[text];
+      if (!key) continue;
+      var copy = REEL_COPY[key];
+      var isAr = !REEL_COPY[text];
+      var info = el.parentNode;
+      var chips = info ? info.querySelectorAll(".bn-reel-chip") : [];
+      el.textContent = isAr ? copy.ar : copy.en;
+      if (chips.length) setChip(chips[0], isAr ? copy.place.ar : copy.place.en);
+      if (chips.length > 1) setChip(chips[1], isAr ? copy.price.ar : copy.price.en);
+    }
+  }
+
   function patchMedia() {
     var vids = document.querySelectorAll("video");
     for (var i = 0; i < vids.length; i++) {
@@ -2560,7 +2629,7 @@
   function scheduleMedia() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; patchMedia(); });
+    requestAnimationFrame(function () { queued = false; patchMedia(); patchReels(); });
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", scheduleMedia, { once: true });
