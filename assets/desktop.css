@@ -479,7 +479,6 @@
     color: var(--bn-ink);
     overflow: hidden;
   }
-  .arx-chat[dir="rtl"] { grid-template-columns: minmax(0, 1fr) 356px; }
   .arx-chat-list {
     display: flex;
     flex-direction: column;
