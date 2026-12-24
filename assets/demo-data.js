@@ -696,7 +696,7 @@
     "area": "حطين",
     "city": "الرياض",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-27-riyadh-hittin-villa.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-29-riyadh-hittin-villa-pool.jpg"
     ],
     "size_sqm": 400,
     "created_at": "2026-12-24T02:02:00.000+00:00",
@@ -806,7 +806,7 @@
     "area": "نخلة جميرا",
     "city": "دبي",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-25-palm-jumeirah-villa.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-28-palm-jumeirah-villa-pool.jpg"
     ],
     "size_sqm": 420,
     "created_at": "2026-12-24T02:20:00.000+00:00",
@@ -3342,7 +3342,7 @@
   {
     "id": "demo-sa-04",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-27-riyadh-hittin-villa.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-29-riyadh-hittin-villa-pool.jpg"
     ],
     "authorId": "w1",
     "title": {
@@ -3707,7 +3707,7 @@
   {
     "id": "demo-ae-03",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-25-palm-jumeirah-villa.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-28-palm-jumeirah-villa-pool.jpg"
     ],
     "authorId": "a6",
     "title": {

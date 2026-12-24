@@ -42,3 +42,6 @@ listings under different filenames. These ten are new Unsplash photographs, each
 | ext-25-palm-jumeirah-villa.jpg | Palm Jumeirah | https://unsplash.com/photos/oMrUxQOtC3k |
 | ext-26-sharm-chalet.jpg | Sharm El Sheikh | https://unsplash.com/photos/Q_eMEyLGcEg |
 | ext-27-riyadh-hittin-villa.jpg | Riyadh, Hittin | https://unsplash.com/photos/uwjbnNuGXFc |
+
+| ext-28-palm-jumeirah-villa-pool.jpg | Palm Jumeirah (replaces ext-25) | https://unsplash.com/photos/KcMag5zg9IM |
+| ext-29-riyadh-hittin-villa-pool.jpg | Riyadh, Hittin (replaces ext-27) | https://unsplash.com/photos/a614YYf91DI |
