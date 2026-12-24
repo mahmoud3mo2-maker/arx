@@ -39,8 +39,51 @@
     return null;
   }
 
+  /* a conversation opened from a listing has no seeded thread: build it from that
+     listing, so the desktop pane shows the same flat the phone does */
+  function storeChat() {
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return null; }
+    var chats = st.chats || [];
+    var act = st.activeChat;
+    for (var i = 0; i < chats.length; i++) if (chats[i] && chats[i].id === act) return chats[i];
+    return null;
+  }
+  function synthThread(ch) {
+    if (!ch || !ch.postId) return null;
+    var L = null;
+    (window.ARX_LISTINGS || []).forEach(function (x) { if (x && x.id === ch.postId) L = x; });
+    if (!L) return null;
+    var place = [(L.area || ""), (L.city || "")].filter(Boolean).join("، ");
+    var money = window.ARX_MONEY ? window.ARX_MONEY(Number(L.price) || 0, L.country || "EG", lang(), L.deal) : String(L.price);
+    var th = {
+      id: ch.id,
+      name: ch.name || { en: "Seller", ar: "البائع" },
+      initials: ch.initials || { en: "", ar: "" },
+      tint: ch.tint || "#4a4a4a",
+      role: { en: "Seller", ar: "البائع" },
+      time: { en: "Just now", ar: "الآن" },
+      unread: 0,
+      messages: [
+        { me: false, time: "", text: { en: "Hello, " + (L.title || "") + " is still available. Would you like to see it?", ar: "أهلاً، " + (L.title || "") + " لسه متاحة. تحب نحدد معاينة؟" } },
+        { me: false, card: true }
+      ]
+    };
+    th.__card = {
+      title: { en: L.title || "", ar: L.title || "" },
+      meta: { en: place, ar: place },
+      note: { en: "", ar: "" },
+      price: { en: money, ar: money },
+      photo: (L.photos && L.photos[0]) || ""
+    };
+    return th;
+  }
+
   function threadById(id) {
     for (var i = 0; i < THREADS.length; i++) if (THREADS[i].id === id) return THREADS[i];
+    var ch = storeChat();
+    var made = synthThread(ch && ch.id === id ? ch : null);
+    if (made) return made;
     return THREADS[0];
   }
 
@@ -52,6 +95,12 @@
 
   function render() {
     if (!root) return;
+    var live = storeChat();
+    if (live && live.postId && live.id !== openId) {
+      var seeded = false;
+      for (var si = 0; si < THREADS.length; si++) if (THREADS[si].id === live.id) seeded = true;
+      if (!seeded) openId = live.id;
+    }
     var th = threadById(openId);
     var ar = lang() === "ar";
     var rows = THREADS.map(function (x) {
@@ -69,9 +118,9 @@
       if (m.card) {
         return (
           '<div class="arx-msg is-them"><div class="arx-card">' +
-          '<img src="' + PHOTO + '" alt="" loading="lazy" decoding="async" />' +
-          '<div class="arx-card-body"><b>' + esc(t(CARD.title)) + "</b><span>" + esc(t(CARD.meta)) + "</span>" +
-          "<span>" + esc(t(CARD.note)) + "</span><strong>" + esc(t(CARD.price)) + "</strong></div>" +
+          '<img src="' + esc((th.__card && th.__card.photo) || PHOTO) + '" alt="" loading="lazy" decoding="async" />' +
+          '<div class="arx-card-body"><b>' + esc(t((th.__card && th.__card.title) || CARD.title)) + "</b><span>" + esc(t((th.__card && th.__card.meta) || CARD.meta)) + "</span>" +
+          "<span>" + esc(t((th.__card && th.__card.note) || CARD.note)) + "</span><strong>" + esc(t((th.__card && th.__card.price) || CARD.price)) + "</strong></div>" +
           '<span class="arx-card-cta">' + esc(t(CARD.cta)) + "</span></div></div>"
         );
       }
