@@ -593,3 +593,58 @@
   }
   .arx-chat-composer button:hover { opacity: .9; }
 }
+
+/* Listing detail on a laptop: the gallery and the facts side by side, not a photo
+   stacked on top of a phone column. */
+@media (min-width: 900px) {
+  .bn-view > .bn-screen:has(> .bn-detail-photo) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(400px, 0.9fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 32px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 28px 28px;
+    align-items: start;
+  }
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-screen-head {
+    grid-column: 1 / -1;
+    padding-top: 18px;
+  }
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-detail-photo {
+    grid-column: 1;
+    grid-row: 2;
+    position: sticky;
+    top: 12px;
+    border-radius: 16px;
+    overflow: hidden;
+    max-height: calc(100dvh - 130px);
+    margin: 0;
+  }
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-detail-photo img,
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-detail-photo video {
+    width: 100%;
+    height: 100%;
+    max-height: calc(100dvh - 130px);
+    object-fit: cover;
+    display: block;
+  }
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-card {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    border: 1px solid var(--bn-line);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-detail-body {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 18px 20px 0;
+  }
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-detail-body p,
+  .bn-view > .bn-screen:has(> .bn-detail-photo) > .bn-detail-body li {
+    font-size: 14.5px;
+    line-height: 23px;
+  }
+}
