@@ -735,3 +735,10 @@
     background: var(--bn-sunken); color: var(--bn-ink);
   }
 }
+
+/* the card prints the listing's exact price: give the line room instead of an
+   ellipsis in the middle of «١٬٨٥٠٬٠٠٠ ر.س» */
+.arx-card { width: min(470px, 100%); }
+.arx-card-body strong, .arx-card-body b, .arx-card-body span {
+  white-space: normal; overflow: visible; text-overflow: clip;
+}
