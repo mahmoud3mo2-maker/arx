@@ -112,6 +112,7 @@ window.ARX_CHAT = {
   var SA_T = [
     {
       id: "sa-najd",
+      __card: SA_C,
       name: { en: "Najd Realty", ar: "نجد العقارية" },
       initials: { en: "NR", ar: "ن ع" },
       tint: "#4a4a4a",
@@ -202,6 +203,7 @@ window.ARX_CHAT = {
   var AE_T = [
     {
       id: "ae-marina",
+      __card: AE_C,
       name: { en: "Marina Realty", ar: "مارينا العقارية" },
       initials: { en: "MR", ar: "م ع" },
       tint: "#4a4a4a",

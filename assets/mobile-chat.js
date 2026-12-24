@@ -89,7 +89,7 @@
       '<span class="arx-mav" style="background:' + th.tint + '">' + esc(t(th.initials)) + "</span>" +
       '<span class="arx-mwho"><b>' + esc(t(th.name)) + "</b><i>" + (ar ? "متاح الآن" : "Online now") + "</i></span>" +
       "</header>" +
-      '<div class="arx-mmsgs"><div class="arx-mday">' + (ar ? "النهاردة" : "Today") + "</div>" + msgs + "</div>" +
+      '<div class="arx-mmsgs"><div class="arx-mday">' + (ar ? (curCountry() === "EG" ? "النهاردة" : "اليوم") : "Today") + "</div>" + msgs + "</div>" +
       '<form class="arx-mcomposer"><input type="text" placeholder="' + (ar ? "اكتب رسالة" : "Write a message") + '" aria-label="' + (ar ? "رسالة" : "Message") + '" />' +
       '<button type="submit" aria-label="' + (ar ? "إرسال" : "Send") + '">' +
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg></button></form>'
