@@ -488,7 +488,9 @@
       host = document.createElement("div");
       host.id = "arx-cf";
       host.className = "arx-cf";
-      feed.insertBefore(host, feed.firstChild);
+      var cntAnchor = feed.querySelector(".bn-filter-count");
+      if (cntAnchor && cntAnchor.parentNode === feed) cntAnchor.insertAdjacentElement("afterend", host);
+      else feed.appendChild(host);
     }
     var sig = c + ":" + pool.length;
     if (host.getAttribute("data-sig") !== sig) {
