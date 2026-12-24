@@ -123,12 +123,37 @@
       priceLabel(s.c.code);
       paint();
     }
-    cSel.addEventListener("change", function () { fillRegions(null); });
+    cSel.addEventListener("change", function () {
+      fillRegions(null);
+      followHeader(cSel.value);
+    });
     rSel.addEventListener("change", function () { fillDistricts(null); });
     dSel.addEventListener("change", sync);
     fillRegions(null);
   }
 
+
+  /* the header pills and the form must never disagree: changing one changes the other */
+  function followHeader(code) {
+    var pills = document.querySelectorAll(".arx-ccy button");
+    for (var i = 0; i < pills.length; i++) {
+      if (pills[i].getAttribute("data-c") === code) {
+        if (!pills[i].classList.contains("is-on")) pills[i].click();
+        return;
+      }
+    }
+    if (window.ARX_SET_COUNTRY) window.ARX_SET_COUNTRY(code);
+  }
+  function followForm(code) {
+    var cSel = document.querySelector(".arx-place-block .arx-place-country");
+    if (!cSel || cSel.value === code) return;
+    cSel.value = code;
+    cSel.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".arx-ccy button") : null;
+    if (b) followForm(b.getAttribute("data-c"));
+  }, true);
 
   function priceLabel(code) {
     var screen = document.querySelector(".bn-create");
@@ -190,6 +215,51 @@
     var ph = side.querySelector(".arx-preview-photo");
     if (img && img.src && ph.style.backgroundImage.indexOf(img.src) < 0) ph.style.backgroundImage = 'url("' + img.src + '")';
   }
+
+
+  /* A post the app creates carries no country and its price is formatted in EGP.
+     After a publish, stamp the post with the country its place belongs to and
+     rewrite the price in that currency, then let the app read the store again. */
+  function placeCountry(text) {
+    var t = String(text || "");
+    var hit = null;
+    G.countries.forEach(function (c) {
+      c.regions.forEach(function (r) {
+        var rn = lang() === "ar" ? r.name.ar : r.name.en;
+        if (!hit && t.indexOf(rn) >= 0) hit = c.code;
+        r.districts.forEach(function (d) {
+          var dn = lang() === "ar" ? d.ar : d.en;
+          if (t.indexOf(dn) >= 0) hit = c.code;
+        });
+      });
+    });
+    return hit;
+  }
+  function stampPost() {
+    var store;
+    try { store = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return false; }
+    var posts = store.posts || [];
+    var changed = false;
+    for (var i = posts.length - 1; i >= 0; i--) {
+      var p = posts[i];
+      if (!p || p.country) continue;
+      var code = placeCountry((p.location && (p.location.ar || p.location.en)) || "");
+      if (!code) continue;
+      var n = Number(String((p.price && (p.price.ar || p.price.en)) || "").replace(/[^0-9.]/g, "")) || 0;
+      p.country = code;
+      if (n && window.ARX_MONEY) p.price = { en: window.ARX_MONEY(n, code, 'en'), ar: window.ARX_MONEY(n, code, 'ar') };
+      changed = true;
+    }
+    if (!changed) return false;
+    try { localStorage.setItem("arx.store", JSON.stringify(store)); } catch (e) { return false; }
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, 200);
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("button") : null;
+    if (!b || (b.textContent || "").trim() !== "نشر") return;
+    var tries = 0; var iv = setInterval(function () { tries++; if (stampPost() || tries > 15) clearInterval(iv); }, 400);
+  }, true);
 
   var queued = false;
   function schedule() {
