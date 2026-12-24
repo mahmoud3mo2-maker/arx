@@ -470,21 +470,47 @@
      one card per listing, and the app's own cards are hidden. */
   /* the create form ships Egyptian example text in its placeholders, which
      reads as another country's data under a Saudi or Emirati flag */
-  var CF_EX = {
-    EG: { title: "شقة ٣ غرف، ١٤٥ متر، التجمع الخامس", place: "القاهرة الجديدة" },
-    SA: { title: "شقة ٣ غرف، ١٨٠ متر، العليا", place: "الرياض" },
-    AE: { title: "شقة ٣ غرف، ١٥٠ متر، دبي مارينا", place: "دبي" }
-  };
+  /* the create form ships one Egyptian example title ("التجمع الخامس"), which
+     reads as another country's data under a Saudi or Emirati flag. Build the
+     example from the form's own dropdowns instead, and take the size from the
+     listing that actually sits in the selected district, so the placeholder can
+     never name a place the fields below it do not. */
+  function cfExample() {
+    var screen = document.querySelector(".bn-create");
+    if (!screen) return null;
+    var cSel = screen.querySelector(".arx-place-country");
+    var dSel = screen.querySelector(".arx-place-district");
+    var code = (cSel && cSel.value) || cur();
+    var district = "";
+    if (dSel && dSel.options && dSel.options.length) {
+      var opt = dSel.options[dSel.selectedIndex];
+      district = String((opt && opt.textContent) || "").trim();
+    }
+    if (!district) return null;
+    var size = 0;
+    (window.ARX_LISTINGS || []).forEach(function (l) {
+      if (!size && (l.country || "EG") === code && String(l.area || "").trim() === district) size = Number(l.size_sqm) || 0;
+    });
+    if (!size) size = code === "AE" ? 150 : code === "SA" ? 180 : 145;
+    return { district: district, size: size };
+  }
   function fixCreatePlaceholders() {
-    var ex = CF_EX[cur()] || CF_EX.EG;
-    var inputs = document.querySelectorAll("input");
-    for (var i = 0; i < inputs.length; i++) {
-      var ph = inputs[i].getAttribute("placeholder") || "";
-      if (ph.indexOf("التجمع") >= 0 || ph.indexOf("غرف") >= 0) {
-        if (ph !== ex.title) inputs[i].setAttribute("placeholder", ex.title);
-      } else if (ph.indexOf("القاهرة") >= 0 || ph === "الرياض" || ph === "دبي") {
-        if (ph !== ex.place) inputs[i].setAttribute("placeholder", ex.place);
-      }
+    var ex = cfExample();
+    if (!ex) return;
+    var screen = document.querySelector(".bn-create");
+    if (!screen) return;
+    var fields = screen.querySelectorAll(".bn-field");
+    var ar = lang() === "ar";
+    for (var i = 0; i < fields.length; i++) {
+      var lab = fields[i].querySelector(".bn-field-label");
+      if (!lab || !/^(العنوان|Title)/.test(String(lab.textContent || "").trim())) continue;
+      var input = fields[i].querySelector("input");
+      if (!input) continue;
+      var ph = ar
+        ? "شقة ٣ غرف، " + arNum(ex.size) + " متر، " + ex.district
+        : "3-bed flat, " + ex.size + " sqm, " + ex.district;
+      if (input.getAttribute("placeholder") !== ph) input.setAttribute("placeholder", ph);
+      return;
     }
   }
 

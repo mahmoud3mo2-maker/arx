@@ -13,7 +13,21 @@
     return v || "";
   }
 
-  var THREADS = (window.ARX_CHAT || {}).threads || [];
+  var THREADS = [];
+  /* the inbox follows the country switcher: re-read the set for the current
+     country on every render instead of freezing the one loaded at boot */
+  var lastCountry = "";
+  function refreshData() {
+    var d = window.ARX_CHAT || {};
+    var c = "";
+    try { c = localStorage.getItem("arx.country") || "EG"; } catch (e) { c = "EG"; }
+    THREADS = d.threads || [];
+    CARD = d.card || {};
+    if (c !== lastCountry) {
+      lastCountry = c;
+      if (!THREADS.some(function (x) { return x.id === openId; })) openId = (THREADS[0] || {}).id || openId;
+    }
+  }
 
   /* audit sessions ask for a fresh account: no seeded conversations, the app's
      own empty state instead. Normal visits are untouched. */
@@ -117,6 +131,7 @@
 
   function render() {
     if (!root) return;
+    refreshData();
     var live = storeChat();
     if (live && live.postId && live.id !== openId) {
       var seeded = false;

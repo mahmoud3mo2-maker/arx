@@ -132,6 +132,16 @@
   /* --- the inbox itself: the phone lists the same conversations the laptop does,
      so the Messages tab is not empty on a phone while the desktop has five --- */
   var listRoot = null, listHost = null, threadRoot = null, openThreadId = null;
+  var lastCountry = "";
+
+  function curCountry() {
+    try { return localStorage.getItem("arx.country") || "EG"; } catch (e) { return "EG"; }
+  }
+  function countryName(code) {
+    var c = window.ARX_COUNTRY ? window.ARX_COUNTRY(code) : null;
+    if (!c) return code;
+    return lang() === "ar" ? c.name.ar : c.name.en;
+  }
 
   function findListScreen() {
     var titles = document.querySelectorAll(".bn-screen-title");
@@ -167,8 +177,11 @@
         (un ? '<span class="arx-chat-unread">' + (x.unread || 1) + "</span>" : "") + "</span></button></li>";
     }).join("");
     listRoot.setAttribute("dir", ar ? "rtl" : "ltr");
+    var cc = curCountry();
     listRoot.innerHTML =
       '<div class="arx-mlisthead"><h1>' + (ar ? "الرسائل" : "Messages") + "</h1>" +
+      '<p class="arx-mlist-country">' +
+      esc(ar ? "المحادثات في " + countryName(cc) : "Conversations in " + countryName(cc)) + "</p>" +
       '<div class="arx-chat-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
       "<span>" + (ar ? "ابحث في الرسائل" : "Search messages") + "</span></div></div>" +
       (rows ? '<ul class="arx-mrows">' + rows + "</ul>"
@@ -231,6 +244,7 @@
     if (!scr) { unmountList(); return; }
     if (scr !== listHost) {
       unmountList();
+      lastCountry = curCountry();
       listHost = scr;
       listHost.classList.add("arx-mlist-hidden");
       listRoot = document.createElement("div");
@@ -239,7 +253,16 @@
       renderList();
       return;
     }
-    if (!listRoot) { listRoot = document.createElement("div"); listRoot.className = "arx-mlist"; document.body.appendChild(listRoot); renderList(); return; }
+    if (!listRoot) { listRoot = document.createElement("div"); listRoot.className = "arx-mlist"; document.body.appendChild(listRoot); lastCountry = curCountry(); renderList(); return; }
+    /* the inbox is scoped to the country in the switcher: switching country
+       swaps the threads instead of leaving another country's brokers listed */
+    if (lastCountry !== curCountry()) {
+      lastCountry = curCountry();
+      openThreadId = null;
+      if (threadRoot && threadRoot.parentNode) { threadRoot.parentNode.removeChild(threadRoot); threadRoot = null; }
+      renderList();
+      return;
+    }
     if (lastLang !== lang()) { lastLang = lang(); renderList(); if (threadRoot) { var th = null; (data().threads || []).forEach(function (x) { if (x.id === openThreadId) th = x; }); if (th) renderThread(th); } }
   }
 
