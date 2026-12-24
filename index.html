@@ -107,7 +107,7 @@ html[data-lang="ar"] .arx-tag-en { display: none; }
     position: absolute;
     inset: 0;
     pointer-events: none;
-    animation: arx-field-in .9s ease both;
+    animation: arx-field-in .42s ease both, arx-field-zoom 1s cubic-bezier(.22,1,.36,1) both;
   }
   #arx-splash .arx-splash-field::before {
     content: "";
@@ -131,6 +131,7 @@ html[data-lang="ar"] .arx-tag-en { display: none; }
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background: radial-gradient(circle, var(--sp-glow), transparent 62%);
+    animation: arx-glow 1s cubic-bezier(.22,1,.36,1) .05s both;
   }
   #arx-splash .arx-splash-stage {
     display: flex;
@@ -140,7 +141,13 @@ html[data-lang="ar"] .arx-tag-en { display: none; }
     position: relative;
     z-index: 2;
   }
-  #arx-splash .arx-splash-lockup { width: min(44vw, 430px); }
+  /* the mark draws itself in from the left: the X, then the rule, then the
+     word, in one 460ms wipe, and settles a hair smaller as it lands */
+  #arx-splash .arx-splash-lockup {
+    width: min(44vw, 430px);
+    animation: arx-lockup-in .46s cubic-bezier(.16,1,.3,1) .04s both;
+  }
+  #arx-splash .arx-splash-lockup-img { animation: none; opacity: 1; }
   #arx-splash .arx-splash-caption {
     display: flex;
     flex-direction: column;
@@ -154,7 +161,7 @@ html[data-lang="ar"] .arx-tag-en { display: none; }
     text-transform: uppercase;
     text-align: center;
     color: var(--sp-ink-3);
-    animation: arx-tag-in .8s cubic-bezier(.16,1,.3,1) .34s both;
+    animation: arx-tag-settle .5s cubic-bezier(.16,1,.3,1) .26s both;
   }
   html[data-lang="ar"] #arx-splash .arx-splash-tag {
     font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
@@ -170,7 +177,7 @@ html[data-lang="ar"] .arx-tag-en { display: none; }
     border-radius: 2px;
     background: var(--sp-line);
     overflow: hidden;
-    animation: arx-tag-in .6s ease .5s both;
+    animation: arx-tag-in .3s ease .16s both;
   }
   #arx-splash .arx-splash-meter i {
     display: block;
@@ -179,23 +186,41 @@ html[data-lang="ar"] .arx-tag-en { display: none; }
     border-radius: inherit;
     background: var(--sp-ink);
     transform-origin: left center;
-    animation: arx-meter 1.35s cubic-bezier(.22,1,.36,1) .35s both;
+    animation: arx-meter .62s cubic-bezier(.22,1,.36,1) .24s both;
   }
   html[data-lang="ar"] #arx-splash .arx-splash-meter i { transform-origin: right center; }
   html:not(.arx-splashing) #root { animation: arx-app-in .55s cubic-bezier(.22,1,.36,1) both; }
   @keyframes arx-app-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes arx-field-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes arx-field-zoom { from { transform: scale(1.06); } to { transform: none; } }
+  @keyframes arx-lockup-in {
+    from { opacity: 0; clip-path: inset(-30% 100% -30% 0); transform: translate3d(0, 6px, 0) scale(.99); }
+    to { opacity: 1; clip-path: inset(-30% 0% -30% 0); transform: none; }
+  }
+  @keyframes arx-glow {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+    55% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+    100% { opacity: .9; transform: translate(-50%, -50%) scale(1.07); }
+  }
+  @keyframes arx-tag-settle {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); filter: blur(4px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
   @keyframes arx-tag-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
   @keyframes arx-meter { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes arx-grid-drift { from { background-position: 0 0, 0 0; } to { background-position: 68px 68px, 68px 68px; } }
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  #arx-splash .arx-splash-field,
   #arx-splash .arx-splash-field::before,
+  #arx-splash .arx-splash-field::after,
+  #arx-splash .arx-splash-lockup,
   #arx-splash .arx-splash-tag,
   #arx-splash .arx-splash-meter,
   #arx-splash .arx-splash-meter i,
   html:not(.arx-splashing) #root { animation: none; }
   #arx-splash .arx-splash-meter i { transform: none; }
+  #arx-splash .arx-splash-lockup { clip-path: none; transform: none; opacity: 1; }
 }
 </style>
 </head>
