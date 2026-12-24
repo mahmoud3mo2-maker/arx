@@ -227,6 +227,13 @@
       } else {
         ok = false;
       }
+      if (post) {
+        var place = placeOf(post);
+        var lab = tile.querySelector(".arx-tile-place");
+        if (!lab) { lab = document.createElement("i"); lab.className = "arx-tile-place"; tile.appendChild(lab); }
+        lab.textContent = state.district || (place ? (lang() === "ar" ? place.d.ar || place.name : place.d ? place.d.en : place.name) : "");
+        if (!lab.textContent) lab.textContent = (post.location && (lang() === "ar" ? post.location.ar : post.location.en)) || "";
+      }
       if (post && window.ARX_MONEY) {
         var span = tile.querySelector("span");
         if (span) {
@@ -275,6 +282,11 @@
         });
         var gr = grid.getBoundingClientRect();
         host.style.marginTop = Math.round(bottom + 18 - gr.bottom) + "px";
+        var counter2 = document.querySelector("[data-arx-count]");
+        if (counter2) {
+          var shownNow = Array.prototype.filter.call(grid.children, function (t) { return t.style.display !== "none"; }).length;
+          counter2.textContent = window.ARX_DIGITS ? window.ARX_DIGITS(String(shownNow), lang()) + " " + L("listings", "إعلان") : shownNow + " listings";
+        }
       });
     } catch (e) {}
     Array.prototype.forEach.call(host.querySelectorAll("[data-r]"), function (b) {
@@ -320,6 +332,12 @@
     input.addEventListener("focus", render);
   }
 
+  function wordmark() {
+    if (window.innerWidth >= 900) return;
+    var w = document.querySelector(".bn-wordmark") || document.querySelector(".bn-brand span");
+    if (w && w.textContent.trim() !== "Arx") w.textContent = "Arx";
+  }
+
   var queued = false;
   function build() {
     if (queued) return;
@@ -328,6 +346,7 @@
       queued = false;
       try {
         refreshPosts();
+        wordmark();
         switcher();
         suggest();
         var main = exploreMain();
