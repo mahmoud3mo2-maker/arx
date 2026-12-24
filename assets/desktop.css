@@ -541,8 +541,8 @@
   .arx-chat-ghost:hover { background: var(--bn-sunken); }
   .arx-chat-msgs {
     flex: 1; min-height: 0; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 8px;
-    padding: 26px 26px 18px;
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 18px 26px 14px;
     justify-content: flex-end;
     scroll-behavior: smooth;
   }
@@ -550,8 +550,8 @@
   .arx-msg.is-me { justify-content: flex-end; }
   .arx-bubble {
     max-width: min(520px, 72%);
-    padding: 11px 14px 8px;
-    border-radius: 16px;
+    padding: 9px 13px 6px;
+    border-radius: 15px;
     font-size: 13.5px; line-height: 20px;
     display: flex; flex-direction: column; gap: 4px;
   }
