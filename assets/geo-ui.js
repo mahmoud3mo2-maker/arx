@@ -467,9 +467,13 @@
     feed.classList.add("arx-search");
     var shown = 0;
     var feedPool = cur() === "EG" ? [] : (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === cur(); });
+    var dressed = 0;
     cards.forEach(function (card, cardIndex) {
       if (feedPool.length) {
-        if (cardIndex < feedPool.length) { dressFeedCard(card, feedPool[cardIndex]); card.style.display = ""; return; }
+        /* reels and other non-listing cards carry the app's own Egyptian demo
+           content, so they are hidden rather than dressed */
+        if (!card.querySelector(".bn-price")) { card.style.display = "none"; return; }
+        if (dressed < feedPool.length) { dressFeedCard(card, feedPool[dressed]); card.style.display = ""; dressed++; return; }
         card.style.display = "none";
         return;
       }
@@ -534,7 +538,7 @@
         });
       });
     });
-    if (feedPool.length) shown = Math.min(feedPool.length, cards.length);
+    if (feedPool.length) shown = dressed;
 
     var more = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (b) {
       return /\u0623\u0643\u062b\u0631|more/i.test(b.textContent || "");
