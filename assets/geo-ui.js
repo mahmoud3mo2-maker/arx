@@ -240,6 +240,19 @@
         var n = lang() === "ar" ? r.name.ar : r.name.en;
         return '<button type="button" data-r="' + r.id + '" class="' + (state.region === r.id ? "is-on" : "") + '">' + esc(n) + "</button>";
       }).join("") + "</div>";
+    try {
+      var grid = main.querySelector('div[style*="grid-template-columns"]');
+      if (grid) {
+        var bottom = 0;
+        Array.prototype.forEach.call(grid.children, function (t) {
+          if (t.style.display === "none") return;
+          var r = t.getBoundingClientRect();
+          if (r.bottom > bottom) bottom = r.bottom;
+        });
+        var gap = grid.getBoundingClientRect().bottom - bottom;
+        host.style.marginTop = (gap > 20 ? 20 - gap : 20) + "px";
+      }
+    } catch (e) {}
     Array.prototype.forEach.call(host.querySelectorAll("[data-r]"), function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-r");
