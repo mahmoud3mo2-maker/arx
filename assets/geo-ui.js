@@ -501,7 +501,7 @@
       var r = bar.getBoundingClientRect();
       barVisible = r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && bar.offsetParent !== null;
     }
-    var need = name.indexOf("الرسائل") >= 0 && !barVisible;
+    var need = name.indexOf("الرسائل") >= 0;
     if (!need) {
       if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
       return;
