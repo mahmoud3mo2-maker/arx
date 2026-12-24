@@ -427,6 +427,35 @@
     });
   }
 
+  /* the app's own feed is Egyptian only, so under السعودية and الإمارات it
+     filtered down to nothing. Dress each card with one of the selected
+     country's own listings instead, one card per listing so no photograph
+     repeats, and keep the count honest. */
+  function dressFeedCard(card, listing) {
+    if (!card || !listing) return;
+    var img = card.querySelector("img");
+    var ph = (listing.photos && listing.photos[0]) || "";
+    if (img && ph) {
+      if (img.getAttribute("src") !== ph) img.setAttribute("src", ph);
+      img.style.opacity = "1";
+    }
+    var t = card.querySelector(".bn-title");
+    if (t) t.textContent = listing.title || "";
+    var loc = card.querySelector(".bn-loc");
+    if (loc) loc.textContent = ((listing.area || "") + "، " + (listing.city || "")).replace(/^، /, "");
+    var pr = card.querySelector(".bn-price");
+    if (pr && window.ARX_MONEY) pr.textContent = window.ARX_MONEY(Number(listing.price) || 0, listing.country || cur(), lang(), listing.deal);
+    var head = card.querySelector(".bn-post-head");
+    if (head) {
+      Array.prototype.slice.call(head.querySelectorAll("span, i, em")).forEach(function (n) {
+        if (n.children.length) return;
+        if ((n.textContent || "").indexOf("\u00b7") < 0) return;
+        n.textContent = (lang() === "ar" ? "وسيط عقاري" : "Agent") + " \u00b7 " + (listing.city || "");
+      });
+    }
+    card.setAttribute("data-arx-cc", listing.country || cur());
+  }
+
   function filterSearchFeed() {
     var feed = document.querySelector(".bn-feed");
     if (!feed) return false;
@@ -437,7 +466,13 @@
 
     feed.classList.add("arx-search");
     var shown = 0;
-    cards.forEach(function (card) {
+    var feedPool = cur() === "EG" ? [] : (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === cur(); });
+    cards.forEach(function (card, cardIndex) {
+      if (feedPool.length) {
+        if (cardIndex < feedPool.length) { dressFeedCard(card, feedPool[cardIndex]); card.style.display = ""; return; }
+        card.style.display = "none";
+        return;
+      }
       var img = card.querySelector("img");
       var p = img ? postFor(img.getAttribute("src")) : null;
       var country = p ? countryOf(p) : "";
@@ -499,6 +534,7 @@
         });
       });
     });
+    if (feedPool.length) shown = Math.min(feedPool.length, cards.length);
 
     var more = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (b) {
       return /\u0623\u0643\u062b\u0631|more/i.test(b.textContent || "");
@@ -796,4 +832,19 @@
       })
     };
   };
+})();
+
+/* the photo counter read 1/2 in Latin digits inside an Arabic build */
+(function () {
+  function fixCounters() {
+    var list = document.querySelectorAll(".bn-carousel-count");
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i].textContent || "";
+      var d = t.replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".charAt(+c); });
+      if (d !== t) list[i].textContent = d;
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fixCounters, { once: true });
+  else fixCounters();
+  setInterval(fixCounters, 700);
 })();
