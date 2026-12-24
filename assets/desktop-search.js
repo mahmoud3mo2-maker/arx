@@ -78,9 +78,14 @@
     cards.forEach(function (card) {
       var img = card.querySelector("img");
       var src = img ? (img.getAttribute("src") || "").split("?")[0] : "";
-      var titleEl = card.querySelector(".bn-post-body b, .bn-post-body strong, .bn-post-body h3");
+      var titleEl = card.querySelector(".bn-title") || card.querySelector(".bn-post-body b, .bn-post-body strong, .bn-post-body h3");
       var title = (titleEl ? titleEl.textContent : (card.getAttribute("aria-label") || "")).trim();
-      var key = src + "|" + title;
+      if (!src) {
+        var ph = card.querySelector(".bn-photo");
+        var bg = ph && ph.style && ph.style.backgroundImage ? ph.style.backgroundImage : "";
+        src = bg.replace(/^url\("/, "").replace(/"\)$/, "").split("?")[0];
+      }
+      var key = (src || card.getAttribute("aria-label") || "") + "|" + (title || card.getAttribute("aria-label") || "");
       var idx = feed.__arxIdx || (feed.__arxIdx = index());
       var locEl = card.querySelector(".bn-loc");
       var country = idx.byTitle[title] || idx.byPhoto[base(src)] || countryOfText(locEl ? locEl.textContent : "");
