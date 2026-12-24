@@ -77,6 +77,10 @@
 
   /* a conversation opened from a listing has no seeded thread: build it from that
      listing, so the desktop pane shows the same flat the phone does */
+  function curCountry() {
+    try { return localStorage.getItem("arx.country") || "EG"; } catch (e) { return "EG"; }
+  }
+
   function storeChat() {
     var st = null;
     try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return null; }
@@ -133,6 +137,13 @@
     if (!root) return;
     refreshData();
     var live = storeChat();
+    /* a chat about another country's listing is not this country's inbox: the
+       app leaves one open from whatever listing was tapped last */
+    if (live && live.postId) {
+      var lc = "EG";
+      (window.ARX_LISTINGS || []).forEach(function (x) { if (x && x.id === live.postId) lc = x.country || "EG"; });
+      if (lc !== curCountry()) live = null;
+    }
     if (live && live.postId && live.id !== openId) {
       var seeded = false;
       for (var si = 0; si < THREADS.length; si++) if (THREADS[si].id === live.id) seeded = true;
