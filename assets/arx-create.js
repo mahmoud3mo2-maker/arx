@@ -326,6 +326,11 @@
     var stray = document.querySelectorAll(".arx-mine-note");
     var card = document.querySelector(".bn-card");
     var side = document.querySelector(".arx-detail-side");
+    /* the line belongs to a post's own page, never to a card in a feed or a grid */
+    if (!side && (document.querySelector(".bn-feed .bn-card") || !document.querySelector(".bn-detail-photo"))) {
+      for (var z = 0; z < stray.length; z++) stray[z].remove();
+      return;
+    }
     if (side) { for (var i = 0; i < stray.length; i++) if (stray[i].parentNode !== side) stray[i].remove(); return; }
     if (!card) { for (var j = 0; j < stray.length; j++) stray[j].remove(); return; }
     var st = null;
