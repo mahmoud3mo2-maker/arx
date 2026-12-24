@@ -249,3 +249,5 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 .bn-report-reason[aria-pressed="true"] .arx-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--bn-ink); }
 .bn-report-reason .arx-radio { border-color: var(--bn-line-strong, #3a3a3a); }
 .bn-report .bn-report-actions, .bn-report footer { position: sticky; bottom: 0; padding-bottom: 8px; background: inherit; }
+
+.bn-report-reason svg { display: none; }
