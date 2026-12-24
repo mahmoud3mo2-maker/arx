@@ -220,7 +220,13 @@
   }
 
   function syncList() {
-    if (window.innerWidth >= MAX || emptyMode()) { unmountList(); return; }
+    if (window.innerWidth >= MAX || emptyMode()) {
+      if (emptyMode()) {
+        var es = findListScreen();
+        if (es) es.classList.add("arx-chat-empty");
+      }
+      unmountList(); return;
+    }
     var scr = findListScreen();
     if (!scr) { unmountList(); return; }
     if (scr !== listHost) {
