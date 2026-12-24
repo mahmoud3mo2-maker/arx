@@ -235,19 +235,22 @@
     });
     return hit;
   }
-  function stampPost() {
+  function stampPost(want) {
     var store;
     try { store = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return false; }
     var posts = store.posts || [];
     var changed = false;
-    for (var i = posts.length - 1; i >= 0; i--) {
+    for (var i = 0; i < posts.length; i++) {
       var p = posts[i];
       if (!p || p.country) continue;
-      var code = placeCountry((p.location && (p.location.ar || p.location.en)) || "");
+      var t = (p.title && (p.title.ar || p.title.en)) || "";
+      var l = (p.location && (p.location.ar || p.location.en)) || "";
+      if (t !== want.title || l !== want.place) continue;
+      var code = placeCountry(l);
       if (!code) continue;
       var n = Number(String((p.price && (p.price.ar || p.price.en)) || "").replace(/[^0-9.]/g, "")) || 0;
       p.country = code;
-      if (n && window.ARX_MONEY) p.price = { en: window.ARX_MONEY(n, code, 'en'), ar: window.ARX_MONEY(n, code, 'ar') };
+      if (n && window.ARX_MONEY) p.price = { en: window.ARX_MONEY(n, code, "en"), ar: window.ARX_MONEY(n, code, "ar") };
       changed = true;
     }
     if (!changed) return false;
@@ -255,10 +258,27 @@
     setTimeout(function () { try { location.reload(); } catch (e) {} }, 200);
     return true;
   }
+  function formValues() {
+    var screen = document.querySelector(".bn-create");
+    if (!screen) return null;
+    var title = "", place = "";
+    var inputs = screen.querySelectorAll("input, textarea");
+    for (var i = 0; i < inputs.length; i++) {
+      var f = inputs[i].closest(".bn-field");
+      var lab = f && f.querySelector(".bn-field-label");
+      var t = lab ? (lab.textContent || "").trim() : "";
+      if (/^العنوان/.test(t) || /^Title/.test(t)) title = inputs[i].value.trim();
+      if (/^المكان$/.test(t) || /^Location$/.test(t)) place = inputs[i].value.trim();
+    }
+    return title && place ? { title: title, place: place } : null;
+  }
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("button") : null;
     if (!b || (b.textContent || "").trim() !== "نشر") return;
-    var tries = 0; var iv = setInterval(function () { tries++; if (stampPost() || tries > 15) clearInterval(iv); }, 400);
+    var want = formValues();
+    if (!want) return;
+    var tries = 0;
+    var iv = setInterval(function () { tries++; if (stampPost(want) || tries > 15) clearInterval(iv); }, 400);
   }, true);
 
   var queued = false;
