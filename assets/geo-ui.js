@@ -379,6 +379,9 @@
       if (ok) shown++;
     });
     setCount(shown);
+    var num = window.ARX_DIGITS ? window.ARX_DIGITS(String(shown), lang()) : String(shown);
+    var line = num + " " + (lang() === "ar" ? "نتيجة" : "results");
+    if ((count.textContent || "").trim() !== line) count.textContent = line;
     return true;
   }
 
