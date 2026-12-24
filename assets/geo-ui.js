@@ -488,6 +488,30 @@
     }
   }
 
+  /* screens that are not the home feed carry no country switcher, so a small
+     country chip keeps the current country visible there */
+  var CC_NAME = { EG: "مصر", SA: "السعودية", AE: "الإمارات" };
+  function ensureCountryChip() {
+    var chip = document.getElementById("arx-cc-chip");
+    var bar = document.querySelector("[data-arx-ccy]");
+    var active = document.querySelector(".bn-tabs .bn-tab.is-active");
+    var name = active ? (active.getAttribute("aria-label") || "") : "";
+    var need = name.indexOf("الرسائل") >= 0 && !bar;
+    if (!need) {
+      if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
+      return;
+    }
+    if (!chip) {
+      chip = document.createElement("div");
+      chip.id = "arx-cc-chip";
+      chip.className = "arx-cc-chip";
+      var scroller = document.querySelector(".bn-scroll") || document.body;
+      scroller.insertBefore(chip, scroller.firstChild);
+    }
+    var txt = (lang() === "ar" ? "الدولة: " : "Country: ") + (CC_NAME[cur()] || "");
+    if (chip.textContent !== txt) chip.textContent = txt;
+  }
+
   function renderCountryFeed() {
     var feed = document.querySelector(".bn-feed");
     if (!feed) return;
@@ -932,7 +956,7 @@
       })
     };
   };
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} }, 800);
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { ensureCountryChip(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */
