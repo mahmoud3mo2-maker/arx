@@ -215,8 +215,12 @@
     listRoot = null; threadRoot = null; listHost = null; openThreadId = null;
   }
 
+  function emptyMode() {
+    try { return /(?:^|[?&])arx-empty=1/.test(location.search); } catch (e) { return false; }
+  }
+
   function syncList() {
-    if (window.innerWidth >= MAX) { unmountList(); return; }
+    if (window.innerWidth >= MAX || emptyMode()) { unmountList(); return; }
     var scr = findListScreen();
     if (!scr) { unmountList(); return; }
     if (scr !== listHost) {
