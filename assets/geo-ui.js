@@ -388,7 +388,12 @@
   /* ---- search results on either build: only the selected country ---- */
   /* a conversation opened from a listing must preview that listing, not fall back */
   function fixChatPreview() {
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".arx-mcard"));
+    /* only the app's own thread screen: the phone build renders its own thread
+       (and its own card, taken from the thread's listing) inside .arx-mthread,
+       which must never be overwritten with whatever chat the app last opened */
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".arx-mcard")).filter(function (c) {
+      return !(c.closest && c.closest(".arx-mthread, .arx-mchat"));
+    });
     if (!cards.length) return;
     var st = null;
     try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return; }
@@ -408,6 +413,8 @@
     var title = L ? (L.title || "") : ((mine.title && (mine.title.ar || mine.title.en)) || "");
     var place = L ? [(L.area || ""), (L.city || "")].filter(Boolean).join("، ") : ((mine.location && (mine.location.ar || mine.location.en)) || "");
     var country = L ? (L.country || "EG") : (mine.country || "EG");
+    /* a chat about another country's listing is not this country's conversation */
+    if (country !== cur()) return;
     var price = L ? (Number(L.price) || 0) : (Number(mine.numPrice) || 0);
     var photo = L ? ((L.photos && L.photos[0]) || "") : ((mine.photos && mine.photos[0]) || mine.photo || "");
     var money = window.ARX_MONEY ? window.ARX_MONEY(price, country, lang(), L && L.deal) : String(price);
@@ -985,7 +992,21 @@
       })
     };
   };
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} }, 800);
+  /* a chat header reads as a presence line, not as an action: the app prints
+     «متابعة نشاط» under the name, which is not something a conversation says */
+  function fixChatHead() {
+    var heads = document.querySelectorAll(".bn-chat-head");
+    for (var i = 0; i < heads.length; i++) {
+      var nodes = heads[i].querySelectorAll("small, i, em, span, p");
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        if (n.children.length) continue;
+        var t = String(n.textContent || "").trim();
+        if (t.indexOf("متابعة") >= 0 || /^Following\b/.test(t)) n.textContent = lang() === "ar" ? "متاح الآن" : "Online now";
+      }
+    }
+  }
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */

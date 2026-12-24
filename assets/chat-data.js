@@ -12,14 +12,14 @@ window.ARX_CHAT = {
       time: { en: "Just now", ar: "الآن" },
       unread: 0,
       messages: [
-        { me: false, time: "10:02", text: { en: "Good morning! The flat in Sheikh Zayed you asked about is still available.", ar: "صباح الخير! الشقة في الشيخ زايد اللي سألت عليها لسه متاحة." } },
-        { me: true, time: "10:05", text: { en: "Morning. Is it the one with the open kitchen?", ar: "صباح الخير. هي اللي فيها المطبخ الأمريكي؟" } },
-        { me: false, time: "10:06", text: { en: "Yes, the one in the video. 140 m², third floor, lift, handed over fully finished.", ar: "أيوه، اللي في الفيديو. ١٤٠ متر، الدور التالت، باسنسير، وبتسليم كامل التشطيب." } },
-        { me: true, time: "10:09", text: { en: "What is the price now, and is there room to negotiate?", ar: "السعر كام دلوقتي، وفي مجال للتفاوض؟" } },
-        { me: false, time: "10:11", text: { en: "6.2 million, and the owner will look at a serious offer.", ar: "٦٫٢ مليون، والمالك بيسمع في العرض الجدي." } },
+        { me: false, time: "10:02", text: { en: "Morning. The flat in Sheikh Zayed is still available.", ar: "صباح الخير، الشقة اللي في الشيخ زايد لسه موجودة." } },
+        { me: true, time: "10:05", text: { en: "Morning. Is it the one in the video?", ar: "صباح النور. هي اللي في الفيديو؟" } },
+        { me: false, time: "10:06", text: { en: "Yes, 140 m², third floor, lift, handed over fully finished.", ar: "أيوه، ١٤٠ متر، تالت دور، وباسنسير، وبتسليم كامل." } },
+        { me: true, time: "10:09", text: { en: "What does it stand at now?", ar: "السعر كام دلوقتي؟" } },
+        { me: false, time: "10:11", text: { en: "6.2 million, and the owner listens to a serious offer.", ar: "٦٫٢ مليون، والمالك بيسمع في الجدي." } },
         { me: false, time: "10:11", card: true },
-        { me: false, time: "10:12", text: { en: "I can take you there tomorrow at five, or Saturday morning.", ar: "أقدر آخدك هناك بكرة الساعة خمسة، أو السبت الصبح." } },
-        { me: true, time: "10:14", text: { en: "Saturday morning works. Ten o'clock?", ar: "السبت الصبح مناسب. عشرة؟" } }
+        { me: false, time: "10:12", text: { en: "Do you want to meet me there tomorrow at five, or Saturday morning?", ar: "تحب نتقابل هناك بكرة خمسة، ولا السبت الصبح؟" } },
+        { me: true, time: "10:14", text: { en: "Saturday at ten, then.", ar: "خليها السبت عشراية." } }
       ]
     },
     {
@@ -32,9 +32,9 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمبارح" },
       unread: 0,
       messages: [
-        { me: false, time: "17:20", text: { en: "The 120 m² flat is free from Sunday if you want to see it.", ar: "الشقة الـ١٢٠ متر فاضية من الأحد لو تحب تشوفها." } },
-        { me: true, time: "17:31", text: { en: "What is the last price?", ar: "آخر سعر كام؟" } },
-        { me: false, time: "17:34", text: { en: "3.95 million, and the kitchen stays.", ar: "٣٫٩٥ مليون، والمطبخ هيفضل." } }
+        { me: false, time: "17:20", text: { en: "The 120 m² flat is empty from Sunday.", ar: "الشقة الـ١٢٠ متر فاضية من الأحد." } },
+        { me: true, time: "17:31", text: { en: "What is the last figure?", ar: "آخر سعر كام؟" } },
+        { me: false, time: "17:34", text: { en: "3.95 million, and the kitchen stays as it is.", ar: "٣٫٩٥ مليون، والمطبخ هيفضل زي ما هو." } }
       ]
     },
     {
@@ -47,9 +47,9 @@ window.ARX_CHAT = {
       time: { en: "10:12", ar: "١٠:١٢" },
       unread: 2,
       messages: [
-        { me: false, time: "09:58", text: { en: "One more photo of the flat, the entrance this time.", ar: "صورة كمان للشقة، المدخل المرة دي." } },
-        { me: true, time: "10:10", text: { en: "Got it. The entrance looks better than the listing photos.", ar: "وصلت. المدخل أحلى من صور الإعلان." } },
-        { me: false, time: "10:12", text: { en: "I will be there until six if you want to see it today.", ar: "هكون موجود لحد ستة لو عايز تشوفها النهاردة." } }
+        { me: false, time: "09:58", text: { en: "I sent you another photo of the flat, the entrance this time.", ar: "بعتلك صورة تانية للشقة، المدخل المرة دي." } },
+        { me: true, time: "10:10", text: { en: "Got it. The entrance beats the listing photos.", ar: "وصلت. المدخل أحلى من صور الإعلان." } },
+        { me: false, time: "10:12", text: { en: "I am here until six if you want to see it today.", ar: "أنا موجود لحد ستة لو عايز تشوفها النهاردة." } }
       ]
     },
     {
@@ -62,9 +62,9 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمبارح" },
       unread: 0,
       messages: [
-        { me: false, time: "19:10", text: { en: "The villa handover is next month, the finishes are done.", ar: "تسليم الفيلا الشهر الجاي، والتشطيبات خلصت." } },
-        { me: true, time: "19:22", text: { en: "Can I see it on site this week?", ar: "أقدر أشوفها على الأرض الأسبوع ده؟" } },
-        { me: false, time: "19:44", text: { en: "Thursday at four works, I will be there.", ar: "الخميس الساعة أربعة مناسب، هكون موجود." } }
+        { me: false, time: "19:10", text: { en: "The villa is handed over next month, the finishing is done.", ar: "تسليم الفيلا الشهر الجاي، والتشطيبات خلصت." } },
+        { me: true, time: "19:22", text: { en: "Can I see it on site this week?", ar: "ينفع أشوفها على الأرض الأسبوع ده؟" } },
+        { me: false, time: "19:44", text: { en: "Thursday after noon is fine, I will be waiting for you there.", ar: "الخميس بعد الضهر تمام، هكون مستنيك هناك." } }
       ]
     },
     {
@@ -77,8 +77,8 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمبارح" },
       unread: 0,
       messages: [
-        { me: false, time: "12:02", text: { en: "The deposit is two months, do you want me to hold the chalet?", ar: "التأمين شهرين، تحب أحجزلك الشاليه؟" } },
-        { me: true, time: "12:30", text: { en: "Hold it until Thursday and I will confirm.", ar: "احجزه لحد الخميس وأنا أأكد." } }
+        { me: false, time: "12:02", text: { en: "The deposit is two months. Shall I hold the chalet for you?", ar: "التأمين شهرين، تحب أحجزلك الشاليه؟" } },
+        { me: true, time: "12:30", text: { en: "Hold it until Thursday and I will come back to you.", ar: "احجزه لحد الخميس وأنا أرد عليك." } }
       ]
     }
   ],
