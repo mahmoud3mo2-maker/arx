@@ -38,7 +38,7 @@
     }
     /* a conversation opened from a listing is its own screen, titled with the
        seller's name: it gets the same two-pane treatment */
-    var chatBody = document.querySelector(".bn-chat-body, .bn-chat-screen, .bn-thread");
+    var chatBody = document.querySelector(".bn-chat .bn-messages, .bn-chat-body, .bn-chat-screen, .bn-thread");
     if (chatBody) {
       var scr = chatBody.closest(".bn-screen");
       if (scr) return scr;
