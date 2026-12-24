@@ -205,3 +205,21 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
   font-variant-numeric: tabular-nums;
   box-shadow: 0 1px 3px #00000073;
 }
+
+/* share sheet: the link is a field you can copy, and the three actions carry
+   the same weight instead of one slab over two slivers */
+.arx-share-field {
+  width: 100%; box-sizing: border-box; margin: 2px 0 14px;
+  padding: 11px 12px; border: 1px solid var(--bn-line); border-radius: 11px;
+  background: var(--bn-sunken); color: var(--bn-ink-2);
+  font: inherit; font-size: 12.5px; text-align: start; direction: ltr;
+}
+.arx-share-dressed .bn-report-actions { display: grid; gap: 8px; }
+.arx-share-dressed .bn-report-actions > button {
+  width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--bn-line); background: var(--bn-surface); color: var(--bn-ink);
+  font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+}
+.arx-share-dressed .bn-report-actions > button:first-child {
+  background: var(--bn-brand); color: var(--bn-on-brand); border-color: transparent;
+}
