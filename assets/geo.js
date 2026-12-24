@@ -1181,17 +1181,19 @@
     if (lang !== "ar") return String(s);
     return String(s).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
   }
-  function money(v, code, lang) {
-    var c = CUR[code] || CUR.EG, n = Number(v) || 0, txt;
+  function money(v, code, lang, deal) {
+    var c = CUR[code] || CUR.EG, n = Number(v) || 0, txt, tail = "";
+    if (deal === "rent") tail = lang === "ar" ? " / \u0634\u0647\u0631" : " /mo";
     if (n >= 1e6) {
-      var m = n / 1e6;
-      var one = (Math.round(m * 10) / 10);
-      txt = (one % 1 === 0 ? String(one | 0) : one.toFixed(1));
-      txt = digits(txt, lang) + " " + (lang === "ar" ? c.word.ar : c.word.en) + " " + (lang === "ar" ? c.ar : c.en);
+      txt = digits((n / 1e6).toFixed(1), lang) + " " + (lang === "ar" ? c.word.ar : c.word.en) + " " + (lang === "ar" ? c.ar : c.en);
+    } else if (n >= 1e5) {
+      txt = digits(String(Math.round(n / 1e3)), lang) + " " + (lang === "ar" ? "\u0623\u0644\u0641" : "K") + " " + (lang === "ar" ? c.ar : c.en);
+    } else if (n >= 1e3) {
+      txt = digits((n / 1e3).toFixed(1), lang) + " " + (lang === "ar" ? "\u0623\u0644\u0641" : "K") + " " + (lang === "ar" ? c.ar : c.en);
     } else {
-      txt = digits(Math.round(n).toLocaleString("en-US"), lang) + " " + (lang === "ar" ? c.ar : c.en);
+      txt = digits(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","), lang) + " " + (lang === "ar" ? c.ar : c.en);
     }
-    return txt;
+    return txt + tail;
   }
   function country(code) {
     var list = window.ARX_GEO.countries;

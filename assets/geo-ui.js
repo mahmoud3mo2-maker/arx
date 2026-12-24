@@ -127,7 +127,7 @@
       '<div class="arx-f-head"><b>' + L("Filters", "الفلاتر") + "</b>" +
       '<button type="button" class="arx-f-reset">' + L("Reset", "إعادة ضبط") + "</button></div>" +
       '<div class="arx-f-here">' + L("Country", "الدولة") + ' <b>' + esc(lang() === "ar" ? c.name.ar : c.name.en) + "</b></div>" +
-      '<label class="arx-f-l">' + L("Region", "المنطقة") + "</label>" +
+      '<label class="arx-f-l">' + (c.code === "EG" ? L("Governorate", "المحافظة") : c.code === "AE" ? L("Emirate", "الإمارة") : L("Region", "المنطقة")) + "</label>" +
       '<select class="arx-f-select"><option value="">' + L("All regions", "كل المناطق") + "</option>" +
       regions.map(function (x) { return '<option value="' + x.id + '"' + (x.id === state.region ? " selected" : "") + ">" + esc(lang() === "ar" ? x.name.ar : x.name.en) + "</option>"; }).join("") + "</select>" +
       (region ? '<label class="arx-f-l">' + L("District", "الحي") + "</label>" +
@@ -144,7 +144,10 @@
         return '<button type="button" data-t="' + t[0] + '" class="' + (state.type === t[0] ? "is-on" : "") + '">' + esc(t[1]) + "</button>";
       }).join("") + "</div>" +
       '<label class="arx-f-l">' + L("Max price", "أقصى سعر") + "</label>" +
-      '<input class="arx-f-max" type="number" inputmode="numeric" placeholder="' + L("Any", "بدون حد") + '" value="' + (state.max || "") + '" />' +
+      '<div class="arx-f-chips">' + [[0, L("Any", "بدون حد")], [2000000, "2"], [5000000, "5"], [10000000, "10"], [20000000, "20"]].map(function (t) {
+        var label = t[0] ? window.ARX_MONEY(t[0], c.currency, lang()) : t[1];
+        return '<button type="button" data-m="' + t[0] + '" class="' + ((state.max || 0) === t[0] ? "is-on" : "") + '">' + esc(label) + "</button>";
+      }).join("") + "</div>" +
       '<div class="arx-f-count" data-arx-count></div>';
 
     r.querySelector(".arx-f-reset").addEventListener("click", function () {
@@ -165,8 +168,9 @@
     Array.prototype.forEach.call(r.querySelectorAll("[data-t]"), function (b) {
       b.addEventListener("click", function () { state.type = b.getAttribute("data-t"); build(); });
     });
-    var mx = r.querySelector(".arx-f-max");
-    if (mx) mx.addEventListener("change", function (e) { state.max = Number(e.target.value) || 0; build(); });
+    Array.prototype.forEach.call(r.querySelectorAll("[data-m]"), function (b) {
+      b.addEventListener("click", function () { state.max = Number(b.getAttribute("data-m")) || 0; build(); });
+    });
   }
 
   /* ---- apply the taxonomy to the app's own tile grid ---- */
@@ -211,6 +215,10 @@
       } else {
         ok = false;
       }
+      if (post && window.ARX_MONEY) {
+        var span = tile.querySelector("span");
+        if (span) span.textContent = window.ARX_MONEY(post.price, countryOf(post), lang(), post.deal);
+      }
       tile.style.display = ok ? "" : "none";
       if (ok) shown++;
     }
@@ -241,17 +249,18 @@
         return '<button type="button" data-r="' + r.id + '" class="' + (state.region === r.id ? "is-on" : "") + '">' + esc(n) + "</button>";
       }).join("") + "</div>";
     try {
-      var grid = main.querySelector('div[style*="grid-template-columns"]');
-      if (grid) {
+      requestAnimationFrame(function () {
+        var grid = main.querySelector('div[style*="grid-template-columns"]');
+        if (!grid) return;
         var bottom = 0;
         Array.prototype.forEach.call(grid.children, function (t) {
           if (t.style.display === "none") return;
           var r = t.getBoundingClientRect();
           if (r.bottom > bottom) bottom = r.bottom;
         });
-        var gap = grid.getBoundingClientRect().bottom - bottom;
-        host.style.marginTop = (gap > 20 ? 20 - gap : 20) + "px";
-      }
+        var gr = grid.getBoundingClientRect();
+        host.style.marginTop = Math.round(bottom + 18 - gr.bottom) + "px";
+      });
     } catch (e) {}
     Array.prototype.forEach.call(host.querySelectorAll("[data-r]"), function (b) {
       b.addEventListener("click", function () {
