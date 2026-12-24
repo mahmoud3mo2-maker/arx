@@ -52,15 +52,23 @@
       if (x.photo) byPhoto[base(x.photo)] = x.country || "EG";
     });
     var byTitle = {};
+    var photosByTitle = {};
+    (window.ARX_LISTINGS || []).forEach(function (x) {
+      if (x.title) photosByTitle[x.title] = (x.photos || []).slice();
+    });
     try {
       var st = JSON.parse(localStorage.getItem("arx.store") || "{}");
       (st.posts || []).forEach(function (p) {
         if (!p || !p.country) return;
         var t = (p.title && (p.title.ar || p.title.en)) || "";
-        if (t) byTitle[t] = p.country;
+        if (t) {
+          byTitle[t] = p.country;
+          var ph = (p.photos && p.photos.length ? p.photos : [p.photo]).filter(Boolean);
+          if (ph.length > 1 && !photosByTitle[t]) photosByTitle[t] = ph;
+        }
       });
     } catch (e) {}
-    return { byPhoto: byPhoto, byTitle: byTitle };
+    return { byPhoto: byPhoto, byTitle: byTitle, photosByTitle: photosByTitle };
   }
   function digits(n) {
     var s = String(n);
@@ -74,6 +82,7 @@
   function tidy(feed) {
     var cards = Array.prototype.slice.call(feed.querySelectorAll(":scope > .bn-card"));
     var seen = {};
+    var seenPhotos = {};
     var shown = 0;
     cards.forEach(function (card) {
       var img = card.querySelector("img");
@@ -92,7 +101,21 @@
       var otherCountry = country !== cur();
       /* a listing tab shows listings: a card with no price is a reel */
       var noPrice = !card.querySelector(".bn-price");
-      var dup = !!seen[key] || otherCountry || noPrice;
+      /* no photograph twice on one screen: lead the card with another of its own */
+      var photoClash = !!src && !!seenPhotos[src];
+      if (!dup && !photoClash && !otherCountry && !noPrice && src) seenPhotos[src] = 1;
+      if (!otherCountry && !noPrice && photoClash) {
+        var alt = (idx.photosByTitle[title] || []).filter(function (p) { return p && !seenPhotos[base(p)]; })[0];
+        if (alt) {
+          var im = card.querySelector("img");
+          if (im) im.setAttribute("src", alt);
+          var pho = card.querySelector(".bn-photo");
+          if (pho && pho.style && pho.style.backgroundImage) pho.style.backgroundImage = 'url("' + alt + '")';
+          seenPhotos[base(alt)] = 1;
+          photoClash = false;
+        }
+      }
+      var dup = !!seen[key] || otherCountry || noPrice || photoClash;
       card.setAttribute("data-arx-why", (!dup ? "" : (seen[key] ? "dup" : "") + (otherCountry ? "country:" + country : "") + (noPrice ? "noprice" : "")));
       card.setAttribute("data-arx-country", country);
       seen[key] = 1;
