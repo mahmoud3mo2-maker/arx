@@ -47,9 +47,13 @@
   function base(u) { return String(u || "").split("?")[0].split("/").pop(); }
   function index() {
     var byPhoto = {};
+    var photosByPhoto = {};
     (window.ARX_LISTINGS || []).forEach(function (x) {
-      (x.photos || []).forEach(function (p) { byPhoto[base(p)] = x.country || "EG"; });
-      if (x.photo) byPhoto[base(x.photo)] = x.country || "EG";
+      (x.photos || []).forEach(function (p) {
+        byPhoto[base(p)] = x.country || "EG";
+        photosByPhoto[base(p)] = (x.photos || []).slice();
+      });
+      if (x.photo) { byPhoto[base(x.photo)] = x.country || "EG"; photosByPhoto[base(x.photo)] = (x.photos || []).slice(); }
     });
     var byTitle = {};
     var photosByTitle = {};
@@ -68,7 +72,7 @@
         }
       });
     } catch (e) {}
-    return { byPhoto: byPhoto, byTitle: byTitle, photosByTitle: photosByTitle };
+    return { byPhoto: byPhoto, byTitle: byTitle, photosByTitle: photosByTitle, photosByPhoto: photosByPhoto };
   }
   function digits(n) {
     var s = String(n);
@@ -105,7 +109,8 @@
       var photoClash = !!src && !!seenPhotos[src];
       if (!dup && !photoClash && !otherCountry && !noPrice && src) seenPhotos[src] = 1;
       if (!otherCountry && !noPrice && photoClash) {
-        var alt = (idx.photosByTitle[title] || []).filter(function (p) { return p && !seenPhotos[base(p)]; })[0];
+        var pool = (idx.photosByTitle[title] || []).concat(idx.photosByPhoto[base(src)] || []);
+        var alt = pool.filter(function (p) { return p && !seenPhotos[base(p)]; })[0];
         if (alt) {
           var im = card.querySelector("img");
           if (im) im.setAttribute("src", alt);
