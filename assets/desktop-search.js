@@ -17,6 +17,32 @@
     return i && i.value ? i.value.trim() : "";
   }
 
+  var PLACES = null;
+  function places() {
+    if (PLACES) return PLACES;
+    PLACES = [];
+    var G = window.ARX_GEO;
+    if (!G) return PLACES;
+    G.countries.forEach(function (c) {
+      c.regions.forEach(function (r) {
+        PLACES.push({ n: r.name.ar, c: c.code });
+        PLACES.push({ n: r.name.en, c: c.code });
+        r.districts.forEach(function (d) {
+          PLACES.push({ n: d.ar, c: c.code });
+          PLACES.push({ n: d.en, c: c.code });
+        });
+      });
+    });
+    return PLACES;
+  }
+  function countryOfText(text) {
+    var t = String(text || ""), best = null;
+    places().forEach(function (p) {
+      if (!p.n || t.indexOf(p.n) < 0) return;
+      if (!best || p.n.length > best.n.length) best = p;
+    });
+    return best ? best.c : "";
+  }
   function cur() { try { return localStorage.getItem("arx.country") || "EG"; } catch (e) { return "EG"; } }
   function base(u) { return String(u || "").split("?")[0].split("/").pop(); }
   function index() {
@@ -56,10 +82,12 @@
       var title = (titleEl ? titleEl.textContent : (card.getAttribute("aria-label") || "")).trim();
       var key = src + "|" + title;
       var idx = feed.__arxIdx || (feed.__arxIdx = index());
-      var country = idx.byTitle[title] || idx.byPhoto[base(src)] || "";
-      var otherCountry = !!country && country !== cur();
-      var isVideo = !!card.querySelector(".bn-photo video, .bn-photo [class*=play], .bn-photo [aria-label*=فيديو]");
-      var dup = !!seen[key] || card.getAttribute("data-arx-dup") === "1" || otherCountry || isVideo;
+      var locEl = card.querySelector(".bn-loc");
+      var country = idx.byTitle[title] || idx.byPhoto[base(src)] || countryOfText(locEl ? locEl.textContent : "");
+      var otherCountry = country !== cur();
+      /* a listing tab shows listings: a card with no price is a reel */
+      var noPrice = !card.querySelector(".bn-price");
+      var dup = !!seen[key] || card.getAttribute("data-arx-dup") === "1" || otherCountry || noPrice;
       card.setAttribute("data-arx-country", country);
       seen[key] = 1;
       card.setAttribute("data-arx-dup", dup ? "1" : "0");
