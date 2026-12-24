@@ -2537,4 +2537,35 @@
   } catch (e) {
     window.__arxInstallDemo = function () { window.arxApi = install(window.arxApi); };
   }
+
+  /* --- reels: a video that has to be tapped, or that waits to fetch its first
+         frame, stalls on the way in; give every player inline playback and a
+         preload hint as soon as it appears --- */
+  function patchMedia() {
+    var vids = document.querySelectorAll("video");
+    for (var i = 0; i < vids.length; i++) {
+      var v = vids[i];
+      if (v.__arxMedia) continue;
+      v.__arxMedia = 1;
+      try {
+        v.playsInline = true;
+        v.setAttribute("playsinline", "");
+        v.setAttribute("webkit-playsinline", "");
+        v.preload = "auto";
+        v.disablePictureInPicture = true;
+      } catch (e) {}
+    }
+  }
+  var queued = false;
+  function scheduleMedia() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; patchMedia(); });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scheduleMedia, { once: true });
+  } else { scheduleMedia(); }
+  try {
+    new MutationObserver(scheduleMedia).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
 })();
