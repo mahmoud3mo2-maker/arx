@@ -139,7 +139,18 @@
     var post = null;
     for (var pi = 0; pi < POSTS.length; pi++) { if (POSTS[pi] && POSTS[pi].id === L1.id) { post = POSTS[pi]; break; } }
     CCY = (post && post.country) || L1.country || "EG";
-    var AUTH = (window.ARX_AUTHORS || {})[(post && post.authorId) || ""] || null;
+    /* the seller belongs to the listing's country: the listing's own author when
+       they are from there, otherwise the first seller from that country */
+    var AUTHALL = window.ARX_AUTHORS || {};
+    var AUTH = AUTHALL[(post && post.authorId) || ""] || null;
+    if (!AUTH || (AUTH.country && CCY && AUTH.country !== CCY)) {
+      var pick = null;
+      Object.keys(AUTHALL).forEach(function (k) {
+        var a = AUTHALL[k];
+        if (!pick && a && a.country === CCY) pick = a;
+      });
+      if (pick) AUTH = pick;
+    }
     var posterName = L1.mine ? L("You", "أنت") : AUTH ? L(AUTH.name.en, AUTH.name.ar) : L("Property owner", "مالك العقار");
     var agency = L1.mine ? L("Your listing on Arx", "إعلانك على أركس") : AUTH ? L(AUTH.agency.en, AUTH.agency.ar) : L("Listed on Arx", "معروض على أركس");
     var reply = AUTH ? L(AUTH.reply.en, AUTH.reply.ar) : "";

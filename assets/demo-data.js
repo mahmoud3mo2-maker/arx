@@ -4184,6 +4184,14 @@
         ar: "شيزلونج على تراس شاليه على البحر في العين السخنة، الصف الأول على الماية.",
         place: { en: "Ain Sokhna", ar: "العين السخنة" }, price: { en: "EGP 4,300,000", ar: "٤٬٣٠٠٬٠٠٠ ج.م" } }
   };
+  /* sellers for the Gulf listings: a Cairo agency on a Dubai flat is wrong, so
+     the pool carries a country and the page picks from the listing's own */
+  window.ARX_AUTHORS.a10 = { country: "AE", name: { en: "Mariam Al Suwaidi", ar: "مريم السويدي" }, agency: { en: "Marina Homes", ar: "مارينا هومز" }, reply: { en: "Replies in ~9 min", ar: "يرد خلال ٩ دقائق" } };
+  window.ARX_AUTHORS.a11 = { country: "AE", name: { en: "Khalid Al Marzooqi", ar: "خالد المرزوقي" }, agency: { en: "Emirates Property House", ar: "دار الإمارات العقارية" }, reply: { en: "Replies in ~18 min", ar: "يرد خلال ١٨ دقيقة" } };
+  window.ARX_AUTHORS.a12 = { country: "SA", name: { en: "Faisal Al Otaibi", ar: "فيصل العتيبي" }, agency: { en: "Riyadh Homes", ar: "رياض هومز" }, reply: { en: "Replies in ~14 min", ar: "يرد خلال ١٤ دقيقة" } };
+  window.ARX_AUTHORS.a13 = { country: "SA", name: { en: "Noura Al Qahtani", ar: "نورة القحطاني" }, agency: { en: "Olaya Real Estate", ar: "العليا للعقارات" }, reply: { en: "Replies in ~21 min", ar: "يرد خلال ٢١ دقيقة" } };
+  ["a1","a2","a3","a4","a5","a6","a7","a8","a9"].forEach(function (k) { if (window.ARX_AUTHORS[k]) window.ARX_AUTHORS[k].country = "EG"; });
+
   var AR_TO_KEY = {};
   for (var k in REEL_COPY) { if (Object.prototype.hasOwnProperty.call(REEL_COPY, k)) AR_TO_KEY[REEL_COPY[k].ar] = k; }
 
