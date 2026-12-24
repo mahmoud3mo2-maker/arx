@@ -17,6 +17,7 @@
   /* the inbox follows the country switcher: re-read the set for the current
      country on every render instead of freezing the one loaded at boot */
   var lastCountry = "";
+  var switched = false;
   function refreshData() {
     var d = window.ARX_CHAT || {};
     var c = "";
@@ -25,7 +26,10 @@
     CARD = d.card || {};
     if (c !== lastCountry) {
       lastCountry = c;
-      if (!THREADS.some(function (x) { return x.id === openId; })) openId = (THREADS[0] || {}).id || openId;
+      /* a country switch opens that country's first conversation; the chat a
+         listing left open belongs to the country it came from */
+      openId = (THREADS[0] || {}).id || openId;
+      switched = true;
     }
   }
 
@@ -89,13 +93,27 @@
     for (var i = 0; i < chats.length; i++) if (chats[i] && chats[i].id === act) return chats[i];
     return null;
   }
+  /* the app rounds a price to «٢٫٥ مليون»; the card must print the listing's
+     own figure, the same one the phone build prints */
+  function exactMoney(n, code) {
+    var ar = lang() === "ar";
+    var unit = code === "AE" ? (ar ? "د.إ" : "AED") : code === "SA" ? (ar ? "ر.س" : "SAR") : (ar ? "ج.م" : "EGP");
+    var grouped = String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (ar) {
+      var digits = "٠١٢٣٤٥٦٧٨٩";
+      grouped = grouped.replace(/[0-9]/g, function (d) { return digits.charAt(+d); }).replace(/,/g, "٬");
+      return grouped + " " + unit;
+    }
+    return unit + " " + grouped;
+  }
+
   function synthThread(ch) {
     if (!ch || !ch.postId) return null;
     var L = null;
     (window.ARX_LISTINGS || []).forEach(function (x) { if (x && x.id === ch.postId) L = x; });
     if (!L) return null;
     var place = [(L.area || ""), (L.city || "")].filter(Boolean).join("، ");
-    var money = window.ARX_MONEY ? window.ARX_MONEY(Number(L.price) || 0, L.country || "EG", lang(), L.deal) : String(L.price);
+    var money = exactMoney(Number(L.price) || 0, L.country || "EG");
     var th = {
       id: ch.id,
       name: ch.name || { en: "Seller", ar: "البائع" },
@@ -137,6 +155,7 @@
     if (!root) return;
     refreshData();
     var live = storeChat();
+    if (switched) { switched = false; live = null; }
     /* a chat about another country's listing is not this country's inbox: the
        app leaves one open from whatever listing was tapped last */
     if (live && live.postId) {
@@ -152,8 +171,9 @@
     var th = threadById(openId);
     var ar = lang() === "ar";
     var unreadOn = appUnread() > 0;
+    /* the rail is the country's thread list, five rows, the same five the phone
+       shows; a conversation opened from a listing lives in the pane only */
     var listThreads = THREADS.slice();
-    if (th && !THREADS.some(function (x) { return x.id === th.id; })) listThreads = [th].concat(listThreads);
     var rows = listThreads.map(function (x) {
       return (
         '<li><button type="button" class="arx-chat-row' + (x.id === openId ? " is-active" : "") + '" data-thread="' + x.id + '">' +
