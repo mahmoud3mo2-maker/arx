@@ -22,6 +22,19 @@
   var posts = [];
   /* a post the user published lives in the app's store, not in the demo set:
      read it back so the grid can carry it in its own country */
+  /* a stored post may predate the numeric price: read the number back out of its text */
+  function priceNum(p) {
+    var n = Number(p.numPrice || 0);
+    if (n) return n;
+    var raw = String((p.price && (p.price.ar || p.price.en)) || "");
+    var ar = "٠١٢٣٤٥٦٧٨٩";
+    var s = raw.replace(/[٠-٩]/g, function (d) { return String(ar.indexOf(d)); }).replace(/[،,]/g, "");
+    var m = s.match(/([0-9]+(?:\.[0-9]+)?)/);
+    var v = m ? Number(m[1]) : 0;
+    if (/مليون|M(\s|$)/.test(s)) v *= 1e6;
+    else if (/ألف|K(\s|$)/.test(s)) v *= 1e3;
+    return v;
+  }
   function storeMine() {
     var out = [];
     try {
@@ -38,7 +51,7 @@
           price: (p.price && (p.price.ar || p.price.en)) || 0,
           country: p.country || "EG",
           kind: p.kind || "",
-          numPrice: Number(p.numPrice || 0) || 0,
+          numPrice: priceNum(p),
           mine: 1
         });
       });
