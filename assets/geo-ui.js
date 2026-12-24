@@ -187,7 +187,7 @@
       }).join("") + "</div>" +
       '<label class="arx-f-l">' + L("Max price", "أقصى سعر") + "</label>" +
       '<div class="arx-f-chips">' + [[0, L("Any", "بدون حد")], [2000000, "2"], [5000000, "5"], [10000000, "10"], [20000000, "20"]].map(function (t) {
-        var label = t[0] ? window.ARX_MONEY(t[0], c.currency, lang()) : t[1];
+        var label = t[0] ? window.ARX_MONEY(t[0], c.code, lang()) : t[1];
         return '<button type="button" data-m="' + t[0] + '" class="' + ((state.max || 0) === t[0] ? "is-on" : "") + '">' + esc(label) + "</button>";
       }).join("") + "</div>" +
       '<div class="arx-f-count" data-arx-count></div>';
