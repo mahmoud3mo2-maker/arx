@@ -706,10 +706,15 @@
       wireSearch(host);
       return;
     }
+    var byId = {};
+    (window.ARX_LISTINGS || []).forEach(function (x) { if (x && x.id) byId[x.id] = x; });
     host.innerHTML = '<div class="arx-srch-head"><b>' + num(hits.length) + " " + L("listings", "إعلان") + "</b><span>" + esc("«" + q + "» · " + cname) + "</span></div>" +
       '<div class="arx-srch-grid">' + hits.map(function (p) {
-        var t = (p.title && (p.title.ar || p.title.en)) || "";
-        var ph = (p.photos && p.photos[0]) || "";
+        /* the listing record is the authority on the title and the photo: the
+           feed copy of a title can carry a different area */
+        var L0 = byId[p.id] || null;
+        var t = (L0 && L0.title) || (p.title && (p.title.ar || p.title.en)) || "";
+        var ph = (L0 && L0.photos && L0.photos[0]) || (p.photos && p.photos[0]) || "";
         return '<article class="arx-srch-card"><div class="arx-srch-ph">' + (ph ? '<img src="' + esc(ph) + '" alt="" />' : "") +
           '<i class="arx-srch-place">' + esc(placeText(p)) + "</i></div>" +
           '<b class="arx-srch-t">' + esc(t) + '</b><span class="arx-srch-p">' + esc(money(p)) + "</span></article>";

@@ -317,3 +317,6 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
    digit of an area and read «٤٢ متر» for a ٤٢٠ متر villa */
 .arx-srch-t{white-space:normal!important;text-align:start;display:block!important;overflow:visible!important;
   -webkit-line-clamp:none!important;max-height:2.9em;overflow:hidden!important}
+
+/* the last row must clear the tab bar and the home indicator */
+@media(max-width:899px){.arx-srch{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
