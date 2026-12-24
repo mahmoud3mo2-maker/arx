@@ -209,7 +209,7 @@
         if (ok && state.type && (post.kind || "") !== state.type) ok = false;
         if (ok && state.max && Number(post.price) > state.max) ok = false;
       } else {
-        ok = (cur() === "EG");
+        ok = false;
       }
       tile.style.display = ok ? "" : "none";
       if (ok) shown++;
