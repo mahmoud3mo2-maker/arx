@@ -164,6 +164,10 @@
     return "";
   }
 
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); });
+  }
+
   function renderList() {
     if (!listRoot) return;
     var ar = lang() === "ar";
@@ -174,7 +178,7 @@
         '<span class="arx-mav" style="background:' + esc(x.tint || "#4a4a4a") + '">' + esc(t(x.initials)) + "</span>" +
         '<span class="arx-mrowbody"><b>' + esc(t(x.name)) + "</b><i>" + esc(lastLine(x)) + "</i></span>" +
         '<span class="arx-mrowend"><em>' + esc(t(x.time)) + "</em>" +
-        (un ? '<span class="arx-chat-unread">' + (x.unread || 1) + "</span>" : "") + "</span></button></li>";
+        (un ? '<span class="arx-chat-unread">' + (ar ? arNum(x.unread || 1) : (x.unread || 1)) + "</span>" : "") + "</span></button></li>";
     }).join("");
     listRoot.setAttribute("dir", ar ? "rtl" : "ltr");
     var cc = curCountry();

@@ -149,7 +149,7 @@
         '<span class="arx-chat-av" style="background:' + x.tint + '">' + esc(t(x.initials)) + "</span>" +
         '<span class="arx-chat-rowbody"><b>' + esc(t(x.name)) + "</b><i>" + esc(lastLine(x)) + "</i></span>" +
         '<span class="arx-chat-rowend"><em>' + esc(t(x.time)) + "</em>" +
-        (x.unread && unreadOn ? '<span class="arx-chat-unread">' + x.unread + "</span>" : "") +
+        (x.unread && unreadOn ? '<span class="arx-chat-unread">' + (ar ? String(x.unread).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); }) : x.unread) + "</span>" : "") +
         "</span></button></li>"
       );
     }).join("");
