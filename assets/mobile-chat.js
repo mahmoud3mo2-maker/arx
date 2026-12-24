@@ -82,7 +82,7 @@
       );
     }).join("");
 
-    return
+    return (
       '<header class="arx-mhead">' +
       '<button type="button" class="arx-mback" aria-label="' + (ar ? "رجوع" : "Back") + '">' +
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
@@ -92,7 +92,8 @@
       '<div class="arx-mmsgs"><div class="arx-mday">' + (ar ? "النهاردة" : "Today") + "</div>" + msgs + "</div>" +
       '<form class="arx-mcomposer"><input type="text" placeholder="' + (ar ? "اكتب رسالة" : "Write a message") + '" aria-label="' + (ar ? "رسالة" : "Message") + '" />' +
       '<button type="submit" aria-label="' + (ar ? "إرسال" : "Send") + '">' +
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg></button></form>';
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg></button></form>'
+    );
   }
 
   function wire(box, th) {
