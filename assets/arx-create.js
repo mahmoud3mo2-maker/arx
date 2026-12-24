@@ -28,6 +28,8 @@
     }
   }
   dedupeStore();
+  setTimeout(dedupeStore, 1500);
+  setTimeout(dedupeStore, 5000);
 
   function lang() {
     var d = document.documentElement;
