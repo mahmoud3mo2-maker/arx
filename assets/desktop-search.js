@@ -119,6 +119,7 @@
       var want = digits(shown) + " " + (lang() === "ar" ? "\u0646\u062a\u064a\u062c\u0629" : "results");
       if ((count.textContent || "").trim() !== want) count.textContent = want;
     }
+    return shown;
   }
 
   function build() {
@@ -139,8 +140,22 @@
       head.className = "arx-search-head";
       feed.insertBefore(head, feed.firstChild);
     }
-    tidy(feed);
+    var shown = tidy(feed);
     var q = query();
+    if (shown < 3) {
+      var more = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (b) {
+        return /\u0623\u0643\u062b\u0631|more/i.test(b.textContent || "");
+      })[0];
+      var tries = Number(feed.getAttribute("data-arx-more") || "0");
+      var lastN = Number(feed.getAttribute("data-arx-n") || "0");
+      var nowN = feed.querySelectorAll(":scope > .bn-card").length;
+      if (more && tries < 4 && nowN !== lastN) {
+        feed.setAttribute("data-arx-more", String(tries + 1));
+        feed.setAttribute("data-arx-n", String(nowN));
+        more.click();
+        return;
+      }
+    }
     var label = q ? L("Results for \u00ab" + q + "\u00bb", "نتائج البحث عن \u00ab" + q + "\u00bb") : L("Search results", "نتائج البحث");
     if (head.getAttribute("data-q") !== label) {
       head.innerHTML = '<b>' + esc(label) + "</b>" +
