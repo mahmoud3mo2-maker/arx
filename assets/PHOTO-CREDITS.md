@@ -1,18 +1,19 @@
 # Photograph credits
 
-Stills named `ext-*` were added on 24 Dec 2026 to give every listing an exterior lead photo.
-They come from Unsplash and are used under the Unsplash License (free for commercial use,
-attribution not required; recorded here so the source of each file stays traceable).
+The seventeen `ext-*` stills were added on 24 Dec 2026 so that every listing opens on a
+building or a coastline instead of a room. They come from Unsplash and are used under the
+Unsplash License (free for commercial use, attribution not required). Each is a different
+building and is used once.
 
-| file | district it was chosen for | source |
+| file | district it stands in for | source |
 | --- | --- | --- |
 | ext-01-alex-miami.jpg | Alexandria, Miami | https://unsplash.com/photos/1594484208280-efa00f96fc21 |
-| ext-02-cairo-nasr-city.jpg | Cairo, Nasr City | https://unsplash.com/photos/1572218169112-664cf57fea11 |
+| ext-02-cairo-nasr-city.jpg | Cairo, Nasr City | https://unsplash.com/photos/1580216643062-cf460548a66a |
 | ext-03-giza-october.jpg | Giza, 6th of October City | https://unsplash.com/photos/1775733924031-521cd86c69cc |
 | ext-04-giza-dokki.jpg | Giza, Dokki | https://unsplash.com/photos/1565363887735-c63cb07cf57e |
-| ext-05-giza-mohandessin.jpg | Giza, Mohandessin | https://unsplash.com/photos/1775733924031-521cd86c69cc |
-| ext-06-giza-faisal.jpg | Giza, Faisal | https://unsplash.com/photos/1724921812241-6554e4703ef0 |
-| ext-07-qalyubia-shubra.jpg | Qalyubia, Shubra El Kheima | https://unsplash.com/photos/1580216643062-cf460548a66a |
+| ext-05-giza-mohandessin.jpg | Giza, Mohandessin | https://unsplash.com/photos/1724921812241-6554e4703ef0 |
+| ext-06-giza-faisal.jpg | Giza, Faisal | https://unsplash.com/photos/1776702879021-7875264157bf |
+| ext-07-qalyubia-shubra.jpg | Qalyubia, Shubra El Kheima | https://unsplash.com/photos/1572218169112-664cf57fea11 |
 | ext-08-riyadh-olaya.jpg | Riyadh, Olaya | https://unsplash.com/photos/1551128997-c2b66772f982 |
 | ext-09-riyadh-narjis.jpg | Riyadh, Narjis | https://unsplash.com/photos/1612637968894-660373e23b03 |
 | ext-10-jeddah-hamra.jpg | Jeddah, Al Hamra | https://unsplash.com/photos/1534237710431-e2fc698436d0 |
