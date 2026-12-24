@@ -501,7 +501,9 @@
         a.className = "arx-cf-card";
         var ph = (l.photos && l.photos[0]) || "";
         var price = window.ARX_MONEY ? window.ARX_MONEY(Number(l.price) || 0, l.country || c, lang(), l.deal) : (l.price || "");
-        var specs = [l.kind, l.beds ? (lang() === "ar" ? arNum(l.beds) + " غرف" : l.beds + " rooms") : "", l.areaMeters ? (lang() === "ar" ? arNum(l.areaMeters) : l.areaMeters) + " " + (lang() === "ar" ? "متر" : "m²") : ""].filter(Boolean).join(" · ");
+        var KIND = { apartment: "شقة", villa: "فيلا", chalet: "شاليه", office: "مكتب", land: "أرض", shop: "محل" };
+        var kindTxt = lang() === "ar" ? (KIND[l.kind] || "") : (l.kind || "");
+        var specs = [kindTxt, l.beds ? (lang() === "ar" ? arNum(l.beds) + " غرف" : l.beds + " rooms") : "", l.areaMeters ? (lang() === "ar" ? arNum(l.areaMeters) : l.areaMeters) + " " + (lang() === "ar" ? "متر" : "m²") : ""].filter(Boolean).join(" · ");
         a.innerHTML = '<div class="arx-cf-media"><img src="' + ph + '" alt=""></div>' +
           '<div class="arx-cf-body">' +
           '<div class="arx-cf-loc">' + ((l.area || "") + "، " + (l.city || "")) + '</div>' +
