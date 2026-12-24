@@ -8,7 +8,7 @@
   .arx-ccy button{font-size:11.5px;padding:6px 10px;flex:none}
   .bn-top button[aria-label="فلاتر"],.bn-top button[aria-label="Filters"]{display:none!important}
 }
-.arx-tile-place{position:absolute;inset-inline-start:6px;bottom:6px;max-width:calc(100% - 12px);font-style:normal;font-size:10px;line-height:1.3;font-weight:600;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
+.arx-tile-place{position:absolute;inset-inline-start:6px;bottom:6px;max-width:calc(100% - 12px);font-style:normal;font-size:10.5px;line-height:1.35;font-weight:700;letter-spacing:0;color:#fff;background:rgba(0,0,0,.72);border-radius:999px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
 main div[style*="grid-template-columns"] > button > span{bottom:26px!important}
 .arx-tile-place{display:block}
 
