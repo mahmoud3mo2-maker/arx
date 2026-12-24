@@ -130,3 +130,5 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
   .bn-feed.arx-search > .bn-card .bn-price { white-space: nowrap; overflow: visible; text-overflow: clip; min-width: 0; font-size: 15px; }
   .bn-feed.arx-search > .bn-card .bn-title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+.bn-feed.arx-search > .bn-stories{display:none !important}
