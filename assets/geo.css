@@ -85,3 +85,5 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 .arx-preview-place{position:absolute;inset-inline-start:8px;bottom:34px;font-style:normal;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:10.5px;font-weight:700}
 .arx-preview-title{margin:12px 0 0;font-size:14px;font-weight:700;line-height:1.5}
 .arx-side-note{margin:6px 0 0;font-size:11px;opacity:.55}
+
+.arx-mine-note{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;line-height:1.5;opacity:.85}

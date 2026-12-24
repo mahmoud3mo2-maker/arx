@@ -128,7 +128,7 @@
       window.ARX_PLACE = { country: s.c.code, region: s.r.id, district: s.d ? s.d.en : "", text: text };
       var note = block.querySelector(".arx-place-note");
       if (!note) { note = el("p", "arx-place-note"); block.appendChild(note); }
-      note.textContent = L("Published as: " + text, "هيتنشر باسم: " + text);
+      note.textContent = L("Published as: " + text + " · it shows on your profile", "هيتنشر باسم: " + text + " · ويظهر على ملفك الشخصي");
       priceLabel(s.c.code);
       paint();
     }
@@ -319,6 +319,32 @@
     }
   }
 
+  /* the post is the user's own: say where it lives, on the page itself */
+  function profileLine() {
+    var screen = document.querySelector(".bn-detail, .bn-screen");
+    var side = document.querySelector(".arx-detail-side") || screen;
+    if (!side) return;
+    var card = document.querySelector(".bn-card");
+    if (!card) return;
+    var text = document.body.innerText || "";
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return; }
+    var posts = (st.posts || []).filter(function (p) { return p && String(p.id).indexOf("mine-") === 0; });
+    var mine = null;
+    for (var i = 0; i < posts.length; i++) {
+      var t = (posts[i].title && (posts[i].title.ar || posts[i].title.en)) || "";
+      if (t && text.indexOf(t) >= 0) { mine = posts[i]; break; }
+    }
+    var host = document.querySelector(".arx-detail-side") || card.parentNode;
+    var line = host.querySelector(".arx-mine-note");
+    if (!mine) { if (line) line.remove(); return; }
+    if (!line) {
+      line = el("p", "arx-mine-note");
+      host.insertBefore(line, host.firstChild);
+    }
+    line.textContent = L("This is your listing. It shows on your profile and in Explore on this device.", "ده إعلانك. بيظهر على ملفك الشخصي وفي استكشاف على الجهاز ده.");
+  }
+
   var queued = false;
   function schedule() {
     if (queued) return;
@@ -330,6 +356,7 @@
     if (field) buildPlace(field);
     buildDesktop();
     fixCardPrice();
+    profileLine();
   }
   document.addEventListener("input", function (e) {
     if (e.target && e.target.closest && e.target.closest(".bn-create")) paint();
