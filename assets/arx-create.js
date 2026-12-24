@@ -4,6 +4,31 @@
   var G = window.ARX_GEO;
   if (!G) return;
 
+  /* the same flat published twice is one listing: fold it in the store itself,
+     so every surface agrees instead of each one hiding it separately */
+  function dedupeStore() {
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("arx.store") || "null"); } catch (e) { return; }
+    if (!st || !Array.isArray(st.posts)) return;
+    var seen = {}, out = [];
+    st.posts.forEach(function (p) {
+      if (!p) return;
+      var mine = String(p.id || "").indexOf("mine-") === 0;
+      var t = (p.title && (p.title.ar || p.title.en)) || "";
+      var l = (p.location && (p.location.ar || p.location.en)) || "";
+      var pr = (p.price && (p.price.ar || p.price.en)) || "";
+      var key = mine ? (t + "|" + l + "|" + pr) : "";
+      if (key && seen[key]) return;
+      if (key) seen[key] = 1;
+      out.push(p);
+    });
+    if (out.length !== st.posts.length) {
+      st.posts = out;
+      try { localStorage.setItem("arx.store", JSON.stringify(st)); } catch (e) {}
+    }
+  }
+  dedupeStore();
+
   function lang() {
     var d = document.documentElement;
     return (d.getAttribute("dir") === "rtl" || (d.getAttribute("lang") || "").indexOf("ar") === 0) ? "ar" : "en";
@@ -286,6 +311,7 @@
     if (!b || (b.textContent || "").trim() !== "نشر") return;
     var want = formValues();
     if (!want) return;
+    setTimeout(dedupeStore, 1200);
     var tries = 0;
     var iv = setInterval(function () { tries++; if (stampPost(want) || tries > 15) clearInterval(iv); }, 400);
   }, true);
