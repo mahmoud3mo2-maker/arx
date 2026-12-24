@@ -89,20 +89,15 @@
       rows.map(function (r) { return '<div class="arx-fact"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
 
     var broker = el("section", "arx-broker");
-    var nameEl = card.querySelector(".bn-name, [class*='name']");
-    var posterName = nameEl ? (nameEl.textContent || "").trim() : "";
-    if (!posterName) {
-      var lines = (card.innerText || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
-      for (var li = 0; li < lines.length; li++) {
-        if (!/^[\d٠-٩\s.,]+$/.test(lines[li])) { posterName = lines[li]; break; }
-      }
-    }
-    if (!posterName) posterName = L("Arx listing", "إعلان على أركس");
+    var AUTH = (window.ARX_AUTHORS || {})[L1.authorId] || null;
+    var posterName = AUTH ? L(AUTH.name.en, AUTH.name.ar) : L("Property owner", "مالك العقار");
+    var agency = AUTH ? L(AUTH.agency.en, AUTH.agency.ar) : L("Listed on Arx", "معروض على أركس");
+    var reply = AUTH ? L(AUTH.reply.en, AUTH.reply.ar) : "";
     broker.innerHTML =
       '<span class="arx-broker-av">' + esc(posterName.slice(0, 2)) + "</span>" +
       '<div class="arx-broker-body"><b>' + esc(posterName) + "</b>" +
-      "<i>" + L("Verified broker", "وسيط موثّق") + "</i>" +
-      "<em>" + L("Listed on Arx", "معروض على أركس") + "</em></div>" +
+      "<i>" + esc(agency) + "</i>" +
+      (reply ? "<em>" + esc(reply) + "</em>" : "") + "</div>" +
       '<div class="arx-broker-actions">' +
       '<button type="button" class="arx-broker-msg">' + L("Message", "رسالة") + "</button>" +
       '<button type="button" class="arx-broker-call">' + L("Call", "اتصال") + "</button></div>";

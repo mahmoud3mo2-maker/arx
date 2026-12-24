@@ -490,6 +490,220 @@
 ];
   try { window.ARX_LISTINGS = LISTINGS; } catch (e) {}
 
+  window.ARX_AUTHORS = {
+  "a1": {
+    "name": {
+      "en": "Karim El Shazly",
+      "ar": "كريم الشاذلي"
+    },
+    "agency": {
+      "en": "Maadi Properties",
+      "ar": "عقارات المعادي"
+    },
+    "reply": {
+      "en": "Replies in ~12 min",
+      "ar": "يرد خلال ١٢ دقيقة"
+    }
+  },
+  "a2": {
+    "name": {
+      "en": "Mona Abdel Rahman",
+      "ar": "منى عبد الرحمن"
+    },
+    "agency": {
+      "en": "Cairo House Real Estate",
+      "ar": "دار القاهرة للعقارات"
+    },
+    "reply": {
+      "en": "Replies in ~8 min",
+      "ar": "يرد خلال ٨ دقائق"
+    }
+  },
+  "a3": {
+    "name": {
+      "en": "Ahmed Fathy",
+      "ar": "أحمد فتحي"
+    },
+    "agency": {
+      "en": "Nile Property Marketing",
+      "ar": "النيل للتسويق العقاري"
+    },
+    "reply": {
+      "en": "Replies in ~25 min",
+      "ar": "يرد خلال ٢٥ دقيقة"
+    }
+  },
+  "a4": {
+    "name": {
+      "en": "Sara Mansour",
+      "ar": "سارة منصور"
+    },
+    "agency": {
+      "en": "Heliopolis Homes",
+      "ar": "مصر الجديدة العقارية"
+    },
+    "reply": {
+      "en": "Replies in ~15 min",
+      "ar": "يرد خلال ١٥ دقيقة"
+    }
+  },
+  "a5": {
+    "name": {
+      "en": "Omar Hassan",
+      "ar": "عمر حسن"
+    },
+    "agency": {
+      "en": "Alexandria Realty",
+      "ar": "الإسكندرية للعقارات"
+    },
+    "reply": {
+      "en": "Replies in ~30 min",
+      "ar": "يرد خلال ٣٠ دقيقة"
+    }
+  },
+  "a6": {
+    "name": {
+      "en": "Yasmine Kamel",
+      "ar": "ياسمين كامل"
+    },
+    "agency": {
+      "en": "Zayed Residence",
+      "ar": "زايد ريزيدنس"
+    },
+    "reply": {
+      "en": "Replies in ~10 min",
+      "ar": "يرد خلال ١٠ دقائق"
+    }
+  },
+  "a7": {
+    "name": {
+      "en": "Tarek Selim",
+      "ar": "طارق سليم"
+    },
+    "agency": {
+      "en": "North Coast Estates",
+      "ar": "الساحل الشمالي العقارية"
+    },
+    "reply": {
+      "en": "Replies in ~45 min",
+      "ar": "يرد خلال ٤٥ دقيقة"
+    }
+  },
+  "a8": {
+    "name": {
+      "en": "Hala Ibrahim",
+      "ar": "هالة إبراهيم"
+    },
+    "agency": {
+      "en": "Tagamoa Properties",
+      "ar": "التجمع للعقارات"
+    },
+    "reply": {
+      "en": "Replies in ~20 min",
+      "ar": "يرد خلال ٢٠ دقيقة"
+    }
+  },
+  "a9": {
+    "name": {
+      "en": "Khaled Naguib",
+      "ar": "خالد نجيب"
+    },
+    "agency": {
+      "en": "October Realty",
+      "ar": "أكتوبر العقارية"
+    },
+    "reply": {
+      "en": "Replies in ~18 min",
+      "ar": "يرد خلال ١٨ دقيقة"
+    }
+  },
+  "c1": {
+    "name": {
+      "en": "Faisal Al Otaibi",
+      "ar": "فيصل العتيبي"
+    },
+    "agency": {
+      "en": "Riyadh Real Estate",
+      "ar": "الرياض العقارية"
+    },
+    "reply": {
+      "en": "Replies in ~9 min",
+      "ar": "يرد خلال ٩ دقائق"
+    }
+  },
+  "c2": {
+    "name": {
+      "en": "Lama Al Harbi",
+      "ar": "لمى الحربي"
+    },
+    "agency": {
+      "en": "Jeddah Homes",
+      "ar": "جدة هومز"
+    },
+    "reply": {
+      "en": "Replies in ~22 min",
+      "ar": "يرد خلال ٢٢ دقيقة"
+    }
+  },
+  "e1": {
+    "name": {
+      "en": "Rashed Al Mansouri",
+      "ar": "راشد المنصوري"
+    },
+    "agency": {
+      "en": "Dubai Property Group",
+      "ar": "دبي للعقارات"
+    },
+    "reply": {
+      "en": "Replies in ~7 min",
+      "ar": "يرد خلال ٧ دقائق"
+    }
+  },
+  "e2": {
+    "name": {
+      "en": "Noura Al Qasimi",
+      "ar": "نورة القاسمي"
+    },
+    "agency": {
+      "en": "Sharjah Real Estate",
+      "ar": "الشارقة ريل إستيت"
+    },
+    "reply": {
+      "en": "Replies in ~14 min",
+      "ar": "يرد خلال ١٤ دقيقة"
+    }
+  },
+  "w1": {
+    "name": {
+      "en": "Majed Al Dosari",
+      "ar": "ماجد الدوسري"
+    },
+    "agency": {
+      "en": "Khobar Properties",
+      "ar": "الخبر العقارية"
+    },
+    "reply": {
+      "en": "Replies in ~26 min",
+      "ar": "يرد خلال ٢٦ دقيقة"
+    }
+  },
+  "w5": {
+    "name": {
+      "en": "Abeer Al Shammari",
+      "ar": "عبير الشمري"
+    },
+    "agency": {
+      "en": "Dammam Homes",
+      "ar": "الدمام هومز"
+    },
+    "reply": {
+      "en": "Replies in ~33 min",
+      "ar": "يرد خلال ٣٣ دقيقة"
+    }
+  }
+};
+
+
   var POSTS = [
   {
     "id": "demo-l-01",
