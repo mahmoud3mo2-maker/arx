@@ -160,13 +160,12 @@
         esc(lang() === "ar" ? c.name.ar : c.name.en) + "</button>";
     }).join("");
     Array.prototype.forEach.call(el.children, function (b) {
+      /* each pill picks its own country and nothing else. Tapping the country
+         you are already on used to roll over to the next one, so a tap on
+         السعودية while it was active dropped the app into الإمارات */
       b.addEventListener("click", function () {
         var c = b.getAttribute("data-c");
-        if (c === cur()) {
-          var list = G.countries, i = 0;
-          for (var k = 0; k < list.length; k++) if (list[k].code === c) i = k;
-          c = list[(i + 1) % list.length].code;
-        }
+        if (c === cur()) return;
         setCur(c);
       });
     });
