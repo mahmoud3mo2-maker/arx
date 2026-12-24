@@ -192,7 +192,7 @@
   function renderThread(th) {
     if (!threadRoot) {
       threadRoot = document.createElement("div");
-      threadRoot.className = "arx-mthread";
+      threadRoot.className = "arx-mchat arx-mthread";
       document.body.appendChild(threadRoot);
     }
     var card = th.__card || data().card || {};
