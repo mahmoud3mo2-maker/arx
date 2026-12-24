@@ -10,7 +10,7 @@
   /* --- report sheet: a radio on every reason, one clear pick, footer inside --- */
   function dressReport(sheet) {
     if (!sheet || sheet.classList.contains("arx-report-dressed")) return;
-    var rows = sheet.querySelectorAll("button");
+    var rows = sheet.querySelectorAll(".bn-report-reason, button");
     var reasons = 0;
     for (var i = 0; i < rows.length; i++) {
       var b = rows[i];
@@ -60,12 +60,9 @@
   }
 
   function scan() {
-    var sheet = document.querySelector(".bn-sheet .bn-report-head");
-    if (sheet) {
-      var host = sheet.closest(".bn-sheet");
-      if (host && !host.classList.contains("bn-share-sheet")) dressReport(host);
-    }
-    var panels = document.querySelectorAll(".bn-filter-panel, .bn-filter-sheet, .bn-filter");
+    var report = document.querySelector(".bn-report");
+    if (report) dressReport(report);
+    var panels = document.querySelectorAll(".bn-filter-panel, .bn-filter-sheet, .bn-filter-body, .bn-sheet");
     for (var i = 0; i < panels.length; i++) dressFilter(panels[i]);
   }
   try {

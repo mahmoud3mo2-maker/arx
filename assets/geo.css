@@ -241,3 +241,11 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 }
 .bn-sheet { max-height: 88vh; overflow-y: auto; }
 .bn-sheet .bn-report-actions { position: sticky; bottom: 0; padding-bottom: 6px; background: inherit; }
+
+/* the report panel: reasons show the pick, footer stays inside the panel */
+.bn-report { max-height: 88vh; overflow-y: auto; }
+.bn-report-reason { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bn-report-reason[aria-pressed="true"] { background: var(--bn-sunken); box-shadow: inset 0 0 0 1px var(--bn-ink); }
+.bn-report-reason[aria-pressed="true"] .arx-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--bn-ink); }
+.bn-report-reason .arx-radio { border-color: var(--bn-line-strong, #3a3a3a); }
+.bn-report .bn-report-actions, .bn-report footer { position: sticky; bottom: 0; padding-bottom: 8px; background: inherit; }
