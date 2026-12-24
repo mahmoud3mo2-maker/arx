@@ -110,7 +110,9 @@
     }
     var th = threadById(openId);
     var ar = lang() === "ar";
-    var rows = THREADS.map(function (x) {
+    var listThreads = THREADS.slice();
+    if (th && !THREADS.some(function (x) { return x.id === th.id; })) listThreads = [th].concat(listThreads);
+    var rows = listThreads.map(function (x) {
       return (
         '<li><button type="button" class="arx-chat-row' + (x.id === openId ? " is-active" : "") + '" data-thread="' + x.id + '">' +
         '<span class="arx-chat-av" style="background:' + x.tint + '">' + esc(t(x.initials)) + "</span>" +
