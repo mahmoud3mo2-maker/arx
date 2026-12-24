@@ -758,6 +758,8 @@
   .bn-shell .bn-tabs {
     position: sticky;
     top: 0;
+    bottom: auto !important;
+    inset-block-end: auto !important;
     align-self: start;
     height: 100dvh !important;
     max-height: 100dvh;
