@@ -52,6 +52,26 @@ FEAT = {
     'offplan': ('Off-plan', 'تحت الإنشاء'),
 }
 A = 'https://mahmoud3mo2-maker.github.io/arx/assets/'
+# a card that only had a room now opens on a building (see assets/PHOTO-CREDITS.md)
+NEW_EXT = {
+    'p37-EOOT4G45.jpg': 'ext-01-alex-miami.jpg',
+    'p41-O7FFNNHL.jpg': 'ext-02-cairo-nasr-city.jpg',
+    'p36-JAUWD2WL.jpg': 'ext-03-giza-october.jpg',
+    'p42-52EXXQJU.jpg': 'ext-04-giza-dokki.jpg',
+    'p44-YW44WIHH.jpg': 'ext-05-giza-mohandessin.jpg',
+    'p35-G5QSGD2A.jpg': 'ext-06-giza-faisal.jpg',
+    'p46-FTUQOGGL.jpg': 'ext-07-qalyubia-shubra.jpg',
+    'mkt-a1.jpg': 'ext-08-riyadh-olaya.jpg',
+    'mkt-a7.jpg': 'ext-09-riyadh-narjis.jpg',
+    'mkt-a3.jpg': 'ext-10-jeddah-hamra.jpg',
+    'mkt-a4.jpg': 'ext-11-jeddah-rawdah.jpg',
+    'mkt-a2.jpg': 'ext-12-khobar.jpg',
+    'mkt-b1.jpg': 'ext-13-dubai-marina.jpg',
+    'mkt-b2.jpg': 'ext-14-downtown-dubai.jpg',
+    'mkt-b3.jpg': 'ext-15-business-bay.jpg',
+    'mkt-b4.jpg': 'ext-16-al-reem.jpg',
+    'mkt-b7.jpg': 'ext-17-khalifa-city.jpg',
+}
 
 # (cc, region, district, kind, deal, price, size, lead still, feature, beds)
 ROWS = [
@@ -167,7 +187,7 @@ for i, row in enumerate(ROWS):
         buckets.append([])
     buckets[seen[key]].append(i)
 for b in buckets:
-    b.sort(key=lambda i: (0 if ROWS[i][7] in EXTERIORS else 1, i))
+    b.sort(key=lambda i: (0 if (ROWS[i][7] in EXTERIORS or ROWS[i][7] in NEW_EXT) else 1, i))
 order = []
 while any(buckets):
     for b in buckets:
@@ -197,9 +217,12 @@ for idx, (cc, region_id, district_en, kind, deal, price, size, lead, feat, beds)
     if deal == 'rent':
         t_ar += ' للإيجار'
         t_en += ' for rent'
-    stills = [lead]
-    if lead not in INTERIORS and pi < len(pool):
-        stills.append(pool[pi]); pi += 1
+    if lead in NEW_EXT:
+        stills = [NEW_EXT[lead], lead]
+    else:
+        stills = [lead]
+        if lead not in INTERIORS and pi < len(pool):
+            stills.append(pool[pi]); pi += 1
     for s in stills:
         used[s] = used.get(s, 0) + 1
     listings.append({
