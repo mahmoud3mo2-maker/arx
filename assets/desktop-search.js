@@ -149,7 +149,7 @@
       var tries = Number(feed.getAttribute("data-arx-more") || "0");
       var lastN = Number(feed.getAttribute("data-arx-n") || "0");
       var nowN = feed.querySelectorAll(":scope > .bn-card").length;
-      if (more && tries < 4 && nowN !== lastN) {
+      if (more && tries < 12 && nowN !== lastN) {
         feed.setAttribute("data-arx-more", String(tries + 1));
         feed.setAttribute("data-arx-n", String(nowN));
         more.click();
