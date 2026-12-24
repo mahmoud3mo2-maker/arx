@@ -20,8 +20,38 @@
 
   /* ---- listing index: photo file -> listing record ---- */
   var posts = [];
+  /* a post the user published lives in the app's store, not in the demo set:
+     read it back so the grid can carry it in its own country */
+  function storeMine() {
+    var out = [];
+    try {
+      var st = JSON.parse(localStorage.getItem("arx.store") || "{}");
+      (st.posts || []).forEach(function (p) {
+        if (!p || String(p.id).indexOf("mine-") !== 0) return;
+        var t = (p.title && (p.title.ar || p.title.en)) || "";
+        var l = (p.location && (p.location.ar || p.location.en)) || "";
+        out.push({
+          id: p.id,
+          photos: (p.photos && p.photos.length ? p.photos : [p.photo]).filter(Boolean),
+          title: { ar: t, en: t },
+          location: { ar: l, en: l },
+          price: (p.price && (p.price.ar || p.price.en)) || 0,
+          country: p.country || "EG",
+          kind: p.kind || "",
+          numPrice: Number(p.numPrice || 0) || 0,
+          mine: 1
+        });
+      });
+    } catch (e) {}
+    return out;
+  }
   function refreshPosts() {
     posts = window.__ARX_DEMO_POSTS || [];
+    var mine = storeMine();
+    mine.forEach(function (m) {
+      for (var i = 0; i < posts.length; i++) if (posts[i].id === m.id) return;
+      posts.unshift(m);
+    });
     var byId = {};
     (window.ARX_LISTINGS || []).forEach(function (x) { byId[x.id] = x; });
     if (posts.length) {
@@ -228,6 +258,14 @@
       var img = tiles[i].querySelector("img");
       var b = img ? base(img.getAttribute("src")) : "";
       var found = -1;
+      /* the user's own posts are recognised by their place, not by their photo */
+      var txt = tiles[i].innerText || tiles[i].textContent || "";
+      for (var m = 0; m < remaining.length && found < 0; m++) {
+        if (!remaining[m].mine) continue;
+        var ml = (remaining[m].location && (remaining[m].location.ar || remaining[m].location.en)) || "";
+        var head = ml.split("،")[0].split(",")[0].trim();
+        if (head && txt.indexOf(head) >= 0) found = m;
+      }
       for (var j = 0; j < remaining.length && found < 0; j++) {
         var ps = remaining[j].photos || [];
         for (var k = 0; k < ps.length; k++) if (base(ps[k]) === b) { found = j; break; }

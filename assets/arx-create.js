@@ -21,6 +21,14 @@
     if (window.ARX_MONEY) return window.ARX_MONEY(n, code, lang());
     return String(Math.round(Number(n) || 0));
   }
+  /* the app builds the new post itself; these two let it be right the first time */
+  window.ARX_PLACE = window.ARX_PLACE || { country: startCountry(), region: "", district: "", text: "" };
+  window.ARX_PRICE = function (raw) {
+    var code = (window.ARX_PLACE && window.ARX_PLACE.country) || startCountry();
+    var n = Number(String(raw == null ? "" : raw).replace(/[^0-9.]/g, "")) || 0;
+    if (window.ARX_MONEY) return { en: window.ARX_MONEY(n, code, "en"), ar: window.ARX_MONEY(n, code, "ar") };
+    return { en: "EGP " + n, ar: n + " ج.م" };
+  };
   function el(tag, cls, html) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -117,6 +125,7 @@
       var rName = lang() === "ar" ? s.r.name.ar : s.r.name.en;
       var text = dName ? dName + "، " + rName : rName;
       setNative(input, text);
+      window.ARX_PLACE = { country: s.c.code, region: s.r.id, district: s.d ? s.d.en : "", text: text };
       var note = block.querySelector(".arx-place-note");
       if (!note) { note = el("p", "arx-place-note"); block.appendChild(note); }
       note.textContent = L("Published as: " + text, "هيتنشر باسم: " + text);
@@ -250,12 +259,12 @@
       if (!code) continue;
       var n = Number(String((p.price && (p.price.ar || p.price.en)) || "").replace(/[^0-9.]/g, "")) || 0;
       p.country = code;
+      p.numPrice = n;
       if (n && window.ARX_MONEY) p.price = { en: window.ARX_MONEY(n, code, "en"), ar: window.ARX_MONEY(n, code, "ar") };
       changed = true;
     }
     if (!changed) return false;
     try { localStorage.setItem("arx.store", JSON.stringify(store)); } catch (e) { return false; }
-    setTimeout(function () { try { location.reload(); } catch (e) {} }, 200);
     return true;
   }
   function formValues() {
