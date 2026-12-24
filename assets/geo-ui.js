@@ -741,7 +741,13 @@
     setTimeout(renderSearch, 120);
   }, true);
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") setTimeout(renderSearch, 260);
+    if (e.key !== "Enter") return;
+    /* the place suggestions hang under the field: they go the moment a query
+       is submitted, so they cannot sit over the header */
+    var sug = document.querySelector(".arx-sug");
+    if (sug) sug.style.display = "none";
+    state.q = "";
+    setTimeout(renderSearch, 260);
   }, true);
 
   var queued = false;
