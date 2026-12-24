@@ -411,10 +411,19 @@
     var more = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (b) {
       return /\u0623\u0643\u062b\u0631|more/i.test(b.textContent || "");
     })[0];
-    var pages = Number(feed.getAttribute("data-arx-pages") || "0");
-    if (more && pages < 10) {
-      feed.setAttribute("data-arx-pages", String(pages + 1));
-      more.click();
+    if (more && !feed.__arxPulling) {
+      feed.__arxPulling = true;
+      var rounds = 0;
+      (function pull() {
+        var b = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (x) {
+          return /\u0623\u0643\u062b\u0631|more/i.test(x.textContent || "");
+        })[0];
+        if (!b || rounds >= 12) { feed.__arxPulling = false; return; }
+        rounds++;
+        try { b.scrollIntoView({ block: "center" }); } catch (e) {}
+        b.click();
+        setTimeout(pull, 1100);
+      })();
       return true;
     }
 
