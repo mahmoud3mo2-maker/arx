@@ -742,3 +742,25 @@
 .arx-card-body strong, .arx-card-body b, .arx-card-body span {
   white-space: normal; overflow: visible; text-overflow: clip;
 }
+
+/* ---------- the rail is a fixed sidebar ----------
+   .bn-shell was a hidden scroll container, so anything that scrolled it (the
+   app after a repaint, a focus jump) dragged the whole rail up the screen: the
+   nav sat at y=664 with the window at 0. Clip the shell so it cannot scroll at
+   all, and pin the rail to the top of the viewport as a second guard. */
+@media (min-width: 900px) {
+  .bn-shell {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: clip !important;
+    overscroll-behavior: none;
+  }
+  .bn-shell .bn-tabs {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh !important;
+    max-height: 100dvh;
+    z-index: 40;
+  }
+}
