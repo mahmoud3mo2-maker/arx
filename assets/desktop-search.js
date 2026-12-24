@@ -3,7 +3,8 @@
    column into a grid, folds the two entry cards into one segmented row, drops the
    stories (they belong on the feed) and puts a real heading over the count. */
 (function () {
-  if (window.innerWidth < 900) return;
+  /* the results tidy applies on both builds; the authored layout is desktop only */
+  function isDesktop() { return window.innerWidth >= 900; }
 
   function lang() {
     var d = document.documentElement;
@@ -156,10 +157,15 @@
     var count = feed.querySelector(".bn-filter-count");
     var entry = feed.querySelector(".bn-entry");
     var isSearch = !!(count && entry);
-    feed.classList.toggle("arx-search", isSearch);
+    feed.classList.toggle("arx-search", isSearch && isDesktop());
     if (!isSearch) {
       var old = feed.querySelector(".arx-search-head");
       if (old) old.remove();
+      return;
+    }
+    if (!isDesktop()) {
+      var oldHead = feed.querySelector(".arx-search-head");
+      if (oldHead) oldHead.remove();
       return;
     }
     var head = feed.querySelector(".arx-search-head");
