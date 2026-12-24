@@ -1179,7 +1179,7 @@
   var AR_DIGITS = ["\u0660","\u0661","\u0662","\u0663","\u0664","\u0665","\u0666","\u0667","\u0668","\u0669"];
   function digits(s, lang) {
     if (lang !== "ar") return String(s);
-    return String(s).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
+    return String(s).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; }).replace(/\./g, "\u066b");
   }
   function money(v, code, lang, deal) {
     var c = CUR[code] || CUR.EG, n = Number(v) || 0, txt, tail = "";
