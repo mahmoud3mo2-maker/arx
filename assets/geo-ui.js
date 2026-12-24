@@ -397,6 +397,7 @@
     var cards = Array.prototype.slice.call(feed.querySelectorAll(":scope > .bn-card"));
     if (!cards.length) return false;
 
+    feed.classList.add("arx-search");
     var shown = 0;
     cards.forEach(function (card) {
       var img = card.querySelector("img");
@@ -416,7 +417,8 @@
           if (t && t === tt) { country = countryOf(posts[i]); break; }
         }
       }
-      var ok = country === cur();
+      var noPrice = !card.querySelector(".bn-price");
+      var ok = country === cur() && !noPrice;
       card.style.display = ok ? "" : "none";
       if (!ok) return;
       shown++;
