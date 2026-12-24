@@ -52,9 +52,11 @@
       if (el.closest(".bn-tab") || el.closest(".arx-chat") || el.closest(".arx-mlist")) continue;
       var txt = String(el.textContent || "").trim();
       var aria = el.getAttribute("aria-label") || "";
-      if (/^(الرسائل|Messages)$/.test(txt) || /^(الرسائل|Messages)$/.test(aria)) {
+      /* the rail item may carry an icon or a count of its own, so match on the
+         label rather than on an exact string */
+      if (/^(الرسائل|Messages)(\s|$)/.test(txt) || /^(الرسائل|Messages)(\s|$)/.test(aria)) {
         var r = el.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0 && r.top < 500) return el;
+        if (r.width > 0 && r.height > 0) return el;
       }
     }
     return null;
