@@ -122,7 +122,10 @@
       var nArea = parseInt(digits, 10);
       if (nArea >= 20 && nArea <= 5000) areaSqm = nArea;
     }
-    if (areaSqm && L1.price) {
+    /* per metre is a sale figure: on a rent listing the same division is a
+       monthly rate dressed up as a price, so it is left out */
+    var dealSale = String((post0 && post0.deal) || L1.deal || "sale").toLowerCase() !== "rent";
+    if (areaSqm && L1.price && dealSale) {
       rows.push([L("Price per m²", "سعر المتر"), money(Math.round(L1.price / areaSqm))]);
     }
     if (L1.area) rows.push([L("District", "الحي"), L1.area]);
