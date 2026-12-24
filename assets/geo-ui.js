@@ -355,6 +355,7 @@
     if (!count) return false;
     var cards = Array.prototype.slice.call(feed.querySelectorAll(":scope > .bn-card"));
     if (!cards.length) return false;
+
     var shown = 0;
     cards.forEach(function (card) {
       var img = card.querySelector("img");
@@ -376,11 +377,50 @@
       }
       var ok = country === cur();
       card.style.display = ok ? "" : "none";
-      if (ok) shown++;
+      if (!ok) return;
+      shown++;
+
+      var head = card.querySelector(".bn-post-head");
+      if (head && head.getAttribute("data-arx-head") !== "1") {
+        Array.prototype.slice.call(head.querySelectorAll("span, i, em")).forEach(function (n) {
+          if (n.children.length) return;
+          var v = (n.textContent || "").trim();
+          if (v.indexOf("\u00b7") >= 0 && /^(\u0648\u0633\u064a\u0637 \u0639\u0642\u0627\u0631\u064a|\u0645\u0627\u0644\u0643|Property|Broker|Agent)/.test(v)) {
+            n.textContent = v.split("\u00b7")[0].trim();
+          }
+        });
+        head.setAttribute("data-arx-head", "1");
+      }
+
+      Array.prototype.slice.call(card.querySelectorAll("span, i, em, small, div")).forEach(function (n) {
+        if (n.children.length) return;
+        var t = (n.textContent || "").trim();
+        if (!/(\u0645\u0641\u064a\u0634 \u062a\u0642\u064a\u064a\u0645\u0627\u062a|No ratings)/.test(t) || t.length > 40) return;
+        var only = lang() === "ar" ? "\u0645\u0641\u064a\u0634 \u062a\u0642\u064a\u064a\u0645\u0627\u062a" : "No ratings";
+        if (t !== only) n.textContent = only;
+        var row = n.parentNode;
+        if (!row) return;
+        Array.prototype.slice.call(row.children).forEach(function (sib) {
+          if (sib === n) return;
+          var v = (sib.textContent || "").trim();
+          if (/^[\u0660-\u0669\d]+[\u066b.]?[\u0660-\u0669\d]*$/.test(v)) sib.style.display = "none";
+        });
+      });
     });
+
+    var more = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (b) {
+      return /\u0623\u0643\u062b\u0631|more/i.test(b.textContent || "");
+    })[0];
+    var pages = Number(feed.getAttribute("data-arx-pages") || "0");
+    if (more && pages < 10) {
+      feed.setAttribute("data-arx-pages", String(pages + 1));
+      more.click();
+      return true;
+    }
+
     setCount(shown);
     var num = window.ARX_DIGITS ? window.ARX_DIGITS(String(shown), lang()) : String(shown);
-    var line = num + " " + (lang() === "ar" ? "نتيجة" : "results");
+    var line = num + " " + (lang() === "ar" ? "\u0646\u062a\u064a\u062c\u0629" : "results");
     if ((count.textContent || "").trim() !== line) count.textContent = line;
     return true;
   }
