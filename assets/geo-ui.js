@@ -255,4 +255,17 @@
   else build();
   try { new MutationObserver(build).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   window.addEventListener("arx:country", build);
+  window.__arxGeoDebug = function () {
+    var grid = document.querySelector('main div[style*="grid-template-columns"]');
+    var tiles = grid ? Array.prototype.slice.call(grid.children) : [];
+    return {
+      posts: posts.length,
+      cur: cur(),
+      sample: tiles.slice(0, 4).map(function (t) {
+        var i = t.querySelector("img");
+        var p = i ? postFor(i.getAttribute("src")) : null;
+        return (p ? (p.id + ":" + (p.country || "?") + ":" + countryOf(p)) : "null");
+      })
+    };
+  };
 })();
