@@ -22,6 +22,32 @@
     return L("EGP " + s, s + " ج.م");
   }
 
+  /* a post the user published has no demo record behind it: build the same
+     kind of record from the store so its page is laid out like a listing */
+  function mineRecord(text) {
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return null; }
+    var posts = st.posts || [];
+    for (var i = 0; i < posts.length; i++) {
+      var p = posts[i];
+      if (!p || String(p.id).indexOf("mine-") !== 0) continue;
+      var t = (p.title && (p.title.ar || p.title.en)) || "";
+      if (!t || text.indexOf(t) < 0) continue;
+      var loc = (p.location && (p.location.ar || p.location.en)) || "";
+      var parts = loc.split(/،|,/);
+      return {
+        id: p.id,
+        photos: (p.photos && p.photos.length ? p.photos : [p.photo]).filter(Boolean),
+        area: (parts[0] || "").trim(),
+        city: (parts[1] || "").trim(),
+        price: Number(p.numPrice || 0) || 0,
+        country: p.country || "EG",
+        mine: 1
+      };
+    }
+    return null;
+  }
+
   function listingFor(text) {
     var all = window.ARX_LISTINGS || [];
     var best = null;
@@ -54,7 +80,7 @@
       side.appendChild(body);
     }
     var sideEl = screen.querySelector(":scope > .arx-detail-side");
-    var L1 = listingFor(body.innerText || "");
+    var L1 = listingFor(body.innerText || "") || mineRecord(body.innerText || "");
     if (!L1 || sideEl.getAttribute("data-built") === L1.id) return;
 
     // gallery: strip of the listing's photos + count
@@ -95,10 +121,10 @@
     var POSTS = window.__ARX_DEMO_POSTS || [];
     var post = null;
     for (var pi = 0; pi < POSTS.length; pi++) { if (POSTS[pi] && POSTS[pi].id === L1.id) { post = POSTS[pi]; break; } }
-    CCY = (post && post.country) || "EG";
+    CCY = (post && post.country) || L1.country || "EG";
     var AUTH = (window.ARX_AUTHORS || {})[(post && post.authorId) || ""] || null;
-    var posterName = AUTH ? L(AUTH.name.en, AUTH.name.ar) : L("Property owner", "مالك العقار");
-    var agency = AUTH ? L(AUTH.agency.en, AUTH.agency.ar) : L("Listed on Arx", "معروض على أركس");
+    var posterName = L1.mine ? L("You", "أنت") : AUTH ? L(AUTH.name.en, AUTH.name.ar) : L("Property owner", "مالك العقار");
+    var agency = L1.mine ? L("Your listing on Arx", "إعلانك على أركس") : AUTH ? L(AUTH.agency.en, AUTH.agency.ar) : L("Listed on Arx", "معروض على أركس");
     var reply = AUTH ? L(AUTH.reply.en, AUTH.reply.ar) : "";
     broker.innerHTML =
       '<span class="arx-broker-av">' + esc(posterName.slice(0, 2)) + "</span>" +

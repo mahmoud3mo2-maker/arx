@@ -46,6 +46,7 @@
     return out;
   }
   function refreshPosts() {
+    fixCountries();
     posts = window.__ARX_DEMO_POSTS || [];
     var mine = storeMine();
     mine.forEach(function (m) {
@@ -107,6 +108,21 @@
       }
     });
     return best;
+  }
+  /* a listing's country comes from its place: correct a seed that disagrees */
+  function fixCountries() {
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("arx.store") || "null"); } catch (e) { return; }
+    if (!st || !st.posts) return;
+    var changed = false;
+    st.posts.forEach(function (p) {
+      if (!p) return;
+      var loc = (p.location && (p.location.ar || p.location.en)) || "";
+      if (!loc) return;
+      var pl = placeOf({ location: { ar: loc, en: loc } });
+      if (pl && pl.country && pl.country !== p.country) { p.country = pl.country; changed = true; }
+    });
+    if (changed) { try { localStorage.setItem("arx.store", JSON.stringify(st)); } catch (e) {} }
   }
   function countryOf(post) {
     if (post && post.country) return post.country;
