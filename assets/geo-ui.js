@@ -22,6 +22,18 @@
   var posts = [];
   function refreshPosts() {
     posts = window.__ARX_DEMO_POSTS || [];
+    var byId = {};
+    (window.ARX_LISTINGS || []).forEach(function (x) { byId[x.id] = x; });
+    if (posts.length) {
+      posts.forEach(function (p) {
+        var l = byId[p.id];
+        if (l) {
+          p.numPrice = Number(l.price) || 0;
+          if (l.photos && l.photos.length) p.photos = l.photos;
+        }
+      });
+      return;
+    }
     if (!posts.length) {
       posts = (window.ARX_LISTINGS || []).map(function (x) {
         return { id: x.id, photos: x.photos || [], title: { ar: x.title, en: x.title }, location: { ar: (x.area || "") + "، " + (x.city || ""), en: (x.area || "") + ", " + (x.city || "") }, price: x.price, country: x.country || "EG", kind: "" };
@@ -211,13 +223,13 @@
           if (loc.indexOf(state.district) < 0) ok = false;
         }
         if (ok && state.type && (post.kind || "") !== state.type) ok = false;
-        if (ok && state.max && Number(post.price) > state.max) ok = false;
+        if (ok && state.max && (post.numPrice || Number(post.price) || 0) > state.max) ok = false;
       } else {
         ok = false;
       }
       if (post && window.ARX_MONEY) {
         var span = tile.querySelector("span");
-        if (span) span.textContent = window.ARX_MONEY(post.price, countryOf(post), lang(), post.deal);
+        if (span) span.textContent = window.ARX_MONEY(post.numPrice || Number(post.price) || 0, countryOf(post), lang(), post.deal);
       }
       tile.style.display = ok ? "" : "none";
       if (ok) shown++;
