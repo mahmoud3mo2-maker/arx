@@ -319,27 +319,29 @@
     }
   }
 
-  /* the post is the user's own: say where it lives, on the page itself */
+  /* the post is the user's own: say where it lives, in the post's own column.
+     On desktop the side column is built by desktop-layout, which adds this line
+     itself; here we only handle the phone, and only after the card. */
   function profileLine() {
+    var stray = document.querySelectorAll(".arx-mine-note");
     var card = document.querySelector(".bn-card");
-    if (!card) return;
-    var text = document.body.innerText || "";
+    var side = document.querySelector(".arx-detail-side");
+    if (side) { for (var i = 0; i < stray.length; i++) if (stray[i].parentNode !== side) stray[i].remove(); return; }
+    if (!card) { for (var j = 0; j < stray.length; j++) stray[j].remove(); return; }
     var st = null;
     try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return; }
     var posts = (st.posts || []).filter(function (p) { return p && String(p.id).indexOf("mine-") === 0; });
+    var text = document.body.innerText || "";
     var mine = null;
-    for (var i = 0; i < posts.length; i++) {
-      var t = (posts[i].title && (posts[i].title.ar || posts[i].title.en)) || "";
-      if (t && text.indexOf(t) >= 0) { mine = posts[i]; break; }
+    for (var k = 0; k < posts.length; k++) {
+      var t = (posts[k].title && (posts[k].title.ar || posts[k].title.en)) || "";
+      if (t && text.indexOf(t) >= 0) { mine = posts[k]; break; }
     }
-    var host = document.querySelector(".arx-detail-side") || card.parentNode;
-    var all = document.querySelectorAll(".arx-mine-note");
-    for (var k = 0; k < all.length; k++) if (all[k].parentNode !== host) all[k].remove();
-    var line = host.querySelector(".arx-mine-note");
-    if (!mine) { if (line) line.remove(); return; }
+    var line = document.querySelector(".arx-mine-note");
+    if (!mine) { for (var m = 0; m < stray.length; m++) stray[m].remove(); return; }
     if (!line) {
       line = el("p", "arx-mine-note");
-      host.insertBefore(line, host.firstChild);
+      if (card.parentNode) card.parentNode.insertBefore(line, card.nextSibling);
     }
     line.textContent = L("This is your listing. It shows on your profile and in Explore on this device.", "ده إعلانك. بيظهر على ملفك الشخصي وفي استكشاف على الجهاز ده.");
   }

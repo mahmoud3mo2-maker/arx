@@ -141,6 +141,14 @@
       '<div class="arx-landmarks"><span class="arx-landmark">' + esc(L1.city || "") + "</span>" +
       '<span class="arx-landmark">' + esc(L1.area || "") + "</span></div>";
 
+    if (L1.mine) {
+      var note = sideEl.querySelector(".arx-mine-note");
+      if (!note) {
+        note = el("p", "arx-mine-note");
+        sideEl.insertBefore(note, sideEl.firstChild);
+      }
+      note.textContent = L("This is your listing. It shows on your profile and in Explore on this device.", "ده إعلانك. بيظهر على ملفك الشخصي وفي استكشاف على الجهاز ده.");
+    }
     sideEl.appendChild(facts);
     sideEl.appendChild(broker);
     sideEl.appendChild(place);
