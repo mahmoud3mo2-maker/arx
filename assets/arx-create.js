@@ -321,9 +321,6 @@
 
   /* the post is the user's own: say where it lives, on the page itself */
   function profileLine() {
-    var screen = document.querySelector(".bn-detail, .bn-screen");
-    var side = document.querySelector(".arx-detail-side") || screen;
-    if (!side) return;
     var card = document.querySelector(".bn-card");
     if (!card) return;
     var text = document.body.innerText || "";
@@ -336,6 +333,8 @@
       if (t && text.indexOf(t) >= 0) { mine = posts[i]; break; }
     }
     var host = document.querySelector(".arx-detail-side") || card.parentNode;
+    var all = document.querySelectorAll(".arx-mine-note");
+    for (var k = 0; k < all.length; k++) if (all[k].parentNode !== host) all[k].remove();
     var line = host.querySelector(".arx-mine-note");
     if (!mine) { if (line) line.remove(); return; }
     if (!line) {
