@@ -95,7 +95,9 @@ window.ARX_CHAT = {
    Egypt keeps the five threads above exactly as they were. A Saudi or Emirati
    visitor reads that country's brokers, that country's places and that
    country's currency, with the same five rows and the same unread behaviour:
-   one thread carrying two unread messages, so the tab badge still reads ٢. */
+   one thread carrying two unread messages, so the tab badge still reads ٢.
+   Each country's conversations are written separately, in its own dialect and
+   about its own business: no line is shared between two countries. */
 (function () {
   var EG_T = window.ARX_CHAT.threads;
   var EG_C = window.ARX_CHAT.card;
@@ -118,14 +120,13 @@ window.ARX_CHAT = {
       time: { en: "Just now", ar: "الآن" },
       unread: 0,
       messages: [
-        { me: false, time: "10:02", text: { en: "Good morning. The flat in Al Olaya you asked about is still available.", ar: "صباح الخير، الشقة في العليا اللي سألت عنها لا تزال متاحة." } },
-        { me: true, time: "10:05", text: { en: "Morning. Is it the one in the video?", ar: "صباح النور. هي نفس الشقة اللي في الفيديو؟" } },
-        { me: false, time: "10:06", text: { en: "Yes, 180 m², fifth floor, lift, handed over fully finished.", ar: "نعم، ١٨٠ متر، الدور الخامس، مصعد، وتسليم كامل التشطيب." } },
-        { me: true, time: "10:09", text: { en: "What is the price now, and is there room to negotiate?", ar: "كم السعر الآن، وهل هناك مجال للتفاوض؟" } },
-        { me: false, time: "10:11", text: { en: "1.85 million riyals, and the owner will look at a serious offer.", ar: "١٫٨٥ مليون ريال، والمالك يسمع في العرض الجدي." } },
-        { me: false, time: "10:11", card: true },
-        { me: false, time: "10:12", text: { en: "I can show you the flat tomorrow at five, or Saturday morning.", ar: "أقدر أوريك الشقة بكرة الساعة خمسة، أو السبت الصبح." } },
-        { me: true, time: "10:14", text: { en: "Saturday morning works. Ten o'clock?", ar: "السبت الصبح مناسب. عشرة؟" } }
+        { me: false, time: "10:02", text: { en: "Hello, the 180 m² flat in Al Olaya is still on the market.", ar: "هلا بك، شقة العليا ١٨٠ متر لا تزال متاحة." } },
+        { me: true, time: "10:04", text: { en: "Hi. I want to see it. Does Saturday afternoon suit the owner?", ar: "هلا. أبي أشوفها، يناسبه السبت العصر؟" } },
+        { me: false, time: "10:06", text: { en: "Saturday afternoon he cannot, he has another appointment. Would Sunday after Maghrib do?", ar: "السبت العصر المالك ما يقدر، عنده موعد ثاني. يناسبك الأحد بعد المغرب؟" } },
+        { me: true, time: "10:08", text: { en: "Sunday after Maghrib is fine. And is there room on the price?", ar: "الأحد بعد المغرب تمام. والسعر فيه مجال؟" } },
+        { me: false, time: "10:09", text: { en: "1.85 million, and with cash the owner comes down a little.", ar: "١٫٨٥ مليون، ولو الدفع كاش المالك ينزل شوي." } },
+        { me: false, time: "10:09", card: true },
+        { me: true, time: "10:11", text: { en: "Right, I will look on Sunday and come back to you.", ar: "طيب، أشوفها الأحد وأرد لك." } }
       ]
     },
     {
@@ -138,9 +139,9 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمس" },
       unread: 0,
       messages: [
-        { me: false, time: "17:20", text: { en: "The villa in Al Malqa is free from Sunday if you want to see it.", ar: "الفيلا في الملقا فاضية من الأحد إذا تحب تشوفها." } },
-        { me: true, time: "17:31", text: { en: "What is the last price?", ar: "كم آخر سعر؟" } },
-        { me: false, time: "17:34", text: { en: "4.2 million, and the kitchen stays.", ar: "٤٫٢ مليون، والمطبخ يبقى." } }
+        { me: false, time: "16:40", text: { en: "The Al Malqa villa: if you are serious, cash only, I do not want a bank in it.", ar: "فيلا الملقا: إذا أنت جاد، بيع كاش فقط، ما أبي بنك في الموضوع." } },
+        { me: true, time: "16:52", text: { en: "Understood. The bank valuation matters to me for the finance, can you hold two days?", ar: "مفهوم. التقييم البنكي يهمني عشان التمويل، تنطرني يومين؟" } },
+        { me: false, time: "17:05", text: { en: "I can wait, but a man saw it yesterday and promised me an answer today.", ar: "ما عندي مانع أنطرك، بس واحد شافه أمس ووعدني يرد اليوم." } }
       ]
     },
     {
@@ -153,9 +154,10 @@ window.ARX_CHAT = {
       time: { en: "10:12", ar: "١٠:١٢" },
       unread: 2,
       messages: [
-        { me: false, time: "09:58", text: { en: "One more photo of the flat, the entrance this time.", ar: "أرسلت لك صورة ثانية للشقة، المدخل هذه المرة." } },
-        { me: true, time: "10:10", text: { en: "Got it. The entrance looks better than the listing photos.", ar: "وصلت. المدخل أحلى من صور الإعلان." } },
-        { me: false, time: "10:12", text: { en: "I am there until six if you want to see it today.", ar: "أنا موجودة إلى السادسة إذا تحب تشوفها اليوم." } }
+        { me: false, time: "09:58", text: { en: "The Narjis rent is 6,200 a year, and I want one cheque or two.", ar: "إيجار النرجس ٦٢٠٠ في السنة، وأبي شيك واحد أو شيكين." } },
+        { me: true, time: "10:06", text: { en: "Two cheques is possible. Who pays the electricity?", ar: "شيكين ممكن. الكهرباء على مين؟" } },
+        { me: false, time: "10:09", text: { en: "Electricity on you, water on me. The keys are ready from the first of the month.", ar: "الكهرباء عليك، والمويه علي. والمفتاح جاهز من أول الشهر." } },
+        { me: false, time: "10:12", text: { en: "And if you want to sit with me at the office today, I am there until four.", ar: "وإذا تبي تمر المكتب اليوم، أنا موجودة إلى أربع." } }
       ]
     },
     {
@@ -168,9 +170,10 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمس" },
       unread: 0,
       messages: [
-        { me: false, time: "19:10", text: { en: "The villa handover is next month, the finishes are done.", ar: "تسليم الفيلا الشهر القادم، والتشطيبات انتهت." } },
-        { me: true, time: "19:22", text: { en: "Can I see it on site this week?", ar: "أقدر أشوفها على الطبيعة هذا الأسبوع؟" } },
-        { me: false, time: "19:44", text: { en: "Thursday at four works, I will be there.", ar: "الخميس الساعة أربعة مناسب، سأكون هناك." } }
+        { me: false, time: "19:10", text: { en: "The Hittin finishing offer: 480 thousand including materials, ninety days.", ar: "عرض تشطيب حطين: ٤٨٠ ألف شامل المواد، وتسعين يوم." } },
+        { me: true, time: "19:22", text: { en: "Are the doors and the marble inside that number?", ar: "الأبواب والرخام داخل الرقم؟" } },
+        { me: false, time: "19:31", text: { en: "Doors yes. Marble is optional, we add it for 65 thousand.", ar: "الأبواب نعم. الرخام اختياري، نضيفه بـ٦٥ ألف." } },
+        { me: true, time: "19:40", text: { en: "I want it complete. Send the contract and I will sign it.", ar: "أبيه كامل. أرسل العقد وأنا أوقعه." } }
       ]
     },
     {
@@ -183,8 +186,8 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمس" },
       unread: 0,
       messages: [
-        { me: false, time: "12:02", text: { en: "The deposit is two months, do you want me to hold the Khobar flat?", ar: "التأمين شهران، تبي أحجز لك شقة الخبر؟" } },
-        { me: true, time: "12:30", text: { en: "Hold it until Thursday and I will confirm.", ar: "احجزها إلى الخميس وأنا أأكد." } }
+        { me: false, time: "12:02", text: { en: "The Khobar flat is 1.25 million. Shall I get you a bank approval before the viewing?", ar: "شقة الخبر ١٫٢٥ مليون. تبي أطلع لك موافقة بنكية قبل المعاينة؟" } },
+        { me: true, time: "12:30", text: { en: "Get it, and I would like to view on Thursday if that works.", ar: "طلعها، وأبي معاينة الخميس إذا ممكن." } }
       ]
     }
   ];
@@ -207,14 +210,13 @@ window.ARX_CHAT = {
       time: { en: "Just now", ar: "الآن" },
       unread: 0,
       messages: [
-        { me: false, time: "10:02", text: { en: "Good morning. The flat in Dubai Marina you asked about is still available.", ar: "صباح الخير، الشقة في دبي مارينا اللي سألت عنها لا تزال متاحة." } },
-        { me: true, time: "10:05", text: { en: "Morning. Is it the one in the video?", ar: "صباح النور. هي نفس الشقة اللي في الفيديو؟" } },
-        { me: false, time: "10:06", text: { en: "Yes, 150 m², third floor, lift, handed over fully finished.", ar: "نعم، ١٥٠ متر، الدور الثالث، مصعد، وتسليم كامل التشطيب." } },
-        { me: true, time: "10:09", text: { en: "What is the price now, and is there room to negotiate?", ar: "كم السعر الآن، وهل هناك مجال للتفاوض؟" } },
-        { me: false, time: "10:11", text: { en: "2.45 million dirhams, and the owner will look at a serious offer.", ar: "٢٫٤٥ مليون درهم، والمالك يسمع في العرض الجدي." } },
+        { me: false, time: "10:02", text: { en: "Hi, the 150 m² in Dubai Marina is free. Do you want a video before you come down?", ar: "مرحبا، شقة دبي مارينا ١٥٠ متر فاضية. تبا فيديو قبل ما تمر؟" } },
+        { me: true, time: "10:05", text: { en: "Yes, send it. And what are the service charges for the year?", ar: "إيه ابعته. وكم رسوم الخدمة في السنة؟" } },
+        { me: false, time: "10:07", text: { en: "Fourteen dirhams a foot, so about twenty-two thousand a year.", ar: "أربعتعش درهم للقدم، يعني حوالي ٢٢ ألف في السنة." } },
+        { me: true, time: "10:09", text: { en: "Is the 2.45 million final, or is the owner open?", ar: "السعر ٢٫٤٥ مليون نهائي ولا المالك يسمع؟" } },
+        { me: false, time: "10:11", text: { en: "He wants 2.45. We can set a viewing for tomorrow at six if that suits.", ar: "يبا ٢٫٤٥. ونقدر نحدد زيارة بكرة الساعة ست إذا يناسبك." } },
         { me: false, time: "10:11", card: true },
-        { me: false, time: "10:12", text: { en: "I can show you the flat tomorrow at five, or Saturday morning.", ar: "أقدر أوريك الشقة بكرة الساعة خمسة، أو السبت الصبح." } },
-        { me: true, time: "10:14", text: { en: "Saturday morning works. Ten o'clock?", ar: "السبت الصبح مناسب. عشرة؟" } }
+        { me: true, time: "10:13", text: { en: "Tomorrow at six, done.", ar: "بكرة الساعة ست، تم." } }
       ]
     },
     {
@@ -227,9 +229,9 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمس" },
       unread: 0,
       messages: [
-        { me: false, time: "17:20", text: { en: "The flat on Al Reem Island is free from Sunday if you want to see it.", ar: "الشقة في جزيرة الريم فاضية من الأحد إذا تحب تشوفها." } },
-        { me: true, time: "17:31", text: { en: "What is the last price?", ar: "كم آخر سعر؟" } },
-        { me: false, time: "17:34", text: { en: "1.65 million, and the kitchen stays.", ar: "١٫٦٥ مليون، والمطبخ يبقى." } }
+        { me: false, time: "17:20", text: { en: "The Al Reem flat is 1.65 million, and that is my last number.", ar: "شقة جزيرة الريم ١٫٦٥ مليون، وهذا آخر كلامي." } },
+        { me: true, time: "17:31", text: { en: "Is the parking inside that?", ar: "الموقف داخل السعر؟" } },
+        { me: false, time: "17:44", text: { en: "One space, yes. And I can leave the furniture behind if you want it.", ar: "موقف واحد، إيه. وأقدر أخلي لك الأثاث إذا تباه." } }
       ]
     },
     {
@@ -242,9 +244,10 @@ window.ARX_CHAT = {
       time: { en: "10:12", ar: "١٠:١٢" },
       unread: 2,
       messages: [
-        { me: false, time: "09:58", text: { en: "One more photo of the flat, the entrance this time.", ar: "أرسلت لك صورة ثانية للشقة، المدخل هذه المرة." } },
-        { me: true, time: "10:10", text: { en: "Got it. The entrance looks better than the listing photos.", ar: "وصلت. المدخل أحلى من صور الإعلان." } },
-        { me: false, time: "10:12", text: { en: "I am there until six if you want to see it today.", ar: "أنا موجودة إلى السادسة إذا تحب تشوفها اليوم." } }
+        { me: false, time: "09:58", text: { en: "Business Bay is 9,500 a month, paid in four cheques.", ar: "الخليج التجاري ٩٥٠٠ في الشهر، والدفع أربع شيكات." } },
+        { me: true, time: "10:06", text: { en: "Is the chiller on you or on me?", ar: "التبريد عليكم ولا علي؟" } },
+        { me: false, time: "10:10", text: { en: "The chiller is on us. Electricity and water are yours.", ar: "التبريد علينا. الكهرباء والماي عليك." } },
+        { me: false, time: "10:12", text: { en: "You can move in on the first of January, I leave the country on the 28th.", ar: "تقدر تدخل أول يناير، أنا مسافرة يوم ٢٨." } }
       ]
     },
     {
@@ -257,9 +260,9 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمس" },
       unread: 0,
       messages: [
-        { me: false, time: "19:10", text: { en: "The villa handover is next month, the finishes are done.", ar: "تسليم الفيلا الشهر القادم، والتشطيبات انتهت." } },
-        { me: true, time: "19:22", text: { en: "Can I see it on site this week?", ar: "أقدر أشوفها على الطبيعة هذا الأسبوع؟" } },
-        { me: false, time: "19:44", text: { en: "Thursday at four works, I will be there.", ar: "الخميس الساعة أربعة مناسب، سأكون هناك." } }
+        { me: false, time: "19:10", text: { en: "The Dubai Hills villa is ready, we need a date to walk the snag list.", ar: "فيلا دبي هيلز جاهزة، نبا موعد نمشي فيه قائمة الملاحظات." } },
+        { me: true, time: "19:22", text: { en: "Thursday morning. And I want the engineer's report before handover.", ar: "الخميس الصبح. وأبا تقرير المهندس قبل التسليم." } },
+        { me: false, time: "19:44", text: { en: "Thursday half nine, and the report goes out to you the same day.", ar: "الخميس تسعة ونص، والتقرير ينرسل لك نفس اليوم." } }
       ]
     },
     {
@@ -272,8 +275,9 @@ window.ARX_CHAT = {
       time: { en: "Yesterday", ar: "أمس" },
       unread: 0,
       messages: [
-        { me: false, time: "12:02", text: { en: "The deposit is two months, do you want me to hold the chalet on Marjan Island?", ar: "التأمين شهران، تبي أحجز لك الشاليه في جزيرة المرجان؟" } },
-        { me: true, time: "12:30", text: { en: "Hold it until Thursday and I will confirm.", ar: "احجزه إلى الخميس وأنا أأكد." } }
+        { me: false, time: "12:02", text: { en: "The Marjan chalet is 14,000 a night, three nights minimum.", ar: "شاليه المرجان ١٤٠٠٠ في الليلة، وأقل شي ثلاث ليالي." } },
+        { me: true, time: "12:30", text: { en: "I only need two, Thursday and Friday.", ar: "أبا ليلتين بس، الخميس والجمعة." } },
+        { me: false, time: "12:41", text: { en: "Under three we cannot, but I will do 12,000 a night across the three.", ar: "أقل من ثلاث ما ينفع، بس بسوي لك ١٢٠٠٠ في الليلة على الثلاث." } }
       ]
     }
   ];
