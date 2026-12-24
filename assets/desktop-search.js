@@ -85,48 +85,42 @@
      and a score with no reviews behind it is not a rating */
   function tidy(feed) {
     var cards = Array.prototype.slice.call(feed.querySelectorAll(":scope > .bn-card"));
-    var seen = {};
-    var seenPhotos = {};
+    var idx = feed.__arxIdx || (feed.__arxIdx = index());
+    var seenKey = {};
+    var seenPhoto = {};
     var shown = 0;
+
     cards.forEach(function (card) {
       var img = card.querySelector("img");
       var src = img ? (img.getAttribute("src") || "").split("?")[0] : "";
       var titleEl = card.querySelector(".bn-title") || card.querySelector(".bn-post-body b, .bn-post-body strong, .bn-post-body h3");
       var title = (titleEl ? titleEl.textContent : (card.getAttribute("aria-label") || "")).trim();
-      if (!src) {
-        var ph = card.querySelector(".bn-photo");
-        var bg = ph && ph.style && ph.style.backgroundImage ? ph.style.backgroundImage : "";
-        src = bg.replace(/^url\("/, "").replace(/"\)$/, "").split("?")[0];
-      }
-      var key = (src || card.getAttribute("aria-label") || "") + "|" + (title || card.getAttribute("aria-label") || "");
-      var idx = feed.__arxIdx || (feed.__arxIdx = index());
       var locEl = card.querySelector(".bn-loc");
       var country = idx.byTitle[title] || idx.byPhoto[base(src)] || countryOfText(locEl ? locEl.textContent : "");
-      var otherCountry = country !== cur();
-      /* a listing tab shows listings: a card with no price is a reel */
       var noPrice = !card.querySelector(".bn-price");
-      /* no photograph twice on one screen: lead the card with another of its own */
-      var photoClash = !!src && !!seenPhotos[src];
-      if (!dup && !photoClash && !otherCountry && !noPrice && src) seenPhotos[src] = 1;
-      if (!otherCountry && !noPrice && photoClash) {
-        var pool = (idx.photosByTitle[title] || []).concat(idx.photosByPhoto[base(src)] || []);
-        var alt = pool.filter(function (p) { return p && !seenPhotos[base(p)]; })[0];
+      card.__arx = { src: src, title: title, country: country };
+      card.setAttribute("data-arx-country", country);
+      card.setAttribute("data-arx-keep", (country === cur() && !noPrice) ? "1" : "0");
+    });
+
+    cards.forEach(function (card) {
+      var info = card.__arx;
+      if (card.getAttribute("data-arx-keep") !== "1") { card.style.display = "none"; return; }
+      var key = (info.src || "") + "|" + (info.title || "");
+      if (seenKey[key]) { card.style.display = "none"; return; }
+      if (info.src && seenPhoto[base(info.src)]) {
+        var pool = (idx.photosByTitle[info.title] || []).concat(idx.photosByPhoto[base(info.src)] || []);
+        var alt = pool.filter(function (u) { return u && !seenPhoto[base(u)]; })[0];
         if (alt) {
           var im = card.querySelector("img");
           if (im) im.setAttribute("src", alt);
-          var pho = card.querySelector(".bn-photo");
-          if (pho && pho.style && pho.style.backgroundImage) pho.style.backgroundImage = 'url("' + alt + '")';
-          seenPhotos[base(alt)] = 1;
-          photoClash = false;
-        }
+          info.src = alt;
+        } else { card.style.display = "none"; return; }
       }
-      var dup = !!seen[key] || otherCountry || noPrice || photoClash;
-      card.setAttribute("data-arx-why", (!dup ? "" : (seen[key] ? "dup" : "") + (otherCountry ? "country:" + country : "") + (noPrice ? "noprice" : "")));
-      card.setAttribute("data-arx-country", country);
-      seen[key] = 1;
-      card.setAttribute("data-arx-dup", dup ? "1" : "0");
-      card.style.display = dup ? "none" : "";
-      if (!dup) shown++;
+      seenKey[key] = 1;
+      if (info.src) seenPhoto[base(info.src)] = 1;
+      card.style.display = "";
+      shown++;
 
       var leaves = card.querySelectorAll("span, i, em, small, div");
       for (var i = 0; i < leaves.length; i++) {
