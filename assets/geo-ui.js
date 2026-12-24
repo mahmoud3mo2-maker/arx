@@ -474,10 +474,12 @@
     var c = cur();
     var host = document.getElementById("arx-cf");
     if (c === "EG") {
+      document.documentElement.classList.remove("arx-cf-on");
       if (host) host.parentNode.removeChild(host);
       return;
     }
     var pool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === c; });
+    document.documentElement.classList.add("arx-cf-on");
     Array.prototype.forEach.call(feed.querySelectorAll(".bn-card"), function (n) { n.style.display = "none"; });
     Array.prototype.forEach.call(document.querySelectorAll('[class*="stor"]'), function (n) {
       if (feed.contains(n) || n.parentNode === feed.parentNode) n.style.display = "none";

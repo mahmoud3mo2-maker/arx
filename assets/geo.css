@@ -353,3 +353,8 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
   .arx-cf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .arx-cf-card { margin: 0; }
 }
+
+/* the app's own feed cards are all Egyptian content, so they are taken out of
+   the country feed entirely; !important beats React re-showing them */
+html.arx-cf-on .bn-feed .bn-card { display: none !important; }
+html.arx-cf-on .bn-feed > #arx-cf { display: block !important; }
