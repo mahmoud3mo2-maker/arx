@@ -14,29 +14,10 @@
     "area": "المعادي",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-bed-ITDQ7U7B.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-site2-SACFZEE7.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg"
     ],
     "size_sqm": 420,
-    "created_at": "2026-12-24T03:24:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 1,
-    "lift": false,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "نور للعقارات",
-      "agency": "نور للعقارات",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-24T03:24:00.000+00:00"
   },
   {
     "id": "demo-l-02",
@@ -45,29 +26,10 @@
     "area": "التجمع الخامس",
     "city": "القاهرة الجديدة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa2-FWUCRQX5.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa3-ZHXRX64P.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-24T03:07:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 2,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "مصطفى السيد",
-      "agency": "Arx Direct",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-24T03:07:00.000+00:00"
   },
   {
     "id": "demo-l-03",
@@ -76,29 +38,10 @@
     "area": "الشيخ زايد",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa5-2FDKRQIB.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa6-FWKRU4UF.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg"
     ],
     "size_sqm": 240,
-    "created_at": "2026-12-24T02:50:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 3,
-    "lift": true,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "حسن عبد الرحمن",
-      "agency": "عقارات المعادي",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-24T02:50:00.000+00:00"
   },
   {
     "id": "demo-l-04",
@@ -107,29 +50,10 @@
     "area": "مدينة نصر",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg"
     ],
     "size_sqm": 320,
-    "created_at": "2026-12-24T02:33:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 4,
-    "lift": false,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "منى حلمي",
-      "agency": "سكنة",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-24T02:33:00.000+00:00"
   },
   {
     "id": "demo-l-05",
@@ -138,29 +62,10 @@
     "area": "مصر الجديدة",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg"
     ],
     "size_sqm": 240,
-    "created_at": "2026-12-24T02:16:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 5,
-    "lift": true,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "البنا للمقاولات",
-      "agency": "البنا للتطوير",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-24T02:16:00.000+00:00"
   },
   {
     "id": "demo-l-06",
@@ -169,29 +74,10 @@
     "area": "الزمالك",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg"
     ],
     "size_sqm": 240,
-    "created_at": "2026-12-24T01:59:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 6,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "نور للعقارات",
-      "agency": "نور للعقارات",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-24T01:59:00.000+00:00"
   },
   {
     "id": "demo-l-07",
@@ -200,29 +86,10 @@
     "area": "المهندسين",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg"
     ],
     "size_sqm": 175,
-    "created_at": "2026-12-24T01:42:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 7,
-    "lift": false,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "مصطفى السيد",
-      "agency": "Arx Direct",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-24T01:42:00.000+00:00"
   },
   {
     "id": "demo-l-08",
@@ -231,29 +98,10 @@
     "area": "الدقي",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg"
     ],
     "size_sqm": 145,
-    "created_at": "2026-12-24T01:25:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 8,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "حسن عبد الرحمن",
-      "agency": "عقارات المعادي",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-24T01:25:00.000+00:00"
   },
   {
     "id": "demo-l-09",
@@ -262,29 +110,10 @@
     "area": "الهرم",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/chalet-BG5IS7A7.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/chalet-BG5IS7A7.jpg"
     ],
     "size_sqm": 85,
-    "created_at": "2026-12-24T01:08:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 9,
-    "lift": true,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "منى حلمي",
-      "agency": "سكنة",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-24T01:08:00.000+00:00"
   },
   {
     "id": "demo-l-10",
@@ -293,29 +122,10 @@
     "area": "الرحاب",
     "city": "القاهرة الجديدة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg"
     ],
     "size_sqm": 125,
-    "created_at": "2026-12-24T00:51:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 1,
-    "lift": false,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "البنا للمقاولات",
-      "agency": "البنا للتطوير",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-24T00:51:00.000+00:00"
   },
   {
     "id": "demo-l-11",
@@ -324,29 +134,10 @@
     "area": "العبور",
     "city": "القليوبية",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg"
     ],
     "size_sqm": 50,
-    "created_at": "2026-12-24T00:34:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 2,
-    "lift": true,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "نور للعقارات",
-      "agency": "نور للعقارات",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-24T00:34:00.000+00:00"
   },
   {
     "id": "demo-l-12",
@@ -355,29 +146,10 @@
     "area": "الشروق",
     "city": "القاهرة الجديدة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg"
     ],
     "size_sqm": 240,
-    "created_at": "2026-12-24T00:17:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 3,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "مصطفى السيد",
-      "agency": "Arx Direct",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-24T00:17:00.000+00:00"
   },
   {
     "id": "demo-l-13",
@@ -386,29 +158,10 @@
     "area": "العين السخنة",
     "city": "السويس",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg"
     ],
     "size_sqm": 220,
-    "created_at": "2026-12-24T00:00:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 4,
-    "lift": false,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "حسن عبد الرحمن",
-      "agency": "عقارات المعادي",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-24T00:00:00.000+00:00"
   },
   {
     "id": "demo-l-14",
@@ -417,29 +170,10 @@
     "area": "السادس من أكتوبر",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-23T23:43:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 5,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "منى حلمي",
-      "agency": "سكنة",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T23:43:00.000+00:00"
   },
   {
     "id": "demo-l-15",
@@ -448,29 +182,10 @@
     "area": "وسط البلد",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
     ],
     "size_sqm": 95,
-    "created_at": "2026-12-23T23:26:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 6,
-    "lift": true,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "البنا للمقاولات",
-      "agency": "البنا للتطوير",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T23:26:00.000+00:00"
   },
   {
     "id": "demo-l-16",
@@ -479,29 +194,10 @@
     "area": "حدائق أكتوبر",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p44-YW44WIHH.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p45-2LGGAN2Q.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-23T23:09:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 7,
-    "lift": false,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "نور للعقارات",
-      "agency": "نور للعقارات",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T23:09:00.000+00:00"
   },
   {
     "id": "demo-l-17",
@@ -510,29 +206,10 @@
     "area": "المعادي",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p47-C7DYOLHK.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p48-DH2TLUEZ.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg"
     ],
     "size_sqm": 85,
-    "created_at": "2026-12-23T22:52:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 8,
-    "lift": true,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "مصطفى السيد",
-      "agency": "Arx Direct",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T22:52:00.000+00:00"
   },
   {
     "id": "demo-l-18",
@@ -541,29 +218,10 @@
     "area": "التجمع الخامس",
     "city": "القاهرة الجديدة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/posted-2-MJVU7EM5.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/posted-3-AVY744RS.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg"
     ],
     "size_sqm": 250,
-    "created_at": "2026-12-23T22:35:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 9,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "حسن عبد الرحمن",
-      "agency": "عقارات المعادي",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T22:35:00.000+00:00"
   },
   {
     "id": "demo-l-19",
@@ -572,29 +230,10 @@
     "area": "الشيخ زايد",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-bed-ITDQ7U7B.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-site2-SACFZEE7.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
     ],
     "size_sqm": 50,
-    "created_at": "2026-12-23T22:18:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 1,
-    "lift": false,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "منى حلمي",
-      "agency": "سكنة",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T22:18:00.000+00:00"
   },
   {
     "id": "demo-l-20",
@@ -603,29 +242,10 @@
     "area": "مدينة نصر",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa2-FWUCRQX5.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa3-ZHXRX64P.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg"
     ],
     "size_sqm": 130,
-    "created_at": "2026-12-23T22:01:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 2,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "البنا للمقاولات",
-      "agency": "البنا للتطوير",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T22:01:00.000+00:00"
   },
   {
     "id": "demo-l-21",
@@ -634,29 +254,10 @@
     "area": "مصر الجديدة",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa5-2FDKRQIB.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa6-FWKRU4UF.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg"
     ],
     "size_sqm": 62,
-    "created_at": "2026-12-23T21:44:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 3,
-    "lift": true,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "نور للعقارات",
-      "agency": "نور للعقارات",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T21:44:00.000+00:00"
   },
   {
     "id": "demo-l-22",
@@ -665,29 +266,10 @@
     "area": "الزمالك",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg"
     ],
     "size_sqm": 240,
-    "created_at": "2026-12-23T21:27:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 4,
-    "lift": false,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "مصطفى السيد",
-      "agency": "Arx Direct",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T21:27:00.000+00:00"
   },
   {
     "id": "demo-l-23",
@@ -696,29 +278,10 @@
     "area": "المهندسين",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg"
     ],
     "size_sqm": 175,
-    "created_at": "2026-12-23T21:10:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 5,
-    "lift": true,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "حسن عبد الرحمن",
-      "agency": "عقارات المعادي",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T21:10:00.000+00:00"
   },
   {
     "id": "demo-l-24",
@@ -727,29 +290,10 @@
     "area": "الدقي",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg"
     ],
     "size_sqm": 120,
-    "created_at": "2026-12-23T20:53:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 6,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "منى حلمي",
-      "agency": "سكنة",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T20:53:00.000+00:00"
   },
   {
     "id": "demo-l-25",
@@ -758,29 +302,10 @@
     "area": "الهرم",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p12-SNM3L76H.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-23T20:36:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 7,
-    "lift": false,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "البنا للمقاولات",
-      "agency": "البنا للتطوير",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T20:36:00.000+00:00"
   },
   {
     "id": "demo-l-26",
@@ -789,29 +314,10 @@
     "area": "الرحاب",
     "city": "القاهرة الجديدة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg"
     ],
     "size_sqm": 145,
-    "created_at": "2026-12-23T20:19:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 8,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "نور للعقارات",
-      "agency": "نور للعقارات",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T20:19:00.000+00:00"
   },
   {
     "id": "demo-l-27",
@@ -820,29 +326,10 @@
     "area": "العبور",
     "city": "القليوبية",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p18-CRUXACJA.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
     ],
     "size_sqm": 145,
-    "created_at": "2026-12-23T20:02:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 9,
-    "lift": true,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "مصطفى السيد",
-      "agency": "Arx Direct",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T20:02:00.000+00:00"
   },
   {
     "id": "demo-l-28",
@@ -851,29 +338,10 @@
     "area": "الشروق",
     "city": "القاهرة الجديدة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p22-IZJKHQ5A.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
     ],
     "size_sqm": 160,
-    "created_at": "2026-12-23T19:45:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 1,
-    "lift": false,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "حسن عبد الرحمن",
-      "agency": "عقارات المعادي",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T19:45:00.000+00:00"
   },
   {
     "id": "demo-l-29",
@@ -882,29 +350,10 @@
     "area": "العين السخنة",
     "city": "السويس",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p11-Q5PYWNTH.jpg"
     ],
     "size_sqm": 140,
-    "created_at": "2026-12-23T19:28:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 2,
-    "lift": true,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "منى حلمي",
-      "agency": "سكنة",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T19:28:00.000+00:00"
   },
   {
     "id": "demo-l-30",
@@ -913,29 +362,10 @@
     "area": "السادس من أكتوبر",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p29-TFB7CEFD.jpg"
     ],
     "size_sqm": 360,
-    "created_at": "2026-12-23T19:11:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 3,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "البنا للمقاولات",
-      "agency": "البنا للتطوير",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T19:11:00.000+00:00"
   },
   {
     "id": "demo-l-31",
@@ -944,29 +374,10 @@
     "area": "وسط البلد",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg"
     ],
     "size_sqm": 420,
-    "created_at": "2026-12-23T18:54:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 4,
-    "lift": false,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "نور للعقارات",
-      "agency": "نور للعقارات",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T18:54:00.000+00:00"
   },
   {
     "id": "demo-l-32",
@@ -975,29 +386,10 @@
     "area": "حدائق أكتوبر",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-23T18:37:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 5,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "مصطفى السيد",
-      "agency": "Arx Direct",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T18:37:00.000+00:00"
   },
   {
     "id": "demo-l-33",
@@ -1006,29 +398,10 @@
     "area": "المعادي",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/tower-cairo-BFCTTZDT.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/tower-cairo-BFCTTZDT.jpg"
     ],
     "size_sqm": 220,
-    "created_at": "2026-12-23T18:20:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 6,
-    "lift": true,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "حسن عبد الرحمن",
-      "agency": "عقارات المعادي",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T18:20:00.000+00:00"
   },
   {
     "id": "demo-l-34",
@@ -1037,29 +410,10 @@
     "area": "التجمع الخامس",
     "city": "القاهرة الجديدة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p44-YW44WIHH.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p45-2LGGAN2Q.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg"
     ],
     "size_sqm": 160,
-    "created_at": "2026-12-23T18:03:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 7,
-    "lift": false,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "منى حلمي",
-      "agency": "سكنة",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T18:03:00.000+00:00"
   },
   {
     "id": "demo-l-35",
@@ -1068,29 +422,10 @@
     "area": "الشيخ زايد",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p47-C7DYOLHK.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p48-DH2TLUEZ.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg"
     ],
     "size_sqm": 95,
-    "created_at": "2026-12-23T17:46:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 8,
-    "lift": true,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "البنا للمقاولات",
-      "agency": "البنا للتطوير",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T17:46:00.000+00:00"
   },
   {
     "id": "demo-l-36",
@@ -1099,29 +434,10 @@
     "area": "مدينة نصر",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/posted-2-MJVU7EM5.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/posted-3-AVY744RS.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
     ],
     "size_sqm": 62,
-    "created_at": "2026-12-23T17:29:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 9,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "نور للعقارات",
-      "agency": "نور للعقارات",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T17:29:00.000+00:00"
   },
   {
     "id": "demo-l-37",
@@ -1130,29 +446,10 @@
     "area": "مصر الجديدة",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/villa-XBZRACNE.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-bed-ITDQ7U7B.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-site2-SACFZEE7.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/villa-XBZRACNE.jpg"
     ],
     "size_sqm": 180,
-    "created_at": "2026-12-23T17:12:00.000+00:00",
-    "finishing": "تشطيب سوبر لوكس",
-    "floor": 1,
-    "lift": false,
-    "parking": true,
-    "furnished": true,
-    "delivery": "جاهز للتسليم",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "مصطفى السيد",
-      "agency": "Arx Direct",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T17:12:00.000+00:00"
   },
   {
     "id": "demo-l-38",
@@ -1161,29 +458,10 @@
     "area": "الزمالك",
     "city": "القاهرة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa2-FWUCRQX5.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa3-ZHXRX64P.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-23T16:55:00.000+00:00",
-    "finishing": "تشطيب كامل",
-    "floor": 2,
-    "lift": true,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "حسن عبد الرحمن",
-      "agency": "عقارات المعادي",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "كارفور المعادي",
-      "مول العرب",
-      "بنك مصر"
-    ]
+    "created_at": "2026-12-23T16:55:00.000+00:00"
   },
   {
     "id": "demo-l-39",
@@ -1192,29 +470,10 @@
     "area": "المهندسين",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa5-2FDKRQIB.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa6-FWKRU4UF.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg"
     ],
     "size_sqm": 70,
-    "created_at": "2026-12-23T16:38:00.000+00:00",
-    "finishing": "نصف تشطيب",
-    "floor": 3,
-    "lift": true,
-    "parking": true,
-    "furnished": false,
-    "delivery": "جاهز للتسليم",
-    "kind": "شارع رئيسي",
-    "broker": {
-      "name": "منى حلمي",
-      "agency": "سكنة",
-      "response": "< ١٠ دقائق"
-    },
-    "landmarks": [
-      "النادي الأهلي",
-      "حديقة الأسرة",
-      "مسجد الرحمة"
-    ]
+    "created_at": "2026-12-23T16:38:00.000+00:00"
   },
   {
     "id": "demo-l-40",
@@ -1223,29 +482,10 @@
     "area": "الدقي",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg",
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p03-75P2KFMF.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg"
     ],
     "size_sqm": 85,
-    "created_at": "2026-12-23T16:21:00.000+00:00",
-    "finishing": "تشطيب لوكس",
-    "floor": 4,
-    "lift": false,
-    "parking": false,
-    "furnished": false,
-    "delivery": "التسليم بعد ٦ شهور",
-    "kind": "كمبوند",
-    "broker": {
-      "name": "البنا للمقاولات",
-      "agency": "البنا للتطوير",
-      "response": "خلال ساعة"
-    },
-    "landmarks": [
-      "مترو المعادي",
-      "مدرسة النيل",
-      "مستشفى السلام"
-    ]
+    "created_at": "2026-12-23T16:21:00.000+00:00"
   }
 ];
   try { window.ARX_LISTINGS = LISTINGS; } catch (e) {}

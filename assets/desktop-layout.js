@@ -74,27 +74,26 @@
       photo.appendChild(strip);
     }
 
-    // facts + broker + place
+    // facts + broker + place, built from what the record actually says
     var facts = el("section", "arx-facts");
-    var rows = [
-      [L("Finishing", "التشطيب"), tr(FIN, L1.finishing)],
-      [L("Floor", "الدور"), String(L1.floor)],
-      [L("Lift", "أسانسير"), L1.lift ? L("Yes", "فيه") : L("No", "مفيش")],
-      [L("Parking", "باركينج"), L1.parking ? L("Yes", "فيه") : L("No", "مفيش")],
-      [L("Furnished", "مفروش"), L1.furnished ? L("Yes", "مفروش") : L("No", "غير مفروش")],
-      [L("Delivery", "التسليم"), tr(DEL, L1.delivery)],
-      [L("Setting", "الموقع"), tr(KIND, L1.kind)],
-      [L("Area", "المساحة"), (L1.size_sqm || "") + " " + L("m²", "متر")]
-    ];
+    var chips = Array.prototype.slice.call(body.querySelectorAll("span, li")).map(function (x) { return (x.textContent || "").trim(); }).filter(function (t) { return t && t.length < 40 && !/^\d+$/.test(t); });
+    chips = chips.filter(function (t, i) { return chips.indexOf(t) === i; }).slice(0, 6);
+    var rows = chips.map(function (t) { return [t, ""]; });
+    if (L1.size_sqm && L1.price) {
+      rows.push([L("Price per m²", "سعر المتر"), money(Math.round(L1.price / L1.size_sqm))]);
+    }
+    if (L1.area) rows.push([L("District", "الحي"), L1.area]);
+    if (L1.city) rows.push([L("City", "المدينة"), L1.city]);
     facts.innerHTML = "<h2>" + L("The facts", "التفاصيل") + "</h2>" +
       rows.map(function (r) { return '<div class="arx-fact"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
 
     var broker = el("section", "arx-broker");
+    var posterName = ((card.innerText || "").split("\n")[0] || "").trim();
     broker.innerHTML =
-      '<span class="arx-broker-av">' + esc((L1.broker && L1.broker.name || "AX").slice(0, 2)) + "</span>" +
-      '<div class="arx-broker-body"><b>' + esc(L1.broker ? L1.broker.name : "") + "</b>" +
-      "<i>" + esc(L1.broker ? tr(AG, L1.broker.agency) : "") + "</i>" +
-      '<em>' + L("Replies", "بيرد خلال") + " " + esc(L1.broker ? L1.broker.response : "") + "</em></div>" +
+      '<span class="arx-broker-av">' + esc(posterName.slice(0, 2)) + "</span>" +
+      '<div class="arx-broker-body"><b>' + esc(posterName) + "</b>" +
+      "<i>" + L("Verified broker", "وسيط موثّق") + "</i>" +
+      "<em>" + L("Listed on Arx", "معروض على أركس") + "</em></div>" +
       '<div class="arx-broker-actions">' +
       '<button type="button" class="arx-broker-msg">' + L("Message", "رسالة") + "</button>" +
       '<button type="button" class="arx-broker-call">' + L("Call", "اتصال") + "</button></div>";
@@ -102,9 +101,8 @@
     var place = el("section", "arx-place");
     place.innerHTML = "<h2>" + L("The place", "المكان") + "</h2>" +
       '<div class="arx-place-head"><b>' + esc(L1.area || "") + "</b><span>" + esc(L1.city || "") + "</span></div>" +
-      '<div class="arx-landmarks">' + (L1.landmarks || []).map(function (m) {
-        return '<span class="arx-landmark">' + esc(tr(LM, m)) + "</span>";
-      }).join("") + "</div>";
+      '<div class="arx-landmarks"><span class="arx-landmark">' + esc(L1.city || "") + "</span>" +
+      '<span class="arx-landmark">' + esc(L1.area || "") + "</span></div>";
 
     sideEl.appendChild(facts);
     sideEl.appendChild(broker);
