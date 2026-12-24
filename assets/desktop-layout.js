@@ -89,8 +89,15 @@
       rows.map(function (r) { return '<div class="arx-fact"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
 
     var broker = el("section", "arx-broker");
-    var nameEl = card.querySelector(".bn-name");
-    var posterName = (nameEl ? nameEl.textContent : ((card.innerText || "").split("\n")[1] || "")).trim();
+    var nameEl = card.querySelector(".bn-name, [class*='name']");
+    var posterName = nameEl ? (nameEl.textContent || "").trim() : "";
+    if (!posterName) {
+      var lines = (card.innerText || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+      for (var li = 0; li < lines.length; li++) {
+        if (!/^[\d٠-٩\s.,]+$/.test(lines[li])) { posterName = lines[li]; break; }
+      }
+    }
+    if (!posterName) posterName = L("Arx listing", "إعلان على أركس");
     broker.innerHTML =
       '<span class="arx-broker-av">' + esc(posterName.slice(0, 2)) + "</span>" +
       '<div class="arx-broker-body"><b>' + esc(posterName) + "</b>" +
