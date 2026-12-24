@@ -146,6 +146,24 @@ pool = [s for s in INTERIORS if s not in leads]
 print('leads that are interiors:', len(interior_leads), interior_leads)
 print('interior pool for second slots:', len(pool))
 
+EXTERIORS = ['brick-1-5VRL6ZLX.jpg', 'brick-2-6LF4UZGC.jpg', 'brick-3-PPKKTUZC.jpg', 'chalet-BG5IS7A7.jpg',
+             'clip-5-FGT7GFQV.jpg', 'clip-6-74OGGKB2.jpg', 'clip-8-MVK4QLN4.jpg', 'p-site2-SACFZEE7.jpg',
+             'p-villa2-FWUCRQX5.jpg', 'p-villa3-ZHXRX64P.jpg', 'p-villa4-MFNQ7TCR.jpg', 'p-villa6-FWKRU4UF.jpg',
+             'p03-75P2KFMF.jpg', 'p05-RHL2KY4S.jpg', 'p08-WU4WE6T5.jpg', 'p11-Q5PYWNTH.jpg', 'p12-SNM3L76H.jpg',
+             'p13-QZMCOPTE.jpg', 'p15-JTICYOQU.jpg', 'p16-22TZY3VE.jpg', 'p17-HY3JQMXD.jpg', 'p18-CRUXACJA.jpg',
+             'p19-K5NKU6VF.jpg', 'p20-YDNDW6FG.jpg', 'p22-IZJKHQ5A.jpg', 'p25-FDUSICRW.jpg', 'p27-BONH4WO3.jpg',
+             'p29-TFB7CEFD.jpg', 'p32-G7DOAAMX.jpg', 'p33-STSGEP2S.jpg', 'p34-SINDYTXH.jpg',
+             'tower-cairo-BFCTTZDT.jpg', 'villa-XBZRACNE.jpg',
+             'mkt-a5.jpg', 'mkt-a6.jpg', 'mkt-a8.jpg', 'mkt-b5.jpg', 'mkt-b6.jpg', 'mkt-b8.jpg']
+
+# newest first inside each market, and every card that has a building to lead with
+# sits above the ones that only have a room, so the first screen of any market is facades
+CC_ORDER = {'EG': 0, 'SA': 1, 'AE': 2}
+order = sorted(range(len(ROWS)), key=lambda i: (CC_ORDER[ROWS[i][0]], 0 if ROWS[i][7] in EXTERIORS else 1, i))
+rank = {i: n for n, i in enumerate(order)}
+import datetime
+BASE = datetime.datetime(2026, 12, 24, 3, 59, tzinfo=datetime.timezone.utc)
+
 listings, posts, used = [], [], {}
 counters = {'EG': 0, 'SA': 0, 'AE': 0}
 pi = 0
@@ -174,7 +192,7 @@ for idx, (cc, region_id, district_en, kind, deal, price, size, lead, feat, beds)
     listings.append({
         'id': lid, 'title': t_ar, 'price': price, 'area': d['ar'], 'city': r['name']['ar'],
         'photos': [A + s for s in stills], 'size_sqm': size,
-        'created_at': '2026-12-24T%02d:%02d:00.000+00:00' % (3 - idx // 20, 59 - (idx * 7) % 50),
+        'created_at': (BASE - datetime.timedelta(minutes=3 * rank[idx])).strftime('%Y-%m-%dT%H:%M:%S.000+00:00'),
         'country': cc, 'kind': FILTER[kind], 'deal': deal or 'sale',
     })
     specs = [{'en': KIND_EN[kind], 'ar': KIND_AR[kind]}]
@@ -195,15 +213,7 @@ for idx, (cc, region_id, district_en, kind, deal, price, size, lead, feat, beds)
         'country': cc, 'kind': FILTER[kind], 'deal': deal or 'sale',
     })
 
-EXTERIORS = ['brick-1-5VRL6ZLX.jpg', 'brick-2-6LF4UZGC.jpg', 'brick-3-PPKKTUZC.jpg', 'chalet-BG5IS7A7.jpg',
-             'clip-5-FGT7GFQV.jpg', 'clip-6-74OGGKB2.jpg', 'clip-8-MVK4QLN4.jpg', 'p-site2-SACFZEE7.jpg',
-             'p-villa2-FWUCRQX5.jpg', 'p-villa3-ZHXRX64P.jpg', 'p-villa4-MFNQ7TCR.jpg', 'p-villa6-FWKRU4UF.jpg',
-             'p03-75P2KFMF.jpg', 'p05-RHL2KY4S.jpg', 'p08-WU4WE6T5.jpg', 'p11-Q5PYWNTH.jpg', 'p12-SNM3L76H.jpg',
-             'p13-QZMCOPTE.jpg', 'p15-JTICYOQU.jpg', 'p16-22TZY3VE.jpg', 'p17-HY3JQMXD.jpg', 'p18-CRUXACJA.jpg',
-             'p19-K5NKU6VF.jpg', 'p20-YDNDW6FG.jpg', 'p22-IZJKHQ5A.jpg', 'p25-FDUSICRW.jpg', 'p27-BONH4WO3.jpg',
-             'p29-TFB7CEFD.jpg', 'p32-G7DOAAMX.jpg', 'p33-STSGEP2S.jpg', 'p34-SINDYTXH.jpg',
-             'tower-cairo-BFCTTZDT.jpg', 'villa-XBZRACNE.jpg',
-             'mkt-a5.jpg', 'mkt-a6.jpg', 'mkt-a8.jpg', 'mkt-b5.jpg', 'mkt-b6.jpg', 'mkt-b8.jpg']
+
 print('exteriors in repo', len(EXTERIORS), 'used as leads', sum(1 for r in ROWS if r[7] in EXTERIORS))
 print('unused exteriors', [x for x in EXTERIORS if x not in leads])
 print('exterior-led cards', sum(1 for r in ROWS if r[7] in EXTERIORS))
