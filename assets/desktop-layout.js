@@ -108,8 +108,22 @@
     var chips = Array.prototype.slice.call(body.querySelectorAll("span, li")).map(function (x) { return (x.textContent || "").trim(); }).filter(function (t) { return t && t.length < 40 && !/^\d+$/.test(t); });
     chips = chips.filter(function (t, i) { return chips.indexOf(t) === i; }).slice(0, 6);
     var rows = [];
-    if (L1.size_sqm && L1.price) {
-      rows.push([L("Price per m²", "سعر المتر"), money(Math.round(L1.price / L1.size_sqm))]);
+    /* country and area from the listing itself, so the per-metre figure is in
+       the listing's own currency and computed from its own numbers */
+    var POSTS0 = window.__ARX_DEMO_POSTS || [];
+    var post0 = null;
+    for (var pj = 0; pj < POSTS0.length; pj++) { if (POSTS0[pj] && POSTS0[pj].id === L1.id) { post0 = POSTS0[pj]; break; } }
+    CCY = (post0 && post0.country) || L1.country || "EG";
+    var areaSqm = L1.size_sqm;
+    var rawTitle = L1.title && typeof L1.title === "object" ? (L1.title.ar || L1.title.en) : L1.title;
+    var am = /([\u0660-\u0669\u06f0-\u06f9\d]+)\s*(?:متر|m²|m2|sqm)/.exec(String(rawTitle || ""));
+    if (am) {
+      var digits = String(am[1]).replace(/[\u0660-\u0669]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); }).replace(/[\u06f0-\u06f9]/g, function (d) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); });
+      var nArea = parseInt(digits, 10);
+      if (nArea >= 20 && nArea <= 5000) areaSqm = nArea;
+    }
+    if (areaSqm && L1.price) {
+      rows.push([L("Price per m²", "سعر المتر"), money(Math.round(L1.price / areaSqm))]);
     }
     if (L1.area) rows.push([L("District", "الحي"), L1.area]);
     if (L1.city) rows.push([L("City", "المدينة"), L1.city]);

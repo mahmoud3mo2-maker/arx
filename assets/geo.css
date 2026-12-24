@@ -214,9 +214,9 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
   background: var(--bn-sunken); color: var(--bn-ink-2);
   font: inherit; font-size: 12.5px; text-align: start; direction: ltr;
 }
-.arx-share-dressed .bn-report-actions { display: grid; gap: 8px; }
+.arx-share-dressed .bn-report-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
 .arx-share-dressed .bn-report-actions > button {
-  width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px;
+  width: 100%; min-height: 44px; padding: 0 10px; border-radius: 12px; white-space: nowrap;
   border: 1px solid var(--bn-line); background: var(--bn-surface); color: var(--bn-ink);
   font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center;
 }
