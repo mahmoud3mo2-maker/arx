@@ -458,6 +458,62 @@
     card.setAttribute("data-arx-cc", listing.country || cur());
   }
 
+  function arNum(n) {
+    var d = "٠١٢٣٤٥٦٧٨٩";
+    return String(n).replace(/[0-9]/g, function (c) { return d.charAt(+c); });
+  }
+
+  /* Under a non-Egyptian country the app's own feed is wrong by construction:
+     its posts, reels and story circles are all Egyptian. Rather than dress
+     those cards (which leaves another country's chip, photograph and person on
+     screen) the country feed is rendered from the listing records themselves,
+     one card per listing, and the app's own cards are hidden. */
+  function renderCountryFeed() {
+    var feed = document.querySelector(".bn-feed");
+    if (!feed) return;
+    var c = cur();
+    var host = document.getElementById("arx-cf");
+    if (c === "EG") {
+      if (host) host.parentNode.removeChild(host);
+      return;
+    }
+    var pool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === c; });
+    Array.prototype.forEach.call(feed.querySelectorAll(".bn-card"), function (n) { n.style.display = "none"; });
+    Array.prototype.forEach.call(document.querySelectorAll('[class*="stor"]'), function (n) {
+      if (feed.contains(n) || n.parentNode === feed.parentNode) n.style.display = "none";
+    });
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "arx-cf";
+      host.className = "arx-cf";
+      feed.insertBefore(host, feed.firstChild);
+    }
+    var sig = c + ":" + pool.length;
+    if (host.getAttribute("data-sig") !== sig) {
+      host.setAttribute("data-sig", sig);
+      host.innerHTML = "";
+      pool.forEach(function (l) {
+        var a = document.createElement("article");
+        a.className = "arx-cf-card";
+        var ph = (l.photos && l.photos[0]) || "";
+        var price = window.ARX_MONEY ? window.ARX_MONEY(Number(l.price) || 0, l.country || c, lang(), l.deal) : (l.price || "");
+        var specs = [l.kind, l.beds ? (lang() === "ar" ? arNum(l.beds) + " غرف" : l.beds + " rooms") : "", l.areaMeters ? (lang() === "ar" ? arNum(l.areaMeters) : l.areaMeters) + " " + (lang() === "ar" ? "متر" : "m²") : ""].filter(Boolean).join(" · ");
+        a.innerHTML = '<div class="arx-cf-media"><img src="' + ph + '" alt=""></div>' +
+          '<div class="arx-cf-body">' +
+          '<div class="arx-cf-loc">' + ((l.area || "") + "، " + (l.city || "")) + '</div>' +
+          '<div class="arx-cf-title">' + (l.title || "") + '</div>' +
+          '<div class="arx-cf-price">' + price + '</div>' +
+          '<div class="arx-cf-specs">' + specs + '</div>' +
+          '</div>';
+        a.addEventListener("click", function () { location.href = "?post=" + l.id; });
+        host.appendChild(a);
+      });
+    }
+    host.style.display = "";
+    var cnt = feed.querySelector(".bn-filter-count");
+    if (cnt) cnt.textContent = (lang() === "ar" ? arNum(pool.length) + " نتيجة" : pool.length + " results");
+  }
+
   function filterSearchFeed() {
     var feed = document.querySelector(".bn-feed");
     if (!feed) return false;
@@ -857,4 +913,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fixCounters, { once: true });
   else fixCounters();
   setInterval(fixCounters, 700);
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} }, 800);
 })();
