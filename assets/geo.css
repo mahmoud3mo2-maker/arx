@@ -87,3 +87,27 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 .arx-side-note{margin:6px 0 0;font-size:11px;opacity:.55}
 
 .arx-mine-note{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;line-height:1.5;opacity:.85}
+
+/* ---- desktop search results: a results page, not the feed ---- */
+@media (min-width: 900px) {
+  .bn-feed.arx-search { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .bn-feed.arx-search > .arx-search-head,
+  .bn-feed.arx-search > .bn-entry,
+  .bn-feed.arx-search > .bn-deal-row,
+  .bn-feed.arx-search > .bn-filter-count,
+  .bn-feed.arx-search > .bn-banner { grid-column: 1 / -1; }
+  .bn-feed.arx-search > .bn-stories { display: none; }
+  .arx-search-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+  .arx-search-head b { font-size: 20px; }
+  .arx-search-head span { font-size: 12px; opacity: .55; }
+  .bn-feed.arx-search > .bn-entry { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+  .bn-feed.arx-search > .bn-entry .bn-entry-card { min-height: 66px; padding: 10px 14px; }
+  .bn-feed.arx-search > .bn-deal-row { margin: 0; flex-wrap: wrap; }
+  .bn-feed.arx-search > .bn-filter-count { margin: 0; font-size: 13px; font-weight: 700; opacity: .8; }
+  .bn-feed.arx-search > .bn-card.bn-post { margin: 0; border-radius: 14px; overflow: hidden; background: var(--bn-sunken); }
+  .bn-feed.arx-search > .bn-card.bn-post .bn-photo { aspect-ratio: 4 / 3; max-height: none; }
+  .bn-feed.arx-search > .bn-card.bn-post .bn-post-head { padding: 8px 10px; }
+  .bn-feed.arx-search > .bn-card.bn-post .bn-avatar { width: 28px !important; height: 28px !important; font-size: 11px !important; }
+  .bn-feed.arx-search > .bn-card.bn-post .bn-post-body { padding: 8px 10px 12px; }
+  .bn-feed.arx-search > .bn-card.bn-post .bn-post-body p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
