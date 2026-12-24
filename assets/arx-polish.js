@@ -51,7 +51,19 @@
     }
   }
 
+  /* the governorate list is labelled «كل المناطق» wherever the panel is built */
+  function fixWords() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      var v = n.nodeValue;
+      if (v && v.indexOf("كل المناطق") >= 0) n.nodeValue = v.replace(/كل المناطق/g, "كل المحافظات");
+      else if (v && v.indexOf("شالية") >= 0) n.nodeValue = v.replace(/شالية/g, "شاليه");
+    }
+  }
+
   function scan() {
+    fixWords();
     var report = document.querySelector(".bn-report");
     if (report) dressReport(report);
     var panels = document.querySelectorAll(".bn-filter-panel, .bn-filter-sheet, .bn-filter-body, .bn-sheet");
