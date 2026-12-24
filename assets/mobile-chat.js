@@ -36,20 +36,46 @@
       var n = threads[i].name;
       if (n && (String(n.en).toLowerCase() === name || String(n.ar) === openName)) return threads[i];
     }
-    return threads[0];
+    /* a conversation opened from a listing has no seeded thread of its own:
+       build one from that listing instead of borrowing another listing's words */
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { st = null; }
+    var chats = (st && st.chats) || [];
+    var ch = null;
+    for (var j = 0; j < chats.length; j++) if (chats[j] && chats[j].id === (st && st.activeChat)) { ch = chats[j]; break; }
+    if (!ch || !ch.postId) return null;
+    var L = null;
+    (window.ARX_LISTINGS || []).forEach(function (x) { if (x && x.id === ch.postId) L = x; });
+    if (!L) return null;
+    var ar = lang() === "ar";
+    var place = [(L.area || ""), (L.city || "")].filter(Boolean).join("، ");
+    var money = window.ARX_MONEY ? window.ARX_MONEY(Number(L.price) || 0, L.country || "EG", lang(), L.deal) : String(L.price);
+    var t = {
+      id: ch.id,
+      name: ch.name || { en: "Seller", ar: "البائع" },
+      initials: ch.initials || { en: "", ar: "" },
+      tint: ch.tint || "#4a4a4a",
+      verified: !!ch.verified,
+      messages: [
+        { me: false, time: "", text: { en: "Hello, " + (L.title || "") + " is still available. Would you like to see it?", ar: "أهلاً، " + (L.title || "") + " لسه متاحة. تحب نحدد معاينة؟" } },
+        { me: false, card: true }
+      ]
+    };
+    t.__card = { title: { en: L.title || "", ar: L.title || "" }, meta: { en: place, ar: place }, price: { en: money, ar: money }, photo: (L.photos && L.photos[0]) || "" };
+    return t;
   }
 
   function render() {
     if (!root) return;
     var th = pickThread();
     if (!th) return;
-    var card = data().card || {};
+    var card = th.__card || data().card || {};
     var ar = lang() === "ar";
     var msgs = (th.messages || []).map(function (m) {
       if (m.card) {
         return (
           '<div class="arx-mmsg is-them"><div class="arx-mcard">' +
-          '<img src="./assets/apt-furnished-TZHE3KW3.jpg" alt="" loading="lazy" decoding="async" />' +
+          '<img src="' + esc(card.photo || "./assets/apt-furnished-TZHE3KW3.jpg") + '" alt="" loading="lazy" decoding="async" />' +
           '<b>' + esc(t(card.title)) + "</b><span>" + esc(t(card.meta)) + "</span>" +
           "<strong>" + esc(t(card.price)) + "</strong></div></div>"
         );
