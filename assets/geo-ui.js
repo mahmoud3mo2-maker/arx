@@ -229,7 +229,10 @@
       }
       if (post && window.ARX_MONEY) {
         var span = tile.querySelector("span");
-        if (span) span.textContent = window.ARX_MONEY(post.numPrice || Number(post.price) || 0, countryOf(post), lang(), post.deal);
+        if (span) {
+          var money = window.ARX_MONEY(post.numPrice || Number(post.price) || 0, countryOf(post), lang(), post.deal);
+          span.textContent = money.replace(/\s*(ج\.م|ر\.س|د\.إ|EGP|SAR|AED)\s*/, " ").replace(/\s+/g, " ").trim();
+        }
       }
       tile.style.display = ok ? "" : "none";
       if (ok) shown++;

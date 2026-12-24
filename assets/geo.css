@@ -45,3 +45,6 @@
 .arx-more .arx-more-chips{display:flex;flex-wrap:wrap;gap:8px}
 .arx-more .arx-more-chips button{border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font:inherit;font-size:13px;line-height:1.55;padding:7px 13px;border-radius:999px;cursor:pointer}
 .arx-more .arx-more-chips button.is-on{background:#fff;color:#111;border-color:#fff;font-weight:600}
+
+main div[style*="grid-template-columns"] > button > span{max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:899px){ .arx-ccy{display:flex;justify-content:flex-end;margin:6px 0 0} }
