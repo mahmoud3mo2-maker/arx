@@ -14,7 +14,7 @@
     "area": "العلمين",
     "city": "مطروح",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-18-el-alamein-beach.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg"
     ],
     "size_sqm": 120,
@@ -110,7 +110,7 @@
     "area": "سهل حشيش",
     "city": "البحر الأحمر",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-8-MVK4QLN4.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-19-sahl-hasheesh.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
     ],
     "size_sqm": 145,
@@ -222,7 +222,7 @@
     "area": "شرم الشيخ",
     "city": "جنوب سيناء",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-6-74OGGKB2.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-26-sharm-chalet.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p47-C7DYOLHK.jpg"
     ],
     "size_sqm": 125,
@@ -539,7 +539,7 @@
     "area": "مدينة الشيخ زايد",
     "city": "الجيزة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-5-FGT7GFQV.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-20-sheikh-zayed-villa.jpg"
     ],
     "size_sqm": 340,
     "created_at": "2026-12-24T02:56:00.000+00:00",
@@ -665,7 +665,7 @@
     "area": "الملقا",
     "city": "الرياض",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-21-riyadh-malqa-villa.jpg"
     ],
     "size_sqm": 380,
     "created_at": "2026-12-24T02:53:00.000+00:00",
@@ -696,7 +696,7 @@
     "area": "حطين",
     "city": "الرياض",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-27-riyadh-hittin-villa.jpg"
     ],
     "size_sqm": 400,
     "created_at": "2026-12-24T02:02:00.000+00:00",
@@ -759,7 +759,7 @@
     "area": "أملج",
     "city": "تبوك",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-22-umluj-chalets.jpg"
     ],
     "size_sqm": 160,
     "created_at": "2026-12-24T03:26:00.000+00:00",
@@ -806,7 +806,7 @@
     "area": "نخلة جميرا",
     "city": "دبي",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-25-palm-jumeirah-villa.jpg"
     ],
     "size_sqm": 420,
     "created_at": "2026-12-24T02:20:00.000+00:00",
@@ -837,7 +837,7 @@
     "area": "دبي هيلز",
     "city": "دبي",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-23-dubai-hills-villa.jpg"
     ],
     "size_sqm": 380,
     "created_at": "2026-12-24T01:47:00.000+00:00",
@@ -884,7 +884,7 @@
     "area": "جزيرة المرجان",
     "city": "رأس الخيمة",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-24-marjan-island.jpg"
     ],
     "size_sqm": 130,
     "created_at": "2026-12-24T03:17:00.000+00:00",
@@ -1113,7 +1113,7 @@
   {
     "id": "demo-l-01",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-18-el-alamein-beach.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg"
     ],
     "authorId": "a1",
@@ -1423,7 +1423,7 @@
   {
     "id": "demo-l-07",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-8-MVK4QLN4.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-19-sahl-hasheesh.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
     ],
     "authorId": "a7",
@@ -1786,7 +1786,7 @@
   {
     "id": "demo-l-14",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-6-74OGGKB2.jpg",
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-26-sharm-chalet.jpg",
       "https://mahmoud3mo2-maker.github.io/arx/assets/p47-C7DYOLHK.jpg"
     ],
     "authorId": "w1",
@@ -2823,7 +2823,7 @@
   {
     "id": "demo-l-34",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/clip-5-FGT7GFQV.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-20-sheikh-zayed-villa.jpg"
     ],
     "authorId": "a4",
     "title": {
@@ -3241,7 +3241,7 @@
   {
     "id": "demo-sa-02",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-21-riyadh-malqa-villa.jpg"
     ],
     "authorId": "e1",
     "title": {
@@ -3342,7 +3342,7 @@
   {
     "id": "demo-sa-04",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-27-riyadh-hittin-villa.jpg"
     ],
     "authorId": "w1",
     "title": {
@@ -3549,7 +3549,7 @@
   {
     "id": "demo-sa-08",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-22-umluj-chalets.jpg"
     ],
     "authorId": "a3",
     "title": {
@@ -3707,7 +3707,7 @@
   {
     "id": "demo-ae-03",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-25-palm-jumeirah-villa.jpg"
     ],
     "authorId": "a6",
     "title": {
@@ -3808,7 +3808,7 @@
   {
     "id": "demo-ae-05",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-23-dubai-hills-villa.jpg"
     ],
     "authorId": "a8",
     "title": {
@@ -3962,7 +3962,7 @@
   {
     "id": "demo-ae-08",
     "photos": [
-      "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
+      "https://mahmoud3mo2-maker.github.io/arx/assets/ext-24-marjan-island.jpg"
     ],
     "authorId": "c2",
     "title": {

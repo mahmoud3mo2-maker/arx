@@ -24,3 +24,21 @@ building and is used once.
 | ext-15-business-bay.jpg | Dubai, Business Bay | https://unsplash.com/photos/1515263487990-61b07816b324 |
 | ext-16-al-reem.jpg | Abu Dhabi, Al Reem Island | https://unsplash.com/photos/1545324418-cc1a3fa10c00 |
 | ext-17-khalifa-city.jpg | Abu Dhabi, Khalifa City | https://unsplash.com/photos/1784853879843-f3c5aacf2569 |
+
+## Replacements, 24 Dec 2026 (second pass)
+
+The sea-terrace still and the white villa at night had each been copied into three
+listings under different filenames. These ten are new Unsplash photographs, each used once.
+
+| file | district it stands in for | source |
+| --- | --- | --- |
+| ext-18-el-alamein-beach.jpg | New Alamein, North Coast | https://unsplash.com/photos/XxWKY8yTNv8 |
+| ext-19-sahl-hasheesh.jpg | Sahl Hasheesh | https://unsplash.com/photos/tmXXyTWkdKg |
+| ext-20-sheikh-zayed-villa.jpg | Sheikh Zayed City | https://unsplash.com/photos/EQHjzzBcKlE |
+| ext-21-riyadh-malqa-villa.jpg | Riyadh, Al Malqa | https://unsplash.com/photos/EcTNs5dovD0 |
+| ext-22-umluj-chalets.jpg | Umluj | https://unsplash.com/photos/wccz2U35N1U |
+| ext-23-dubai-hills-villa.jpg | Dubai Hills | https://unsplash.com/photos/WpLLQrhamH0 |
+| ext-24-marjan-island.jpg | Al Marjan Island | https://unsplash.com/photos/NNuG21v4YdM |
+| ext-25-palm-jumeirah-villa.jpg | Palm Jumeirah | https://unsplash.com/photos/oMrUxQOtC3k |
+| ext-26-sharm-chalet.jpg | Sharm El Sheikh | https://unsplash.com/photos/Q_eMEyLGcEg |
+| ext-27-riyadh-hittin-villa.jpg | Riyadh, Hittin | https://unsplash.com/photos/uwjbnNuGXFc |
