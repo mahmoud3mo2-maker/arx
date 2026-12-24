@@ -17,6 +17,25 @@
     return i && i.value ? i.value.trim() : "";
   }
 
+  function cur() { try { return localStorage.getItem("arx.country") || "EG"; } catch (e) { return "EG"; } }
+  function base(u) { return String(u || "").split("?")[0].split("/").pop(); }
+  function index() {
+    var byPhoto = {};
+    (window.ARX_LISTINGS || []).forEach(function (x) {
+      (x.photos || []).forEach(function (p) { byPhoto[base(p)] = x.country || "EG"; });
+      if (x.photo) byPhoto[base(x.photo)] = x.country || "EG";
+    });
+    var byTitle = {};
+    try {
+      var st = JSON.parse(localStorage.getItem("arx.store") || "{}");
+      (st.posts || []).forEach(function (p) {
+        if (!p || !p.country) return;
+        var t = (p.title && (p.title.ar || p.title.en)) || "";
+        if (t) byTitle[t] = p.country;
+      });
+    } catch (e) {}
+    return { byPhoto: byPhoto, byTitle: byTitle };
+  }
   function digits(n) {
     var s = String(n);
     if (lang() !== "ar") return s;
@@ -36,7 +55,12 @@
       var titleEl = card.querySelector(".bn-post-body b, .bn-post-body strong, .bn-post-body h3");
       var title = (titleEl ? titleEl.textContent : (card.getAttribute("aria-label") || "")).trim();
       var key = src + "|" + title;
-      var dup = !!seen[key] || card.getAttribute("data-arx-dup") === "1";
+      var idx = feed.__arxIdx || (feed.__arxIdx = index());
+      var country = idx.byTitle[title] || idx.byPhoto[base(src)] || "";
+      var otherCountry = !!country && country !== cur();
+      var isVideo = !!card.querySelector(".bn-photo video, .bn-photo [class*=play], .bn-photo [aria-label*=فيديو]");
+      var dup = !!seen[key] || card.getAttribute("data-arx-dup") === "1" || otherCountry || isVideo;
+      card.setAttribute("data-arx-country", country);
       seen[key] = 1;
       card.setAttribute("data-arx-dup", dup ? "1" : "0");
       card.style.display = dup ? "none" : "";
@@ -51,6 +75,14 @@
         if (t.length > 40) continue;
         var only = lang() === "ar" ? "\u0645\u0641\u064a\u0634 \u062a\u0642\u064a\u064a\u0645\u0627\u062a" : "No ratings";
         if (t !== only) n.textContent = only;
+        var row = n.parentNode;
+        if (row) {
+          Array.prototype.slice.call(row.children).forEach(function (sib) {
+            if (sib === n) return;
+            var v = (sib.textContent || "").trim();
+            if (/^[\u0660-\u0669\d]+[\u066b.]?[\u0660-\u0669\d]*$/.test(v)) sib.style.display = "none";
+          });
+        }
       }
     });
 
