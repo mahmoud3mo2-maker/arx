@@ -487,16 +487,27 @@
       district = String((opt && opt.textContent) || "").trim();
     }
     if (!district) return null;
-    var size = 0, price = 0, city = "";
+    /* take the example from a flat that really sits in that district, so the
+       bedrooms, the size and the price cannot contradict each other or the place */
+    var pick = null, fallback = null;
     (window.ARX_LISTINGS || []).forEach(function (l) {
-      if (size || (l.country || "EG") !== code || String(l.area || "").trim() !== district) return;
-      size = Number(l.size_sqm) || 0;
-      price = Number(l.price) || 0;
-      city = String(l.city || "");
+      if ((l.country || "EG") !== code || String(l.area || "").trim() !== district) return;
+      if (!fallback) fallback = l;
+      if (!pick && String(l.kind || "apartment") === "apartment") pick = l;
     });
+    var rec = pick || fallback;
+    var size = rec ? Number(rec.size_sqm) || 0 : 0;
+    var price = rec ? Number(rec.price) || 0 : 0;
+    var city = rec ? String(rec.city || "") : "";
+    var kind = rec ? String(rec.kind || "apartment") : "apartment";
+    var beds = 3;
+    if (rec) {
+      var m = String(rec.title || "").match(/([٠-٩]+)\s*غرف/);
+      if (m) beds = Number(m[1].replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })) || beds;
+    }
     if (!size) size = code === "AE" ? 150 : code === "SA" ? 180 : 145;
-    if (!price) price = code === "AE" ? 1650000 : code === "SA" ? 1850000 : 4850000;
-    return { district: district, size: size, price: price, city: city };
+    if (!price) price = code === "AE" ? 1650000 : code === "SA" ? 1850000 : 4700000;
+    return { district: district, size: size, price: price, city: city, kind: kind, beds: beds };
   }
   function fixCreatePlaceholders() {
     var ex = cfExample();
@@ -514,9 +525,11 @@
       var input = fields[i].querySelector("input");
       if (!input) continue;
       if (/^(العنوان|Title)/.test(name)) {
+        var kindAr = ex.kind === "villa" ? "فيلا" : ex.kind === "chalet" ? "شاليه" : "شقة";
+        var kindEn = ex.kind === "villa" ? "villa" : ex.kind === "chalet" ? "chalet" : "flat";
         var ph = ar
-          ? "شقة ٣ غرف، " + arNum(ex.size) + " متر، " + ex.district
-          : "3-bed flat, " + ex.size + " sqm, " + ex.district;
+          ? kindAr + " " + arNum(ex.beds) + " غرف، " + arNum(ex.size) + " متر، " + ex.district
+          : ex.beds + "-bed " + kindEn + ", " + ex.size + " sqm, " + ex.district;
         if (input.getAttribute("placeholder") !== ph) input.setAttribute("placeholder", ph);
       } else if (/^(السعر|Price)/.test(name)) {
         /* the example price is the same Egyptian number in every country */
