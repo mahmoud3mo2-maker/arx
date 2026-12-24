@@ -320,3 +320,21 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 
 /* the last row must clear the tab bar and the home indicator */
 @media(max-width:899px){.arx-srch{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
+
+/* the rail badge was landing on top of the chat icon and reading as a dot:
+   park it at the button's inline-start corner, above the icon, and drop the
+   app's own empty dot when the counted pill is present */
+@media (min-width: 900px) {
+  .bn-tab { position: relative; }
+  .bn-tab > .bn-tab-badge-wrap { position: relative; }
+  .bn-tab .arx-unread-badge {
+    position: absolute !important;
+    top: -7px !important;
+    inset-inline-start: -9px !important;
+    min-width: 19px !important;
+    height: 19px !important;
+    font-size: 12px !important;
+    z-index: 4;
+  }
+  .bn-tab:has(.arx-unread-badge) .bn-tab-badge-wrap > span:not(.arx-unread-badge) { background: transparent !important; }
+}
