@@ -290,6 +290,35 @@
     var iv = setInterval(function () { tries++; if (stampPost(want) || tries > 15) clearInterval(iv); }, 400);
   }, true);
 
+  /* one formatter for a price, fed the listing's own country: the card on the
+     post page is redrawn from the stored number so no other currency can show */
+  function fixCardPrice() {
+    var card = document.querySelector(".bn-card");
+    if (!card || !window.ARX_MONEY) return;
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem("arx.store") || "{}"); } catch (e) { return; }
+    var posts = (st.posts || []).filter(function (p) { return p && String(p.id).indexOf("mine-") === 0; });
+    if (!posts.length) return;
+    var text = (document.body.innerText || "");
+    var post = null;
+    for (var i = 0; i < posts.length; i++) {
+      var t = (posts[i].title && (posts[i].title.ar || posts[i].title.en)) || "";
+      if (t && text.indexOf(t) >= 0) { post = posts[i]; break; }
+    }
+    if (!post || !post.numPrice) return;
+    var want = window.ARX_MONEY(post.numPrice, post.country || startCountry(), lang(), post.deal === "rent" ? "rent" : undefined);
+    var leaves = card.querySelectorAll("*");
+    for (var j = 0; j < leaves.length; j++) {
+      var n = leaves[j];
+      if (n.children.length) continue;
+      var v = (n.textContent || "").trim();
+      if (!v || v === want) continue;
+      if (!/(مليون|ألف|K\b|M\b|ج\.م|د\.إ|ر\.س|EGP|AED|SAR)/.test(v)) continue;
+      if (v.length > 40) continue;
+      n.textContent = want;
+    }
+  }
+
   var queued = false;
   function schedule() {
     if (queued) return;
@@ -300,6 +329,7 @@
     var field = placeField();
     if (field) buildPlace(field);
     buildDesktop();
+    fixCardPrice();
   }
   document.addEventListener("input", function (e) {
     if (e.target && e.target.closest && e.target.closest(".bn-create")) paint();
