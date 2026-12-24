@@ -2439,7 +2439,7 @@
          honouring the query the screen sent. --- */
   var PAGES = 60;
 
-  function num(v) { var n = Number(v); return isFinite(n) ? n : null; }
+  function num(v) { if (v === null || v === undefined || v === "") return null; var n = Number(v); return isFinite(n) ? n : null; }
 
   function matches(row, q) {
     var min = num(q.priceMin), max = num(q.priceMax);
