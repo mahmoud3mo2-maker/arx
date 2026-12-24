@@ -447,10 +447,12 @@
     if (pr && window.ARX_MONEY) pr.textContent = window.ARX_MONEY(Number(listing.price) || 0, listing.country || cur(), lang(), listing.deal);
     var head = card.querySelector(".bn-post-head");
     if (head) {
+      var roleDone = false;
       Array.prototype.slice.call(head.querySelectorAll("span, i, em")).forEach(function (n) {
-        if (n.children.length) return;
+        if (roleDone || n.children.length) return;
         if ((n.textContent || "").indexOf("\u00b7") < 0) return;
         n.textContent = (lang() === "ar" ? "وسيط عقاري" : "Agent") + " \u00b7 " + (listing.city || "");
+        roleDone = true;
       });
     }
     card.setAttribute("data-arx-cc", listing.country || cur());
