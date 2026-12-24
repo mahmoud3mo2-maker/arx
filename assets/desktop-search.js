@@ -156,7 +156,7 @@
     if (!feed) return;
     var count = feed.querySelector(".bn-filter-count");
     var entry = feed.querySelector(".bn-entry");
-    var isSearch = !!(count && entry);
+    var isSearch = !!count || !!query();
     feed.classList.toggle("arx-search", isSearch && isDesktop());
     if (!isSearch) {
       var old = feed.querySelector(".arx-search-head");
