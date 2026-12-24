@@ -223,3 +223,21 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 .arx-share-dressed .bn-report-actions > button:first-child {
   background: var(--bn-brand); color: var(--bn-on-brand); border-color: transparent;
 }
+
+/* report sheet: reasons you can see yourself picking, footer inside the panel */
+.arx-reason {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; text-align: start;
+}
+.arx-radio {
+  flex: 0 0 auto; width: 17px; height: 17px; border-radius: 50%;
+  border: 1.5px solid var(--bn-line-strong, #3a3a3a); background: transparent;
+  position: relative; margin-inline-start: 10px;
+}
+.arx-reason.is-picked { border-color: var(--bn-ink) !important; background: var(--bn-sunken) !important; }
+.arx-reason.is-picked .arx-radio { border-color: var(--bn-ink); }
+.arx-reason.is-picked .arx-radio::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--bn-ink);
+}
+.bn-sheet { max-height: 88vh; overflow-y: auto; }
+.bn-sheet .bn-report-actions { position: sticky; bottom: 0; padding-bottom: 6px; background: inherit; }
