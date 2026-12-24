@@ -174,12 +174,46 @@
 
   /* ---- desktop filter rail on Explore ---- */
   function exploreMain() {
-    var main = document.querySelector("main.bn-main");
-    if (!main) return null;
-    if (!main.querySelector('div[style*="grid-template-columns"]')) return null;
-    if (main.querySelector(".arx-detail-side")) return null;
-    return main;
+    /* a phone keeps its screens stacked, so the explore screen is the one on
+       screen, not simply the first main in the document */
+    var mains = document.querySelectorAll("main.bn-main");
+    var fallback = null;
+    for (var i = 0; i < mains.length; i++) {
+      var m = mains[i];
+      if (!m.querySelector('div[style*="grid-template-columns"]')) continue;
+      if (m.querySelector(".arx-detail-side")) continue;
+      if (!fallback) fallback = m;
+      var r = m.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && r.bottom > 60 && r.top < window.innerHeight) return m;
+    }
+    return fallback;
   }
+  /* the price ladder is built from the country's own sale listings: ascending,
+     no repeats, and every rung matches something in that market */
+  function ladder(code) {
+    var vals = [];
+    posts.forEach(function (p) {
+      if (!p || countryOf(p) !== code) return;
+      if (String(p.deal || "sale").toLowerCase() === "rent") return;
+      var n = Number(p.numPrice || p.price) || 0;
+      if (n > 0) vals.push(n);
+    });
+    vals.sort(function (a, b) { return a - b; });
+    if (!vals.length) return [2000000, 5000000, 10000000];
+    var top = vals[vals.length - 1];
+    var out = [];
+    [0.25, 0.5, 0.75, 0.9].forEach(function (q) {
+      var v = vals[Math.min(vals.length - 1, Math.floor(q * vals.length))];
+      var step = v >= 5e6 ? 1e6 : v >= 1e6 ? 5e5 : 1e5;
+      var nice = Math.ceil(v / step) * step;
+      /* a rung at or above the dearest listing filters nothing */
+      if (nice >= top) return;
+      if (out.indexOf(nice) < 0) out.push(nice);
+    });
+    out.sort(function (a, b) { return a - b; });
+    return out.slice(0, 4);
+  }
+
   function rail(main) {
     var r = main.querySelector("[data-arx-filters]");
     if (!r) {
@@ -196,7 +230,8 @@
     var districts = region ? region.districts : [];
     r.innerHTML =
       '<div class="arx-f-head"><b>' + L("Filters", "الفلاتر") + "</b>" +
-      '<button type="button" class="arx-f-reset">' + L("Reset", "إعادة ضبط") + "</button></div>" +
+      '<span class="arx-f-tools"><button type="button" class="arx-f-reset">' + L("Reset", "إعادة ضبط") + "</button>" +
+      '<button type="button" class="arx-f-close" aria-label="' + L("Close", "إغلاق") + '">✕</button></span></div>' +
       '<div class="arx-f-here">' + L("Country", "الدولة") + ' <b>' + esc(lang() === "ar" ? c.name.ar : c.name.en) + "</b></div>" +
       '<label class="arx-f-l">' + (c.code === "EG" ? L("Governorate", "المحافظة") : c.code === "AE" ? L("Emirate", "الإمارة") : L("Region", "المنطقة")) + "</label>" +
       '<select class="arx-f-select"><option value="">' + L("All regions", "كل المناطق") + "</option>" +
@@ -215,16 +250,20 @@
         return '<button type="button" data-t="' + t[0] + '" class="' + (state.type === t[0] ? "is-on" : "") + '">' + esc(t[1]) + "</button>";
       }).join("") + "</div>" +
       '<label class="arx-f-l">' + L("Max price", "أقصى سعر") + "</label>" +
-      '<div class="arx-f-chips">' + [[0, L("Any", "بدون حد")], [2000000, "2"], [5000000, "5"], [10000000, "10"], [20000000, "20"]].map(function (t) {
+      '<div class="arx-f-chips">' + [[0, L("Any", "بدون حد")]].concat(ladder(c.code).map(function (v) { return [v, ""]; })).map(function (t) {
         var label = t[0] ? window.ARX_MONEY(t[0], c.code, lang()) : t[1];
         return '<button type="button" data-m="' + t[0] + '" class="' + ((state.max || 0) === t[0] ? "is-on" : "") + '">' + esc(label) + "</button>";
       }).join("") + "</div>" +
-      '<div class="arx-f-count" data-arx-count></div>';
+      '<div class="arx-f-count" data-arx-count></div>' +
+      '<button type="button" class="arx-f-done">' + L("Show results", "اعرض النتائج") + "</button>";
 
     r.querySelector(".arx-f-reset").addEventListener("click", function () {
       state = { region: "", district: "", type: "", max: 0, q: "" };
       build();
     });
+    r.querySelector(".arx-f-close").addEventListener("click", function () { closeFilters(); });
+    var done = r.querySelector(".arx-f-done");
+    if (done) done.addEventListener("click", function () { closeFilters(); });
     r.querySelector(".arx-f-select").addEventListener("change", function (e) {
       state.region = e.target.value; state.district = ""; build();
     });
@@ -419,6 +458,17 @@
       }
       var noPrice = !card.querySelector(".bn-price");
       var ok = country === cur() && !noPrice;
+      if (ok && (state.region || state.district || state.type || state.max)) {
+        var pp = p || placeOf({ location: { ar: (card.querySelector(".bn-loc") || {}).textContent || "", en: "" } });
+        var pl = p ? placeOf(p) : null;
+        if (state.region && (!pl || pl.region.id !== state.region)) ok = false;
+        if (ok && state.district) {
+          var dloc = (card.querySelector(".bn-loc") || {}).textContent || "";
+          if (dloc.indexOf(state.district) < 0) ok = false;
+        }
+        if (ok && state.type && String((p && p.kind) || "") !== state.type) ok = false;
+        if (ok && state.max && (Number((p && (p.numPrice || p.price)) || 0) > state.max)) ok = false;
+      }
       card.style.display = ok ? "" : "none";
       if (!ok) return;
       shown++;
@@ -472,7 +522,7 @@
 
     setCount(shown);
     var num = window.ARX_DIGITS ? window.ARX_DIGITS(String(shown), lang()) : String(shown);
-    var line = num + " " + (lang() === "ar" ? "\u0646\u062a\u064a\u062c\u0629" : "results");
+    var line = num + " " + (lang() === "ar" ? "نتيجة" : "results");
     if ((count.textContent || "").trim() !== line) count.textContent = line;
     return true;
   }
@@ -560,6 +610,37 @@
     if (w && w.textContent.trim() !== "Arx") w.textContent = "Arx";
   }
 
+  /* ---- one filter surface: the pill opens this panel and nothing else ---- */
+  function fMain(btn) {
+    var owner = btn && btn.closest ? btn.closest("main.bn-main") : null;
+    return owner || exploreMain() || document.querySelector("main.bn-main");
+  }
+  function openFilters(btn) {
+    var m = fMain(btn);
+    if (!m) return;
+    m.classList.add("arx-f-open");
+    build();
+  }
+  function closeFilters() {
+    var open = document.querySelectorAll("main.bn-main.arx-f-open");
+    for (var i = 0; i < open.length; i++) open[i].classList.remove("arx-f-open");
+  }
+  function toggleFilters(btn) {
+    var m = fMain(btn);
+    if (!m) return;
+    if (m.classList.contains("arx-f-open")) closeFilters();
+    else openFilters(btn);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest(".bn-filter-btn, button[aria-label='فلاتر'], button[aria-label='فلتر'], button[aria-label='Filters']");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    toggleFilters(btn);
+  }, true);
+
   var queued = false;
   function build() {
     if (queued) return;
@@ -577,8 +658,10 @@
         if (main) {
           rail(main);
           var grid = main.querySelector('div[style*="grid-template-columns"]');
-          if (grid) countLine(main, grid);
-          more(main, applyTiles(main));
+          if (grid) {
+            countLine(main, grid);
+            more(main, applyTiles(main));
+          }
         }
       } catch (e) {}
     });

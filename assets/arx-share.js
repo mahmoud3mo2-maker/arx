@@ -20,8 +20,23 @@
     });
     return hit;
   }
+  function baseName(u) { return String(u || "").split("?")[0].split("/").pop(); }
+  /* the photo a listing is shown with identifies it as surely as its title */
+  function idForPhoto(src) {
+    var b = baseName(src);
+    if (!b) return null;
+    var hit = null;
+    listings().forEach(function (L) {
+      if (!L || hit) return;
+      (L.photos || []).forEach(function (p) { if (!hit && baseName(p) === b) hit = L.id; });
+    });
+    return hit;
+  }
   function linkFor(id) {
-    var base = location.origin + location.pathname;
+    /* the phone build shares the site root: it sends a phone to /m/ on its own,
+       so one link works on both screens */
+    var path = location.pathname.replace(/\/m\/(index\.html)?$/, "/").replace(/\/index\.html$/, "/");
+    var base = location.origin + path;
     return id ? base + "?post=" + encodeURIComponent(id) : base;
   }
   function currentId() {
@@ -30,14 +45,32 @@
   }
 
   /* remember the listing behind the share button that was pressed */
-  document.addEventListener("click", function (e) {
+  /* window capture: on the phone the app stops the click before it reaches
+     document, so the press has to be seen earlier than that */
+  window.addEventListener("click", function (e) {
     var btn = e.target.closest && e.target.closest(".bn-act, .bn-reel-act");
     if (!btn) return;
-    var label = (btn.innerText || "") + " " + (btn.getAttribute("aria-label") || "");
+    /* textContent, not innerText: the phone clips the label, so innerText is empty */
+    var label = (btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "");
     if (!/مشاركة|Share/.test(label)) return;
     var card = btn.closest(".bn-card");
     var title = card ? card.getAttribute("aria-label") : "";
     var id = idFor(title);
+    if (!id) {
+      /* a phone opens a listing as its own screen, so the title comes from the
+         listing page itself rather than from a card in the feed */
+      var cands = document.querySelectorAll(".bn-carousel-slide[aria-label], .bn-carousel [aria-label]");
+      for (var i = 0; i < cands.length && !id; i++) {
+        var lab = cands[i].getAttribute("aria-label") || "";
+        if (!lab) continue;
+        id = idFor(lab);
+        if (id) title = lab;
+      }
+      if (!id) {
+        var imgs = document.querySelectorAll(".bn-carousel-slide img, .bn-carousel img");
+        for (var k = 0; k < imgs.length && !id; k++) id = idForPhoto(imgs[k].getAttribute("src"));
+      }
+    }
     if (id) window.__arxShareItem = { id: id, title: title };
   }, true);
 
@@ -56,6 +89,9 @@
     } else if (note) {
       note.textContent = linkFor(id);
     }
+    /* a sheet that is reused for another listing carries that listing's link */
+    var shown = sheet.querySelector(".arx-share-field");
+    if (shown && shown.value !== linkFor(id)) shown.value = linkFor(id);
     var copy = sheet.querySelector(".bn-primary-btn");
     if (copy && !copy.__arxBound) {
       copy.__arxBound = true;
@@ -77,7 +113,7 @@
   try {
     new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
-  document.addEventListener("click", function () { setTimeout(scan, 30); }, true);
+  window.addEventListener("click", function () { setTimeout(scan, 30); }, true);
 
   /* ?post=<id> opens that listing */
   var opened = false;

@@ -128,8 +128,37 @@
     if (areaSqm && L1.price && dealSale) {
       rows.push([L("Price per m²", "سعر المتر"), money(Math.round(L1.price / areaSqm))]);
     }
-    if (L1.area) rows.push([L("District", "الحي"), L1.area]);
-    if (L1.city) rows.push([L("City", "المدينة"), L1.city]);
+    /* the place reads at the level its country actually uses: العلمين is a city
+       inside مطروح governorate, so it is not a neighbourhood of it */
+    var CITY_REGIONS = { cairo: 1, giza: 1, alexandria: 1, riyadh: 1, makkah: 1, dubai: 1, "abu-dhabi": 1, sharjah: 1, ajman: 1, "umm-al-quwain": 1, "ras-al-khaimah": 1, fujairah: 1 };
+    var CITY_DISTRICTS = { "برج العرب": 1, "الدرعية": 1, "جدة": 1, "الطائف": 1, "العين": 1, "الراحة": 1, "خورفكان": 1, "دبا": 1, "العقة": 1, "مدينة أم القيوين": 1 };
+    var REG = null, DIST = null;
+    (function () {
+      var list = (window.ARX_GEO && window.ARX_GEO.countries) || [];
+      var geoC = null;
+      for (var i = 0; i < list.length; i++) if (list[i].code === CCY) geoC = list[i];
+      if (!geoC) return;
+      var cn = String(L1.city || ""), an = String(L1.area || "");
+      for (var j = 0; j < geoC.regions.length; j++) {
+        var rr = geoC.regions[j];
+        if (rr.name.ar === cn || rr.name.en === cn || rr.id === cn) { REG = rr; break; }
+      }
+      if (REG) for (var k = 0; k < REG.districts.length; k++) {
+        var dd = REG.districts[k];
+        if (dd.ar === an || dd.en === an) { DIST = dd; break; }
+      }
+    })();
+    var regionWord = CCY === "EG" ? L("Governorate", "المحافظة") : CCY === "AE" ? L("Emirate", "الإمارة") : L("Region", "المنطقة");
+    var neighbourhood = !!(REG && CITY_REGIONS[REG.id] && !CITY_DISTRICTS[String(L1.area || "")]);
+    if (L1.area && L1.city && neighbourhood) {
+      rows.push([L("District", "الحي"), L1.area]);
+      rows.push([L("City", "المدينة"), L1.city]);
+    } else if (L1.area && L1.city) {
+      rows.push([L("City", "المدينة"), L1.area]);
+      if (String(L1.city) !== String(L1.area)) rows.push([regionWord, L1.city]);
+    } else if (L1.area) {
+      rows.push([L("District", "الحي"), L1.area]);
+    }
     facts.innerHTML = "<h2>" + L("The facts", "التفاصيل") + "</h2>" +
       '<div class="arx-chiprow">' + chips.map(function (t) { return '<span class="arx-chip">' + esc(t) + "</span>"; }).join("") + "</div>" +
       rows.map(function (r) { return '<div class="arx-fact"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
@@ -143,19 +172,19 @@
        gets the same one: a pool per country, picked off the listing id */
     var POOL = {
       EG: [
-        { name: { en: "Karim El Shazly", ar: "كريم الشاذلي" }, agency: { en: "Maadi Properties", ar: "عقارات المعادي" }, reply: { en: "Replies in ~12 min", ar: "يرد خلال ١٢ دقيقة" } },
-        { name: { en: "Mona Abdel Rahman", ar: "منى عبد الرحمن" }, agency: { en: "Cairo House", ar: "دار القاهرة للعقارات" }, reply: { en: "Replies in ~8 min", ar: "يرد خلال ٨ دقائق" } },
+        { name: { en: "Karim El Shazly", ar: "كريم الشاذلي" }, agency: { en: "Misr Assets Real Estate", ar: "أصول مصر العقارية" }, reply: { en: "Replies in ~12 min", ar: "يرد خلال ١٢ دقيقة" } },
+        { name: { en: "Mona Abdel Rahman", ar: "منى عبد الرحمن" }, agency: { en: "Delta House Real Estate", ar: "دار الدلتا للعقارات" }, reply: { en: "Replies in ~8 min", ar: "يرد خلال ٨ دقائق" } },
         { name: { en: "Ahmed Fathy", ar: "أحمد فتحي" }, agency: { en: "Nile Property", ar: "النيل للتسويق العقاري" }, reply: { en: "Replies in ~25 min", ar: "يرد خلال ٢٥ دقيقة" } }
       ],
       SA: [
-        { name: { en: "Faisal Al Otaibi", ar: "فيصل العتيبي" }, agency: { en: "Riyadh Homes", ar: "رياض هومز" }, reply: { en: "Replies in ~14 min", ar: "يرد خلال ١٤ دقيقة" } },
-        { name: { en: "Noura Al Qahtani", ar: "نورة القحطاني" }, agency: { en: "Olaya Real Estate", ar: "العليا للعقارات" }, reply: { en: "Replies in ~21 min", ar: "يرد خلال ٢١ دقيقة" } },
-        { name: { en: "Saud Al Harbi", ar: "سعود الحربي" }, agency: { en: "Jeddah Homes", ar: "جدة هومز" }, reply: { en: "Replies in ~17 min", ar: "يرد خلال ١٧ دقيقة" } }
+        { name: { en: "Faisal Al Otaibi", ar: "فيصل العتيبي" }, agency: { en: "Najd Assets Real Estate", ar: "أصول نجد العقارية" }, reply: { en: "Replies in ~14 min", ar: "يرد خلال ١٤ دقيقة" } },
+        { name: { en: "Noura Al Qahtani", ar: "نورة القحطاني" }, agency: { en: "Hijaz House Real Estate", ar: "دار الحجاز العقارية" }, reply: { en: "Replies in ~21 min", ar: "يرد خلال ٢١ دقيقة" } },
+        { name: { en: "Saud Al Harbi", ar: "سعود الحربي" }, agency: { en: "Asas Real Estate", ar: "أساس العقارات" }, reply: { en: "Replies in ~17 min", ar: "يرد خلال ١٧ دقيقة" } }
       ],
       AE: [
-        { name: { en: "Mariam Al Suwaidi", ar: "مريم السويدي" }, agency: { en: "Marina Homes", ar: "مارينا هومز" }, reply: { en: "Replies in ~9 min", ar: "يرد خلال ٩ دقائق" } },
+        { name: { en: "Mariam Al Suwaidi", ar: "مريم السويدي" }, agency: { en: "Oasis House Real Estate", ar: "دار الواحة العقارية" }, reply: { en: "Replies in ~9 min", ar: "يرد خلال ٩ دقائق" } },
         { name: { en: "Khalid Al Marzooqi", ar: "خالد المرزوقي" }, agency: { en: "Emirates Property House", ar: "دار الإمارات العقارية" }, reply: { en: "Replies in ~18 min", ar: "يرد خلال ١٨ دقيقة" } },
-        { name: { en: "Hind Al Mansoori", ar: "هند المنصوري" }, agency: { en: "Abu Dhabi Homes", ar: "أبوظبي هومز" }, reply: { en: "Replies in ~11 min", ar: "يرد خلال ١١ دقيقة" } }
+        { name: { en: "Hind Al Mansoori", ar: "هند المنصوري" }, agency: { en: "Gulf Assets Real Estate", ar: "أصول الخليج للعقارات" }, reply: { en: "Replies in ~11 min", ar: "يرد خلال ١١ دقيقة" } }
       ]
     };
     var pool = POOL[CCY] || POOL.EG;
