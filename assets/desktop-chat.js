@@ -40,13 +40,13 @@
       initials: { en: "HA", ar: "ح ع" },
       tint: "#6a6a6a",
       verified: true,
-      role: { en: "Finishing works · 6th of October", ar: "تشطيبات · ٦ أكتوبر" },
+      role: { en: "Owner · 6th of October", ar: "مالك · ٦ أكتوبر" },
       time: { en: "Yesterday", ar: "أمبارح" },
       unread: 0,
       messages: [
-        { me: false, time: "18:40", text: { en: "Fine. 350 a metre including skirting. I can start next week.", ar: "تمام. ٣٥٠ في المتر شامل الوزرة. أقدر أبدأ الأسبوع الجاي." } },
-        { me: true, time: "18:52", text: { en: "Send me the quote in writing and I will confirm the start date.", ar: "ابعتلي العرض مكتوب وأنا أأكد ميعاد البداية." } },
-        { me: false, time: "19:05", text: { en: "On its way tonight.", ar: "هيوصلك بالليل." } }
+        { me: false, time: "17:20", text: { en: "The 120 m² flat is free from Sunday if you want to see it.", ar: "الشقة الـ١٢٠ متر فاضية من الأحد لو تحب تشوفها." } },
+        { me: true, time: "17:31", text: { en: "What is the last price?", ar: "آخر سعر كام؟" } },
+        { me: false, time: "17:34", text: { en: "3.95 million, and the kitchen stays.", ar: "٣٫٩٥ مليون، والمطبخ هيفضل." } }
       ]
     },
     {
@@ -70,13 +70,13 @@
       initials: { en: "EB", ar: "ب م" },
       tint: "#4f4f4f",
       verified: true,
-      role: { en: "Contractor · New Capital", ar: "مقاول · العاصمة الإدارية" },
+      role: { en: "Developer · New Capital", ar: "مطوّر · العاصمة الإدارية" },
       time: { en: "Yesterday", ar: "أمبارح" },
       unread: 0,
       messages: [
-        { me: false, time: "16:20", text: { en: "Send the drawings and I will price it, kitchen and bathrooms separate.", ar: "ابعت الرسومات وأنا أسعّر، المطبخ والحمامات لوحدهم." } },
-        { me: true, time: "16:34", text: { en: "Sending them now. The kitchen layout changed last week.", ar: "بعتهملك دلوقتي. تخطيط المطبخ اتغير الأسبوع اللي فات." } },
-        { me: false, time: "16:40", text: { en: "Then send the new one, I will not price the old.", ar: "يبقى ابعت الجديد، أنا مش هسعّر القديم." } }
+        { me: false, time: "19:10", text: { en: "The villa handover is next month, the finishes are done.", ar: "تسليم الفيلا الشهر الجاي، والتشطيبات خلصت." } },
+        { me: true, time: "19:22", text: { en: "Can I see it on site this week?", ar: "أقدر أشوفها على الأرض الأسبوع ده؟" } },
+        { me: false, time: "19:44", text: { en: "Thursday at four works, I will be there.", ar: "الخميس الساعة أربعة مناسب، هكون موجود." } }
       ]
     },
     {
