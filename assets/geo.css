@@ -119,3 +119,8 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 @media (min-width: 900px) {
   .bn-feed.arx-search > button { grid-column: 1 / -1; justify-self: stretch; }
 }
+
+@media (min-width: 900px) {
+  .bn-view .bn-feed.arx-search { max-width: none; width: 100%; }
+  main.bn-main .bn-view:has(.arx-search) { max-width: none; width: 100%; }
+}
