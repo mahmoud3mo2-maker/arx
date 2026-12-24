@@ -89,7 +89,15 @@
         esc(lang() === "ar" ? c.name.ar : c.name.en) + "</button>";
     }).join("");
     Array.prototype.forEach.call(el.children, function (b) {
-      b.addEventListener("click", function () { setCur(b.getAttribute("data-c")); });
+      b.addEventListener("click", function () {
+        var c = b.getAttribute("data-c");
+        if (c === cur()) {
+          var list = G.countries, i = 0;
+          for (var k = 0; k < list.length; k++) if (list[k].code === c) i = k;
+          c = list[(i + 1) % list.length].code;
+        }
+        setCur(c);
+      });
     });
   }
 
