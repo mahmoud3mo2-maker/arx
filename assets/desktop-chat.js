@@ -182,6 +182,7 @@
         var btn = e.target.closest("[data-thread]");
         if (!btn) return;
         openId = btn.getAttribute("data-thread");
+        if (window.arxMarkRead) window.arxMarkRead(openId);
         render();
       });
     }
