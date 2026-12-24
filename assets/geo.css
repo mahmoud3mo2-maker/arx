@@ -156,7 +156,7 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 @media (max-width: 899px) {
   .arx-mlist-hidden { display: none !important; }
   .arx-mlist {
-    position: fixed; inset: 0; z-index: 60;
+    position: fixed; inset: 0; z-index: 6;
     background: var(--bn-bg); color: var(--bn-ink);
     display: flex; flex-direction: column; overflow-y: auto;
   }
