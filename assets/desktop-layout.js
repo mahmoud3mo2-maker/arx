@@ -15,7 +15,9 @@
   function L(en, ar) { return lang() === "ar" ? ar : en; }
   function tr(map, v) { return lang() === "ar" ? v : (map[v] || v); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var CCY = "EG";
   function money(n) {
+    if (window.ARX_MONEY) return window.ARX_MONEY(n, CCY, lang());
     var s = Math.round(Number(n) || 0).toLocaleString(lang() === "ar" ? "ar-EG" : "en-US");
     return L("EGP " + s, s + " ج.م");
   }
@@ -92,6 +94,7 @@
     var POSTS = window.__ARX_DEMO_POSTS || [];
     var post = null;
     for (var pi = 0; pi < POSTS.length; pi++) { if (POSTS[pi] && POSTS[pi].id === L1.id) { post = POSTS[pi]; break; } }
+    CCY = (post && post.country) || "EG";
     var AUTH = (window.ARX_AUTHORS || {})[(post && post.authorId) || ""] || null;
     var posterName = AUTH ? L(AUTH.name.en, AUTH.name.ar) : L("Property owner", "مالك العقار");
     var agency = AUTH ? L(AUTH.agency.en, AUTH.agency.ar) : L("Listed on Arx", "معروض على أركس");

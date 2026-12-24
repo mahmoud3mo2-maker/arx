@@ -486,7 +486,215 @@
     ],
     "size_sqm": 85,
     "created_at": "2026-12-23T16:21:00.000+00:00"
-  }
+  },
+{
+  "id": "demo-sa-01",
+  "title": "شقة ١٨٠ متر في العليا، الرياض",
+  "price": 1850000,
+  "area": "العليا",
+  "city": "الرياض",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg"
+  ],
+  "size_sqm": 180,
+  "created_at": "2026-12-24T02:00:00.000+00:00",
+  "country": "SA"
+},
+{
+  "id": "demo-sa-02",
+  "title": "فيلا ٣٨٠ متر في حي الملقا",
+  "price": 4200000,
+  "area": "الملقا",
+  "city": "الرياض",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
+  ],
+  "size_sqm": 380,
+  "created_at": "2026-12-24T02:01:00.000+00:00",
+  "country": "SA"
+},
+{
+  "id": "demo-sa-03",
+  "title": "شقة مفروشة للإيجار في الحمراء، جدة",
+  "price": 8500,
+  "area": "الحمراء",
+  "city": "جدة",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
+  ],
+  "size_sqm": 140,
+  "created_at": "2026-12-24T02:02:00.000+00:00",
+  "country": "SA"
+},
+{
+  "id": "demo-sa-04",
+  "title": "فيلا ٣٠٠ متر في الروضة، جدة",
+  "price": 3100000,
+  "area": "الروضة",
+  "city": "جدة",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg"
+  ],
+  "size_sqm": 300,
+  "created_at": "2026-12-24T02:03:00.000+00:00",
+  "country": "SA"
+},
+{
+  "id": "demo-sa-05",
+  "title": "شقة ١٢٠ متر في الخبر",
+  "price": 1250000,
+  "area": "الخبر",
+  "city": "الخبر",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg"
+  ],
+  "size_sqm": 120,
+  "created_at": "2026-12-24T02:04:00.000+00:00",
+  "country": "SA"
+},
+{
+  "id": "demo-sa-06",
+  "title": "فيلا ٢٦٠ متر في الدمام",
+  "price": 2650000,
+  "area": "الدمام",
+  "city": "الدمام",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg"
+  ],
+  "size_sqm": 260,
+  "created_at": "2026-12-24T02:05:00.000+00:00",
+  "country": "SA"
+},
+{
+  "id": "demo-sa-07",
+  "title": "شقة للإيجار في النرجس، الرياض",
+  "price": 6200,
+  "area": "النرجس",
+  "city": "الرياض",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg"
+  ],
+  "size_sqm": 110,
+  "created_at": "2026-12-24T02:06:00.000+00:00",
+  "country": "SA"
+},
+{
+  "id": "demo-sa-08",
+  "title": "شاليه ١٦٠ متر على البحر في أملج",
+  "price": 1900000,
+  "area": "أملج",
+  "city": "تبوك",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg"
+  ],
+  "size_sqm": 160,
+  "created_at": "2026-12-24T02:07:00.000+00:00",
+  "country": "SA"
+},
+{
+  "id": "demo-ae-01",
+  "title": "شقة ١٥٠ متر في دبي مارينا",
+  "price": 2450000,
+  "area": "دبي مارينا",
+  "city": "دبي",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
+  ],
+  "size_sqm": 150,
+  "created_at": "2026-12-24T02:08:00.000+00:00",
+  "country": "AE"
+},
+{
+  "id": "demo-ae-02",
+  "title": "شقة ١٢٠ متر في وسط دبي",
+  "price": 3800000,
+  "area": "وسط دبي",
+  "city": "دبي",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg"
+  ],
+  "size_sqm": 120,
+  "created_at": "2026-12-24T02:09:00.000+00:00",
+  "country": "AE"
+},
+{
+  "id": "demo-ae-03",
+  "title": "فيلا ٤٢٠ متر على نخلة جميرا",
+  "price": 7200000,
+  "area": "نخلة جميرا",
+  "city": "دبي",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg"
+  ],
+  "size_sqm": 420,
+  "created_at": "2026-12-24T02:10:00.000+00:00",
+  "country": "AE"
+},
+{
+  "id": "demo-ae-04",
+  "title": "شقة مفروشة للإيجار في الخليج التجاري",
+  "price": 9500,
+  "area": "الخليج التجاري",
+  "city": "دبي",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
+  ],
+  "size_sqm": 95,
+  "created_at": "2026-12-24T02:11:00.000+00:00",
+  "country": "AE"
+},
+{
+  "id": "demo-ae-05",
+  "title": "شقة ١١٠ متر في جزيرة الريم",
+  "price": 1650000,
+  "area": "جزيرة الريم",
+  "city": "أبوظبي",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
+  ],
+  "size_sqm": 110,
+  "created_at": "2026-12-24T02:12:00.000+00:00",
+  "country": "AE"
+},
+{
+  "id": "demo-ae-06",
+  "title": "فيلا ٣٥٠ متر في مدينة خليفة",
+  "price": 4300000,
+  "area": "مدينة خليفة",
+  "city": "أبوظبي",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg"
+  ],
+  "size_sqm": 350,
+  "created_at": "2026-12-24T02:13:00.000+00:00",
+  "country": "AE"
+},
+{
+  "id": "demo-ae-07",
+  "title": "شقة ٨٥ متر في المجاز، الشارقة",
+  "price": 980000,
+  "area": "المجاز",
+  "city": "الشارقة",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
+  ],
+  "size_sqm": 85,
+  "created_at": "2026-12-24T02:14:00.000+00:00",
+  "country": "AE"
+},
+{
+  "id": "demo-ae-08",
+  "title": "شاليه للإيجار في جزيرة المرجان",
+  "price": 14000,
+  "area": "جزيرة المرجان",
+  "city": "رأس الخيمة",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
+  ],
+  "size_sqm": 130,
+  "created_at": "2026-12-24T02:15:00.000+00:00",
+  "country": "AE"
+}
 ];
   try { window.ARX_LISTINGS = LISTINGS; } catch (e) {}
 
@@ -2624,7 +2832,791 @@
     "rating": 5.0,
     "reviews": 3,
     "comments": []
-  }
+  },
+{
+  "id": "demo-sa-01",
+  "kind": "apartment",
+  "deal": "sale",
+  "country": "SA",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg"
+  ],
+  "authorId": "c1",
+  "title": {
+    "en": "180 m² apartment, Olaya, Riyadh",
+    "ar": "شقة ١٨٠ متر في العليا، الرياض"
+  },
+  "price": {
+    "en": "SAR 1.9M",
+    "ar": "١.٩ مليون ر.س"
+  },
+  "location": {
+    "en": "Olaya, Riyadh",
+    "ar": "العليا، الرياض"
+  },
+  "specs": [
+    {
+      "en": "3 bedrooms",
+      "ar": "٣ غرف"
+    },
+    {
+      "en": "180 m²",
+      "ar": "١٨٠ متر"
+    },
+    {
+      "en": "Shared pool",
+      "ar": "مسبح مشترك"
+    }
+  ],
+  "body": {
+    "en": "3 bedrooms in a residential tower in Olaya, premium finishing and a shared pool.",
+    "ar": "شقة ٣ غرف في برج سكني بالعليا، تشطيب فاخر ومسبح مشترك."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-sa-02",
+  "kind": "villa",
+  "deal": "sale",
+  "country": "SA",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
+  ],
+  "authorId": "c1",
+  "title": {
+    "en": "380 m² villa, Malqa district",
+    "ar": "فيلا ٣٨٠ متر في حي الملقا"
+  },
+  "price": {
+    "en": "SAR 4.2M",
+    "ar": "٤.٢ مليون ر.س"
+  },
+  "location": {
+    "en": "Malqa, Riyadh",
+    "ar": "الملقا، الرياض"
+  },
+  "specs": [
+    {
+      "en": "5 bedrooms",
+      "ar": "٥ غرف"
+    },
+    {
+      "en": "380 m²",
+      "ar": "٣٨٠ متر"
+    },
+    {
+      "en": "Lift",
+      "ar": "مصعد"
+    }
+  ],
+  "body": {
+    "en": "Detached two-storey villa with annex, 5 bedrooms, lift and garden.",
+    "ar": "فيلا مستقلة دورين وملحق، ٥ غرف ومصعد وحديقة."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-sa-03",
+  "kind": "apartment",
+  "deal": "rent",
+  "country": "SA",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
+  ],
+  "authorId": "c2",
+  "title": {
+    "en": "Furnished apartment for rent, Al Hamra, Jeddah",
+    "ar": "شقة مفروشة للإيجار في الحمراء، جدة"
+  },
+  "price": {
+    "en": "SAR 8,500/mo",
+    "ar": "٨,٥٠٠ ر.س/شهر"
+  },
+  "location": {
+    "en": "Al Hamra, Jeddah",
+    "ar": "الحمراء، جدة"
+  },
+  "specs": [
+    {
+      "en": "Furnished",
+      "ar": "مفروشة"
+    },
+    {
+      "en": "140 m²",
+      "ar": "١٤٠ متر"
+    },
+    {
+      "en": "Monthly rent",
+      "ar": "إيجار شهري"
+    }
+  ],
+  "body": {
+    "en": "Fully furnished, monthly rent, close to the Corniche.",
+    "ar": "شقة مفروشة بالكامل، إيجار شهري، قريبة من الكورنيش."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-sa-04",
+  "kind": "villa",
+  "deal": "sale",
+  "country": "SA",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p15-JTICYOQU.jpg"
+  ],
+  "authorId": "c2",
+  "title": {
+    "en": "300 m² villa, Al Rawdah, Jeddah",
+    "ar": "فيلا ٣٠٠ متر في الروضة، جدة"
+  },
+  "price": {
+    "en": "SAR 3.1M",
+    "ar": "٣.١ مليون ر.س"
+  },
+  "location": {
+    "en": "Al Rawdah, Jeddah",
+    "ar": "الروضة، جدة"
+  },
+  "specs": [
+    {
+      "en": "4 bedrooms",
+      "ar": "٤ غرف"
+    },
+    {
+      "en": "300 m²",
+      "ar": "٣٠٠ متر"
+    },
+    {
+      "en": "Two parking spaces",
+      "ar": "موقفان"
+    }
+  ],
+  "body": {
+    "en": "New villa, 4 bedrooms with an external annex and two parking spaces.",
+    "ar": "فيلا حديثة ٤ غرف مع ملحق خارجي وموقفين."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-sa-05",
+  "kind": "apartment",
+  "deal": "sale",
+  "country": "SA",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p17-HY3JQMXD.jpg"
+  ],
+  "authorId": "c1",
+  "title": {
+    "en": "120 m² apartment, Khobar",
+    "ar": "شقة ١٢٠ متر في الخبر"
+  },
+  "price": {
+    "en": "SAR 1.2M",
+    "ar": "١.٢ مليون ر.س"
+  },
+  "location": {
+    "en": "Khobar, Khobar",
+    "ar": "الخبر، الخبر"
+  },
+  "specs": [
+    {
+      "en": "2 bedrooms",
+      "ar": "غرفتان"
+    },
+    {
+      "en": "120 m²",
+      "ar": "١٢٠ متر"
+    },
+    {
+      "en": "Sea view",
+      "ar": "إطلالة بحرية"
+    }
+  ],
+  "body": {
+    "en": "Sea-view apartment, two bedrooms and a large living room.",
+    "ar": "شقة مطلة على البحر، غرفتين وصالة واسعة."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-sa-06",
+  "kind": "villa",
+  "deal": "sale",
+  "country": "SA",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg"
+  ],
+  "authorId": "c1",
+  "title": {
+    "en": "260 m² villa, Dammam",
+    "ar": "فيلا ٢٦٠ متر في الدمام"
+  },
+  "price": {
+    "en": "SAR 2.6M",
+    "ar": "٢.٦ مليون ر.س"
+  },
+  "location": {
+    "en": "Dammam, Dammam",
+    "ar": "الدمام، الدمام"
+  },
+  "specs": [
+    {
+      "en": "4 bedrooms",
+      "ar": "٤ غرف"
+    },
+    {
+      "en": "260 m²",
+      "ar": "٢٦٠ متر"
+    },
+    {
+      "en": "Ready to move in",
+      "ar": "جاهزة للتسليم"
+    }
+  ],
+  "body": {
+    "en": "Two-storey villa, 4 bedrooms, finished and ready to move in.",
+    "ar": "فيلا دورين، ٤ غرف، تشطيب جاهز للتسليم."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-sa-07",
+  "kind": "apartment",
+  "deal": "rent",
+  "country": "SA",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p25-FDUSICRW.jpg"
+  ],
+  "authorId": "c2",
+  "title": {
+    "en": "Apartment for rent, Narjis, Riyadh",
+    "ar": "شقة للإيجار في النرجس، الرياض"
+  },
+  "price": {
+    "en": "SAR 6,200/mo",
+    "ar": "٦,٢٠٠ ر.س/شهر"
+  },
+  "location": {
+    "en": "Narjis, Riyadh",
+    "ar": "النرجس، الرياض"
+  },
+  "specs": [
+    {
+      "en": "3 bedrooms",
+      "ar": "٣ غرف"
+    },
+    {
+      "en": "110 m²",
+      "ar": "١١٠ متر"
+    },
+    {
+      "en": "Fitted kitchen",
+      "ar": "مطبخ راكب"
+    }
+  ],
+  "body": {
+    "en": "New 3-bedroom apartment in Narjis with a fitted kitchen.",
+    "ar": "شقة جديدة ٣ غرف في حي النرجس، مطبخ راكب."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-sa-08",
+  "kind": "chalet",
+  "deal": "sale",
+  "country": "SA",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg"
+  ],
+  "authorId": "c1",
+  "title": {
+    "en": "160 m² beach chalet, Umluj",
+    "ar": "شاليه ١٦٠ متر على البحر في أملج"
+  },
+  "price": {
+    "en": "SAR 1.9M",
+    "ar": "١.٩ مليون ر.س"
+  },
+  "location": {
+    "en": "Umluj, Tabuk",
+    "ar": "أملج، تبوك"
+  },
+  "specs": [
+    {
+      "en": "Chalet",
+      "ar": "شاليه"
+    },
+    {
+      "en": "160 m²",
+      "ar": "١٦٠ متر"
+    },
+    {
+      "en": "Private pool",
+      "ar": "مسبح خاص"
+    }
+  ],
+  "body": {
+    "en": "Beach chalet with a private pool and terrace, set up for summer.",
+    "ar": "شاليه على البحر بمسبح خاص وتراس، مناسب للمصيف."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-ae-01",
+  "kind": "apartment",
+  "deal": "sale",
+  "country": "AE",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
+  ],
+  "authorId": "e1",
+  "title": {
+    "en": "150 m² apartment, Dubai Marina",
+    "ar": "شقة ١٥٠ متر في دبي مارينا"
+  },
+  "price": {
+    "en": "AED 2.5M",
+    "ar": "٢.٥ مليون د.إ"
+  },
+  "location": {
+    "en": "Dubai Marina, Dubai",
+    "ar": "دبي مارينا، دبي"
+  },
+  "specs": [
+    {
+      "en": "2 bedrooms",
+      "ar": "غرفتان"
+    },
+    {
+      "en": "150 m²",
+      "ar": "١٥٠ متر"
+    },
+    {
+      "en": "Marina view",
+      "ar": "إطلالة مارينا"
+    }
+  ],
+  "body": {
+    "en": "Two-bedroom with a marina view in a full-service tower.",
+    "ar": "شقة بغرفتين بإطلالة على المارينا، برج بخدمات كاملة."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-ae-02",
+  "kind": "apartment",
+  "deal": "sale",
+  "country": "AE",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg"
+  ],
+  "authorId": "e1",
+  "title": {
+    "en": "120 m² apartment, Downtown Dubai",
+    "ar": "شقة ١٢٠ متر في وسط دبي"
+  },
+  "price": {
+    "en": "AED 3.8M",
+    "ar": "٣.٨ مليون د.إ"
+  },
+  "location": {
+    "en": "Downtown Dubai, Dubai",
+    "ar": "وسط دبي، دبي"
+  },
+  "specs": [
+    {
+      "en": "1 bedroom",
+      "ar": "غرفة واحدة"
+    },
+    {
+      "en": "120 m²",
+      "ar": "١٢٠ متر"
+    },
+    {
+      "en": "Burj Khalifa view",
+      "ar": "إطلالة برج خليفة"
+    }
+  ],
+  "body": {
+    "en": "One-bedroom with a Burj Khalifa view.",
+    "ar": "شقة بغرفة واحدة بإطلالة على برج خليفة."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-ae-03",
+  "kind": "villa",
+  "deal": "sale",
+  "country": "AE",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p34-SINDYTXH.jpg"
+  ],
+  "authorId": "e1",
+  "title": {
+    "en": "420 m² villa, Palm Jumeirah",
+    "ar": "فيلا ٤٢٠ متر على نخلة جميرا"
+  },
+  "price": {
+    "en": "AED 7.2M",
+    "ar": "٧.٢ مليون د.إ"
+  },
+  "location": {
+    "en": "Palm Jumeirah, Dubai",
+    "ar": "نخلة جميرا، دبي"
+  },
+  "specs": [
+    {
+      "en": "5 bedrooms",
+      "ar": "٥ غرف"
+    },
+    {
+      "en": "420 m²",
+      "ar": "٤٢٠ متر"
+    },
+    {
+      "en": "Private pool",
+      "ar": "مسبح خاص"
+    }
+  ],
+  "body": {
+    "en": "Beachfront villa, 5 bedrooms and a private pool.",
+    "ar": "فيلا على الشاطئ، ٥ غرف ومسبح خاص."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-ae-04",
+  "kind": "apartment",
+  "deal": "rent",
+  "country": "AE",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
+  ],
+  "authorId": "e2",
+  "title": {
+    "en": "Furnished apartment for rent, Business Bay",
+    "ar": "شقة مفروشة للإيجار في الخليج التجاري"
+  },
+  "price": {
+    "en": "AED 9,500/mo",
+    "ar": "٩,٥٠٠ د.إ/شهر"
+  },
+  "location": {
+    "en": "Business Bay, Dubai",
+    "ar": "الخليج التجاري، دبي"
+  },
+  "specs": [
+    {
+      "en": "Furnished",
+      "ar": "مفروشة"
+    },
+    {
+      "en": "95 m²",
+      "ar": "٩٥ متر"
+    },
+    {
+      "en": "Monthly rent",
+      "ar": "إيجار شهري"
+    }
+  ],
+  "body": {
+    "en": "Fully furnished, monthly rent, close to the metro.",
+    "ar": "شقة مفروشة بالكامل، إيجار شهري، قريبة من المترو."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-ae-05",
+  "kind": "apartment",
+  "deal": "sale",
+  "country": "AE",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
+  ],
+  "authorId": "e2",
+  "title": {
+    "en": "110 m² apartment, Al Reem Island",
+    "ar": "شقة ١١٠ متر في جزيرة الريم"
+  },
+  "price": {
+    "en": "AED 1.6M",
+    "ar": "١.٦ مليون د.إ"
+  },
+  "location": {
+    "en": "Al Reem Island, Abu Dhabi",
+    "ar": "جزيرة الريم، أبوظبي"
+  },
+  "specs": [
+    {
+      "en": "2 bedrooms",
+      "ar": "غرفتان"
+    },
+    {
+      "en": "110 m²",
+      "ar": "١١٠ متر"
+    },
+    {
+      "en": "Sea view",
+      "ar": "إطلالة بحرية"
+    }
+  ],
+  "body": {
+    "en": "Two-bedroom sea view in Shams towers.",
+    "ar": "شقة بغرفتين بإطلالة على البحر، أبراج شمس."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-ae-06",
+  "kind": "villa",
+  "deal": "sale",
+  "country": "AE",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg"
+  ],
+  "authorId": "e2",
+  "title": {
+    "en": "350 m² villa, Khalifa City",
+    "ar": "فيلا ٣٥٠ متر في مدينة خليفة"
+  },
+  "price": {
+    "en": "AED 4.3M",
+    "ar": "٤.٣ مليون د.إ"
+  },
+  "location": {
+    "en": "Khalifa City, Abu Dhabi",
+    "ar": "مدينة خليفة، أبوظبي"
+  },
+  "specs": [
+    {
+      "en": "5 bedrooms",
+      "ar": "٥ غرف"
+    },
+    {
+      "en": "350 m²",
+      "ar": "٣٥٠ متر"
+    },
+    {
+      "en": "Garden",
+      "ar": "حديقة"
+    }
+  ],
+  "body": {
+    "en": "Detached villa, 5 bedrooms with a garden and annex.",
+    "ar": "فيلا مستقلة ٥ غرف مع حديقة وملحق."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-ae-07",
+  "kind": "apartment",
+  "deal": "sale",
+  "country": "AE",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
+  ],
+  "authorId": "e1",
+  "title": {
+    "en": "85 m² apartment, Al Majaz, Sharjah",
+    "ar": "شقة ٨٥ متر في المجاز، الشارقة"
+  },
+  "price": {
+    "en": "AED 1M",
+    "ar": "١ مليون د.إ"
+  },
+  "location": {
+    "en": "Al Majaz, Sharjah",
+    "ar": "المجاز، الشارقة"
+  },
+  "specs": [
+    {
+      "en": "2 bedrooms",
+      "ar": "غرفتان"
+    },
+    {
+      "en": "85 m²",
+      "ar": "٨٥ متر"
+    },
+    {
+      "en": "Lagoon view",
+      "ar": "إطلالة بحيرة"
+    }
+  ],
+  "body": {
+    "en": "Lagoon-view apartment, two bedrooms, ready to live in.",
+    "ar": "شقة مطلة على البحيرة، غرفتان، جاهزة للسكن."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+},
+{
+  "id": "demo-ae-08",
+  "kind": "chalet",
+  "deal": "rent",
+  "country": "AE",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg",
+  "photos": [
+    "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
+  ],
+  "authorId": "e2",
+  "title": {
+    "en": "Chalet for rent, Marjan Island",
+    "ar": "شاليه للإيجار في جزيرة المرجان"
+  },
+  "price": {
+    "en": "AED 14,000/mo",
+    "ar": "١٤,٠٠٠ د.إ/شهر"
+  },
+  "location": {
+    "en": "Marjan Island, Ras Al Khaimah",
+    "ar": "جزيرة المرجان، رأس الخيمة"
+  },
+  "specs": [
+    {
+      "en": "Chalet",
+      "ar": "شاليه"
+    },
+    {
+      "en": "130 m²",
+      "ar": "١٣٠ متر"
+    },
+    {
+      "en": "Pool",
+      "ar": "مسبح"
+    }
+  ],
+  "body": {
+    "en": "Beach chalet with a pool, monthly rent.",
+    "ar": "شاليه على البحر بمسبح، إيجار شهري."
+  },
+  "time": {
+    "en": "2 h",
+    "ar": "قبل ٢ ساعة"
+  },
+  "likes": 60,
+  "rating": 4.4,
+  "reviews": 9,
+  "comments": []
+}
 ];
 
     window.__ARX_DEMO_LISTINGS = LISTINGS;

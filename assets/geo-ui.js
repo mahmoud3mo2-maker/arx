@@ -1,0 +1,250 @@
+/* Country switcher, place taxonomy filters and per-country currency for Arx.
+   Reads window.ARX_GEO / window.ARX_MONEY from geo.js and the demo listings. */
+(function () {
+  var G = window.ARX_GEO;
+  if (!G || !window.ARX_MONEY) return;
+
+  function lang() {
+    var d = document.documentElement;
+    return (d.getAttribute("dir") === "rtl" || (d.getAttribute("lang") || "").indexOf("ar") === 0) ? "ar" : "en";
+  }
+  function L(en, ar) { return lang() === "ar" ? ar : en; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function cur() { try { return localStorage.getItem("arx.country") || "EG"; } catch (e) { return "EG"; } }
+  function setCur(c) {
+    try { localStorage.setItem("arx.country", c); } catch (e) {}
+    state.region = ""; state.district = "";
+    build();
+  }
+  var state = { region: "", district: "", type: "", max: 0, q: "" };
+
+  /* ---- listing index: photo file -> listing record ---- */
+  var posts = [];
+  function refreshPosts() {
+    posts = window.__ARX_DEMO_POSTS || [];
+    if (!posts.length) {
+      posts = (window.ARX_LISTINGS || []).map(function (x) {
+        return { id: x.id, photos: x.photos || [], title: { ar: x.title, en: x.title }, location: { ar: (x.area || "") + "، " + (x.city || ""), en: (x.area || "") + ", " + (x.city || "") }, price: x.price, country: x.country || "EG", kind: "" };
+      });
+    }
+  }
+  function base(u) { return String(u || "").split("?")[0].split("/").pop(); }
+  function postFor(src) {
+    var b = base(src);
+    for (var i = 0; i < posts.length; i++) {
+      var ps = posts[i].photos || [];
+      for (var j = 0; j < ps.length; j++) if (base(ps[j]) === b) return posts[i];
+    }
+    return null;
+  }
+  /* district/region name -> country+region */
+  var placeIndex = [];
+  G.countries.forEach(function (c) {
+    c.regions.forEach(function (r) {
+      placeIndex.push({ country: c.code, region: r, name: r.name.ar, kind: "region" });
+      placeIndex.push({ country: c.code, region: r, name: r.name.en, kind: "region" });
+      r.districts.forEach(function (d) {
+        placeIndex.push({ country: c.code, region: r, name: d.ar, kind: "district", d: d });
+        placeIndex.push({ country: c.code, region: r, name: d.en, kind: "district", d: d });
+      });
+    });
+  });
+  function placeOf(post) {
+    if (!post) return null;
+    var loc = (post.location && (post.location.ar || post.location.en)) || "";
+    var best = null;
+    placeIndex.forEach(function (p) {
+      if (p.kind === "district" && loc.indexOf(p.name) >= 0) {
+        if (!best || p.name.length > best.name.length) best = p;
+      }
+    });
+    if (best) return best;
+    placeIndex.forEach(function (p) {
+      if (p.kind === "region" && loc.indexOf(p.name) >= 0) {
+        if (!best || p.name.length > best.name.length) best = p;
+      }
+    });
+    return best;
+  }
+  function countryOf(post) {
+    if (post && post.country) return post.country;
+    var p = placeOf(post);
+    return p ? p.country : "EG";
+  }
+
+  /* ---- country switcher ---- */
+  function switcher() {
+    var host = document.querySelector(".bn-top");
+    if (!host) return;
+    var el = host.querySelector("[data-arx-ccy]");
+    if (!el) {
+      el = document.createElement("div");
+      el.setAttribute("data-arx-ccy", "1");
+      el.className = "arx-ccy";
+      host.appendChild(el);
+    }
+    var active = cur();
+    el.innerHTML = G.countries.map(function (c) {
+      return '<button type="button" data-c="' + c.code + '" class="' + (c.code === active ? "is-on" : "") + '">' +
+        esc(lang() === "ar" ? c.name.ar : c.name.en) + "</button>";
+    }).join("");
+    Array.prototype.forEach.call(el.children, function (b) {
+      b.addEventListener("click", function () { setCur(b.getAttribute("data-c")); });
+    });
+  }
+
+  /* ---- desktop filter rail on Explore ---- */
+  function exploreMain() {
+    var main = document.querySelector("main.bn-main");
+    if (!main) return null;
+    if (!main.querySelector('div[style*="grid-template-columns"]')) return null;
+    if (main.querySelector(".arx-detail-side")) return null;
+    return main;
+  }
+  function rail(main) {
+    var r = main.querySelector("[data-arx-filters]");
+    if (!r) {
+      r = document.createElement("aside");
+      r.setAttribute("data-arx-filters", "1");
+      r.className = "arx-filters";
+      main.appendChild(r);
+      main.classList.add("arx-has-filters");
+    }
+    var c = window.ARX_COUNTRY(cur());
+    var regions = c.regions;
+    var region = null;
+    for (var i = 0; i < regions.length; i++) if (regions[i].id === state.region) region = regions[i];
+    var districts = region ? region.districts : [];
+    r.innerHTML =
+      '<div class="arx-f-head"><b>' + L("Filters", "الفلاتر") + "</b>" +
+      '<button type="button" class="arx-f-reset">' + L("Reset", "إعادة ضبط") + "</button></div>" +
+      '<label class="arx-f-l">' + L("Country", "الدولة") + "</label>" +
+      '<div class="arx-f-country">' + G.countries.map(function (x) {
+        return '<button type="button" data-cc="' + x.code + '" class="' + (x.code === c.code ? "is-on" : "") + '">' + esc(lang() === "ar" ? x.name.ar : x.name.en) + "</button>";
+      }).join("") + "</div>" +
+      '<label class="arx-f-l">' + L("Region", "المنطقة") + "</label>" +
+      '<select class="arx-f-select"><option value="">' + L("All regions", "كل المناطق") + "</option>" +
+      regions.map(function (x) { return '<option value="' + x.id + '"' + (x.id === state.region ? " selected" : "") + ">" + esc(lang() === "ar" ? x.name.ar : x.name.en) + "</option>"; }).join("") + "</select>" +
+      (region ? '<label class="arx-f-l">' + L("District", "الحي") + "</label>" +
+        '<input class="arx-f-q" placeholder="' + L("Search district", "ابحث عن حي") + '" value="' + esc(state.q) + '" />' +
+        '<div class="arx-f-chips">' + districts.filter(function (d) {
+          var n = lang() === "ar" ? d.ar : d.en;
+          return !state.q || n.indexOf(state.q) >= 0;
+        }).map(function (d) {
+          var n = lang() === "ar" ? d.ar : d.en;
+          return '<button type="button" data-d="' + esc(n) + '" class="' + (state.district === n ? "is-on" : "") + '">' + esc(n) + "</button>";
+        }).join("") + "</div>" : "") +
+      '<label class="arx-f-l">' + L("Type", "النوع") + "</label>" +
+      '<div class="arx-f-chips">' + [["", L("All", "الكل")], ["villa", L("Villa", "فيلا")], ["apartment", L("Apartment", "شقة")], ["chalet", L("Chalet", "شاليه")]].map(function (t) {
+        return '<button type="button" data-t="' + t[0] + '" class="' + (state.type === t[0] ? "is-on" : "") + '">' + esc(t[1]) + "</button>";
+      }).join("") + "</div>" +
+      '<label class="arx-f-l">' + L("Max price", "أقصى سعر") + "</label>" +
+      '<input class="arx-f-max" type="number" inputmode="numeric" placeholder="' + L("Any", "بدون حد") + '" value="' + (state.max || "") + '" />' +
+      '<div class="arx-f-count" data-arx-count></div>';
+
+    r.querySelector(".arx-f-reset").addEventListener("click", function () {
+      state = { region: "", district: "", type: "", max: 0, q: "" };
+      build();
+    });
+    Array.prototype.forEach.call(r.querySelectorAll("[data-cc]"), function (b) {
+      b.addEventListener("click", function () { setCur(b.getAttribute("data-cc")); });
+    });
+    r.querySelector(".arx-f-select").addEventListener("change", function (e) {
+      state.region = e.target.value; state.district = ""; build();
+    });
+    var q = r.querySelector(".arx-f-q");
+    if (q) q.addEventListener("input", function (e) { state.q = e.target.value; build(); });
+    Array.prototype.forEach.call(r.querySelectorAll("[data-d]"), function (b) {
+      b.addEventListener("click", function () {
+        var d = b.getAttribute("data-d");
+        state.district = state.district === d ? "" : d; build();
+      });
+    });
+    Array.prototype.forEach.call(r.querySelectorAll("[data-t]"), function (b) {
+      b.addEventListener("click", function () { state.type = b.getAttribute("data-t"); build(); });
+    });
+    var mx = r.querySelector(".arx-f-max");
+    if (mx) mx.addEventListener("change", function (e) { state.max = Number(e.target.value) || 0; build(); });
+  }
+
+  /* ---- apply the taxonomy to the app's own tile grid ---- */
+  function applyTiles(main) {
+    var grid = main.querySelector('div[style*="grid-template-columns"]');
+    if (!grid) return;
+    var shown = 0, total = 0;
+    Array.prototype.forEach.call(grid.children, function (tile) {
+      var img = tile.querySelector("img");
+      var post = img ? postFor(img.getAttribute("src")) : null;
+      total++;
+      var ok = true;
+      if (post) {
+        if (countryOf(post) !== cur()) ok = false;
+        var pl = placeOf(post);
+        if (ok && state.region && (!pl || pl.region.id !== state.region)) ok = false;
+        if (ok && state.district) {
+          var loc = (post.location && (post.location.ar || post.location.en)) || "";
+          if (loc.indexOf(state.district) < 0) ok = false;
+        }
+        if (ok && state.type && (post.kind || "") !== state.type) ok = false;
+        if (ok && state.max && Number(post.price) > state.max) ok = false;
+      } else if (total <= 2) { ok = false; }
+      tile.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    var counter = document.querySelector("[data-arx-count]");
+    if (counter) counter.textContent = window.ARX_DIGITS ? window.ARX_DIGITS(String(shown), lang()) + " " + L("listings", "إعلان") : shown + " listings";
+  }
+
+  /* ---- place suggestions in the header search ---- */
+  function suggest() {
+    var input = document.querySelector('.bn-top input[aria-label]');
+    if (!input || input.getAttribute("data-arx-sug") === "1") return;
+    input.setAttribute("data-arx-sug", "1");
+    var box = document.createElement("div");
+    box.className = "arx-sug";
+    box.style.display = "none";
+    input.parentElement.appendChild(box);
+    function render() {
+      var q = (input.value || "").trim();
+      if (q.length < 2) { box.style.display = "none"; return; }
+      var hits = placeIndex.filter(function (p) { return p.country === cur() && p.name.indexOf(q) >= 0; }).slice(0, 8);
+      if (!hits.length) { box.style.display = "none"; return; }
+      box.innerHTML = hits.map(function (p, i) {
+        return '<button type="button" data-i="' + i + '">' + esc(p.name) + '<span>' + esc(lang() === "ar" ? p.region.name.ar : p.region.name.en) + "</span></button>";
+      }).join("");
+      box.style.display = "block";
+      Array.prototype.forEach.call(box.children, function (b) {
+        b.addEventListener("click", function () {
+          var p = hits[+b.getAttribute("data-i")];
+          state.region = p.region.id;
+          state.district = p.kind === "district" ? p.name : "";
+          state.q = "";
+          box.style.display = "none";
+          build();
+        });
+      });
+    }
+    input.addEventListener("input", render);
+    input.addEventListener("focus", render);
+  }
+
+  var queued = false;
+  function build() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      try {
+        refreshPosts();
+        switcher();
+        suggest();
+        var main = exploreMain();
+        if (main) { rail(main); applyTiles(main); }
+      } catch (e) {}
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build, { once: true });
+  else build();
+  try { new MutationObserver(build).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  window.addEventListener("arx:country", build);
+})();
