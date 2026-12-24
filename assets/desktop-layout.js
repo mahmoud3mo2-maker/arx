@@ -78,17 +78,19 @@
     var facts = el("section", "arx-facts");
     var chips = Array.prototype.slice.call(body.querySelectorAll("span, li")).map(function (x) { return (x.textContent || "").trim(); }).filter(function (t) { return t && t.length < 40 && !/^\d+$/.test(t); });
     chips = chips.filter(function (t, i) { return chips.indexOf(t) === i; }).slice(0, 6);
-    var rows = chips.map(function (t) { return [t, ""]; });
+    var rows = [];
     if (L1.size_sqm && L1.price) {
       rows.push([L("Price per m²", "سعر المتر"), money(Math.round(L1.price / L1.size_sqm))]);
     }
     if (L1.area) rows.push([L("District", "الحي"), L1.area]);
     if (L1.city) rows.push([L("City", "المدينة"), L1.city]);
     facts.innerHTML = "<h2>" + L("The facts", "التفاصيل") + "</h2>" +
+      '<div class="arx-chiprow">' + chips.map(function (t) { return '<span class="arx-chip">' + esc(t) + "</span>"; }).join("") + "</div>" +
       rows.map(function (r) { return '<div class="arx-fact"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
 
     var broker = el("section", "arx-broker");
-    var posterName = ((card.innerText || "").split("\n")[0] || "").trim();
+    var nameEl = card.querySelector(".bn-name");
+    var posterName = (nameEl ? nameEl.textContent : ((card.innerText || "").split("\n")[1] || "")).trim();
     broker.innerHTML =
       '<span class="arx-broker-av">' + esc(posterName.slice(0, 2)) + "</span>" +
       '<div class="arx-broker-body"><b>' + esc(posterName) + "</b>" +

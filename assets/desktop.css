@@ -727,3 +727,11 @@
   .arx-sim span { font-size: 12px; color: var(--bn-ink-3); padding: 0 12px; }
   .arx-sim strong { font-size: 13px; font-weight: 600; padding: 6px 12px 12px; }
 }
+
+@media (min-width: 900px) {
+  .arx-chiprow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .arx-chip {
+    font-size: 12.5px; padding: 6px 11px; border-radius: 20px;
+    background: var(--bn-sunken); color: var(--bn-ink);
+  }
+}
