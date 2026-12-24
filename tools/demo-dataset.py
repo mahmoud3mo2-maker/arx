@@ -159,7 +159,20 @@ EXTERIORS = ['brick-1-5VRL6ZLX.jpg', 'brick-2-6LF4UZGC.jpg', 'brick-3-PPKKTUZC.j
 # newest first inside each market, and every card that has a building to lead with
 # sits above the ones that only have a room, so the first screen of any market is facades
 CC_ORDER = {'EG': 0, 'SA': 1, 'AE': 2}
-order = sorted(range(len(ROWS)), key=lambda i: (CC_ORDER[ROWS[i][0]], 0 if ROWS[i][7] in EXTERIORS else 1, i))
+buckets, seen = [], {}
+for i, row in enumerate(ROWS):
+    key = (row[0], row[1])
+    if key not in seen:
+        seen[key] = len(buckets)
+        buckets.append([])
+    buckets[seen[key]].append(i)
+for b in buckets:
+    b.sort(key=lambda i: (0 if ROWS[i][7] in EXTERIORS else 1, i))
+order = []
+while any(buckets):
+    for b in buckets:
+        if b:
+            order.append(b.pop(0))
 rank = {i: n for n, i in enumerate(order)}
 import datetime
 BASE = datetime.datetime(2026, 12, 24, 3, 59, tzinfo=datetime.timezone.utc)

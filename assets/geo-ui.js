@@ -201,11 +201,10 @@
     return num + " " + L("listings", "إعلان");
   }
   function setCount(n) {
-    var txt = countText(n);
     var rail = document.querySelector("[data-arx-count]");
-    if (rail) rail.textContent = txt;
+    if (rail) rail.innerHTML = "<b>" + (window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n)) + "</b> " + L("listings", "إعلان");
     var line = document.querySelector("[data-arx-countline]");
-    if (line) line.textContent = txt;
+    if (line) line.innerHTML = "<b>" + (window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n)) + "</b> " + L("listings", "إعلان");
   }
   /* above the grid, where the rail is not on screen to carry the number */
   function countLine(main, grid) {
@@ -301,8 +300,8 @@
     var num = function (n) { return window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n); };
     host.innerHTML =
       '<div class="arx-more-head"><h3>' + L("Other regions in ", "مناطق أخرى في ") + esc(cname) + "</h3>" +
-      '<span>' + num(shown) + " " + L("listings shown", "إعلان معروض") + " · " +
-      num(c.regions.length) + " " + L("regions", "منطقة") + "</span></div>" +
+      '<span><b>' + num(shown) + "</b> " + L("listings shown", "إعلان معروض") + " · " +
+      "<b>" + num(c.regions.length) + "</b> " + L("regions", "منطقة") + "</span></div>" +
       '<div class="arx-more-chips">' + c.regions.map(function (r) {
         var n = lang() === "ar" ? r.name.ar : r.name.en;
         return '<button type="button" data-r="' + r.id + '" class="' + (state.region === r.id ? "is-on" : "") + '">' + esc(n) + "</button>";

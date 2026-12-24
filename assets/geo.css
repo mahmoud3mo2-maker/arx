@@ -62,3 +62,8 @@ main div[style*="grid-template-columns"] > button > span{max-width:calc(100% - 1
 main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
 .arx-more { margin-top: 0; padding-bottom: 64px; }
 @media (min-width: 900px) { .arx-more { padding-bottom: 32px; } }
+
+/* the figure stands on its own: ٥ and ٠ must not be mistakable at 13px */
+.arx-f-count b, .arx-countline b { font-size: 14px; font-weight: 700; letter-spacing: .01em; }
+.arx-more .arx-more-head span b { font-size: 14px; font-weight: 700; color: inherit; opacity: 1; }
+.arx-more .arx-more-head span { font-size: 12.5px; }

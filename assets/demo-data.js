@@ -34,7 +34,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg"
     ],
     "size_sqm": 260,
-    "created_at": "2026-12-24T03:56:00.000+00:00",
+    "created_at": "2026-12-24T03:14:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -50,7 +50,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg"
     ],
     "size_sqm": 95,
-    "created_at": "2026-12-24T03:53:00.000+00:00",
+    "created_at": "2026-12-24T02:41:00.000+00:00",
     "country": "EG",
     "kind": "chalet",
     "deal": "sale"
@@ -66,7 +66,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p06-WD3NSTWO.jpg"
     ],
     "size_sqm": 140,
-    "created_at": "2026-12-24T03:50:00.000+00:00",
+    "created_at": "2026-12-24T02:17:00.000+00:00",
     "country": "EG",
     "kind": "chalet",
     "deal": "sale"
@@ -82,7 +82,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
     ],
     "size_sqm": 220,
-    "created_at": "2026-12-24T03:47:00.000+00:00",
+    "created_at": "2026-12-24T03:56:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -98,7 +98,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p09-7L2CLSOR.jpg"
     ],
     "size_sqm": 130,
-    "created_at": "2026-12-24T03:44:00.000+00:00",
+    "created_at": "2026-12-24T03:11:00.000+00:00",
     "country": "EG",
     "kind": "chalet",
     "deal": "sale"
@@ -114,7 +114,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
     ],
     "size_sqm": 145,
-    "created_at": "2026-12-24T03:41:00.000+00:00",
+    "created_at": "2026-12-24T02:38:00.000+00:00",
     "country": "EG",
     "kind": "chalet",
     "deal": "sale"
@@ -130,7 +130,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p14-VFIZP76Y.jpg"
     ],
     "size_sqm": 105,
-    "created_at": "2026-12-24T03:38:00.000+00:00",
+    "created_at": "2026-12-24T02:14:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -146,7 +146,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg"
     ],
     "size_sqm": 95,
-    "created_at": "2026-12-24T03:35:00.000+00:00",
+    "created_at": "2026-12-24T01:56:00.000+00:00",
     "country": "EG",
     "kind": "chalet",
     "deal": "sale"
@@ -162,7 +162,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p38-4N3PGDAR.jpg"
     ],
     "size_sqm": 105,
-    "created_at": "2026-12-24T03:32:00.000+00:00",
+    "created_at": "2026-12-24T03:53:00.000+00:00",
     "country": "EG",
     "kind": "chalet",
     "deal": "sale"
@@ -178,7 +178,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
     ],
     "size_sqm": 240,
-    "created_at": "2026-12-24T03:29:00.000+00:00",
+    "created_at": "2026-12-24T03:08:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -194,7 +194,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p43-2ZJ7DW6E.jpg"
     ],
     "size_sqm": 100,
-    "created_at": "2026-12-24T03:26:00.000+00:00",
+    "created_at": "2026-12-24T02:35:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -210,7 +210,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p45-2LGGAN2Q.jpg"
     ],
     "size_sqm": 280,
-    "created_at": "2026-12-24T03:23:00.000+00:00",
+    "created_at": "2026-12-24T03:50:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -226,7 +226,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p47-C7DYOLHK.jpg"
     ],
     "size_sqm": 125,
-    "created_at": "2026-12-24T03:20:00.000+00:00",
+    "created_at": "2026-12-24T03:05:00.000+00:00",
     "country": "EG",
     "kind": "chalet",
     "deal": "sale"
@@ -242,7 +242,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p48-DH2TLUEZ.jpg"
     ],
     "size_sqm": 130,
-    "created_at": "2026-12-24T03:17:00.000+00:00",
+    "created_at": "2026-12-24T03:47:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -258,7 +258,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/apt-furnished-TZHE3KW3.jpg"
     ],
     "size_sqm": 120,
-    "created_at": "2026-12-24T03:14:00.000+00:00",
+    "created_at": "2026-12-24T03:02:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -274,7 +274,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/apt-newcairo-M74ZUYGB.jpg"
     ],
     "size_sqm": 125,
-    "created_at": "2026-12-24T03:11:00.000+00:00",
+    "created_at": "2026-12-24T02:32:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -289,7 +289,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p37-EOOT4G45.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-24T02:20:00.000+00:00",
+    "created_at": "2026-12-24T02:11:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -305,7 +305,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/clip-1-6YDFGYYW.jpg"
     ],
     "size_sqm": 140,
-    "created_at": "2026-12-24T03:08:00.000+00:00",
+    "created_at": "2026-12-24T03:44:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -321,7 +321,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/clip-2-2RP2XUZI.jpg"
     ],
     "size_sqm": 115,
-    "created_at": "2026-12-24T03:05:00.000+00:00",
+    "created_at": "2026-12-24T02:59:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -337,7 +337,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/clip-3-6XKUYBRE.jpg"
     ],
     "size_sqm": 100,
-    "created_at": "2026-12-24T03:02:00.000+00:00",
+    "created_at": "2026-12-24T02:29:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -353,7 +353,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/clip-4-2ZB6I4OA.jpg"
     ],
     "size_sqm": 135,
-    "created_at": "2026-12-24T02:59:00.000+00:00",
+    "created_at": "2026-12-24T02:08:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -369,7 +369,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/clip-7-4IOYHXRY.jpg"
     ],
     "size_sqm": 150,
-    "created_at": "2026-12-24T02:56:00.000+00:00",
+    "created_at": "2026-12-24T01:53:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -385,7 +385,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p-apt2-RDDVVETI.jpg"
     ],
     "size_sqm": 130,
-    "created_at": "2026-12-24T02:53:00.000+00:00",
+    "created_at": "2026-12-24T01:44:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -401,7 +401,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p-bed-ITDQ7U7B.jpg"
     ],
     "size_sqm": 120,
-    "created_at": "2026-12-24T02:50:00.000+00:00",
+    "created_at": "2026-12-24T01:38:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -417,7 +417,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p-studio-CXFY4FQN.jpg"
     ],
     "size_sqm": 420,
-    "created_at": "2026-12-24T02:47:00.000+00:00",
+    "created_at": "2026-12-24T01:32:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -433,7 +433,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p-villa5-2FDKRQIB.jpg"
     ],
     "size_sqm": 320,
-    "created_at": "2026-12-24T02:44:00.000+00:00",
+    "created_at": "2026-12-24T01:29:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -449,7 +449,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/site-interior-YSUIJJSG.jpg"
     ],
     "size_sqm": 400,
-    "created_at": "2026-12-24T02:41:00.000+00:00",
+    "created_at": "2026-12-24T01:26:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -465,7 +465,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p26-KRFIJPNI.jpg"
     ],
     "size_sqm": 175,
-    "created_at": "2026-12-24T02:38:00.000+00:00",
+    "created_at": "2026-12-24T01:23:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -480,7 +480,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/brick-3-PPKKTUZC.jpg"
     ],
     "size_sqm": 300,
-    "created_at": "2026-12-24T02:35:00.000+00:00",
+    "created_at": "2026-12-24T01:20:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -495,7 +495,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p32-G7DOAAMX.jpg"
     ],
     "size_sqm": 145,
-    "created_at": "2026-12-24T02:32:00.000+00:00",
+    "created_at": "2026-12-24T01:17:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -510,7 +510,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p41-O7FFNNHL.jpg"
     ],
     "size_sqm": 120,
-    "created_at": "2026-12-24T02:17:00.000+00:00",
+    "created_at": "2026-12-24T01:14:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -525,7 +525,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p20-YDNDW6FG.jpg"
     ],
     "size_sqm": 300,
-    "created_at": "2026-12-24T02:29:00.000+00:00",
+    "created_at": "2026-12-24T03:41:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -540,7 +540,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/clip-5-FGT7GFQV.jpg"
     ],
     "size_sqm": 340,
-    "created_at": "2026-12-24T02:26:00.000+00:00",
+    "created_at": "2026-12-24T02:56:00.000+00:00",
     "country": "EG",
     "kind": "villa",
     "deal": "sale"
@@ -555,7 +555,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
     ],
     "size_sqm": 130,
-    "created_at": "2026-12-24T02:14:00.000+00:00",
+    "created_at": "2026-12-24T02:05:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -570,7 +570,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p42-52EXXQJU.jpg"
     ],
     "size_sqm": 140,
-    "created_at": "2026-12-24T02:11:00.000+00:00",
+    "created_at": "2026-12-24T01:50:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -585,7 +585,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p44-YW44WIHH.jpg"
     ],
     "size_sqm": 150,
-    "created_at": "2026-12-24T02:08:00.000+00:00",
+    "created_at": "2026-12-24T01:41:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -600,7 +600,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p-site2-SACFZEE7.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-24T02:23:00.000+00:00",
+    "created_at": "2026-12-24T02:26:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -615,7 +615,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p35-G5QSGD2A.jpg"
     ],
     "size_sqm": 115,
-    "created_at": "2026-12-24T02:05:00.000+00:00",
+    "created_at": "2026-12-24T01:35:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -630,7 +630,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/p46-FTUQOGGL.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-24T02:02:00.000+00:00",
+    "created_at": "2026-12-24T03:38:00.000+00:00",
     "country": "EG",
     "kind": "apartment",
     "deal": "sale"
@@ -645,7 +645,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg"
     ],
     "size_sqm": 180,
-    "created_at": "2026-12-24T01:50:00.000+00:00",
+    "created_at": "2026-12-24T02:23:00.000+00:00",
     "country": "SA",
     "kind": "apartment",
     "deal": "sale"
@@ -660,7 +660,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
     ],
     "size_sqm": 380,
-    "created_at": "2026-12-24T01:59:00.000+00:00",
+    "created_at": "2026-12-24T03:35:00.000+00:00",
     "country": "SA",
     "kind": "villa",
     "deal": "sale"
@@ -675,7 +675,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg"
     ],
     "size_sqm": 140,
-    "created_at": "2026-12-24T01:47:00.000+00:00",
+    "created_at": "2026-12-24T02:02:00.000+00:00",
     "country": "SA",
     "kind": "apartment",
     "deal": "rent"
@@ -690,7 +690,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
     ],
     "size_sqm": 400,
-    "created_at": "2026-12-24T01:56:00.000+00:00",
+    "created_at": "2026-12-24T02:53:00.000+00:00",
     "country": "SA",
     "kind": "villa",
     "deal": "sale"
@@ -705,7 +705,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg"
     ],
     "size_sqm": 130,
-    "created_at": "2026-12-24T01:44:00.000+00:00",
+    "created_at": "2026-12-24T03:32:00.000+00:00",
     "country": "SA",
     "kind": "apartment",
     "deal": "rent"
@@ -720,7 +720,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg"
     ],
     "size_sqm": 150,
-    "created_at": "2026-12-24T01:41:00.000+00:00",
+    "created_at": "2026-12-24T02:50:00.000+00:00",
     "country": "SA",
     "kind": "apartment",
     "deal": "sale"
@@ -735,7 +735,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg"
     ],
     "size_sqm": 120,
-    "created_at": "2026-12-24T01:38:00.000+00:00",
+    "created_at": "2026-12-24T03:29:00.000+00:00",
     "country": "SA",
     "kind": "apartment",
     "deal": "sale"
@@ -750,7 +750,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
     ],
     "size_sqm": 160,
-    "created_at": "2026-12-24T01:53:00.000+00:00",
+    "created_at": "2026-12-24T03:26:00.000+00:00",
     "country": "SA",
     "kind": "chalet",
     "deal": "sale"
@@ -765,7 +765,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg"
     ],
     "size_sqm": 150,
-    "created_at": "2026-12-24T01:26:00.000+00:00",
+    "created_at": "2026-12-24T02:20:00.000+00:00",
     "country": "AE",
     "kind": "apartment",
     "deal": "sale"
@@ -780,7 +780,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg"
     ],
     "size_sqm": 120,
-    "created_at": "2026-12-24T01:23:00.000+00:00",
+    "created_at": "2026-12-24T01:59:00.000+00:00",
     "country": "AE",
     "kind": "apartment",
     "deal": "sale"
@@ -795,7 +795,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
     ],
     "size_sqm": 420,
-    "created_at": "2026-12-24T01:35:00.000+00:00",
+    "created_at": "2026-12-24T03:23:00.000+00:00",
     "country": "AE",
     "kind": "villa",
     "deal": "sale"
@@ -810,7 +810,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-24T01:20:00.000+00:00",
+    "created_at": "2026-12-24T01:47:00.000+00:00",
     "country": "AE",
     "kind": "apartment",
     "deal": "rent"
@@ -825,7 +825,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
     ],
     "size_sqm": 380,
-    "created_at": "2026-12-24T01:32:00.000+00:00",
+    "created_at": "2026-12-24T02:47:00.000+00:00",
     "country": "AE",
     "kind": "villa",
     "deal": "sale"
@@ -840,7 +840,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg"
     ],
     "size_sqm": 110,
-    "created_at": "2026-12-24T01:17:00.000+00:00",
+    "created_at": "2026-12-24T03:20:00.000+00:00",
     "country": "AE",
     "kind": "apartment",
     "deal": "sale"
@@ -855,7 +855,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg"
     ],
     "size_sqm": 120,
-    "created_at": "2026-12-24T01:14:00.000+00:00",
+    "created_at": "2026-12-24T02:44:00.000+00:00",
     "country": "AE",
     "kind": "apartment",
     "deal": "sale"
@@ -870,7 +870,7 @@
       "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
     ],
     "size_sqm": 130,
-    "created_at": "2026-12-24T01:29:00.000+00:00",
+    "created_at": "2026-12-24T03:17:00.000+00:00",
     "country": "AE",
     "kind": "chalet",
     "deal": "rent"
