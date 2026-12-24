@@ -516,7 +516,7 @@
       });
     }
     host.style.display = "";
-    var cnt = feed.querySelector(".bn-filter-count");
+    var cnt = feed.querySelector(".bn-filter-count") || document.querySelector(".bn-filter-count");
     if (cnt) cnt.textContent = (lang() === "ar" ? arNum(pool.length) + " نتيجة" : pool.length + " results");
   }
 
