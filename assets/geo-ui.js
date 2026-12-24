@@ -176,15 +176,34 @@
   }
 
   /* ---- apply the taxonomy to the app's own tile grid ---- */
+  function mapTiles(grid) {
+    var tiles = Array.prototype.slice.call(grid.children);
+    if (grid.__arxMap && grid.__arxMap.length === tiles.length) return grid.__arxMap;
+    var remaining = posts.slice();
+    var out = [];
+    for (var i = 0; i < tiles.length; i++) {
+      var img = tiles[i].querySelector("img");
+      var b = img ? base(img.getAttribute("src")) : "";
+      var found = -1;
+      for (var j = 0; j < remaining.length && found < 0; j++) {
+        var ps = remaining[j].photos || [];
+        for (var k = 0; k < ps.length; k++) if (base(ps[k]) === b) { found = j; break; }
+      }
+      if (found >= 0) { out.push(remaining[found]); remaining.splice(found, 1); }
+      else out.push(null);
+    }
+    grid.__arxMap = out;
+    return out;
+  }
+
   function applyTiles(main) {
     var grid = main.querySelector('div[style*="grid-template-columns"]');
     if (!grid) return;
-    var shown = 0, total = 0;
-    Array.prototype.forEach.call(grid.children, function (tile) {
-      var img = tile.querySelector("img");
-      var post = img ? postFor(img.getAttribute("src")) : null;
-      total++;
-      var ok = true;
+    var map = mapTiles(grid);
+    var tiles = Array.prototype.slice.call(grid.children);
+    var shown = 0;
+    for (var i = 0; i < tiles.length; i++) {
+      var tile = tiles[i], post = map[i], ok = true;
       if (post) {
         if (countryOf(post) !== cur()) ok = false;
         var pl = placeOf(post);
@@ -195,10 +214,12 @@
         }
         if (ok && state.type && (post.kind || "") !== state.type) ok = false;
         if (ok && state.max && Number(post.price) > state.max) ok = false;
-      } else { ok = (cur() === "EG"); }
+      } else {
+        ok = (cur() === "EG");
+      }
       tile.style.display = ok ? "" : "none";
       if (ok) shown++;
-    });
+    }
     var counter = document.querySelector("[data-arx-count]");
     if (counter) counter.textContent = window.ARX_DIGITS ? window.ARX_DIGITS(String(shown), lang()) + " " + L("listings", "إعلان") : shown + " listings";
   }
