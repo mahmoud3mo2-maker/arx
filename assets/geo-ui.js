@@ -487,12 +487,16 @@
       district = String((opt && opt.textContent) || "").trim();
     }
     if (!district) return null;
-    var size = 0;
+    var size = 0, price = 0, city = "";
     (window.ARX_LISTINGS || []).forEach(function (l) {
-      if (!size && (l.country || "EG") === code && String(l.area || "").trim() === district) size = Number(l.size_sqm) || 0;
+      if (size || (l.country || "EG") !== code || String(l.area || "").trim() !== district) return;
+      size = Number(l.size_sqm) || 0;
+      price = Number(l.price) || 0;
+      city = String(l.city || "");
     });
     if (!size) size = code === "AE" ? 150 : code === "SA" ? 180 : 145;
-    return { district: district, size: size };
+    if (!price) price = code === "AE" ? 1650000 : code === "SA" ? 1850000 : 4850000;
+    return { district: district, size: size, price: price, city: city };
   }
   function fixCreatePlaceholders() {
     var ex = cfExample();
@@ -501,17 +505,27 @@
     if (!screen) return;
     var fields = screen.querySelectorAll(".bn-field");
     var ar = lang() === "ar";
+    var money = String(ex.price).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    var place = ex.city ? ex.district + "، " + ex.city : ex.district;
     for (var i = 0; i < fields.length; i++) {
       var lab = fields[i].querySelector(".bn-field-label");
-      if (!lab || !/^(العنوان|Title)/.test(String(lab.textContent || "").trim())) continue;
+      if (!lab) continue;
+      var name = String(lab.textContent || "").trim();
       var input = fields[i].querySelector("input");
       if (!input) continue;
-      var ph = ar
-        ? "شقة ٣ غرف، " + arNum(ex.size) + " متر، " + ex.district
-        : "3-bed flat, " + ex.size + " sqm, " + ex.district;
-      if (input.getAttribute("placeholder") !== ph) input.setAttribute("placeholder", ph);
-      return;
+      if (/^(العنوان|Title)/.test(name)) {
+        var ph = ar
+          ? "شقة ٣ غرف، " + arNum(ex.size) + " متر، " + ex.district
+          : "3-bed flat, " + ex.size + " sqm, " + ex.district;
+        if (input.getAttribute("placeholder") !== ph) input.setAttribute("placeholder", ph);
+      } else if (/^(السعر|Price)/.test(name)) {
+        /* the example price is the same Egyptian number in every country */
+        if (input.getAttribute("placeholder") !== money) input.setAttribute("placeholder", money);
+      }
     }
+    /* the place field the app hides carries an Egyptian placeholder of its own */
+    var hidden = screen.querySelector('[data-arx-place="1"] input');
+    if (hidden && hidden.getAttribute("placeholder") !== place) hidden.setAttribute("placeholder", place);
   }
 
   function renderCountryFeed() {
