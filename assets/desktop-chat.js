@@ -18,6 +18,7 @@
      country on every render instead of freezing the one loaded at boot */
   var lastCountry = "";
   var switched = false;
+  var suppressLive = false;
   function refreshData() {
     var d = window.ARX_CHAT || {};
     var c = "";
@@ -155,7 +156,11 @@
     if (!root) return;
     refreshData();
     var live = storeChat();
-    if (switched) { switched = false; live = null; }
+    if (switched) { switched = false; suppressLive = true; }
+    /* after a country switch the pane stays on that country's first thread until
+       a listing chat is actually opened (its own screen appears) */
+    if (suppressLive && document.querySelector(".bn-chat")) suppressLive = false;
+    if (suppressLive) live = null;
     /* a chat about another country's listing is not this country's inbox: the
        app leaves one open from whatever listing was tapped last */
     if (live && live.postId) {
