@@ -496,7 +496,12 @@
     var bar = document.querySelector("[data-arx-ccy]");
     var active = document.querySelector(".bn-tabs .bn-tab.is-active");
     var name = active ? (active.getAttribute("aria-label") || "") : "";
-    var need = name.indexOf("الرسائل") >= 0 && !bar;
+    var barVisible = false;
+    if (bar) {
+      var r = bar.getBoundingClientRect();
+      barVisible = r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && bar.offsetParent !== null;
+    }
+    var need = name.indexOf("الرسائل") >= 0 && !barVisible;
     if (!need) {
       if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
       return;
