@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" class="arx-splashing">
+<head>
+<base href="../" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" id="theme-color" />
+<script>
+// Paint the right surface before the first frame: read the stored theme, then colour html and body.
+(function () {
+  var theme = 'dark';
+  var lang = 'ar';
+  try {
+    var raw = localStorage.getItem('arx.store');
+    if (raw) {
+      var st = JSON.parse(raw);
+      if (st && st.theme === 'light') theme = 'light';
+      if (st && st.lang) lang = st.lang;
+    }
+  } catch (e) {}
+  document.documentElement.setAttribute('data-lang', lang);
+  var bg = theme === 'light' ? '#ffffff' : '#000000';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.backgroundColor = bg;
+  document.documentElement.style.colorScheme = theme;
+  document.addEventListener('DOMContentLoaded', function () {
+    document.body.style.backgroundColor = bg;
+    var meta = document.getElementById('theme-color');
+    if (meta) meta.setAttribute('content', bg);
+    var link = document.getElementById('app-manifest');
+    if (link) link.setAttribute('href', theme === 'light' ? './manifest-light.webmanifest' : './manifest.webmanifest');
+  });
+})();
+</script>
+<meta name="description" content="Arx, a working prototype of a property and construction marketplace for Egypt." />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Arx</title>
+<meta name="apple-mobile-web-app-title" content="Arx" />
+<link rel="icon" href="./icons/favicon.ico?v=e4a4e7c960" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png?v=3088dc4607" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=c066b985a7" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/arx-icon-192.png?v=d52bd2f490" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/arx-icon-180.png?v=e111b0abcd" />
+<!-- Light-scheme variants: the mark follows the scheme the person is actually in, so a
+     white-on-black icon never lands on a white home screen or a light tab strip. -->
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16-light.png?v=97b3c33561" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32-light.png?v=cc8738b4db" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/arx-icon-192-light.png?v=5afbec646a" media="(prefers-color-scheme: light)" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/arx-icon-180-light.png?v=20b26a3e05" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="./favicon.ico?v=e4a4e7c960" sizes="any" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=e111b0abcd" />
+<link rel="manifest" href="./manifest.webmanifest?v=ea232aa86f" id="app-manifest" />
+<link rel="stylesheet" href="./assets/app.css?v=06e19fb6f4" />
+<link rel="stylesheet" href="./assets/mobile.css?v=3440b392e7" />
+<style>
+/* Launch screen. Inline so it paints with the document, before app.css arrives. */
+html.arx-splashing { overflow: hidden; }
+#arx-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  animation: arx-splash-guard 0s linear 6s forwards;
+}
+html[data-theme="light"] #arx-splash { background: #fff; }
+#arx-splash.is-out { opacity: 0; pointer-events: none; transition: opacity .3s ease; will-change: opacity; }
+#arx-splash .arx-splash-lockup {
+  position: relative;
+  width: min(78vw, 340px);
+  aspect-ratio: 508.41 / 125;
+  direction: ltr;
+}
+#arx-splash img { position: absolute; display: block; height: auto; opacity: 0; }
+#arx-splash .arx-splash-lockup-img { left: 0; top: 0; width: 100%; animation: arx-mark-in .58s cubic-bezier(.22,1,.36,1) .07s both; }
+html[data-theme="light"] #arx-splash .arx-splash-on-dark,
+html:not([data-theme="light"]) #arx-splash .arx-splash-on-light { display: none; }
+.bn-splash { display: none !important; }
+@keyframes arx-mark-in { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes arx-divider-in { from { opacity: 0; transform: scaleY(.04); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes arx-word-in { from { opacity: 0; transform: translate3d(-12px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes arx-splash-guard { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  #arx-splash .arx-splash-lockup-img { animation: arx-fade-in .2s ease both; }
+  @keyframes arx-fade-in { from { opacity: 0; } to { opacity: 1; } }
+}
+/* ---- the way in: phone keeps the mark alone, a computer gets a composed entry ---- */
+html { --sp-line: rgba(16,16,16,.055); --sp-glow: rgba(16,16,16,.07); --sp-ink: #101010; --sp-ink-3: #767676; }
+html[data-theme="dark"] { --sp-line: rgba(255,255,255,.055); --sp-glow: rgba(255,255,255,.10); --sp-ink: #f5f5f5; --sp-ink-3: #8f8f8f; }
+#arx-splash .arx-splash-field,
+#arx-splash .arx-splash-caption { display: none; }
+#arx-splash .arx-splash-stage { display: contents; }
+.arx-tag-ar { display: none; }
+html[data-lang="ar"] .arx-tag-ar { display: block; }
+html[data-lang="ar"] .arx-tag-en { display: none; }
+
+@media (min-width: 900px) {
+  #arx-splash {
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+  }
+  #arx-splash.is-out { transform: scale(1.012); transition: opacity .38s ease, transform .5s cubic-bezier(.4,0,.2,1); }
+  #arx-splash .arx-splash-field {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: arx-field-in .42s ease both, arx-field-zoom 1s cubic-bezier(.22,1,.36,1) both;
+  }
+  #arx-splash .arx-splash-field::before {
+    content: "";
+    position: absolute;
+    inset: -80px;
+    background-image:
+      linear-gradient(to right, var(--sp-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--sp-line) 1px, transparent 1px);
+    background-size: 68px 68px;
+    -webkit-mask-image: radial-gradient(130% 95% at 50% 44%, #000 0%, rgba(0,0,0,.5) 52%, transparent 84%);
+    mask-image: radial-gradient(130% 95% at 50% 44%, #000 0%, rgba(0,0,0,.5) 52%, transparent 84%);
+    will-change: transform;
+    animation: arx-grid-drift 9s linear infinite;
+  }
+  #arx-splash .arx-splash-field::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(76vw, 820px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--sp-glow), transparent 62%);
+    animation: arx-glow 1s cubic-bezier(.22,1,.36,1) .05s both;
+  }
+  #arx-splash .arx-splash-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(30px, 5vh, 48px);
+    position: relative;
+    z-index: 2;
+  }
+  /* the mark draws itself in from the left: the X, then the rule, then the
+     word, in one 460ms wipe, and settles a hair smaller as it lands */
+  #arx-splash .arx-splash-lockup {
+    width: min(44vw, 430px);
+  }
+  /* the mark is clipped by its box and moved with a transform, so the whole
+     reveal stays on the compositor and runs at whatever the screen refreshes */
+  #arx-splash .arx-splash-reveal {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    will-change: transform, opacity;
+    animation: arx-lockup-in .46s cubic-bezier(.16,1,.3,1) .04s both;
+  }
+  #arx-splash .arx-splash-lockup-img { animation: none; opacity: 1; }
+  #arx-splash .arx-splash-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  #arx-splash .arx-splash-tag {
+    margin: 0;
+    font: 600 11px/1.4 "KMR Melange Grotesk", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--sp-ink-3);
+    animation: arx-tag-settle .5s cubic-bezier(.16,1,.3,1) .26s both;
+  }
+  html[data-lang="ar"] #arx-splash .arx-splash-tag {
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+    letter-spacing: .02em;
+    text-transform: none;
+    font-size: 13px;
+  }
+  #arx-splash .arx-splash-meter {
+    display: block;
+    position: relative;
+    width: 132px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--sp-line);
+    overflow: hidden;
+    animation: arx-tag-in .3s ease .16s both;
+  }
+  #arx-splash .arx-splash-meter i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--sp-ink);
+    transform-origin: left center;
+    animation: arx-meter .62s cubic-bezier(.22,1,.36,1) .24s both;
+  }
+  html[data-lang="ar"] #arx-splash .arx-splash-meter i { transform-origin: right center; }
+  html:not(.arx-splashing) #root { animation: arx-app-in .55s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes arx-app-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes arx-field-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes arx-field-zoom { from { transform: scale(1.06); } to { transform: none; } }
+  @keyframes arx-lockup-in {
+    from { opacity: 0; transform: translate3d(-16%, 6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes arx-glow {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+    55% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+    100% { opacity: .9; transform: translate(-50%, -50%) scale(1.07); }
+  }
+  @keyframes arx-tag-settle {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes arx-tag-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  @keyframes arx-meter { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes arx-grid-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(68px, 68px, 0); } }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  #arx-splash .arx-splash-field,
+  #arx-splash .arx-splash-field::before,
+  #arx-splash .arx-splash-field::after,
+  #arx-splash .arx-splash-reveal,
+  #arx-splash .arx-splash-tag,
+  #arx-splash .arx-splash-meter,
+  #arx-splash .arx-splash-meter i,
+  html:not(.arx-splashing) #root { animation: none; }
+  #arx-splash .arx-splash-meter i { transform: none; }
+  #arx-splash .arx-splash-reveal { transform: none; opacity: 1; }
+}
+/* Phone widths: the shell fills the window instead of hugging its content, so nothing is cut off. */
+@media (max-width: 619px) {
+  html { display: block; }
+  body { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
+  .bn-root { display: block; min-height: 100dvh; }
+  .bn-shell { width: 100%; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div id="arx-splash" aria-hidden="true">
+  <span class="arx-splash-field"></span>
+  <div class="arx-splash-stage">
+    <div class="arx-splash-lockup">
+      <span class="arx-splash-reveal">
+        <img class="arx-splash-lockup-img arx-splash-on-dark" src="./assets/arx-lockup-white.svg?v=18295e1cd2" alt="" />
+        <img class="arx-splash-lockup-img arx-splash-on-light" src="./assets/arx-lockup.svg?v=18295e1cd2" alt="" />
+      </span>
+    </div>
+    <div class="arx-splash-caption">
+      <span class="arx-splash-tag arx-tag-en">All real estate &amp; construction, in one place</span>
+      <span class="arx-splash-tag arx-tag-ar">عالم العقارات والمعمار في مكان واحد</span>
+      <span class="arx-splash-meter"><i></i></span>
+    </div>
+  </div>
+</div>
+<noscript><style>#arx-splash { display: none; }</style></noscript>
+<div id="root"></div>
+<script>
+// Hand over to the app once it has painted, never before the mark has landed.
+(function () {
+  var splash = document.getElementById('arx-splash');
+  if (!splash) return;
+  var MIN = 900;
+  var MAX = 4000;
+  var started = (window.performance && performance.now) ? performance.now() : Date.now();
+  var done = false;
+  var poll;
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function appPainted() {
+    var root = document.getElementById('root');
+    if (!root) return false;
+    for (var i = 0; i < root.children.length; i++) { if (root.children[i].nodeType === 1) return true; }
+    return false;
+  }
+  function finish() {
+    if (done) return;
+    done = true;
+    if (poll) clearInterval(poll);
+    splash.classList.add('is-out');
+    document.documentElement.classList.remove('arx-splashing');
+    setTimeout(function () { splash.style.display = 'none'; }, 340);
+  }
+  function attempt() {
+    if (done) return;
+    if (now() - started < MIN) return;
+    if (!appPainted()) return;
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(finish, finish);
+    } else { finish(); }
+  }
+  poll = setInterval(attempt, 70);
+  var root = document.getElementById('root');
+  if (window.MutationObserver && root) new MutationObserver(attempt).observe(root, { childList: true });
+  window.addEventListener('load', attempt);
+  setTimeout(finish, MAX);
+})();
+</script>
+<script src="./assets/demo-data.js?v=1b8ebf96e2"></script>
+<script src="./assets/app.js?v=dc3990e16a"></script>
+<script src="./assets/chat-data.js?v=62799c9025"></script>
+<script src="./assets/mobile-chat.js?v=66ecbc16a2"></script>
+</body>
+</html>

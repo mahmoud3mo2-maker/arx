@@ -1,0 +1,95 @@
+/* Phone build only (/m/): the shell fills the window, the conversation is a real
+   thread, and nothing here is a desktop layout shrunk down. */
+
+html { display: block; }
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+.bn-root { display: block; min-height: 100dvh; padding: 0; }
+.bn-shell {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* a thread, as a phone thread: full height, thumb-reachable composer */
+.arx-mchat-hidden { display: none !important; }
+.arx-mchat {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--bn-bg);
+  color: var(--bn-ink);
+  height: 100dvh;
+}
+.arx-mhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom: 1px solid var(--bn-line);
+  background: var(--bn-surface);
+}
+.arx-mback {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border: 0; background: transparent; color: var(--bn-ink); border-radius: 50%; cursor: pointer;
+}
+.arx-mav {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 600;
+}
+.arx-mwho { display: flex; flex-direction: column; min-width: 0; }
+.arx-mwho b { font-size: 15px; font-weight: 600; }
+.arx-mwho i { font-style: normal; font-size: 12px; color: var(--bn-ink-3); }
+.arx-mmsgs {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px 14px 12px;
+  justify-content: flex-end;
+}
+.arx-mday { align-self: center; font-size: 11.5px; color: var(--bn-ink-3); margin-bottom: 6px; }
+.arx-mmsg { display: flex; }
+.arx-mmsg.is-me { justify-content: flex-end; }
+.arx-mbubble {
+  max-width: 78%;
+  padding: 10px 13px 7px;
+  border-radius: 16px;
+  font-size: 14px; line-height: 20px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.arx-mmsg.is-them .arx-mbubble { background: var(--bn-sunken); border-end-start-radius: 5px; }
+.arx-mmsg.is-me .arx-mbubble { background: var(--bn-brand); color: var(--bn-on-brand); border-end-end-radius: 5px; }
+.arx-mbubble time { font-size: 10px; opacity: .6; align-self: flex-end; }
+.arx-mcard {
+  display: flex; flex-direction: column; gap: 3px;
+  width: 230px; padding: 8px;
+  border: 1px solid var(--bn-line); border-radius: 14px; background: var(--bn-surface);
+}
+.arx-mcard img { width: 100%; height: 108px; object-fit: cover; border-radius: 9px; margin-bottom: 4px; }
+.arx-mcard b { font-size: 13px; font-weight: 600; }
+.arx-mcard span { font-size: 11.5px; color: var(--bn-ink-3); }
+.arx-mcard strong { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.arx-mcomposer {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--bn-line);
+  background: var(--bn-surface);
+}
+.arx-mcomposer input {
+  flex: 1; height: 42px; padding: 0 16px;
+  border: 1px solid var(--bn-line); border-radius: 21px;
+  background: var(--bn-bg); color: var(--bn-ink); font: inherit; font-size: 14px;
+}
+.arx-mcomposer input:focus { outline: none; border-color: var(--bn-ink-3); }
+.arx-mcomposer button {
+  width: 42px; height: 42px; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--bn-brand); color: var(--bn-on-brand); cursor: pointer;
+}
