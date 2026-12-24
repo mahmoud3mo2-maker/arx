@@ -494,7 +494,7 @@
   "area": "العليا",
   "city": "الرياض",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg"
   ],
   "size_sqm": 180,
   "created_at": "2026-12-24T02:00:00.000+00:00",
@@ -507,7 +507,7 @@
   "area": "الملقا",
   "city": "الرياض",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg"
   ],
   "size_sqm": 380,
   "created_at": "2026-12-24T02:01:00.000+00:00",
@@ -520,7 +520,7 @@
   "area": "الحمراء",
   "city": "جدة",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg"
   ],
   "size_sqm": 140,
   "created_at": "2026-12-24T02:02:00.000+00:00",
@@ -533,7 +533,7 @@
   "area": "الروضة",
   "city": "جدة",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg"
   ],
   "size_sqm": 300,
   "created_at": "2026-12-24T02:03:00.000+00:00",
@@ -546,7 +546,7 @@
   "area": "الخبر",
   "city": "الخبر",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/villa-XBZRACNE.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg"
   ],
   "size_sqm": 120,
   "created_at": "2026-12-24T02:04:00.000+00:00",
@@ -559,7 +559,7 @@
   "area": "الدمام",
   "city": "الدمام",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg"
   ],
   "size_sqm": 260,
   "created_at": "2026-12-24T02:05:00.000+00:00",
@@ -572,7 +572,7 @@
   "area": "النرجس",
   "city": "الرياض",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg"
   ],
   "size_sqm": 110,
   "created_at": "2026-12-24T02:06:00.000+00:00",
@@ -585,7 +585,7 @@
   "area": "أملج",
   "city": "تبوك",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg"
   ],
   "size_sqm": 160,
   "created_at": "2026-12-24T02:07:00.000+00:00",
@@ -598,7 +598,7 @@
   "area": "دبي مارينا",
   "city": "دبي",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
   ],
   "size_sqm": 150,
   "created_at": "2026-12-24T02:08:00.000+00:00",
@@ -611,7 +611,7 @@
   "area": "وسط دبي",
   "city": "دبي",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
   ],
   "size_sqm": 120,
   "created_at": "2026-12-24T02:09:00.000+00:00",
@@ -624,7 +624,7 @@
   "area": "نخلة جميرا",
   "city": "دبي",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
   ],
   "size_sqm": 420,
   "created_at": "2026-12-24T02:10:00.000+00:00",
@@ -637,7 +637,7 @@
   "area": "الخليج التجاري",
   "city": "دبي",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
   ],
   "size_sqm": 95,
   "created_at": "2026-12-24T02:11:00.000+00:00",
@@ -650,7 +650,7 @@
   "area": "جزيرة الريم",
   "city": "أبوظبي",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg"
   ],
   "size_sqm": 110,
   "created_at": "2026-12-24T02:12:00.000+00:00",
@@ -663,7 +663,7 @@
   "area": "مدينة خليفة",
   "city": "أبوظبي",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg"
   ],
   "size_sqm": 350,
   "created_at": "2026-12-24T02:13:00.000+00:00",
@@ -676,7 +676,7 @@
   "area": "المجاز",
   "city": "الشارقة",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
   ],
   "size_sqm": 85,
   "created_at": "2026-12-24T02:14:00.000+00:00",
@@ -689,7 +689,7 @@
   "area": "جزيرة المرجان",
   "city": "رأس الخيمة",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
   ],
   "size_sqm": 130,
   "created_at": "2026-12-24T02:15:00.000+00:00",
@@ -2838,9 +2838,9 @@
   "kind": "apartment",
   "deal": "sale",
   "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p27-BONH4WO3.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a1.jpg"
   ],
   "authorId": "c1",
   "title": {
@@ -2887,9 +2887,9 @@
   "kind": "villa",
   "deal": "sale",
   "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p33-STSGEP2S.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b1.jpg"
   ],
   "authorId": "c1",
   "title": {
@@ -2936,9 +2936,9 @@
   "kind": "apartment",
   "deal": "rent",
   "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p36-JAUWD2WL.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a2.jpg"
   ],
   "authorId": "c2",
   "title": {
@@ -2985,9 +2985,9 @@
   "kind": "villa",
   "deal": "sale",
   "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p40-VRN7PXVF.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b2.jpg"
   ],
   "authorId": "c2",
   "title": {
@@ -3034,9 +3034,9 @@
   "kind": "apartment",
   "deal": "sale",
   "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/villa-XBZRACNE.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/villa-XBZRACNE.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a3.jpg"
   ],
   "authorId": "c1",
   "title": {
@@ -3083,9 +3083,9 @@
   "kind": "villa",
   "deal": "sale",
   "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p02-GEHU6HSW.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b3.jpg"
   ],
   "authorId": "c1",
   "title": {
@@ -3132,9 +3132,9 @@
   "kind": "apartment",
   "deal": "rent",
   "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p05-RHL2KY4S.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a4.jpg"
   ],
   "authorId": "c2",
   "title": {
@@ -3181,9 +3181,9 @@
   "kind": "chalet",
   "deal": "sale",
   "country": "SA",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p08-WU4WE6T5.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b4.jpg"
   ],
   "authorId": "c1",
   "title": {
@@ -3230,9 +3230,9 @@
   "kind": "apartment",
   "deal": "sale",
   "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p01-E6Y4KUCM.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a5.jpg"
   ],
   "authorId": "e1",
   "title": {
@@ -3279,9 +3279,9 @@
   "kind": "apartment",
   "deal": "sale",
   "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p04-GHN2MK6J.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b5.jpg"
   ],
   "authorId": "e1",
   "title": {
@@ -3328,9 +3328,9 @@
   "kind": "villa",
   "deal": "sale",
   "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p07-O64RNHNO.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a6.jpg"
   ],
   "authorId": "e1",
   "title": {
@@ -3377,9 +3377,9 @@
   "kind": "apartment",
   "deal": "rent",
   "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p10-JAPK4NBI.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b6.jpg"
   ],
   "authorId": "e2",
   "title": {
@@ -3426,9 +3426,9 @@
   "kind": "apartment",
   "deal": "sale",
   "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p13-QZMCOPTE.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a7.jpg"
   ],
   "authorId": "e2",
   "title": {
@@ -3475,9 +3475,9 @@
   "kind": "villa",
   "deal": "sale",
   "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p16-22TZY3VE.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b7.jpg"
   ],
   "authorId": "e2",
   "title": {
@@ -3524,9 +3524,9 @@
   "kind": "apartment",
   "deal": "sale",
   "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p19-K5NKU6VF.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-a8.jpg"
   ],
   "authorId": "e1",
   "title": {
@@ -3573,9 +3573,9 @@
   "kind": "chalet",
   "deal": "rent",
   "country": "AE",
-  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg",
+  "photo": "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg",
   "photos": [
-    "https://mahmoud3mo2-maker.github.io/arx/assets/p24-6HAY2Q4U.jpg"
+    "https://mahmoud3mo2-maker.github.io/arx/assets/mkt-b8.jpg"
   ],
   "authorId": "e2",
   "title": {
