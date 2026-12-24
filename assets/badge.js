@@ -71,7 +71,11 @@
         b.className = "bn-badge bn-badge-pop arx-unread-badge";
         host.appendChild(b);
       }
-      var txt = n > 99 ? "99+" : String(n);
+      /* the build counts in Arabic-Indic digits everywhere else, so the badge
+         does too instead of dropping a Western numeral into an Arabic rail */
+      var txt = n > 99 ? "٩٩+" : String(n).replace(/[0-9]/g, function (d) {
+        return "٠١٢٣٤٥٦٧٨٩".charAt(+d);
+      });
       if (b.textContent !== txt) b.textContent = txt;
     } else if (b && b.parentNode) {
       b.parentNode.removeChild(b);
