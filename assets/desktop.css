@@ -743,35 +743,15 @@
   white-space: normal; overflow: visible; text-overflow: clip;
 }
 
-/* ---------- the rail is a fixed sidebar ----------
-   .bn-shell was a hidden scroll container, so anything that scrolled it (the
-   app after a repaint, a focus jump, a feed that grew a second page) dragged
-   the whole rail up the screen: the nav sat at y=664 with the window at 0, and
-   later at y=1080 in an implicit second grid row. Clip the shell so it cannot
-   scroll at all, and take the rail out of the grid flow so nothing the feed
-   does can move it: fixed to the viewport's inline end, full height. */
+/* ---------- the rail never leaves on desktop ----------
+   Scrolling the feed adds .is-search-hidden to .bn-tabs: on the phone that
+   slides the bottom bar away with the search field, but on the desktop the
+   same class translated the 100dvh sidebar down by 120% (y=1080), which is
+   what made the nav ride off the screen. The sidebar stays put. */
 @media (min-width: 900px) {
-  .bn-shell {
-    --rail-w: 232px;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
-    overflow: clip !important;
-    overscroll-behavior: none;
+  .bn-shell .bn-tabs.is-search-hidden {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
-  .bn-shell .bn-tabs {
-    position: fixed !important;
-    top: 0 !important;
-    bottom: 0 !important;
-    inset-block: 0 !important;
-    inset-inline-end: 0 !important;
-    inset-inline-start: auto !important;
-    width: var(--rail-w) !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
-    overflow-y: auto;
-    z-index: 40;
-  }
-}
-@media (min-width: 1440px) {
-  .bn-shell { --rail-w: 288px; }
 }
