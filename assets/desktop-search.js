@@ -87,7 +87,8 @@
       var otherCountry = country !== cur();
       /* a listing tab shows listings: a card with no price is a reel */
       var noPrice = !card.querySelector(".bn-price");
-      var dup = !!seen[key] || card.getAttribute("data-arx-dup") === "1" || otherCountry || noPrice;
+      var dup = !!seen[key] || otherCountry || noPrice;
+      card.setAttribute("data-arx-why", (!dup ? "" : (seen[key] ? "dup" : "") + (otherCountry ? "country:" + country : "") + (noPrice ? "noprice" : "")));
       card.setAttribute("data-arx-country", country);
       seen[key] = 1;
       card.setAttribute("data-arx-dup", dup ? "1" : "0");
