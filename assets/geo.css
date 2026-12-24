@@ -116,3 +116,6 @@ main.arx-has-more > .bn-view > .bn-screen { padding-bottom: 0; }
   .bn-feed.arx-search > .bn-card.bn-post .bn-actions { display: none; }
   .bn-feed.arx-search > .arx-mine-note { display: none; }
 }
+@media (min-width: 900px) {
+  .bn-feed.arx-search > button { grid-column: 1 / -1; justify-self: stretch; }
+}
