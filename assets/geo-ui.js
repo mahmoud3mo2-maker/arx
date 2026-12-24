@@ -898,6 +898,7 @@
       })
     };
   };
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */
@@ -913,5 +914,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fixCounters, { once: true });
   else fixCounters();
   setInterval(fixCounters, 700);
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} }, 800);
 })();
