@@ -176,7 +176,7 @@
     }
     var shown = tidy(feed);
     var q = query();
-    if (shown < 3) {
+    {
       var more = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (b) {
         return /\u0623\u0643\u062b\u0631|more/i.test(b.textContent || "");
       })[0];
