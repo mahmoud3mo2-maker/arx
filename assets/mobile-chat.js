@@ -65,11 +65,7 @@
     return t;
   }
 
-  function render() {
-    if (!root) return;
-    var th = pickThread();
-    if (!th) return;
-    var card = th.__card || data().card || {};
+  function threadHTML(th, card) {
     var ar = lang() === "ar";
     var msgs = (th.messages || []).map(function (m) {
       if (m.card) {
@@ -86,8 +82,7 @@
       );
     }).join("");
 
-    root.setAttribute("dir", ar ? "rtl" : "ltr");
-    root.innerHTML =
+    return
       '<header class="arx-mhead">' +
       '<button type="button" class="arx-mback" aria-label="' + (ar ? "رجوع" : "Back") + '">' +
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
@@ -98,26 +93,143 @@
       '<form class="arx-mcomposer"><input type="text" placeholder="' + (ar ? "اكتب رسالة" : "Write a message") + '" aria-label="' + (ar ? "رسالة" : "Message") + '" />' +
       '<button type="submit" aria-label="' + (ar ? "إرسال" : "Send") + '">' +
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg></button></form>';
+  }
 
-    var back = root.querySelector(".arx-mback");
+  function wire(box, th) {
+    var back = box.querySelector(".arx-mback");
     if (back) back.addEventListener("click", function () {
       if (backBtn) backBtn.click(); else window.history.back();
     });
 
-    var box = root.querySelector(".arx-mmsgs");
-    if (box) box.scrollTop = box.scrollHeight;
+    var scroller = box.querySelector(".arx-mmsgs");
+    if (scroller) scroller.scrollTop = scroller.scrollHeight;
 
-    var form = root.querySelector(".arx-mcomposer");
+    var form = box.querySelector(".arx-mcomposer");
     if (form) form.addEventListener("submit", function (e) {
       e.preventDefault();
       var input = form.querySelector("input");
       var v = String(input.value || "").trim();
       if (!v) return;
       th.messages.push({ me: true, time: "now", text: { en: v, ar: v } });
-      render();
-      var f = root.querySelector(".arx-mcomposer input");
+      if (th.__fromList) renderThread(th); else render();
+      var f = box.querySelector(".arx-mcomposer input");
       if (f) f.focus();
     });
+  }
+
+
+  function render() {
+    if (!root) return;
+    var th = pickThread();
+    if (!th) return;
+    var card = th.__card || data().card || {};
+    root.setAttribute("dir", lang() === "ar" ? "rtl" : "ltr");
+    root.innerHTML = threadHTML(th, card);
+    wire(root, th);
+  }
+
+  /* --- the inbox itself: the phone lists the same conversations the laptop does,
+     so the Messages tab is not empty on a phone while the desktop has five --- */
+  var listRoot = null, listHost = null, threadRoot = null, openThreadId = null;
+
+  function findListScreen() {
+    var titles = document.querySelectorAll(".bn-screen-title");
+    for (var i = 0; i < titles.length; i++) {
+      var txt = String(titles[i].textContent || "").trim();
+      if (txt === "Messages" || txt === "الرسائل" || txt === "الرسايل") {
+        var scr = titles[i].closest(".bn-screen");
+        if (scr && !scr.closest(".bn-chat")) return scr;
+      }
+    }
+    return null;
+  }
+
+  function lastLine(x) {
+    var ms = x.messages || [];
+    for (var i = ms.length - 1; i >= 0; i--) {
+      if (ms[i].card) return t((x.__card && x.__card.title) || (data().card || {}).title);
+      if (ms[i].text) return t(ms[i].text);
+    }
+    return "";
+  }
+
+  function renderList() {
+    if (!listRoot) return;
+    var ar = lang() === "ar";
+    var ths = (data().threads || []).slice();
+    var rows = ths.map(function (x) {
+      var un = window.arxIsUnread ? window.arxIsUnread(x.id) : !!x.unread;
+      return '<li><button type="button" class="arx-mrow' + (x.id === openThreadId ? " is-active" : "") + '" data-thread="' + esc(x.id) + '">' +
+        '<span class="arx-mav" style="background:' + esc(x.tint || "#4a4a4a") + '">' + esc(t(x.initials)) + "</span>" +
+        '<span class="arx-mrowbody"><b>' + esc(t(x.name)) + "</b><i>" + esc(lastLine(x)) + "</i></span>" +
+        '<span class="arx-mrowend"><em>' + esc(t(x.time)) + "</em>" +
+        (un ? '<span class="arx-chat-unread">' + (x.unread || 1) + "</span>" : "") + "</span></button></li>";
+    }).join("");
+    listRoot.setAttribute("dir", ar ? "rtl" : "ltr");
+    listRoot.innerHTML =
+      '<div class="arx-mlisthead"><h1>' + (ar ? "الرسائل" : "Messages") + "</h1>" +
+      '<div class="arx-chat-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+      "<span>" + (ar ? "ابحث في الرسائل" : "Search messages") + "</span></div></div>" +
+      (rows ? '<ul class="arx-mrows">' + rows + "</ul>"
+            : '<p class="arx-mlistempty">' + (ar ? "لسه مفيش محادثات. افتح إعلان واضغط «تواصل الآن»." : "No conversations yet. Open a listing and tap Contact.") + "</p>");
+    var ul = listRoot.querySelector(".arx-mrows");
+    if (ul) ul.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-thread]");
+      if (!btn) return;
+      var id = btn.getAttribute("data-thread");
+      var th = null;
+      (data().threads || []).forEach(function (x) { if (x.id === id) th = x; });
+      if (!th) return;
+      openThreadId = id;
+      if (window.arxMarkRead) window.arxMarkRead(id);
+      th.__fromList = true;
+      renderThread(th);
+      renderList();
+    });
+  }
+
+  function renderThread(th) {
+    if (!threadRoot) {
+      threadRoot = document.createElement("div");
+      threadRoot.className = "arx-mthread";
+      document.body.appendChild(threadRoot);
+    }
+    var card = th.__card || data().card || {};
+    threadRoot.setAttribute("dir", lang() === "ar" ? "rtl" : "ltr");
+    threadRoot.innerHTML = threadHTML(th, card);
+    wire(threadRoot, th);
+  }
+
+  function closeThread() {
+    openThreadId = null;
+    if (threadRoot && threadRoot.parentNode) threadRoot.parentNode.removeChild(threadRoot);
+    threadRoot = null;
+    renderList();
+  }
+
+  function unmountList() {
+    if (listRoot && listRoot.parentNode) listRoot.parentNode.removeChild(listRoot);
+    if (threadRoot && threadRoot.parentNode) threadRoot.parentNode.removeChild(threadRoot);
+    if (listHost) listHost.classList.remove("arx-mlist-hidden");
+    listRoot = null; threadRoot = null; listHost = null; openThreadId = null;
+  }
+
+  function syncList() {
+    if (window.innerWidth >= MAX) { unmountList(); return; }
+    var scr = findListScreen();
+    if (!scr) { unmountList(); return; }
+    if (scr !== listHost) {
+      unmountList();
+      listHost = scr;
+      listHost.classList.add("arx-mlist-hidden");
+      listRoot = document.createElement("div");
+      listRoot.className = "arx-mlist";
+      document.body.appendChild(listRoot);
+      renderList();
+      return;
+    }
+    if (!listRoot) { listRoot = document.createElement("div"); listRoot.className = "arx-mlist"; document.body.appendChild(listRoot); renderList(); return; }
+    if (lastLang !== lang()) { lastLang = lang(); renderList(); if (threadRoot) { var th = null; (data().threads || []).forEach(function (x) { if (x.id === openThreadId) th = x; }); if (th) renderThread(th); } }
   }
 
   function unmount() {
@@ -130,6 +242,7 @@
   }
 
   function sync() {
+    try { syncList(); } catch (e) {}
     if (window.innerWidth >= MAX) { unmount(); return; }
     var chat = document.querySelector(".bn-chat");
     if (!chat) { unmount(); return; }

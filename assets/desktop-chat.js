@@ -208,7 +208,13 @@
   }
 
   function sync() {
-    if (window.innerWidth < MIN || emptyMode()) { unmount(); return; }
+    if (window.innerWidth < MIN || emptyMode()) {
+      if (emptyMode()) {
+        var es = findScreen();
+        if (es) es.classList.add('arx-chat-empty');
+      }
+      unmount(); return;
+    }
     var screen = findScreen();
     if (!screen) { unmount(); return; }
     if (screen !== host) {
