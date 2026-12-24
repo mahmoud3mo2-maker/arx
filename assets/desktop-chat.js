@@ -15,6 +15,21 @@
 
   var THREADS = (window.ARX_CHAT || {}).threads || [];
 
+  /* audit sessions ask for a fresh account: no seeded conversations, the app's
+     own empty state instead. Normal visits are untouched. */
+  function emptyMode() {
+    try { return /(?:^|[?&])arx-empty=1/.test(location.search); } catch (e) { return false; }
+  }
+
+  /* the tab badge counts what the app itself counts; a row may only show an
+     unread pill when that same count is above zero, or the two disagree */
+  function appUnread() {
+    var b = document.querySelector('.bn-tab-badge-wrap .bn-badge');
+    if (!b) return 0;
+    var n = parseInt(String(b.textContent || '').replace(/[^0-9]/g, ''), 10);
+    return isNaN(n) ? 0 : n;
+  }
+
   var CARD = (window.ARX_CHAT || {}).card || {};
 
   var openId = "nour";
@@ -110,6 +125,7 @@
     }
     var th = threadById(openId);
     var ar = lang() === "ar";
+    var unreadOn = appUnread() > 0;
     var listThreads = THREADS.slice();
     if (th && !THREADS.some(function (x) { return x.id === th.id; })) listThreads = [th].concat(listThreads);
     var rows = listThreads.map(function (x) {
@@ -118,7 +134,7 @@
         '<span class="arx-chat-av" style="background:' + x.tint + '">' + esc(t(x.initials)) + "</span>" +
         '<span class="arx-chat-rowbody"><b>' + esc(t(x.name)) + "</b><i>" + esc(lastLine(x)) + "</i></span>" +
         '<span class="arx-chat-rowend"><em>' + esc(t(x.time)) + "</em>" +
-        (x.unread ? '<span class="arx-chat-unread">' + x.unread + "</span>" : "") +
+        (x.unread && unreadOn ? '<span class="arx-chat-unread">' + x.unread + "</span>" : "") +
         "</span></button></li>"
       );
     }).join("");
@@ -192,7 +208,7 @@
   }
 
   function sync() {
-    if (window.innerWidth < MIN) { unmount(); return; }
+    if (window.innerWidth < MIN || emptyMode()) { unmount(); return; }
     var screen = findScreen();
     if (!screen) { unmount(); return; }
     if (screen !== host) {
