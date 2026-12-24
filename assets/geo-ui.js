@@ -468,6 +468,26 @@
      those cards (which leaves another country's chip, photograph and person on
      screen) the country feed is rendered from the listing records themselves,
      one card per listing, and the app's own cards are hidden. */
+  /* the create form ships Egyptian example text in its placeholders, which
+     reads as another country's data under a Saudi or Emirati flag */
+  var CF_EX = {
+    EG: { title: "شقة ٣ غرف، ١٤٥ متر، التجمع الخامس", place: "القاهرة الجديدة" },
+    SA: { title: "شقة ٣ غرف، ١٨٠ متر، العليا", place: "الرياض" },
+    AE: { title: "شقة ٣ غرف، ١٥٠ متر، دبي مارينا", place: "دبي" }
+  };
+  function fixCreatePlaceholders() {
+    var ex = CF_EX[cur()] || CF_EX.EG;
+    var inputs = document.querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i++) {
+      var ph = inputs[i].getAttribute("placeholder") || "";
+      if (ph.indexOf("التجمع") >= 0 || ph.indexOf("غرف") >= 0) {
+        if (ph !== ex.title) inputs[i].setAttribute("placeholder", ex.title);
+      } else if (ph.indexOf("القاهرة") >= 0 || ph === "الرياض" || ph === "دبي") {
+        if (ph !== ex.place) inputs[i].setAttribute("placeholder", ex.place);
+      }
+    }
+  }
+
   function renderCountryFeed() {
     var feed = document.querySelector(".bn-feed");
     if (!feed) return;
@@ -912,7 +932,7 @@
       })
     };
   };
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} }, 800);
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */
