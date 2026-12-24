@@ -347,6 +347,41 @@
   }
 
 
+  /* ---- search results on either build: only the selected country ---- */
+  function filterSearchFeed() {
+    var feed = document.querySelector(".bn-feed");
+    if (!feed) return false;
+    var count = feed.querySelector(".bn-filter-count");
+    if (!count) return false;
+    var cards = Array.prototype.slice.call(feed.querySelectorAll(":scope > .bn-card"));
+    if (!cards.length) return false;
+    var shown = 0;
+    cards.forEach(function (card) {
+      var img = card.querySelector("img");
+      var p = img ? postFor(img.getAttribute("src")) : null;
+      var country = p ? countryOf(p) : "";
+      if (!country) {
+        var loc = card.querySelector(".bn-loc");
+        var text = loc ? (loc.textContent || "") : "";
+        var pl = placeOf({ location: { ar: text, en: text } });
+        if (pl) country = pl.country;
+      }
+      if (!country) {
+        var titleEl = card.querySelector(".bn-title");
+        var tt = titleEl ? (titleEl.textContent || "").trim() : "";
+        for (var i = 0; tt && i < posts.length; i++) {
+          var t = posts[i].title && (posts[i].title.ar || posts[i].title.en);
+          if (t && t === tt) { country = countryOf(posts[i]); break; }
+        }
+      }
+      var ok = country === cur();
+      card.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    setCount(shown);
+    return true;
+  }
+
   /* ---- what sits under the results: the rest of the country ---- */
   function more(main, shown) {
     var grid = main.querySelector('div[style*="grid-template-columns"]');
@@ -441,6 +476,7 @@
         wordmark();
         switcher();
         suggest();
+        filterSearchFeed();
         var main = exploreMain();
         if (main) {
           rail(main);
