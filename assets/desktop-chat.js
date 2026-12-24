@@ -234,7 +234,14 @@
     host = null;
   }
 
+  var paintedCountry = "";
   function sync() {
+    /* switching country in the header must repaint the pane, not leave the
+       previous country's list and card on screen */
+    if (paintedCountry !== curCountry()) {
+      paintedCountry = curCountry();
+      if (root) { try { render(); } catch (e) {} }
+    }
     if (window.innerWidth < MIN || emptyMode()) {
       if (emptyMode()) {
         var es = findScreen();

@@ -391,8 +391,11 @@
     /* only the app's own thread screen: the phone build renders its own thread
        (and its own card, taken from the thread's listing) inside .arx-mthread,
        which must never be overwritten with whatever chat the app last opened */
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".arx-mcard")).filter(function (c) {
-      return !(c.closest && c.closest(".arx-mthread, .arx-mchat"));
+    /* only the app's own thread screen, never a thread this build renders:
+       the phone thread lives in .arx-mthread and the desktop pane in .arx-chat,
+       both of which already carry the card of the listing they are about */
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".arx-mcard, .arx-card")).filter(function (c) {
+      return !!(c.closest && c.closest(".bn-chat")) && !(c.closest(".arx-mthread, .arx-mchat, .arx-chat"));
     });
     if (!cards.length) return;
     var st = null;
