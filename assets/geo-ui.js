@@ -690,11 +690,13 @@
     }
     var cc = cur();
     var kind = KIND_WORDS[q];
-    var hits = posts.filter(function (p) {
-      if (!p || countryOf(p) !== cc) return false;
-      var t = (p.title && (p.title.ar || p.title.en)) || "";
-      if (kind && String(p.kind || "") === kind) return true;
-      return String(t).indexOf(q) >= 0;
+    /* the listings are the source of truth: one card per listing, carrying that
+       listing's own title, photo, area and price */
+    var hits = (window.ARX_LISTINGS || []).filter(function (x) {
+      if (!x) return false;
+      if ((x.country || "EG") !== cc) return false;
+      if (kind && String(x.kind || "") === kind) return true;
+      return String(x.title || "").indexOf(q) >= 0;
     });
     var num = function (n) { return window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n); };
     var cname = (function () { var c = window.ARX_COUNTRY(cc); return lang() === "ar" ? c.name.ar : c.name.en; })();
@@ -706,18 +708,15 @@
       wireSearch(host);
       return;
     }
-    var byId = {};
-    (window.ARX_LISTINGS || []).forEach(function (x) { if (x && x.id) byId[x.id] = x; });
     host.innerHTML = '<div class="arx-srch-head"><b>' + num(hits.length) + " " + L("listings", "إعلان") + "</b><span>" + esc("«" + q + "» · " + cname) + "</span></div>" +
-      '<div class="arx-srch-grid">' + hits.map(function (p) {
-        /* the listing record is the authority on the title and the photo: the
-           feed copy of a title can carry a different area */
-        var L0 = byId[p.id] || null;
-        var t = (L0 && L0.title) || (p.title && (p.title.ar || p.title.en)) || "";
-        var ph = (L0 && L0.photos && L0.photos[0]) || (p.photos && p.photos[0]) || "";
+      '<div class="arx-srch-grid">' + hits.map(function (x) {
+        var t = String(x.title || "");
+        var ph = (x.photos && x.photos[0]) || "";
+        var place = String(x.area || "").trim() || String(x.city || "").trim();
+        var amount = window.ARX_MONEY ? window.ARX_MONEY(Number(x.price) || 0, x.country || cc, lang(), x.deal) : String(x.price || "");
         return '<article class="arx-srch-card"><div class="arx-srch-ph">' + (ph ? '<img src="' + esc(ph) + '" alt="" />' : "") +
-          '<i class="arx-srch-place">' + esc(placeText(p)) + "</i></div>" +
-          '<b class="arx-srch-t">' + esc(t) + '</b><span class="arx-srch-p">' + esc(money(p)) + "</span></article>";
+          '<i class="arx-srch-place">' + esc(place) + "</i></div>" +
+          '<b class="arx-srch-t">' + esc(t) + '</b><span class="arx-srch-p">' + esc(amount) + "</span></article>";
       }).join("") + "</div>";
     wireSearch(host);
   }
