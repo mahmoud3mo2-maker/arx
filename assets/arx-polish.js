@@ -24,14 +24,6 @@
         dot.className = "arx-radio";
         b.appendChild(dot);
       }
-      if (!b.__arxPick) {
-        b.__arxPick = true;
-        b.addEventListener("click", function (e) {
-          var all = sheet.querySelectorAll(".arx-reason");
-          for (var k = 0; k < all.length; k++) all[k].classList.remove("is-picked");
-          e.currentTarget.classList.add("is-picked");
-        });
-      }
     }
     if (reasons) sheet.classList.add("arx-report-dressed");
   }
