@@ -636,9 +636,112 @@
     if (!t || !t.closest) return;
     var btn = t.closest(".bn-filter-btn, button[aria-label='فلاتر'], button[aria-label='فلتر'], button[aria-label='Filters']");
     if (!btn) return;
+    /* only where this panel is on screen: elsewhere the app's own filter is
+       left exactly as it was */
+    var own = fMain(btn);
+    if (!own || !own.querySelector(".arx-filters")) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     toggleFilters(btn);
+  }, true);
+
+  /* ---- search: a query runs over the same seeded listings the grid draws ---- */
+  var KIND_WORDS = { "فيلا": "villa", "فلل": "villa", "villa": "villa", "شقة": "apartment", "شقق": "apartment", "apartment": "apartment", "شاليه": "chalet", "شاليهات": "chalet", "chalet": "chalet" };
+  function visibleMain() {
+    var ms = document.querySelectorAll("main.bn-main");
+    for (var i = 0; i < ms.length; i++) {
+      var r = ms[i].getBoundingClientRect();
+      if (r.width > 4 && r.height > 4 && r.bottom > 80 && r.top < window.innerHeight) return ms[i];
+    }
+    return null;
+  }
+  function searchInput() {
+    return document.querySelector(".bn-search-input") || document.querySelector(".bn-top input[aria-label]");
+  }
+  function query() {
+    var i = searchInput();
+    return i ? String(i.value || "").trim() : "";
+  }
+  function placeText(p) {
+    var pl = placeOf(p);
+    if (pl && pl.d) return lang() === "ar" ? pl.d.ar : pl.d.en;
+    if (pl) return lang() === "ar" ? pl.region.name.ar : pl.region.name.en;
+    var loc = (p.location && (p.location.ar || p.location.en)) || "";
+    return String(loc).split(/[،,]/)[0].trim();
+  }
+  function money(p) {
+    var n = Number(p.numPrice || p.price) || 0;
+    return window.ARX_MONEY ? window.ARX_MONEY(n, countryOf(p), lang(), p.deal) : String(n);
+  }
+  function renderSearch() {
+    var q = query();
+    var host = document.querySelector("[data-arx-srch]");
+    if (!q) { if (host) host.parentNode.removeChild(host); return; }
+    var main = visibleMain();
+    if (!main) return;
+    /* only on the search screen: the explore screen keeps its own grid */
+    if (main.querySelector('div[style*="grid-template-columns"]')) { if (host) host.parentNode.removeChild(host); return; }
+    if (!host || host.parentNode !== main) {
+      if (host && host.parentNode) host.parentNode.removeChild(host);
+      host = document.createElement("section");
+      host.className = "arx-srch";
+      host.setAttribute("data-arx-srch", "1");
+      main.insertBefore(host, main.firstChild);
+    }
+    var cc = cur();
+    var kind = KIND_WORDS[q];
+    var hits = posts.filter(function (p) {
+      if (!p || countryOf(p) !== cc) return false;
+      var t = (p.title && (p.title.ar || p.title.en)) || "";
+      if (kind && String(p.kind || "") === kind) return true;
+      return String(t).indexOf(q) >= 0;
+    });
+    var num = function (n) { return window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n); };
+    var cname = (function () { var c = window.ARX_COUNTRY(cc); return lang() === "ar" ? c.name.ar : c.name.en; })();
+    if (!hits.length) {
+      host.innerHTML = '<div class="arx-srch-empty"><b>' + esc(L("Nothing for ", "لا نتائج لـ ") + "«" + q + "» " + L("in ", "في ") + cname) + "</b>" +
+        '<p>' + esc(L("Try another country, or clear the search.", "جرّب دولة أخرى، أو امسح البحث.")) + "</p>" +
+        '<div class="arx-srch-acts"><button type="button" data-arx-srch-country>' + esc(L("Change country", "غيّر الدولة")) + '</button>' +
+        '<button type="button" data-arx-srch-clear>' + esc(L("Clear search", "امسح البحث")) + "</button></div></div>";
+      wireSearch(host);
+      return;
+    }
+    host.innerHTML = '<div class="arx-srch-head"><b>' + num(hits.length) + " " + L("listings", "إعلان") + "</b><span>" + esc("«" + q + "» · " + cname) + "</span></div>" +
+      '<div class="arx-srch-grid">' + hits.map(function (p) {
+        var t = (p.title && (p.title.ar || p.title.en)) || "";
+        var ph = (p.photos && p.photos[0]) || "";
+        return '<article class="arx-srch-card"><div class="arx-srch-ph">' + (ph ? '<img src="' + esc(ph) + '" alt="" />' : "") +
+          '<i class="arx-srch-place">' + esc(placeText(p)) + "</i></div>" +
+          '<b class="arx-srch-t">' + esc(t) + '</b><span class="arx-srch-p">' + esc(money(p)) + "</span></article>";
+      }).join("") + "</div>";
+    wireSearch(host);
+  }
+  function wireSearch(host) {
+    var c = host.querySelector("[data-arx-srch-country]");
+    if (c) c.addEventListener("click", function () {
+      var list = window.ARX_GEO.countries, i = 0;
+      for (var k = 0; k < list.length; k++) if (list[k].code === cur()) i = k;
+      setCur(list[(i + 1) % list.length].code);
+      renderSearch();
+    });
+    var x = host.querySelector("[data-arx-srch-clear]");
+    if (x) x.addEventListener("click", function () {
+      var inp = searchInput();
+      if (inp) {
+        var d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+        if (d && d.set) d.set.call(inp, ""); else inp.value = "";
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      renderSearch();
+    });
+  }
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t || !t.matches || !t.matches(".bn-search-input, .bn-top input[aria-label]")) return;
+    setTimeout(renderSearch, 120);
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") setTimeout(renderSearch, 260);
   }, true);
 
   var queued = false;
@@ -654,6 +757,7 @@
         suggest();
         fixChatPreview();
         filterSearchFeed();
+        renderSearch();
         var main = exploreMain();
         if (main) {
           rail(main);
