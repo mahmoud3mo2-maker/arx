@@ -96,7 +96,7 @@
 
   function lastLine(th) {
     var m = th.messages[th.messages.length - 1];
-    if (m.card) return t(CARD.title);
+    if (m.card) return t((th.__card && th.__card.title) || CARD.title);
     return t(m.text);
   }
 
