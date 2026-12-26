@@ -13,7 +13,16 @@
      different form at 1, 2, 3-10 and 11+, English only at 1. */
   function countWord(n) {
     n = Number(n) || 0;
-    if (lang() !== "ar") return n === 1 ? "listing" : "listings";
+    if (lang() !== "ar") return n === 1 ? "result" : "results";
+    /* the phone names the thing (إعلان) and the desktop names the result set
+       (نتيجة): the two builds have read that way from the start */
+    var desk = window.innerWidth >= 900;
+    if (desk) {
+      if (n === 1) return "نتيجة";
+      if (n === 2) return "نتيجتان";
+      if (n >= 3 && n <= 10) return "نتائج";
+      return "نتيجة";
+    }
     if (n === 1) return "إعلان";
     if (n === 2) return "إعلانان";
     if (n >= 3 && n <= 10) return "إعلانات";
