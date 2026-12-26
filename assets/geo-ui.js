@@ -323,6 +323,12 @@
     return num + " " + L("listings", "إعلان");
   }
   function setCount(n) {
+    /* the desktop prints the count in the app's own line, not in ours */
+    var app = document.querySelector(".bn-filter-count");
+    if (app) {
+      var t = countLabel(n);
+      if ((app.textContent || "").trim() !== t) app.textContent = t;
+    }
     var rail = document.querySelector("[data-arx-count]");
     if (rail) rail.innerHTML = "<b>" + numTxt(n) + "</b> " + countWord(n);
     var line = document.querySelector("[data-arx-countline]");
