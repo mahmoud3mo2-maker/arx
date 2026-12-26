@@ -364,3 +364,18 @@ html.arx-cf-on .bn-feed > #arx-cf { display: grid !important; grid-template-colu
 @media (min-width: 1400px) { html.arx-cf-on .bn-feed > #arx-cf { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 html.arx-cf-on .bn-filter-count { display: none !important; }
 .arx-cf-count { font-size: 12px; color: #9fb0c9; margin: 6px 0 10px; }
+
+/* ---------- the country switcher must always be reachable ----------
+   On /m/ the switcher lives in .bn-top, and the header hides on scroll with
+   .is-search-hidden: translateY(-104%), opacity 0, pointer-events:none. The
+   pills then leave the screen and stop taking taps, so a tap where they were
+   fell through to the post underneath and opened it. On phones the header now
+   stays put: the country control is navigation, not decoration. */
+@media (max-width: 899px) {
+  .bn-top.is-search-hidden {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .arx-ccy, .arx-ccy button { pointer-events: auto !important; }
+}
