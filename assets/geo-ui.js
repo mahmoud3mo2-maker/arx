@@ -1026,3 +1026,30 @@
   else fixCounters();
   setInterval(fixCounters, 700);
 })();
+
+/* ---- a cold open starts at the top ----
+   The app could come back with a saved scroll offset deep in the feed, which
+   opened it past the header and left the country control off screen. Reset the
+   feed column and the window on the first load, and stop the browser restoring
+   a scroll offset for us, but never fight a thumb that has already moved. */
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  var moved = false;
+  function touched() { moved = true; }
+  ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, touched, { passive: true, once: true });
+  });
+  function top() {
+    if (moved) return;
+    var sc = document.querySelector(".bn-scroll");
+    if (sc) sc.scrollTop = 0;
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  top();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", top);
+  window.addEventListener("load", function () {
+    top();
+    setTimeout(top, 120);
+    setTimeout(top, 600);
+  });
+})();
