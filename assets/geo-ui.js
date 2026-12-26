@@ -1053,3 +1053,25 @@
     setTimeout(top, 600);
   });
 })();
+
+/* ---- the feed does not move on its own ----
+   On a cold open the app ran a scroll-into-view on a post about 3.5s after
+   paint with no thumb involved: the feed jumped to scrollTop 2937, the header
+   toggled itself, and being near the bottom it started loading more, so the
+   page kept growing. Until the user actually touches the page, put the feed
+   column back at the top whenever something moves it. */
+(function () {
+  var moved = false;
+  ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { moved = true; }, { passive: true });
+  });
+  function guard() {
+    if (moved) return;
+    var sc = document.querySelector(".bn-scroll");
+    if (sc && sc.scrollTop > 0) sc.scrollTop = 0;
+    if (window.scrollY > 0) { try { window.scrollTo(0, 0); } catch (e) {} }
+  }
+  var iv = setInterval(guard, 80);
+  setTimeout(function () { clearInterval(iv); }, 12000);
+  window.addEventListener("scroll", guard, { passive: true, capture: true });
+})();
