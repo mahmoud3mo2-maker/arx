@@ -378,4 +378,12 @@ html.arx-cf-on .bn-filter-count { display: none !important; }
     pointer-events: auto !important;
   }
   .arx-ccy, .arx-ccy button { pointer-events: auto !important; }
+  /* the bottom bar is the only way to reach search, create and messages: it
+     must not slide away on scroll either, or those screens are unreachable
+     from wherever the feed happens to be */
+  .bn-tabs.is-search-hidden {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
 }
