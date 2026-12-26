@@ -322,6 +322,19 @@
     var num = window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n);
     return num + " " + L("listings", "إعلان");
   }
+  /* the app re-renders its own count line after we set it, so the number is
+     re-applied on the same tick that rebuilds the country feed */
+  function refreshCount() {
+    var painted = 0;
+    var grid = document.querySelector('main div[style*="grid-template-columns"]');
+    if (grid) {
+      painted = Array.prototype.filter.call(grid.children, function (t) { return t.style.display !== "none"; }).length;
+    } else {
+      var feed = document.querySelector(".bn-feed");
+      if (feed) painted = Array.prototype.filter.call(feed.querySelectorAll(".bn-card"), function (c) { return c.style.display !== "none"; }).length;
+    }
+    setCount(totalFor(painted));
+  }
   function setCount(n) {
     /* the desktop prints the count in the app's own line, not in ours */
     var app = document.querySelector(".bn-filter-count");
@@ -1080,7 +1093,7 @@
       }
     }
   }
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} try { fixMiddots(); } catch (e) {} }, 800);
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} try { fixMiddots(); } catch (e) {} try { refreshCount(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */
