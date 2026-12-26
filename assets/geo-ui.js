@@ -573,6 +573,15 @@
       document.documentElement.classList.remove("arx-cf-on");
       Array.prototype.forEach.call(document.querySelectorAll(".arx-cf-count"), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
       if (host) host.parentNode.removeChild(host);
+      /* coming back from another country: the feed's own cards and the story
+         strip were put away with an inline display:none and nothing ever took
+         it off, so مصر came back empty with «٠ إعلان» and stayed that way */
+      Array.prototype.forEach.call(feed.querySelectorAll(".bn-card"), function (n) {
+        if (n.style && n.style.display === "none") n.style.display = "";
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[class*="stor"]'), function (n) {
+        if (n.style && n.style.display === "none") n.style.display = "";
+      });
       return;
     }
     var pool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === c; });
@@ -600,7 +609,7 @@
         var price = window.ARX_MONEY ? window.ARX_MONEY(Number(l.price) || 0, l.country || c, lang(), l.deal) : (l.price || "");
         var KIND = { apartment: "شقة", villa: "فيلا", chalet: "شاليه", office: "مكتب", land: "أرض", shop: "محل" };
         var kindTxt = lang() === "ar" ? (KIND[l.kind] || "") : (l.kind || "");
-        var specs = [kindTxt, l.beds ? (lang() === "ar" ? arNum(l.beds) + " غرف" : l.beds + " rooms") : "", l.areaMeters ? (lang() === "ar" ? arNum(l.areaMeters) : l.areaMeters) + " " + (lang() === "ar" ? "متر" : "m²") : ""].filter(Boolean).join(" · ");
+        var specs = [kindTxt, l.beds ? (lang() === "ar" ? arNum(l.beds) + " غرف" : l.beds + " rooms") : "", l.areaMeters ? (lang() === "ar" ? arNum(l.areaMeters) : l.areaMeters) + " " + (lang() === "ar" ? "متر" : "m²") : ""].filter(Boolean).join("، ");
         a.innerHTML = '<div class="arx-cf-media"><img src="' + ph + '" alt=""></div>' +
           '<div class="arx-cf-body">' +
           '<div class="arx-cf-loc">' + ((l.area || "") + "، " + (l.city || "")) + '</div>' +
@@ -642,10 +651,9 @@
     var dressed = 0;
     cards.forEach(function (card, cardIndex) {
       if (feedPool.length) {
-        /* reels and other non-listing cards carry the app's own Egyptian demo
-           content, so they are hidden rather than dressed */
-        if (!card.querySelector(".bn-price")) { card.style.display = "none"; return; }
-        if (dressed < feedPool.length) { dressFeedCard(card, feedPool[dressed]); card.style.display = ""; dressed++; return; }
+        /* the country feed draws its own cards, so the app's own cards are put
+           away untouched. Dressing them used to overwrite Egyptian titles,
+           photos and prices with another country's, and there was no way back */
         card.style.display = "none";
         return;
       }
@@ -710,7 +718,7 @@
         });
       });
     });
-    if (feedPool.length) shown = dressed;
+    if (feedPool.length) shown = feedPool.length;
 
     /* this layer used to click the app's own «أكثر» button up to twelve times,
        one second apart, to pull the whole feed into the page so it could sort
@@ -744,7 +752,7 @@
     var num = function (n) { return window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n); };
     host.innerHTML =
       '<div class="arx-more-head"><h3>' + L("Other regions in ", "مناطق أخرى في ") + esc(cname) + "</h3>" +
-      '<span><b>' + num(shown) + "</b> " + L("listings shown", "إعلان معروض") + " · " +
+      '<span><b>' + num(shown) + "</b> " + L("listings shown", "إعلان معروض") + "، " +
       "<b>" + num(c.regions.length) + "</b> " + L("regions", "منطقة") + "</span></div>" +
       '<div class="arx-more-chips">' + c.regions.map(function (r) {
         var n = lang() === "ar" ? r.name.ar : r.name.en;
@@ -964,6 +972,8 @@
         suggest();
         fixChatPreview();
         fixFilterCta();
+        fixMiddots();
+        renderCountryFeed();
         filterSearchFeed();
         renderSearch();
         var main = exploreMain();
@@ -1016,6 +1026,21 @@
   /* the filter sheet's button used to print the app's own tally next to a Latin
      middot («اعرض النتائج · 89»), a number that matches neither the country nor
      the selection. The button says what it does and nothing else. */
+  /* «·» is Latin punctuation and reads as a glitch inside Arabic copy: every
+     separator the app prints becomes an Arabic comma. Typed values are left
+     alone. */
+  function fixMiddots() {
+    if (lang() !== "ar") return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n, guard = 0;
+    while ((n = walker.nextNode()) && guard++ < 4000) {
+      var v = n.nodeValue;
+      if (!v || v.indexOf("\u00b7") < 0) continue;
+      var el = n.parentElement;
+      if (el && /^(INPUT|TEXTAREA|SCRIPT|STYLE)$/.test(el.tagName)) continue;
+      n.nodeValue = v.split("\u00b7").join("\u060c").replace(/\s*\u060c\s*/g, "\u060c ");
+    }
+  }
   function fixFilterCta() {
     var btns = document.querySelectorAll("button, [role=button]");
     for (var i = 0; i < btns.length; i++) {
@@ -1037,7 +1062,7 @@
       }
     }
   }
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} }, 800);
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} try { fixMiddots(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */

@@ -155,7 +155,7 @@
       window.ARX_PLACE = { country: s.c.code, region: s.r.id, district: s.d ? s.d.en : "", text: text };
       var note = block.querySelector(".arx-place-note");
       if (!note) { note = el("p", "arx-place-note"); block.appendChild(note); }
-      note.textContent = L("Published as: " + text + " · it shows on your profile", "هيتنشر باسم: " + text + " · ويظهر على ملفك الشخصي");
+      note.textContent = L("Published as: " + text + " · it shows on your profile", "هيتنشر باسم: " + text + "، ويظهر على ملفك الشخصي");
       priceLabel(s.c.code);
       paint();
     }
