@@ -963,6 +963,7 @@
         switcher();
         suggest();
         fixChatPreview();
+        fixFilterCta();
         filterSearchFeed();
         renderSearch();
         var main = exploreMain();
@@ -1012,6 +1013,18 @@
   };
   /* a chat header reads as a presence line, not as an action: the app prints
      «متابعة نشاط» under the name, which is not something a conversation says */
+  /* the filter sheet's button used to print the app's own tally next to a Latin
+     middot («اعرض النتائج · 89»), a number that matches neither the country nor
+     the selection. The button says what it does and nothing else. */
+  function fixFilterCta() {
+    var btns = document.querySelectorAll("button, [role=button]");
+    for (var i = 0; i < btns.length; i++) {
+      var t = (btns[i].textContent || "").trim();
+      if (t.indexOf("اعرض النتائج") !== 0) continue;
+      var want = lang() === "ar" ? "اعرض النتائج" : "Show results";
+      if (t !== want) btns[i].textContent = want;
+    }
+  }
   function fixChatHead() {
     var heads = document.querySelectorAll(".bn-chat-head");
     for (var i = 0; i < heads.length; i++) {
@@ -1024,7 +1037,7 @@
       }
     }
   }
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} }, 800);
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */
