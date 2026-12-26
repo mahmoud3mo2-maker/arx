@@ -712,24 +712,11 @@
     });
     if (feedPool.length) shown = dressed;
 
-    var more = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (b) {
-      return /\u0623\u0643\u062b\u0631|more/i.test(b.textContent || "");
-    })[0];
-    if (more && !feed.__arxPulling) {
-      feed.__arxPulling = true;
-      var rounds = 0;
-      (function pull() {
-        var b = Array.prototype.slice.call(feed.querySelectorAll(":scope > button")).filter(function (x) {
-          return /\u0623\u0643\u062b\u0631|more/i.test(x.textContent || "");
-        })[0];
-        if (!b || rounds >= 12) { feed.__arxPulling = false; return; }
-        rounds++;
-        try { b.scrollIntoView({ block: "center" }); } catch (e) {}
-        b.click();
-        setTimeout(pull, 1100);
-      })();
-      return true;
-    }
+    /* this layer used to click the app's own «أكثر» button up to twelve times,
+       one second apart, to pull the whole feed into the page so it could sort
+       it by country. That is what made a cold open load every post by itself:
+       the feed grew under the reader's thumb, jumped position and dropped
+       frames. The reader loads more when the reader taps more. */
 
     setCount(shown);
     var line = countLabel(shown);
@@ -992,7 +979,23 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build, { once: true });
   else build();
-  try { new MutationObserver(build).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  /* the layer used to rebuild itself on every single DOM change, including the
+     changes it made itself, which kept the main thread busy the whole time the
+     feed was on screen. Rebuild at most twice a second and drop the mutations
+     our own rebuild caused. */
+  var buildTimer = null, observer = null;
+  function runBuild() {
+    try { build(); } catch (e) {}
+    if (observer) { try { observer.takeRecords(); } catch (e) {} }
+  }
+  function scheduleBuild() {
+    if (buildTimer) return;
+    buildTimer = setTimeout(function () { buildTimer = null; runBuild(); }, 500);
+  }
+  try {
+    observer = new MutationObserver(scheduleBuild);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
   window.addEventListener("arx:country", build);
   window.__arxGeoDebug = function () {
     var grid = document.querySelector('main div[style*="grid-template-columns"]');
@@ -1068,22 +1071,19 @@
 
 /* ---- the feed does not move on its own ----
    On a cold open the app ran a scroll-into-view on a post about 3.5s after
-   paint with no thumb involved: the feed jumped to scrollTop 2937, the header
-   toggled itself, and being near the bottom it started loading more, so the
-   page kept growing. Until the user actually touches the page, put the feed
-   column back at the top whenever something moves it. */
+   paint with no thumb involved: the feed jumped, the header toggled itself and
+   the page started loading more. Resetting the scroll position afterwards only
+   fought it and fired a scroll event each round. Ignore the app's own
+   scrollIntoView until the user actually touches the page, and never scroll
+   anything ourselves. */
 (function () {
   var moved = false;
   ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function (ev) {
     window.addEventListener(ev, function () { moved = true; }, { passive: true });
   });
-  function guard() {
-    if (moved) return;
-    var sc = document.querySelector(".bn-scroll");
-    if (sc && sc.scrollTop > 0) sc.scrollTop = 0;
-    if (window.scrollY > 0) { try { window.scrollTo(0, 0); } catch (e) {} }
-  }
-  var iv = setInterval(guard, 80);
-  setTimeout(function () { clearInterval(iv); }, 12000);
-  window.addEventListener("scroll", guard, { passive: true, capture: true });
+  var real = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function () {
+    if (!moved) return;
+    return real.apply(this, arguments);
+  };
 })();
