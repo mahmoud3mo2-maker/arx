@@ -324,6 +324,17 @@
   }
   /* the app re-renders its own count line after we set it, so the number is
      re-applied on the same tick that rebuilds the country feed */
+  var lastPainted = 0, countWatch = null;
+  function watchCount(app) {
+    if (!app) return;
+    if (countWatch && countWatch.node === app) return;
+    if (countWatch) { try { countWatch.obs.disconnect(); } catch (e) {} }
+    var obs = new MutationObserver(function () {
+      var want = countLabel(totalFor(lastPainted));
+      if ((app.textContent || "").trim() !== want) app.textContent = want;
+    });
+    try { obs.observe(app, { childList: true, characterData: true, subtree: true }); countWatch = { node: app, obs: obs }; } catch (e) {}
+  }
   function refreshCount() {
     var painted = 0;
     var grid = document.querySelector('main div[style*="grid-template-columns"]');
@@ -333,7 +344,9 @@
       var feed = document.querySelector(".bn-feed");
       if (feed) painted = Array.prototype.filter.call(feed.querySelectorAll(".bn-card"), function (c) { return c.style.display !== "none"; }).length;
     }
+    lastPainted = painted;
     setCount(totalFor(painted));
+    watchCount(document.querySelector(".bn-filter-count"));
   }
   function setCount(n) {
     /* the desktop prints the count in the app's own line, not in ours */
