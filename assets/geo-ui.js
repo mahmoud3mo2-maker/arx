@@ -913,7 +913,7 @@
       wireSearch(host);
       return;
     }
-    host.innerHTML = '<div class="arx-srch-head"><b>' + countLabel(hits.length) + "</b><span>" + esc("«" + q + "» · " + cname) + "</span></div>" +
+    host.innerHTML = '<div class="arx-srch-head"><b>' + countLabel(hits.length) + "</b><span>" + esc("«" + q + "»، " + cname) + "</span></div>" +
       '<div class="arx-srch-grid">' + hits.map(function (x) {
         var t = String(x.title || "");
         var ph = (x.photos && x.photos[0]) || "";
