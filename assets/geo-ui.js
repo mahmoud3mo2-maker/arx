@@ -22,6 +22,18 @@
   }
   function numTxt(n) { return window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n); }
   function countLabel(n) { return numTxt(n) + " " + countWord(n); }
+  /* the number above a country is that country's total, not the number of
+     tiles this build happened to paint: مصر says ٤٠ whether four cards or
+     forty are on screen. A narrowed selection counts what it painted. */
+  function countryTotal() {
+    var c = cur(), n = 0;
+    (window.ARX_LISTINGS || []).forEach(function (l) { if ((l.country || "EG") === c) n++; });
+    return n;
+  }
+  function totalFor(painted) {
+    if (state.region || state.district || state.type || state.max) return painted;
+    return countryTotal() || painted;
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
   function cur() { try { return localStorage.getItem("arx.country") || "EG"; } catch (e) { return "EG"; } }
   function setCur(c) {
@@ -393,7 +405,7 @@
       tile.style.display = ok ? "" : "none";
       if (ok) shown++;
     }
-    setCount(shown);
+    setCount(totalFor(shown));
     return shown;
   }
 
@@ -726,8 +738,8 @@
        the feed grew under the reader's thumb, jumped position and dropped
        frames. The reader loads more when the reader taps more. */
 
-    setCount(shown);
-    var line = countLabel(shown);
+    setCount(totalFor(shown));
+    var line = countLabel(totalFor(shown));
     if ((count.textContent || "").trim() !== line) count.textContent = line;
     return true;
   }
