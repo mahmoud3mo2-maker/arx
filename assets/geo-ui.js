@@ -9,6 +9,19 @@
     return (d.getAttribute("dir") === "rtl" || (d.getAttribute("lang") || "").indexOf("ar") === 0) ? "ar" : "en";
   }
   function L(en, ar) { return lang() === "ar" ? ar : en; }
+  /* one word for a count of listings, agreeing with the number: Arabic takes a
+     different form at 1, 2, 3-10 and 11+, English only at 1. */
+  function countWord(n) {
+    n = Number(n) || 0;
+    if (lang() !== "ar") return n === 1 ? "listing" : "listings";
+    if (n === 1) return "إعلان";
+    if (n === 2) return "إعلانان";
+    if (n >= 3 && n <= 10) return "إعلانات";
+    if (n >= 11 && n <= 99) return "إعلانًا";
+    return "إعلان";
+  }
+  function numTxt(n) { return window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n); }
+  function countLabel(n) { return numTxt(n) + " " + countWord(n); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
   function cur() { try { return localStorage.getItem("arx.country") || "EG"; } catch (e) { return "EG"; } }
   function setCur(c) {
@@ -299,9 +312,9 @@
   }
   function setCount(n) {
     var rail = document.querySelector("[data-arx-count]");
-    if (rail) rail.innerHTML = "<b>" + (window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n)) + "</b> " + L("listings", "إعلان");
+    if (rail) rail.innerHTML = "<b>" + numTxt(n) + "</b> " + countWord(n);
     var line = document.querySelector("[data-arx-countline]");
-    if (line) line.innerHTML = "<b>" + (window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n)) + "</b> " + L("listings", "إعلان");
+    if (line) line.innerHTML = "<b>" + numTxt(n) + "</b> " + countWord(n);
   }
   /* above the grid, where the rail is not on screen to carry the number */
   function countLine(main, grid) {
@@ -608,7 +621,7 @@
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(cnt, anchor);
       else feed.insertBefore(cnt, feed.firstChild);
     }
-    cnt.textContent = (lang() === "ar" ? arNum(pool.length) + " نتيجة" : pool.length + " results");
+    cnt.textContent = countLabel(pool.length);
   }
 
   function filterSearchFeed() {
@@ -719,8 +732,7 @@
     }
 
     setCount(shown);
-    var num = window.ARX_DIGITS ? window.ARX_DIGITS(String(shown), lang()) : String(shown);
-    var line = num + " " + (lang() === "ar" ? "نتيجة" : "results");
+    var line = countLabel(shown);
     if ((count.textContent || "").trim() !== line) count.textContent = line;
     return true;
   }
@@ -906,7 +918,7 @@
       wireSearch(host);
       return;
     }
-    host.innerHTML = '<div class="arx-srch-head"><b>' + num(hits.length) + " " + L("listings", "إعلان") + "</b><span>" + esc("«" + q + "» · " + cname) + "</span></div>" +
+    host.innerHTML = '<div class="arx-srch-head"><b>' + countLabel(hits.length) + "</b><span>" + esc("«" + q + "» · " + cname) + "</span></div>" +
       '<div class="arx-srch-grid">' + hits.map(function (x) {
         var t = String(x.title || "");
         var ph = (x.photos && x.photos[0]) || "";

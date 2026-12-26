@@ -1191,7 +1191,8 @@
     } else if (n >= 1e3) {
       txt = digits((n / 1e3).toFixed(1), lang) + " " + (lang === "ar" ? "\u0623\u0644\u0641" : "K") + " " + (lang === "ar" ? c.ar : c.en);
     } else {
-      txt = digits(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","), lang) + " " + (lang === "ar" ? c.ar : c.en);
+      var grp = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "ar" ? "\u066c" : ",");
+      txt = digits(grp, lang) + " " + (lang === "ar" ? c.ar : c.en);
     }
     return txt + tail;
   }
