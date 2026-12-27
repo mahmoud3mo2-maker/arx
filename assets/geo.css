@@ -404,3 +404,6 @@ html.arx-cf-on .bn-more { display: none !important; }
    different screen and carries its own class; anything that hid these cards
    on the way back from a listing view is overridden here. */
 html:not(.arx-cf-on) .bn-feed .bn-card { display: block !important; }
+
+/* the number above the explore grid, same voice as the rest of the build */
+.arx-explore-count { font-size: 12px; color: #9fb0c9; margin: 8px 0 2px; }

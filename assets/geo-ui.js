@@ -1061,6 +1061,7 @@
         fixChatPreview();
         fixFilterCta();
         fixMiddots();
+        fixExploreCount();
         renderCountryFeed();
         filterSearchFeed();
         renderSearch();
@@ -1129,6 +1130,30 @@
       n.nodeValue = v.split("\u00b7").join("\u060c").replace(/\s*\u060c\s*/g, "\u060c ");
     }
   }
+  /* the explore screen is a listing grid with no count of its own: it gets the
+     same number as the cards under it, from the cards themselves */
+  function fixExploreCount() {
+    var screens = document.querySelectorAll(".bn-screen");
+    for (var i = 0; i < screens.length; i++) {
+      var sc = screens[i];
+      if (sc.querySelector(".bn-feed")) continue;
+      var grid = null, n = 0;
+      var divs = sc.querySelectorAll("div");
+      for (var j = 0; j < divs.length; j++) {
+        var imgs = divs[j].querySelectorAll(":scope > button > img, :scope > button img");
+        if (imgs.length >= 4) { grid = divs[j]; n = divs[j].querySelectorAll(":scope > button").length; break; }
+      }
+      if (!grid || !n) continue;
+      var lab = sc.querySelector(".arx-explore-count");
+      if (!lab) {
+        lab = document.createElement("div");
+        lab.className = "arx-explore-count";
+        grid.parentNode.insertBefore(lab, grid);
+      }
+      var want = countLabel(n);
+      if ((lab.textContent || "").trim() !== want) lab.textContent = want;
+    }
+  }
   function fixFilterCta() {
     var btns = document.querySelectorAll("button, [role=button]");
     for (var i = 0; i < btns.length; i++) {
@@ -1150,7 +1175,7 @@
       }
     }
   }
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} try { fixMiddots(); } catch (e) {} try { refreshCount(); } catch (e) {} }, 800);
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} try { fixMiddots(); } catch (e) {} try { refreshCount(); } catch (e) {} try { fixExploreCount(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */
