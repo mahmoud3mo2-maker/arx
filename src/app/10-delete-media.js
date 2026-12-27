@@ -691,10 +691,20 @@
                             alt: "",
                             decoding: "async",
                           })
-                        : (0, X.jsx)("span", {
-                            className: "bn-story-initials",
-                            children: bi(E.name),
-                          }),
+                        : E.userId === n &&
+                            E.items &&
+                            E.items[0] &&
+                            (E.items[0].media_type || "image") === "image" &&
+                            E.items[0].media_url
+                          ? (0, X.jsx)("img", {
+                              src: Ni(E.items[0].media_url),
+                              alt: "",
+                              decoding: "async",
+                            })
+                          : (0, X.jsx)("span", {
+                              className: "bn-story-initials",
+                              children: bi(E.name),
+                            }),
                     }),
                     (0, X.jsx)("span", {
                       className: "bn-story-name",
