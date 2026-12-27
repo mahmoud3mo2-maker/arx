@@ -1,0 +1,7 @@
+s = open('/workspace/arx/assets/app.js', encoding='utf-8').read()
+i = s.find('numPrice||Number')
+print('found at', i)
+print(s[max(0, i - 160):i + 300].replace('\n', ' '))
+j = s.find('numPrice||0')
+print('\nplain numPrice||0 at', j)
+print(s[max(0, j - 200):j + 220].replace('\n', ' '))

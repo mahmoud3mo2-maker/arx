@@ -1265,9 +1265,19 @@
         }));
     }
   }
+  // A story is live for 24 hours. Every read of the table filters on that
+  // window; a read without it is a bug, not a shortcut. The rows stay in the
+  // table (the archive screen shows them), so the window has to be enforced
+  // here as well as on expires_at.
+  var ARX_STORY_MS = 864e5;
+  function arxStoryCutoff() {
+    return new Date(Date.now() - ARX_STORY_MS).toISOString();
+  }
   async function s1() {
     let e = await se(
-      "/rest/v1/stories?select=*,profile:profiles!stories_user_id_fkey(id,display_name,handle,is_verified,avatar_url)&order=created_at.desc&limit=100",
+      "/rest/v1/stories?select=*,profile:profiles!stories_user_id_fkey(id,display_name,handle,is_verified,avatar_url)&created_at=gte." +
+        encodeURIComponent(arxStoryCutoff()) +
+        "&order=created_at.desc&limit=100",
     );
     return Array.isArray(e) ? e : [];
   }
@@ -1296,22 +1306,45 @@
   async function arxStoryFeed() {
     let e = He();
     if (!e) return [];
-    let n = await arxFollowingIds();
-    if (!n.length) return [];
-    let i = [];
+    let n = await arxFollowingIds(),
+      cutoff = arxStoryCutoff(),
+      cols =
+        "select=*,profile:profiles!stories_user_id_fkey(id,display_name,handle,is_verified,avatar_url)",
+      i = [];
     for (let r = 0; r < n.length; r += 80) {
       let t = n.slice(r, r + 80);
       try {
         let s = await se(
-          "/rest/v1/stories?select=*,profile:profiles!stories_user_id_fkey(id,display_name,handle,is_verified,avatar_url)&user_id=in.(" +
+          "/rest/v1/stories?" +
+            cols +
+            "&created_at=gte." +
+            encodeURIComponent(cutoff) +
+            "&user_id=in.(" +
             t.map(encodeURIComponent).join(",") +
             ")&order=created_at.desc&limit=1000",
         );
         Array.isArray(s) && i.push(...s);
       } catch (s) {}
     }
+    // The site is small and most people follow nobody yet, so a following-only
+    // feed is empty for them and stories look broken. When that happens, show
+    // the newest live stories from anyone. Still inside the 24 hour window.
+    if (!i.length) {
+      try {
+        let s = await se(
+          "/rest/v1/stories?" +
+            cols +
+            "&created_at=gte." +
+            encodeURIComponent(cutoff) +
+            "&order=created_at.desc&limit=100",
+        );
+        Array.isArray(s) && i.push(...s);
+      } catch (s) {}
+    }
+    // Own stories stay in the feed: the strip draws them as a ring you can open,
+    // separate from the plus button that posts a new one.
     return i
-      .filter((r) => r && r.user_id && r.user_id !== e && arxStoryLive(r))
+      .filter((r) => r && r.user_id && arxStoryLive(r))
       .sort(
         (r, t) =>
           (Date.parse(t.created_at || 0) || 0) -
@@ -1356,6 +1389,9 @@
         caption: n || null,
         media_type: i,
         music: r,
+        // Set the deadline from the client so the 24 hour rule never depends on
+        // a column default we cannot see from here.
+        expires_at: new Date(Date.now() + ARX_STORY_MS).toISOString(),
       },
       prefer: "return=representation",
     });

@@ -668,7 +668,7 @@
                 }),
                 (0, X.jsx)("span", {
                   className: "bn-story-name",
-                  children: a("yourStory"),
+                  children: a("addStory"),
                 }),
               ],
             }),
@@ -698,7 +698,10 @@
                     }),
                     (0, X.jsx)("span", {
                       className: "bn-story-name",
-                      children: (E.name || "").split(" ")[0],
+                      children:
+                        E.userId === n
+                          ? a("yourStory")
+                          : (E.name || "").split(" ")[0],
                     }),
                   ],
                 },
