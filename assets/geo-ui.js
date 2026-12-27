@@ -479,7 +479,10 @@
       tile.style.display = ok ? "" : "none";
       if (ok) shown++;
     }
-    setCount(totalFor(shown));
+    /* the number above the grid has one owner, fixExploreCount, and it counts
+       the cards actually on screen. Setting it here as well is how the label
+       and the cards drifted apart. */
+    if (window.__arxCountNow) window.__arxCountNow();
     return shown;
   }
 
@@ -1206,6 +1209,20 @@
       }
       var want = countLabel(n);
       if ((lab.textContent || "").trim() !== want) lab.textContent = want;
+      /* one function owns this number, and it counts what is on screen */
+      window.__arxCountNow = function () {
+        var g = document.querySelector('main div[style*="grid-template-columns"]');
+        if (!g) return;
+        var vis = 0;
+        Array.prototype.forEach.call(g.querySelectorAll(":scope > button"), function (b) {
+          if (b.querySelector("img") && b.style.display !== "none") vis++;
+        });
+        var el = document.querySelector(".arx-explore-count");
+        if (el && vis) {
+          var w2 = countLabel(vis);
+          if ((el.textContent || "").trim() !== w2) el.textContent = w2;
+        }
+      };
     }
   }
   function fixFilterCta() {
