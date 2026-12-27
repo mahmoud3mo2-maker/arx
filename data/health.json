@@ -1,12 +1,14 @@
 {
  "app": "arx",
  "version": "0.0.0",
- "checked_at": "2026-12-27T01:28:46.286Z",
+ "checked_at": "2026-12-27T02:24:39.099Z",
+ "stale_after_minutes": 120,
+ "refresh_note": "This file only moves when ops/refresh.sh runs or the site is deployed. Nothing runs on a server.",
  "projects": {
   "primary": {
    "url": "https://bkrudfodyrflraadfyce.supabase.co",
    "reachable": true,
-   "latency_ms": 224,
+   "latency_ms": 1509,
    "counts": {
     "listings": 2,
     "profiles": 10,
@@ -25,14 +27,14 @@
   "mirror": {
    "url": "https://pcikltjnasvoudlaikau.supabase.co",
    "reachable": true,
-   "latency_ms": 215,
+   "latency_ms": 897,
    "counts": {
-    "listings": 0,
-    "profiles": 0,
-    "comments": 0,
-    "likes": 0,
-    "listing_events": 0,
-    "follows": 0,
+    "listings": 2,
+    "profiles": 10,
+    "comments": 2,
+    "likes": 2,
+    "listing_events": 4,
+    "follows": 3,
     "stories": null,
     "story_highlights": null,
     "conversations": null,
@@ -60,10 +62,16 @@
   "mirror_unreachable": {
    "on": false,
    "reason": "mirror answered"
-  },
-  "mirror_behind_primary": {
-   "on": true,
-   "reason": "mirror listings 0 vs primary 2"
   }
+ },
+ "info": {
+  "mirror_behind_primary": {
+   "behind": false,
+   "primary_listings": 2,
+   "mirror_listings": 2,
+   "reason": "mirror matches or leads the primary on listings",
+   "note": "Not an alert. The mirror is a point-in-time seed and nothing syncs it, so it is expected to fall behind the primary. Shown so the gap stays visible."
+  },
+  "alerts_on": []
  }
 }
