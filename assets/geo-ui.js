@@ -1211,11 +1211,13 @@
       if ((lab.textContent || "").trim() !== want) lab.textContent = want;
       /* one function owns this number, and it counts what is on screen */
       window.__arxCountNow = function () {
-        var g = document.querySelector('main div[style*="grid-template-columns"]');
-        if (!g) return;
+        var sc2 = document.querySelector(".bn-screen");
+        if (!sc2) return;
         var vis = 0;
-        Array.prototype.forEach.call(g.querySelectorAll(":scope > button"), function (b) {
-          if (b.querySelector("img") && b.style.display !== "none") vis++;
+        Array.prototype.forEach.call(sc2.querySelectorAll("button"), function (b) {
+          if (!b.querySelector("img") || b.style.display === "none") return;
+          var r = b.getBoundingClientRect();
+          if (r.height > 40) vis++;
         });
         var el = document.querySelector(".arx-explore-count");
         if (el && vis) {
