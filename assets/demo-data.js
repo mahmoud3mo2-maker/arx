@@ -4136,7 +4136,14 @@
       var isListings = typeof path === "string" && path.indexOf("/rest/v1/listings?") === 0;
       var isRead = !opts || opts.body === undefined;
       if (!isListings || !isRead) return se.apply(api, arguments);
-      var args = arguments;
+      /* the screens ask for a handful of columns and leave created_at out, so a
+         real row arrives with no date while the samples carry one. Any sort by
+         date then sinks the real rows to the bottom of the grid. Ask for the
+         date too, so a real listing can be ordered where it belongs. */
+      var args = [].slice.call(arguments);
+      if (String(path).indexOf("created_at") < 0) {
+        args[0] = String(path).replace("select=", "select=created_at,");
+      }
       return se.apply(api, args).then(function (rows) {
         try { return answer(Array.isArray(rows) ? rows : [], path); }
         catch (e) { return rows; }
