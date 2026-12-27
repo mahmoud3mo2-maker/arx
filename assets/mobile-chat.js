@@ -24,6 +24,17 @@
   var openName = "";
   var lastLang = "";
 
+  /* This shim was written when the chat was demo-only: it took over the phone
+     screen and drew the seeded threads. Real conversations now come from the
+     database, and taking the screen over for them left an empty black overlay
+     on top of the live chat. So it only runs while the app is in demo mode. */
+  function liveMode() {
+    try {
+      var v = JSON.parse(localStorage.getItem("arx.session") || "null");
+      return !!(v && v.access_token);
+    } catch (e) { return false; }
+  }
+
   function data() {
     return window.ARX_CHAT || { threads: [], card: {} };
   }
@@ -237,6 +248,7 @@
   }
 
   function syncList() {
+    if (liveMode()) { unmountList(); return; }
     if (window.innerWidth >= MAX || emptyMode()) {
       if (emptyMode()) {
         var es = findListScreen();
@@ -280,6 +292,7 @@
   }
 
   function sync() {
+    if (liveMode()) { unmount(); return; }
     try { syncList(); } catch (e) {}
     if (window.innerWidth >= MAX) { unmount(); return; }
     var chat = document.querySelector(".bn-chat");
