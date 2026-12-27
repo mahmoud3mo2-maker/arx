@@ -4107,6 +4107,9 @@
       var copy = {};
       for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k)) copy[k] = r[k];
       copy.__demo = true;
+      /* a sample is older than anything real, so any sort the app applies -
+         newest first, price, whatever - cannot lift a sample above a real row */
+      if (!copy.created_at || String(copy.created_at) > "2024-12-31") copy.created_at = "2024-01-01T00:00:00.000Z";
       demo.push(copy);
     });
     var cmp;
