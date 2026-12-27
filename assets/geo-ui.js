@@ -348,6 +348,16 @@
     try { obs.observe(app, { childList: true, characterData: true, subtree: true }); countWatch = { node: app, obs: obs }; } catch (e) {}
   }
   function refreshCount() {
+    var feedEl = document.querySelector(".bn-feed");
+    var gridShown = !!document.getElementById("arx-cf") ||
+      (feedEl && feedEl.classList.contains("arx-search"));
+    if (!gridShown) {
+      var stale = document.querySelector(".arx-cf-count");
+      if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+      var own0 = document.querySelector(".bn-filter-count.arx-own");
+      if (own0 && own0.parentNode) own0.parentNode.removeChild(own0);
+      return;
+    }
     var painted = 0;
     var grid = document.querySelector('main div[style*="grid-template-columns"]');
     if (grid) {
@@ -360,7 +370,15 @@
     setCount(totalFor(painted));
     watchCount(document.querySelector(".bn-filter-count"));
   }
+  function listingGridOn() {
+    /* a listing grid is on screen only when listing cards are on screen */
+    return document.querySelectorAll(".arx-cf-card, .arx-srch-card").length > 0;
+  }
   function setCount(n) {
+    if (!listingGridOn()) {
+      Array.prototype.forEach.call(document.querySelectorAll(".bn-filter-count.arx-own"), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+      return;
+    }
     /* the app repaints its own count line, so it flashes its own number for a
        frame before we can correct it. Ours sits in the same place with the same
        class, and the app's own element is hidden behind it. */
@@ -634,9 +652,22 @@
     if (!feed) return;
     var c = cur();
     var host = document.getElementById("arx-cf");
-    /* every country, مصر included, is drawn from the same listing set the
-       number comes from: the cards on the page and the number on the page are
-       the same set, so ٤٠ means forty cards */
+    /* the home feed keeps the app's own social posts: it is a feed, not a
+       listing grid, and it prints no listings count over them. The listing
+       grid and its count belong to the search and explore screens, and to the
+       other two countries whose content is listings only. */
+    if (c === "EG" && !feed.classList.contains("arx-search")) {
+      document.documentElement.classList.remove("arx-cf-on");
+      Array.prototype.forEach.call(document.querySelectorAll(".arx-cf-count"), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+      if (host) host.parentNode.removeChild(host);
+      Array.prototype.forEach.call(feed.querySelectorAll(".bn-card"), function (n) {
+        if (n.style) n.style.display = "";
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".bn-filter-count.arx-own"), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+      var appCount = document.querySelector(".bn-filter-count:not(.arx-own)");
+      if (appCount && appCount.style) appCount.style.display = "";
+      return;
+    }
     var pool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === c; });
     document.documentElement.classList.add("arx-cf-on");
     Array.prototype.forEach.call(feed.querySelectorAll(".bn-card"), function (n) { n.style.display = "none"; });
@@ -697,7 +728,8 @@
 
     feed.classList.add("arx-search");
     var shown = 0;
-    var feedPool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === cur(); });
+    var useFeed = document.documentElement.classList.contains("arx-cf-on") || feed.classList.contains("arx-search");
+    var feedPool = useFeed ? (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === cur(); }) : [];
     var dressed = 0;
     cards.forEach(function (card, cardIndex) {
       if (feedPool.length) {
@@ -776,9 +808,15 @@
        the feed grew under the reader's thumb, jumped position and dropped
        frames. The reader loads more when the reader taps more. */
 
-    setCount(totalFor(shown));
-    var line = countLabel(totalFor(shown));
-    if ((count.textContent || "").trim() !== line) count.textContent = line;
+    if (useFeed) {
+      setCount(totalFor(shown));
+      var line = countLabel(totalFor(shown));
+      if ((count.textContent || "").trim() !== line) count.textContent = line;
+    } else {
+      /* the home feed is the app's own feed: it carries no listings count */
+      if (count.style) count.style.display = "none";
+      Array.prototype.forEach.call(document.querySelectorAll(".bn-filter-count.arx-own"), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    }
     return true;
   }
 

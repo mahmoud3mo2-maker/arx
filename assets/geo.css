@@ -399,3 +399,8 @@ html.arx-cf-on .bn-filter-count { display: none !important; }
 /* with the country feed on, the app's own load-more has nothing to load: the
    page already holds every listing the country has */
 html.arx-cf-on .bn-more { display: none !important; }
+
+/* the home feed always shows the app's own cards. The listing grid is a
+   different screen and carries its own class; anything that hid these cards
+   on the way back from a listing view is overridden here. */
+html:not(.arx-cf-on) .bn-feed .bn-card { display: block !important; }
