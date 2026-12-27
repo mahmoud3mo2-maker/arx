@@ -339,8 +339,11 @@
     if (countWatch && countWatch.node === app) return;
     if (countWatch) { try { countWatch.obs.disconnect(); } catch (e) {} }
     var obs = new MutationObserver(function () {
+      var own = document.querySelector(".bn-filter-count.arx-own");
+      if (!own) return;
       var want = countLabel(totalFor(lastPainted));
-      if ((app.textContent || "").trim() !== want) app.textContent = want;
+      if ((own.textContent || "").trim() !== want) own.textContent = want;
+      if (app.style.display !== "none") app.style.display = "none";
     });
     try { obs.observe(app, { childList: true, characterData: true, subtree: true }); countWatch = { node: app, obs: obs }; } catch (e) {}
   }
@@ -358,11 +361,20 @@
     watchCount(document.querySelector(".bn-filter-count"));
   }
   function setCount(n) {
-    /* the desktop prints the count in the app's own line, not in ours */
-    var app = document.querySelector(".bn-filter-count");
-    if (app) {
+    /* the app repaints its own count line, so it flashes its own number for a
+       frame before we can correct it. Ours sits in the same place with the same
+       class, and the app's own element is hidden behind it. */
+    var app = document.querySelector(".bn-filter-count:not(.arx-own)");
+    if (app && app.parentNode) {
+      var own = app.parentNode.querySelector(".bn-filter-count.arx-own");
+      if (!own) {
+        own = document.createElement("span");
+        own.className = "bn-filter-count arx-own";
+        app.parentNode.insertBefore(own, app.nextSibling);
+      }
+      if (app.style.display !== "none") app.style.display = "none";
       var t = countLabel(n);
-      if ((app.textContent || "").trim() !== t) app.textContent = t;
+      if ((own.textContent || "").trim() !== t) own.textContent = t;
     }
     var rail = document.querySelector("[data-arx-count]");
     if (rail) rail.innerHTML = "<b>" + numTxt(n) + "</b> " + countWord(n);
