@@ -1,0 +1,42 @@
+# To switch this on, move it to .github/workflows/health.yml.
+# The deploy token that ops/refresh.sh uses has no `workflow` scope, so it cannot
+# create files under .github/workflows/. Add it through the GitHub web UI
+# (Add file -> Create new file, path .github/workflows/health.yml, paste this).
+#
+# What it does: every 20 minutes, re-probe both databases and commit the fresh
+# snapshot and health file. No server of ours is involved; GitHub runs it.
+# Note: GitHub pauses scheduled workflows on a repo with no pushes for 60 days,
+# and cron fires late under load (usually within a few minutes).
+name: arx-health-refresh
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: health-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Probe and write the snapshot and health file
+        run: |
+          node ops/snapshot.mjs
+          node ops/health.mjs
+      - name: Commit and push if anything moved
+        run: |
+          git config user.name 'arx-health'
+          git config user.email 'health@users.noreply.github.com'
+          git add data/snapshot.json data/health.json
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "health refresh $(date -u +%FT%TZ)"
+            git push
+          fi
