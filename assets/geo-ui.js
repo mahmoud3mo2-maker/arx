@@ -1148,6 +1148,24 @@
         }
       }
       if (!grid || !n) continue;
+      /* the grid holds every listing from every country: show the current
+         country's only, so the number above it is that country's set */
+      var pool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === cur(); });
+      var places = {};
+      pool.forEach(function (l) {
+        if (l.city) places[String(l.city).trim()] = 1;
+        if (l.area) places[String(l.area).trim()] = 1;
+      });
+      var shown = 0;
+      Array.prototype.forEach.call(grid.querySelectorAll(":scope > button"), function (b) {
+        if (!b.querySelector("img")) return;
+        var txt = (b.textContent || "").trim();
+        var ok = false;
+        for (var k in places) { if (txt.indexOf(k) >= 0) { ok = true; break; } }
+        b.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      if (shown) n = shown;
       var lab = sc.querySelector(".arx-explore-count");
       if (!lab) {
         lab = document.createElement("div");
