@@ -459,7 +459,10 @@
         if (ok && state.type && (post.kind || "") !== state.type) ok = false;
         if (ok && state.max && (post.numPrice || Number(post.price) || 0) > state.max) ok = false;
       } else {
-        ok = false;
+        /* a tile that maps to no sample post is a real listing out of the
+           database. It is not one of the samples this filter knows about, so it
+           is not filtered and not hidden: it stays, and it counts. */
+        ok = true;
       }
       if (post) {
         var lab = tile.querySelector(".arx-tile-place");
