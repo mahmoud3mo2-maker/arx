@@ -1062,6 +1062,7 @@
         fixFilterCta();
         fixMiddots();
         fixExploreCount();
+        fixCarouselCount();
         renderCountryFeed();
         filterSearchFeed();
         renderSearch();
@@ -1132,6 +1133,35 @@
   }
   /* the explore screen is a listing grid with no count of its own: it gets the
      same number as the cards under it, from the cards themselves */
+  /* the carousel's own counter stayed on ١/٤ while the photos moved: the dots
+     follow the scroll, the number did not. It follows now, in Arabic digits,
+     and it is read from the track itself so it cannot drift. */
+  function fixCarouselCount() {
+    var cars = document.querySelectorAll(".bn-carousel");
+    for (var i = 0; i < cars.length; i++) {
+      var car = cars[i];
+      var track = car.querySelector(".bn-carousel-track");
+      var count = car.querySelector(".bn-carousel-count");
+      if (!track || !count) continue;
+      var n = track.children.length;
+      if (!n) continue;
+      var update = function (tr, el, total) {
+        return function () {
+          var w = tr.clientWidth || 1;
+          var idx = Math.round(Math.abs(tr.scrollLeft) / w);
+          if (idx < 0) idx = 0;
+          if (idx > total - 1) idx = total - 1;
+          var want = numTxt(idx + 1) + "/" + numTxt(total);
+          if ((el.textContent || "").trim() !== want) el.textContent = want;
+        };
+      }(track, count, n);
+      if (!track.__arxCountWired) {
+        track.__arxCountWired = true;
+        track.addEventListener("scroll", update, { passive: true });
+      }
+      update();
+    }
+  }
   function fixExploreCount() {
     var screens = document.querySelectorAll(".bn-screen");
     for (var i = 0; i < screens.length; i++) {
@@ -1204,7 +1234,7 @@
       }
     }
   }
-  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} try { fixMiddots(); } catch (e) {} try { refreshCount(); } catch (e) {} try { fixExploreCount(); } catch (e) {} }, 800);
+  setInterval(function () { try { renderCountryFeed(); } catch (e) {} try { fixCreatePlaceholders(); } catch (e) {} try { fixChatHead(); } catch (e) {} try { fixFilterCta(); } catch (e) {} try { fixMiddots(); } catch (e) {} try { refreshCount(); } catch (e) {} try { fixExploreCount(); } catch (e) {} try { fixCarouselCount(); } catch (e) {} }, 800);
 })();
 
 /* the photo counter read 1/2 in Latin digits inside an Arabic build */
