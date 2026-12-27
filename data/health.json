@@ -1,20 +1,20 @@
 {
  "app": "arx",
  "version": "0.0.0",
- "checked_at": "2026-12-27T14:35:02.230Z",
+ "checked_at": "2026-12-27T21:11:07.884Z",
  "stale_after_minutes": 120,
  "refresh_note": "This file only moves when ops/refresh.sh runs or the site is deployed. Nothing runs on a server.",
  "projects": {
   "primary": {
    "url": "https://bkrudfodyrflraadfyce.supabase.co",
    "reachable": true,
-   "latency_ms": 730,
+   "latency_ms": 739,
    "counts": {
     "listings": 2,
-    "profiles": 10,
+    "profiles": 11,
     "comments": 2,
     "likes": 2,
-    "listing_events": 4,
+    "listing_events": 5,
     "follows": 3,
     "stories": 0,
     "story_highlights": 0,
@@ -27,7 +27,7 @@
   "mirror": {
    "url": "https://pcikltjnasvoudlaikau.supabase.co",
    "reachable": true,
-   "latency_ms": 1223,
+   "latency_ms": 1310,
    "counts": {
     "listings": 2,
     "profiles": 10,
