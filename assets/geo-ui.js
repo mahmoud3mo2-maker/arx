@@ -1137,11 +1137,18 @@
     for (var i = 0; i < screens.length; i++) {
       var sc = screens[i];
       if (sc.querySelector(".bn-feed")) continue;
+      /* a detail screen carries a carousel and a handful of buttons: it is not
+         the explore grid, and touching it hid every slide */
+      if (sc.querySelector(".bn-carousel")) {
+        var stray = sc.querySelector(".arx-explore-count");
+        if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
+        continue;
+      }
       var grid = null, n = 0;
       var divs = sc.querySelectorAll("div");
       for (var j = 0; j < divs.length; j++) {
         var imgs = divs[j].querySelectorAll(":scope > button > img, :scope > button img");
-        if (imgs.length >= 4) {
+        if (imgs.length >= 12) {
           grid = divs[j];
           n = Array.prototype.filter.call(divs[j].querySelectorAll(":scope > button"), function (b) { return !!b.querySelector("img"); }).length;
           break;
