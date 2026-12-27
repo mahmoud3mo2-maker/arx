@@ -4262,6 +4262,28 @@
       } catch (e) {}
     }
   }
+  /* --- his own phone, and nobody else's ---
+     the phone column is not readable by anyone through the API, so a profile row
+     arrives without it. The database can still hand a signed-in person their own
+     number, through a function that only ever answers for the caller. */
+  (function () {
+    try {
+      var raw = localStorage.getItem("arx.session");
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (!s || !s.access_token) return;
+      var K = "sb_publishable_RAj8ehqcmg3ElJoKAzYHeQ_0lil2J3A";
+      fetch("https://bkrudfodyrflraadfyce.supabase.co/rest/v1/rpc/my_phone", {
+        method: "POST",
+        headers: { apikey: K, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+        body: "{}",
+        cache: "no-store"
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (v) { if (typeof v === "string" && v) window.__arxMyPhone = v; })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+
   /* --- a sample listing says so ---
      Every card that is showing a sample gets a quiet tag, and one quiet line at
      the top of the list says what the tag means. It has to be quiet enough not
