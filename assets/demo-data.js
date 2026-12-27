@@ -4290,6 +4290,7 @@
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
       if (c.querySelector(".arx-demo-chip")) { any = true; continue; }
+      if (c.querySelector("[data-demo-tag]")) continue;
       if (!isDemoCard(c)) continue;
       var chip = document.createElement("span");
       chip.className = "arx-demo-chip";
@@ -4298,6 +4299,11 @@
         "background:rgba(128,128,128,.16);color:#8a8f98;font:600 10px/1.7 Cairo,system-ui,sans-serif;vertical-align:middle";
       c.appendChild(chip);
       any = true;
+    }
+    if (document.querySelector(".bn-demo-note")) {
+      var stale = document.getElementById("arx-demo-note");
+      if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+      return;
     }
     var note = document.getElementById("arx-demo-note");
     if (any && !note) {
