@@ -4089,27 +4089,41 @@
     });
   }
 
+  /* Rows that came out of the database are marked live; the samples are marked
+     __demo, and a live row always sorts ahead of a sample. The samples are a
+     fallback and a demonstration, never something a visitor can mistake for a
+     real listing: the screen labels every one of them. */
   function answer(realRows, path) {
     var q = parse(path);
     var seen = {};
-    var all = [];
-    var push = function (r) {
+    var live = [], demo = [];
+    shape(realRows || []).forEach(function (r) {
       if (!r || !r.id || seen[r.id]) return;
-      seen[r.id] = 1; all.push(r);
-    };
-    shape(realRows || []).forEach(push);
-    LISTINGS.forEach(push);
-    all = all.filter(function (r) { return matches(r, q); });
-    if (q.order === "price.asc") all.sort(function (a, b) { return Number(a.price) - Number(b.price); });
-    else if (q.order === "price.desc") all.sort(function (a, b) { return Number(b.price) - Number(a.price); });
-    else if (/^size_sqm/.test(q.order)) all.sort(function (a, b) {
+      seen[r.id] = 1; live.push(r);
+    });
+    LISTINGS.forEach(function (r) {
+      if (!r || !r.id || seen[r.id]) return;
+      seen[r.id] = 1;
+      var copy = {};
+      for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k)) copy[k] = r[k];
+      copy.__demo = true;
+      demo.push(copy);
+    });
+    var cmp;
+    if (q.order === "price.asc") cmp = function (a, b) { return Number(a.price) - Number(b.price); };
+    else if (q.order === "price.desc") cmp = function (a, b) { return Number(b.price) - Number(a.price); };
+    else if (/^size_sqm/.test(q.order)) cmp = function (a, b) {
       var x = a.size_sqm, y = b.size_sqm;
       if (x === null || x === undefined) return 1;
       if (y === null || y === undefined) return -1;
       return y - x;
-    });
-    else all.sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); });
-    return all.slice(0, q.limit);
+    };
+    else cmp = function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); };
+    live = live.filter(function (r) { return matches(r, q); }).sort(cmp);
+    demo = demo.filter(function (r) { return matches(r, q); }).sort(cmp);
+    window.__arxHasLive = live.length > 0;
+    window.__arxDemoCount = demo.length;
+    return live.concat(demo).slice(0, q.limit);
   }
 
   function install(api) {
@@ -4238,11 +4252,58 @@
       } catch (e) {}
     }
   }
+  /* --- a sample listing says so ---
+     Every card that is showing a sample gets a quiet tag, and one quiet line at
+     the top of the list says what the tag means. It has to be quiet enough not
+     to look like a fault, and it disappears the moment the screen holds only
+     real rows. */
+  var DEMO_TITLES = {};
+  LISTINGS.forEach(function (r) { if (r && r.title) DEMO_TITLES[r.title] = 1; });
+  function patchDemoMarks() {
+    var lang = (document.documentElement.lang || "ar").indexOf("en") === 0 ? "en" : "ar";
+    var label = lang === "en" ? "Sample" : "تجريبي";
+    var noteText = lang === "en"
+      ? "Anything tagged Sample is a demonstration listing, not one from the database."
+      : "المعلَّم «تجريبي» نموذج عرض، مش إعلان في قاعدة البيانات.";
+    var cards = document.querySelectorAll("article, main button");
+    var any = false;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.querySelector(".arx-demo-chip")) { any = true; continue; }
+      var t = c.innerText || "";
+      if (!t) continue;
+      var isDemo = false;
+      for (var title in DEMO_TITLES) {
+        if (Object.prototype.hasOwnProperty.call(DEMO_TITLES, title) && t.indexOf(title) >= 0) { isDemo = true; break; }
+      }
+      if (!isDemo) continue;
+      var chip = document.createElement("span");
+      chip.className = "arx-demo-chip";
+      chip.textContent = label;
+      chip.style.cssText = "display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:7px;" +
+        "background:rgba(128,128,128,.16);color:#8a8f98;font:600 10px/1.7 Cairo,system-ui,sans-serif;vertical-align:middle";
+      c.appendChild(chip);
+      any = true;
+    }
+    var note = document.getElementById("arx-demo-note");
+    if (any && !note) {
+      var host = document.querySelector("main");
+      if (host) {
+        note = document.createElement("p");
+        note.id = "arx-demo-note";
+        note.textContent = noteText;
+        note.style.cssText = "margin:6px 12px 0;color:#8a8f98;font:500 11px/1.5 Cairo,system-ui,sans-serif;text-align:start";
+        host.insertBefore(note, host.firstChild);
+      }
+    } else if (!any && note && note.parentNode) {
+      note.parentNode.removeChild(note);
+    }
+  }
   var queued = false;
   function scheduleMedia() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; patchMedia(); patchReels(); });
+    requestAnimationFrame(function () { queued = false; patchMedia(); patchReels(); patchDemoMarks(); });
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", scheduleMedia, { once: true });
