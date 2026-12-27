@@ -1193,14 +1193,29 @@
         if (l.city) places[String(l.city).trim()] = 1;
         if (l.area) places[String(l.area).trim()] = 1;
       });
-      var shown = 0;
+      /* a tile whose photo does not come from the app's own assets is a real
+         listing, and a real listing is never hidden by a list of sample places */
+      function isRealTile(b) {
+        var imgs = b.querySelectorAll("img");
+        for (var i = 0; i < imgs.length; i++) {
+          var src = imgs[i].getAttribute("src") || "";
+          if (src && src.indexOf("/arx/assets/") < 0) return true;
+        }
+        return false;
+      }
       Array.prototype.forEach.call(grid.querySelectorAll(":scope > button"), function (b) {
         if (!b.querySelector("img")) return;
+        if (isRealTile(b)) { b.style.display = ""; return; }
         var txt = (b.textContent || "").trim();
         var ok = false;
         for (var k in places) { if (txt.indexOf(k) >= 0) { ok = true; break; } }
         b.style.display = ok ? "" : "none";
-        if (ok) shown++;
+      });
+      /* the number is the cards the grid is actually showing, counted after the
+         hiding above, so the two cannot drift apart */
+      var shown = 0;
+      Array.prototype.forEach.call(grid.querySelectorAll(":scope > button"), function (b) {
+        if (b.querySelector("img") && b.style.display !== "none") shown++;
       });
       if (shown) n = shown;
       var lab = sc.querySelector(".arx-explore-count");
