@@ -1141,7 +1141,11 @@
       var divs = sc.querySelectorAll("div");
       for (var j = 0; j < divs.length; j++) {
         var imgs = divs[j].querySelectorAll(":scope > button > img, :scope > button img");
-        if (imgs.length >= 4) { grid = divs[j]; n = divs[j].querySelectorAll(":scope > button").length; break; }
+        if (imgs.length >= 4) {
+          grid = divs[j];
+          n = Array.prototype.filter.call(divs[j].querySelectorAll(":scope > button"), function (b) { return !!b.querySelector("img"); }).length;
+          break;
+        }
       }
       if (!grid || !n) continue;
       var lab = sc.querySelector(".arx-explore-count");
