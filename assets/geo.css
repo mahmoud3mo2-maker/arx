@@ -395,3 +395,7 @@ html.arx-cf-on .bn-filter-count { display: none !important; }
 .bn-search .bn-filter-count:not(.arx-own) {
   display: none !important;
 }
+
+/* with the country feed on, the app's own load-more has nothing to load: the
+   page already holds every listing the country has */
+html.arx-cf-on .bn-more { display: none !important; }

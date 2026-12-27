@@ -634,27 +634,12 @@
     if (!feed) return;
     var c = cur();
     var host = document.getElementById("arx-cf");
-    if (c === "EG") {
-      document.documentElement.classList.remove("arx-cf-on");
-      Array.prototype.forEach.call(document.querySelectorAll(".arx-cf-count"), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
-      if (host) host.parentNode.removeChild(host);
-      /* coming back from another country: the feed's own cards and the story
-         strip were put away with an inline display:none and nothing ever took
-         it off, so مصر came back empty with «٠ إعلان» and stayed that way */
-      Array.prototype.forEach.call(feed.querySelectorAll(".bn-card"), function (n) {
-        if (n.style && n.style.display === "none") n.style.display = "";
-      });
-      Array.prototype.forEach.call(document.querySelectorAll('[class*="stor"]'), function (n) {
-        if (n.style && n.style.display === "none") n.style.display = "";
-      });
-      return;
-    }
+    /* every country, مصر included, is drawn from the same listing set the
+       number comes from: the cards on the page and the number on the page are
+       the same set, so ٤٠ means forty cards */
     var pool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === c; });
     document.documentElement.classList.add("arx-cf-on");
     Array.prototype.forEach.call(feed.querySelectorAll(".bn-card"), function (n) { n.style.display = "none"; });
-    Array.prototype.forEach.call(document.querySelectorAll('[class*="stor"]'), function (n) {
-      if (feed.contains(n) || n.parentNode === feed.parentNode) n.style.display = "none";
-    });
     if (!host) {
       host = document.createElement("div");
       host.id = "arx-cf";
@@ -712,7 +697,7 @@
 
     feed.classList.add("arx-search");
     var shown = 0;
-    var feedPool = cur() === "EG" ? [] : (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === cur(); });
+    var feedPool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === cur(); });
     var dressed = 0;
     cards.forEach(function (card, cardIndex) {
       if (feedPool.length) {
