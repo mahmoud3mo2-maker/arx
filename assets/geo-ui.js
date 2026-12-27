@@ -1227,6 +1227,25 @@
       };
     }
   }
+  /* the number above the explore grid: one owner, counted from the cards on
+     screen on a slow clock, so no render order and no second writer can make it
+     disagree with what the visitor is looking at */
+  function keepExploreCount() {
+    var sc = document.querySelector(".bn-screen");
+    if (!sc || sc.querySelector(".bn-feed") || sc.querySelector(".bn-carousel")) return;
+    var lab = sc.querySelector(".arx-explore-count");
+    if (!lab) return;
+    var vis = 0;
+    Array.prototype.forEach.call(sc.querySelectorAll("button"), function (b) {
+      if (!b.querySelector("img") || b.style.display === "none") return;
+      if (b.getBoundingClientRect().height > 40) vis++;
+    });
+    if (!vis) return;
+    var want = countLabel(vis);
+    if ((lab.textContent || "").trim() !== want) lab.textContent = want;
+  }
+  setInterval(keepExploreCount, 1200);
+
   function fixFilterCta() {
     var btns = document.querySelectorAll("button, [role=button]");
     for (var i = 0; i < btns.length; i++) {
