@@ -1185,34 +1185,11 @@
         }
       }
       if (!grid || !n) continue;
-      /* the grid holds every listing from every country: show the current
-         country's only, so the number above it is that country's set */
-      var pool = (window.ARX_LISTINGS || []).filter(function (l) { return (l.country || "EG") === cur(); });
-      var places = {};
-      pool.forEach(function (l) {
-        if (l.city) places[String(l.city).trim()] = 1;
-        if (l.area) places[String(l.area).trim()] = 1;
-      });
-      /* a tile whose photo does not come from the app's own assets is a real
-         listing, and a real listing is never hidden by a list of sample places */
-      function isRealTile(b) {
-        var imgs = b.querySelectorAll("img");
-        for (var i = 0; i < imgs.length; i++) {
-          var src = imgs[i].getAttribute("src") || "";
-          if (src && src.indexOf("/arx/assets/") < 0) return true;
-        }
-        return false;
-      }
-      Array.prototype.forEach.call(grid.querySelectorAll(":scope > button"), function (b) {
-        if (!b.querySelector("img")) return;
-        if (isRealTile(b)) { b.style.display = ""; return; }
-        var txt = (b.textContent || "").trim();
-        var ok = false;
-        for (var k in places) { if (txt.indexOf(k) >= 0) { ok = true; break; } }
-        b.style.display = ok ? "" : "none";
-      });
-      /* the number is the cards the grid is actually showing, counted after the
-         hiding above, so the two cannot drift apart */
+      /* the number is the cards the grid is actually holding. It used to be
+         filtered by a list of sample place names and then counted separately,
+         which is two sources of truth: when a real listing arrived the grid had
+         it and the number did not. Nothing is hidden here now, and the count is
+         taken from the same tiles the visitor can see. */
       var shown = 0;
       Array.prototype.forEach.call(grid.querySelectorAll(":scope > button"), function (b) {
         if (b.querySelector("img") && b.style.display !== "none") shown++;
