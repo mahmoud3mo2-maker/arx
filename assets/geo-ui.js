@@ -1288,22 +1288,27 @@
     var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
     var p = real(input, init);
     if (method !== "GET" || url.indexOf(PRIMARY) < 0) return p;
+    /* the snapshot is regenerated on a schedule; the mirror is only as fresh
+       as its last seed, so the snapshot is tried before the mirror */
+    function second() {
+      return fromSnapshot(url).then(function (s) {
+        if (s && s.ok) return s;
+        return toMirror(url, init).then(function (m) {
+          if (m.ok) return m;
+          return new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } });
+        }).catch(function () {
+          return new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } });
+        });
+      }).catch(function () {
+        return toMirror(url, init).catch(function () {
+          return new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } });
+        });
+      });
+    }
     return p.then(function (r) {
       if (r.ok || r.status < 500) return r;
-      return toMirror(url, init).then(function (m) {
-        if (m.ok) return m;
-        return fromSnapshot(url).then(function (s) { return s || m; });
-      }).catch(function () {
-        return fromSnapshot(url).then(function (s) { return s || new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } }); });
-      });
-    }).catch(function () {
-      return toMirror(url, init).then(function (m) {
-        if (m.ok) return m;
-        return fromSnapshot(url).then(function (s) { return s || m; });
-      }).catch(function () {
-        return fromSnapshot(url).then(function (s) { return s || new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } }); });
-      });
-    });
+      return second();
+    }).catch(second);
   };
 })();
 
