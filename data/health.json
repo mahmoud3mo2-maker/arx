@@ -1,0 +1,69 @@
+{
+ "app": "arx",
+ "version": "0.0.0",
+ "checked_at": "2026-12-27T01:28:46.286Z",
+ "projects": {
+  "primary": {
+   "url": "https://bkrudfodyrflraadfyce.supabase.co",
+   "reachable": true,
+   "latency_ms": 224,
+   "counts": {
+    "listings": 2,
+    "profiles": 10,
+    "comments": 2,
+    "likes": 2,
+    "listing_events": 4,
+    "follows": 3,
+    "stories": 0,
+    "story_highlights": 0,
+    "conversations": 0,
+    "messages": 0,
+    "reports": 0
+   },
+   "absent": []
+  },
+  "mirror": {
+   "url": "https://pcikltjnasvoudlaikau.supabase.co",
+   "reachable": true,
+   "latency_ms": 215,
+   "counts": {
+    "listings": 0,
+    "profiles": 0,
+    "comments": 0,
+    "likes": 0,
+    "listing_events": 0,
+    "follows": 0,
+    "stories": null,
+    "story_highlights": null,
+    "conversations": null,
+    "messages": null,
+    "reports": null
+   },
+   "absent": [
+    "stories",
+    "story_highlights",
+    "conversations",
+    "messages",
+    "reports"
+   ]
+  }
+ },
+ "alerts": {
+  "any_table_over_limit": {
+   "on": false,
+   "reason": "no table over 100000 rows"
+  },
+  "primary_unreachable": {
+   "on": false,
+   "reason": "primary answered"
+  },
+  "mirror_unreachable": {
+   "on": false,
+   "reason": "mirror answered"
+  },
+  "mirror_behind_primary": {
+   "on": true,
+   "reason": "mirror listings 0 vs primary 2"
+  }
+ }
+}

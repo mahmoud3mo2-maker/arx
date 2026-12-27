@@ -114,3 +114,15 @@ create policy "read follows" on public."follows" for select to anon, authenticat
 -- messages: empty on the primary, schema not inferable yet (skipped)
 
 -- reports: empty on the primary, schema not inferable yet (skipped)
+
+-- Supabase's default privileges also hand anon and authenticated TRUNCATE,
+-- REFERENCES and TRIGGER. REST cannot reach any of them, and a mirror should
+-- hold nothing but a select grant.
+do $$
+declare t text;
+begin
+  foreach t in array array['listings','profiles','comments','likes','listing_events','follows']
+  loop
+    execute format('revoke truncate, references, trigger on public.%I from anon, authenticated', t);
+  end loop;
+end $$;

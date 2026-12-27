@@ -1242,6 +1242,127 @@
   });
 })();
 
+/* ---- read fallback: primary, then mirror, then the repo snapshot ----
+   The app talks to one primary database. If it cannot be reached, the same
+   read is tried against the mirror; if that also fails, the answer comes from
+   the last-known-good snapshot committed in the repo. A table the mirror does
+   not carry answers as empty, never as an error. Nothing here throws. */
+(function () {
+  if (!window.fetch || window.__arxReadFallbackOn) return;
+  window.__arxReadFallbackOn = true;
+  var PRIMARY = "https://bkrudfodyrflraadfyce.supabase.co";
+  var MIRROR = "https://pcikltjnasvoudlaikau.supabase.co";
+  var MIRROR_KEY = "sb_publishable_raAohWzIFUa02CciEuN42Q_WtfieTWU";
+  var real = window.fetch.bind(window);
+  var snapPromise = null;
+  function snapshot() {
+    if (!snapPromise) {
+      var pn = location.pathname;
+      var dir = pn.indexOf("/m/") >= 0 ? pn.replace(/\/m\/.*$/, "/") : pn.replace(/\/[^\/]*$/, "");
+      var path = dir.replace(/\/$/, "") + "/data/snapshot.json";
+      snapPromise = real(path, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }
+    return snapPromise;
+  }
+  function fromSnapshot(url) {
+    var m = /\/rest\/v1\/([a-z_]+)/.exec(url);
+    if (!m) return null;
+    return snapshot().then(function (snap) {
+      var rows = snap && snap.tables && snap.tables[m[1]];
+      return new Response(JSON.stringify(rows || []), { status: 200, headers: { "Content-Type": "application/json" } });
+    });
+  }
+  function toMirror(url, init) {
+    var u = url.replace(PRIMARY, MIRROR);
+    var h = {};
+    var src = (init && init.headers) || {};
+    try {
+      Object.keys(src).forEach(function (k) { h[k] = src[k]; });
+    } catch (e) {}
+    h.apikey = MIRROR_KEY;
+    if (h.Authorization) delete h.Authorization;
+    return real(u, { method: (init && init.method) || "GET", headers: h, cache: "no-store" });
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    var p = real(input, init);
+    if (method !== "GET" || url.indexOf(PRIMARY) < 0) return p;
+    return p.then(function (r) {
+      if (r.ok || r.status < 500) return r;
+      return toMirror(url, init).then(function (m) {
+        if (m.ok) return m;
+        return fromSnapshot(url).then(function (s) { return s || m; });
+      }).catch(function () {
+        return fromSnapshot(url).then(function (s) { return s || new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } }); });
+      });
+    }).catch(function () {
+      return toMirror(url, init).then(function (m) {
+        if (m.ok) return m;
+        return fromSnapshot(url).then(function (s) { return s || m; });
+      }).catch(function () {
+        return fromSnapshot(url).then(function (s) { return s || new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } }); });
+      });
+    });
+  };
+})();
+
+/* ---- a write that fails is kept, not lost ----
+   Every write goes to the primary database. If the network drops, the request
+   is kept in the browser and replayed when the connection comes back, so a
+   comment or a listing is not lost to a blip. Only network failures are kept:
+   a 4xx answer means the server refused it, and replaying that would be wrong.
+   A queued write survives closing the tab, and is lost if site data is cleared.
+   Large bodies (photos, voice notes) are not queued: they are refused loudly
+   instead of pretending to have saved. */
+(function () {
+  if (!window.fetch || window.__arxQueueOn) return;
+  window.__arxQueueOn = true;
+  var KEY = "arx.queue", MAX_ITEMS = 50, MAX_BYTES = 1000000;
+  var real = window.fetch.bind(window);
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+  function save(q) {
+    try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent("arx:queued", { detail: { count: q.length } })); } catch (e) {}
+  }
+  function sizeOf(q) { try { return JSON.stringify(q).length; } catch (e) { return 0; } }
+  function keep(url, init, method) {
+    var body = init && init.body;
+    if (typeof body === "string" && body.length > MAX_BYTES / 10) return false;
+    if (body && typeof body !== "string") return false;
+    var q = load();
+    if (q.length >= MAX_ITEMS || sizeOf(q) > MAX_BYTES) return false;
+    q.push({ url: url, method: method, headers: init && init.headers ? init.headers : {}, body: body || null, at: Date.now() });
+    save(q);
+    return true;
+  }
+  function replay() {
+    var q = load();
+    if (!q.length) return;
+    var keepList = [];
+    var pending = q.length;
+    q.forEach(function (item) {
+      real(item.url, { method: item.method, headers: item.headers, body: item.body })
+        .then(function (r) { if (!r.ok && r.status >= 500) keepList.push(item); })
+        .catch(function () { keepList.push(item); })
+        .then(function () { if (--pending === 0) save(keepList); });
+    });
+  }
+  window.addEventListener("online", replay);
+  if (document.readyState === "complete") setTimeout(replay, 6000);
+  else window.addEventListener("load", function () { setTimeout(replay, 6000); });
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    var p = real(input, init);
+    if (url.indexOf("supabase.co") < 0 || method === "GET" || method === "HEAD") return p;
+    return p.catch(function (err) {
+      keep(url, init, method);
+      throw err;
+    });
+  };
+})();
+
 /* ---- keep both databases awake ----
    A free Supabase project pauses after a week without a request, and a paused
    mirror is useless exactly when it is needed. One tiny read per session, to
@@ -1252,11 +1373,17 @@
     ["https://bkrudfodyrflraadfyce.supabase.co", "sb_publishable_RAj8ehqcmg3ElJoKAzYHeQ_0lil2J3A"],
     ["https://pcikltjnasvoudlaikau.supabase.co", "sb_publishable_raAohWzIFUa02CciEuN42Q_WtfieTWU"]
   ];
-  ends.forEach(function (e) {
-    try {
-      fetch(e[0] + "/rest/v1/listings?select=id&limit=1", { headers: { apikey: e[1] }, cache: "no-store" }).catch(function () {});
-    } catch (err) {}
-  });
+  /* after load, never before: a ping must not compete with the first paint,
+     and a project that is asleep or slow must fail silently */
+  function ping() {
+    ends.forEach(function (e) {
+      try {
+        fetch(e[0] + "/rest/v1/listings?select=id&limit=1", { headers: { apikey: e[1] }, cache: "no-store" }).catch(function () {});
+      } catch (err) {}
+    });
+  }
+  if (document.readyState === "complete") setTimeout(ping, 2500);
+  else window.addEventListener("load", function () { setTimeout(ping, 2500); });
 })();
 
 /* ---- the feed does not move on its own ----
