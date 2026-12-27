@@ -4257,6 +4257,23 @@
      the top of the list says what the tag means. It has to be quiet enough not
      to look like a fault, and it disappears the moment the screen holds only
      real rows. */
+  /* a card is a sample when its photo comes from the app's own assets folder;
+     a real listing's photo is served from the project's storage bucket */
+  function isDemoCard(c) {
+    var imgs = c.querySelectorAll("img");
+    var sawLocal = false;
+    for (var i = 0; i < imgs.length; i++) {
+      var src = imgs[i].getAttribute("src") || imgs[i].getAttribute("data-src") || "";
+      if (src.indexOf("supabase.co/storage") >= 0) return false;
+      if (src.indexOf("/arx/assets/") >= 0 || src.indexOf("assets/ext-") >= 0 || /assets\/p\d\d-/.test(src)) sawLocal = true;
+    }
+    if (sawLocal) return true;
+    var t = c.innerText || "";
+    for (var title in DEMO_TITLES) {
+      if (Object.prototype.hasOwnProperty.call(DEMO_TITLES, title) && t.indexOf(title) >= 0) return true;
+    }
+    return false;
+  }
   var DEMO_TITLES = {};
   LISTINGS.forEach(function (r) { if (r && r.title) DEMO_TITLES[r.title] = 1; });
   function patchDemoMarks() {
@@ -4270,13 +4287,7 @@
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
       if (c.querySelector(".arx-demo-chip")) { any = true; continue; }
-      var t = c.innerText || "";
-      if (!t) continue;
-      var isDemo = false;
-      for (var title in DEMO_TITLES) {
-        if (Object.prototype.hasOwnProperty.call(DEMO_TITLES, title) && t.indexOf(title) >= 0) { isDemo = true; break; }
-      }
-      if (!isDemo) continue;
+      if (!isDemoCard(c)) continue;
       var chip = document.createElement("span");
       chip.className = "arx-demo-chip";
       chip.textContent = label;
