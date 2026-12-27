@@ -1231,7 +1231,7 @@
      screen on a slow clock, so no render order and no second writer can make it
      disagree with what the visitor is looking at */
   function keepExploreCount() {
-    var sc = document.querySelector(".bn-screen");
+    var sc = document.querySelector("main");
     if (!sc || sc.querySelector(".bn-feed") || sc.querySelector(".bn-carousel")) return;
     var lab = sc.querySelector(".arx-explore-count");
     if (!lab) return;
