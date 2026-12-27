@@ -1,0 +1,38 @@
+# Copies the readable tables from the primary project to the mirror.
+# The mirror is a read fallback only: nothing is ever written to it by the app.
+# Needs one repository secret, MIRROR_SERVICE_ROLE (the mirror project's
+# service_role key). Until that secret exists this job exits cleanly.
+name: mirror-sync
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch: {}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: copy tables
+        env:
+          MIRROR_SERVICE_ROLE: ${{ secrets.MIRROR_SERVICE_ROLE }}
+        run: |
+          set -euo pipefail
+          PRIMARY="https://bkrudfodyrflraadfyce.supabase.co"
+          MIRROR="https://pcikltjnasvoudlaikau.supabase.co"
+          ANON="sb_publishable_RAj8ehqcmg3ElJoKAzYHeQ_0lil2J3A"
+          if [ -z "${MIRROR_SERVICE_ROLE:-}" ]; then
+            echo "MIRROR_SERVICE_ROLE is not set; nothing copied."
+            exit 0
+          fi
+          for t in listings profiles comments likes listing_events follows stories story_highlights conversations messages reports; do
+            echo "== $t"
+            curl -s "$PRIMARY/rest/v1/$t?select=*&limit=5000" -H "apikey: $ANON" -o "/tmp/$t.json"
+            n=$(python3 -c "import json,sys;d=json.load(open('/tmp/$t.json'));print(len(d) if isinstance(d,list) else 0)")
+            echo "rows: $n"
+            if [ "$n" -gt 0 ]; then
+              code=$(curl -s -o /tmp/out.txt -w "%{http_code}" -X POST "$MIRROR/rest/v1/$t" \
+                -H "apikey: $MIRROR_SERVICE_ROLE" -H "Authorization: Bearer $MIRROR_SERVICE_ROLE" \
+                -H "Content-Type: application/json" -H "Prefer: resolution=merge-duplicates,return=minimal" \
+                --data-binary "@/tmp/$t.json")
+              echo "upsert http $code"
+            fi
+          done

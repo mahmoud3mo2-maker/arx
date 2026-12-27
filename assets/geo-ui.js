@@ -1242,6 +1242,23 @@
   });
 })();
 
+/* ---- keep both databases awake ----
+   A free Supabase project pauses after a week without a request, and a paused
+   mirror is useless exactly when it is needed. One tiny read per session, to
+   each project, with the public keys that already ship in this app. */
+(function () {
+  try { if (sessionStorage.getItem("arx.ping") === "1") return; sessionStorage.setItem("arx.ping", "1"); } catch (e) {}
+  var ends = [
+    ["https://bkrudfodyrflraadfyce.supabase.co", "sb_publishable_RAj8ehqcmg3ElJoKAzYHeQ_0lil2J3A"],
+    ["https://pcikltjnasvoudlaikau.supabase.co", "sb_publishable_raAohWzIFUa02CciEuN42Q_WtfieTWU"]
+  ];
+  ends.forEach(function (e) {
+    try {
+      fetch(e[0] + "/rest/v1/listings?select=id&limit=1", { headers: { apikey: e[1] }, cache: "no-store" }).catch(function () {});
+    } catch (err) {}
+  });
+})();
+
 /* ---- the feed does not move on its own ----
    On a cold open the app ran a scroll-into-view on a post about 3.5s after
    paint with no thumb involved: the feed jumped, the header toggled itself and
