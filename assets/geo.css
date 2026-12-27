@@ -387,3 +387,11 @@ html.arx-cf-on .bn-filter-count { display: none !important; }
     pointer-events: auto !important;
   }
 }
+
+/* the app repaints its own result count with its own number, which is not the
+   number this build promises. Ours sits in the same place with the same class;
+   the app's own line is hidden in CSS so it cannot flash through. */
+.bn-feed .bn-filter-count:not(.arx-own),
+.bn-search .bn-filter-count:not(.arx-own) {
+  display: none !important;
+}
