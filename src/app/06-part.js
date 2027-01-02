@@ -148,6 +148,14 @@ function arxLocale() {
     },
     photo: { en: "Photo", ar: "\u0627\u0644\u0635\u0648\u0631\u0629" },
     publish: { en: "Publish", ar: "\u0646\u0634\u0631" },
+    createLiveBanner: {
+      en: "Live post. It is saved and shows on your profile.",
+      ar: "\u0645\u0646\u0634\u0648\u0631 \u062D\u0642\u064A\u0642\u064A. \u0647\u064A\u062A\u062D\u0641\u0638 \u0648\u064A\u0646\u0632\u0644 \u0639\u0644\u0649 \u0628\u0631\u0648\u0641\u0627\u064A\u0644\u0643.",
+    },
+    createDemoBanner: {
+      en: "Demo mode. This post stays on this device and is not saved.",
+      ar: "\u0648\u0636\u0639 \u062A\u062C\u0631\u064A\u0628\u064A. \u0627\u0644\u0645\u0646\u0634\u0648\u0631 \u0647\u064A\u0641\u0636\u0644 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647 \u0648\u0645\u0634 \u0647\u064A\u062A\u062D\u0641\u0638.",
+    },
     publishHint: {
       en: "Posts to the demo feed on this device only.",
       ar: "\u064A\u0646\u0634\u0631 \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647 \u0628\u0633.",

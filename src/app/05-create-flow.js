@@ -1992,6 +1992,13 @@
             }),
           ],
         }),
+        /* Whether this post is real or only on this device has to be visible
+           before a word is typed, not in small grey text under the button. */
+        (0, m.jsx)("p", {
+          className:
+            "bn-create-mode " + (h ? "is-live" : "is-demo"),
+          children: r(h ? "createLiveBanner" : "createDemoBanner"),
+        }),
         (0, m.jsx)("p", {
           className: "bn-field-label",
           children: r("postKind"),
@@ -2669,14 +2676,22 @@
           className: "bn-sample-note",
           children: r("photoHint"),
         }),
-        re &&
-          (0, m.jsx)("p", { className: "bn-error", children: r("needFields") }),
-        (0, m.jsx)("button", {
-          type: "button",
-          className: "bn-primary-btn bn-shimmer",
-          onClick: S,
-          disabled: !fe,
-          children: r("publish"),
+        (0, m.jsxs)("div", {
+          className: "bn-create-foot",
+          children: [
+            re &&
+              (0, m.jsx)("p", {
+                className: "bn-error",
+                children: r("needFields"),
+              }),
+            (0, m.jsx)("button", {
+              type: "button",
+              className: "bn-primary-btn bn-shimmer",
+              onClick: S,
+              disabled: !fe,
+              children: r("publish"),
+            }),
+          ],
         }),
         (0, m.jsx)("p", {
           className: "bn-note bn-center",

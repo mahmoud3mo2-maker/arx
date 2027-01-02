@@ -594,7 +594,10 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 /* the contact button on a listing: full width, right under the price */
 .bn-detail-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:6px 0 2px;min-height:44px}
 
-/* the price on a listing was cut at the top: its line box was tighter than the
-   glyphs, so the top of the digits disappeared under the action row */
-.bn-detail-body .bn-price-lg{display:block;line-height:1.6;padding-top:2px}
-.bn-detail-body{padding-top:4px}
+/* the create screen: the live/demo state is a band you cannot miss, and the
+   publish button rides at the bottom instead of a thousand pixels down */
+.bn-create-mode{margin:2px 0 10px;padding:8px 12px;border-radius:10px;font-size:12.5px;line-height:18px;font-weight:600}
+.bn-create-mode.is-live{background:#0f2a1b;color:#8ce0ac;border:1px solid #1e5236}
+.bn-create-mode.is-demo{background:#2b2312;color:#f0c878;border:1px solid #5a4620}
+.bn-create-foot{position:sticky;bottom:0;z-index:6;display:flex;flex-direction:column;gap:6px;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-top:8px;background:var(--bn-surface);border-top:1px solid var(--bn-line-soft)}
+.bn-create-foot .bn-primary-btn{width:100%}
