@@ -4327,8 +4327,12 @@
       var chip = document.createElement("span");
       chip.className = "arx-demo-chip";
       chip.textContent = label;
-      chip.style.cssText = "position:absolute;top:8px;bottom:auto;inset-inline-start:8px;z-index:2;height:auto;min-height:0;max-height:none;padding:0 6px;border-radius:7px;" +
+      chip.style.cssText = "position:absolute;top:8px;inset-inline-start:8px;z-index:2;padding:0 6px;border-radius:7px;" +
         "background:rgba(0,0,0,.58);color:#fff;font:600 10px/1.7 Cairo,system-ui,sans-serif;pointer-events:none";
+      /* geo.css pins every direct span of a grid tile to the bottom for the
+         price badge; the tag sits at the top and keeps its own height */
+      chip.style.setProperty("bottom", "auto", "important");
+      chip.style.setProperty("height", "auto", "important");
       c.appendChild(chip);
       any = true;
     }
