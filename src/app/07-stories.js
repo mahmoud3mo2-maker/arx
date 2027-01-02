@@ -1768,6 +1768,23 @@
               className: "bn-detail-title",
               children: t(e.title),
             }),
+            /* The listing screen had no way to reach the seller: a visitor
+               could read a flat and then hit a dead end. One button, the same
+               conversation path the card's chat button uses. */
+            (e.authorId || e.proId) &&
+              (0, $.jsxs)("button", {
+                type: "button",
+                className: "bn-primary-btn bn-detail-cta",
+                onClick: () =>
+                  i.openChatWithPerson({
+                    type: "live",
+                    id: e.authorId || e.proId,
+                  }),
+                children: [
+                  (0, $.jsx)(f, { name: "chat", size: 15 }),
+                  (0, $.jsx)("span", { children: r("chatNow") }),
+                ],
+              }),
             (0, $.jsxs)("div", {
               className:
                 "bn-loc" + (e.lat || e.mapUrl ? " bn-loc-btn" : ""),
