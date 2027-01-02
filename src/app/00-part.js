@@ -9153,3 +9153,14 @@ Error generating stack: ` +
     };
     Pn.version = "18.3.1-next-f1338f8080-20240426";
   });
+/* one typed location becomes an area and a city, so the tile never reads
+   «المعادي، القاهرة، المعادي، القاهرة»: the last part after a comma is the
+   city, everything before it is the area. */
+function _arxSplitLoc(v) {
+  var t = String(v || "").trim();
+  if (!t) return { area: "", city: "Cairo" };
+  var parts = t.split(/[،,]/).map(function (x) { return x.trim(); }).filter(Boolean);
+  if (parts.length >= 2)
+    return { area: parts.slice(0, -1).join("، "), city: parts[parts.length - 1] };
+  return { area: "", city: t };
+}

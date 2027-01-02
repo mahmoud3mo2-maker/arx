@@ -1312,6 +1312,30 @@
                       },
                       children: a.price,
                     }),
+                    /* the listing's own title, on the tile. It comes after the
+                       price in the DOM so the price stays the tile's first span. */
+                    a.title &&
+                      (0, m.jsx)("span", {
+                        style: {
+                          position: "absolute",
+                          insetInlineStart: "5px",
+                          bottom: "30px",
+                          maxWidth: "calc(100% - 10px)",
+                          padding: "2px 6px",
+                          borderRadius: "6px",
+                          background: "rgba(0,0,0,.62)",
+                          fontSize: "10px",
+                          fontWeight: "600",
+                          lineHeight: "1.35",
+                          color: "#fff",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          display: "block",
+                          boxSizing: "border-box",
+                        },
+                        children: a.title,
+                      }),
                   ],
                 },
                 a.id,

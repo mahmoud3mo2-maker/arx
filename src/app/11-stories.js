@@ -353,6 +353,9 @@
         (qo(oe), oe && Io(!0));
         let Re = await $l();
         np(Re);
+        /* the search screen in geo-ui reads live rows from here, so a real
+           listing is never invisible to search */
+        try { window.ARX_LIVE = Re; } catch {}
         let [De, Ev, on, Pt, Nn, fp, db] = await Promise.all([
           L$(),
           listingEventCounts().catch(() => ({ share: {}, view: {} })),
@@ -910,8 +913,8 @@
             (l.details ? "\n\n[[arx:" + JSON.stringify(l.details) + "]]" : ""),
           price: v,
           currency: "EGP",
-          city: l.location || "Cairo",
-          area: l.location || "",
+          city: _arxSplitLoc(l.location).city,
+          area: _arxSplitLoc(l.location).area,
           lat: l.map && l.map.lat ? l.map.lat : null,
           lng: l.map && l.map.lng ? l.map.lng : null,
           map_url: (l.map && l.map.url) || null,

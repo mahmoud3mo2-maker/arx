@@ -991,12 +991,16 @@
     var kind = KIND_WORDS[q];
     /* the listings are the source of truth: one card per listing, carrying that
        listing's own title, photo, area and price */
-    var hits = (window.ARX_LISTINGS || []).filter(function (x) {
+    /* live rows first: a real listing must never be invisible to search.
+       window.ARX_LIVE is the app's own list of rows from the database. */
+    var match = function (x) {
       if (!x) return false;
       if ((x.country || "EG") !== cc) return false;
-      if (kind && String(x.kind || "") === kind) return true;
+      if (kind && String(x.kind || x.category || "") === kind) return true;
       return String(x.title || "").indexOf(q) >= 0;
-    });
+    };
+    var liveHits = (window.ARX_LIVE || []).filter(match);
+    var hits = liveHits.concat((window.ARX_LISTINGS || []).filter(match));
     var num = function (n) { return window.ARX_DIGITS ? window.ARX_DIGITS(String(n), lang()) : String(n); };
     var cname = (function () { var c = window.ARX_COUNTRY(cc); return lang() === "ar" ? c.name.ar : c.name.en; })();
     if (!hits.length) {
