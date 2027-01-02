@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T15:02:46.996Z",
+ "generated_at": "2027-01-02T21:12:14.718Z",
  "source": "https://bkrudfodyrflraadfyce.supabase.co",
  "tables": {
   "listings": [
@@ -345,6 +345,97 @@
     "user_id": null,
     "kind": "view",
     "created_at": "2026-12-27T16:39:32.53841+00:00"
+   },
+   {
+    "id": "9b8d7047-fb2f-4e2b-8c8c-3b0c82aa47b7",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:05:45.372412+00:00"
+   },
+   {
+    "id": "f7852f1a-fded-467e-be17-611dc4ea5638",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:07:17.754759+00:00"
+   },
+   {
+    "id": "b90fd56b-a4f4-496c-af2d-cd1e8b946a6b",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:08:38.628141+00:00"
+   },
+   {
+    "id": "b6e792c9-2e3b-43e1-ba84-fcbd3669159f",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:12:03.65564+00:00"
+   },
+   {
+    "id": "f7db9aef-98f2-4617-aa70-d7d149e272c2",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:12:55.621262+00:00"
+   },
+   {
+    "id": "5a063ebb-9a1c-4a2a-b18a-30f275dee962",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:14:21.57998+00:00"
+   },
+   {
+    "id": "78be052d-fab7-4eeb-a456-fe241c95da3a",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:17:54.998706+00:00"
+   },
+   {
+    "id": "2749e78d-9cfb-4a16-a636-b45b5d33bfa4",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:18:46.195349+00:00"
+   },
+   {
+    "id": "c0597d50-8872-4be3-bfbd-e0752a92c98f",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:20:15.988882+00:00"
+   },
+   {
+    "id": "dd39a3f6-2049-4680-856e-44c0de82b93b",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:21:33.960996+00:00"
+   },
+   {
+    "id": "76ce357b-6c8b-408f-b936-b38841041dc3",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:24:54.45979+00:00"
+   },
+   {
+    "id": "d4577d1b-676a-440e-a91d-c928ad39e398",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:25:50.526243+00:00"
+   },
+   {
+    "id": "781e3f53-57ef-4c08-99aa-4b070fa349b3",
+    "listing_id": "610342f7-da16-46c2-918d-a497d4a65337",
+    "user_id": null,
+    "kind": "view",
+    "created_at": "2027-01-02T15:28:33.18667+00:00"
    }
   ],
   "follows": [
@@ -373,7 +464,7 @@
   "profiles": 11,
   "comments": 2,
   "likes": 2,
-  "listing_events": 5,
+  "listing_events": 18,
   "follows": 3,
   "stories": 0,
   "story_highlights": 0,
