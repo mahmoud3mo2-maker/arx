@@ -1551,7 +1551,7 @@
           ar: "\u0642\u0628\u0644 \u0665 \u0633\u0627\u0639\u0627\u062A",
         },
         title: {
-          en: "Semi-furnished villa, 340 m\u00B2, New Cairo",
+          en: "Furnished villa, 340 m\u00B2, New Cairo",
           ar: "\u0641\u064A\u0644\u0627 \u0645\u0641\u0631\u0648\u0634\u0629 \u0663\u0664\u0660 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         price: { en: "EGP 9,800,000", ar: "\u0669\u066C\u0668\u0660\u0660\u066C\u0660\u0660\u0660 \u062C.\u0645" },
@@ -1814,7 +1814,7 @@
         },
         rent: { period: "month", deposit: 9e4 },
         title: {
-          en: "Semi-furnished villa for rent, 300 m\u00B2, New Cairo",
+          en: "Furnished villa for rent, 300 m\u00B2, New Cairo",
           ar: "\u0641\u064A\u0644\u0627 \u0645\u0641\u0631\u0648\u0634\u0629 \u0644\u0644\u0625\u064A\u062C\u0627\u0631 \u0663\u0660\u0660 \u0645\u062A\u0631\u060C \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629",
         },
         price: {
