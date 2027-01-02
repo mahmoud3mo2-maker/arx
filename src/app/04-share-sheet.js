@@ -1827,21 +1827,24 @@
               e.ptype,
               (o) => n({ ...e, ptype: o }),
             ),
+            // A flat is either furnished or it is not. There is no half.
             s(
               t("furnishing"),
               [
                 { key: "furnished", label: t("furnished") },
-                { key: "semi", label: t("semiFurnished") },
                 { key: "unfurnished", label: t("unfurnished") },
               ],
               e.furnish,
               (o) => n({ ...e, furnish: o }),
             ),
+            // The state the building is actually in, not what it is made of.
             s(
               t("buildingType"),
               [
+                { key: "under_construction", label: t("buildingUnder") },
                 { key: "redbrick", label: t("redbrick") },
                 { key: "concrete", label: t("concrete") },
+                { key: "ready", label: t("buildingReady") },
               ],
               e.building,
               (o) => n({ ...e, building: o }),
@@ -1881,7 +1884,7 @@
       e.furnish !== "all" &&
         r.push({
           key: "furnish",
-          label: e.furnish === "semi" ? i("semiFurnished") : i(e.furnish),
+          label: e.furnish === "semi" ? i("furnished") : i(e.furnish),
         }),
       e.building !== "all" && r.push({ key: "building", label: i(e.building) }),
       r.length === 0

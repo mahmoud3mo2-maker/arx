@@ -296,6 +296,11 @@
         ],
       }),
     };
+  // One icon scale for the whole app. Every call site used to pick its own size,
+  // so the same glyph came out 15 here and 26 there. Scaling in the one component
+  // they all go through keeps the set consistent and steps it down to the size
+  // the reference site uses next to type.
+  var ARX_ICON_SCALE = 0.82;
   function f({
     name: e,
     size: n = 22,
@@ -303,6 +308,7 @@
     className: r,
     strokeWidth: t = 1.7,
   }) {
+    n = Math.max(12, Math.round(n * ARX_ICON_SCALE));
     return (0, z.jsx)("svg", {
       className: r,
       width: n,
@@ -690,7 +696,7 @@
         deal: "sale",
         photo: ri,
         authorId: "a5",
-        furnish: "semi",
+        furnish: "furnished",
         building: "redbrick",
         likes: 26,
         rating: 4.2,
@@ -712,8 +718,8 @@
           { en: "Studio", ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648" },
           { en: "60 m\u00b2", ar: "\u0666\u0660 \u0645\u062a\u0631" },
           {
-            en: "Semi-furnished",
-            ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+            en: "Furnished",
+            ar: "\u0645\u0641\u0631\u0648\u0634",
           },
         ],
         body: {
@@ -765,7 +771,7 @@
         deal: "sale",
         photo: Sn,
         authorId: "a4",
-        furnish: "semi",
+        furnish: "furnished",
         building: "concrete",
         likes: 58,
         rating: 4.7,
@@ -871,7 +877,7 @@
         deal: "rent",
         photo: Xi,
         authorId: "a6",
-        furnish: "semi",
+        furnish: "furnished",
         building: "concrete",
         likes: 29,
         rating: 4.3,
@@ -897,12 +903,12 @@
           { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
           { en: "200 m\u00b2", ar: "\u0662\u0660\u0660 \u0645\u062a\u0631" },
           {
-            en: "Semi-furnished",
-            ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+            en: "Furnished",
+            ar: "\u0645\u0641\u0631\u0648\u0634",
           },
         ],
         body: {
-          en: "Near the second phase market, semi-furnished, small garden, one year contract and two months deposit.",
+          en: "Near the second phase market, furnished, small garden, one year contract and two months deposit.",
           ar: "\u0642\u0631\u064A\u0628 \u0645\u0646 \u0633\u0648\u0642 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 \u0627\u0644\u062A\u0627\u0646\u064A\u0629\u060C \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u060C \u062C\u0646\u064A\u0646\u0629 \u0635\u063A\u064A\u0631\u0629\u060C \u0639\u0642\u062F \u0633\u0646\u0629 \u0648\u062A\u0623\u0645\u064A\u0646 \u0634\u0647\u0631\u064A\u0646.",
         },
       },
@@ -1056,7 +1062,7 @@
         deal: "sale",
         photo: ki,
         authorId: "a1",
-        furnish: "semi",
+        furnish: "furnished",
         building: "redbrick",
         likes: 49,
         rating: 4.5,
@@ -1347,7 +1353,7 @@
         deal: "rent",
         photo: Sn,
         authorId: "a4",
-        furnish: "semi",
+        furnish: "furnished",
         building: "concrete",
         likes: 23,
         rating: 4.3,
@@ -1358,7 +1364,7 @@
         },
         rent: { period: "month", deposit: 7e4 },
         title: {
-          en: "Duplex for rent, 230 m\u00b2, Sheikh Zayed, semi-furnished",
+          en: "Duplex for rent, 230 m\u00b2, Sheikh Zayed, furnished",
           ar: "\u062f\u0648\u0628\u0644\u0643\u0633 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0662\u0663\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
         },
         price: {
@@ -1373,12 +1379,12 @@
           { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
           { en: "230 m\u00b2", ar: "\u0662\u0663\u0660 \u0645\u062a\u0631" },
           {
-            en: "Semi-furnished",
-            ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+            en: "Furnished",
+            ar: "\u0645\u0641\u0631\u0648\u0634",
           },
         ],
         body: {
-          en: "Duplex in a quiet compound, semi-furnished with kitchen appliances, two parking spots.",
+          en: "Duplex in a quiet compound, furnished with kitchen appliances, two parking spots.",
           ar: "\u062F\u0648\u0628\u0644\u0643\u0633 \u0641\u064A \u0643\u0645\u0628\u0648\u0646\u062F \u0647\u0627\u062F\u064A\u060C \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634 \u0628\u0623\u062C\u0647\u0632\u0629 \u0627\u0644\u0645\u0637\u0628\u062E\u060C \u0648\u0628\u0627\u0631\u0643\u064A\u0646\u062C \u0627\u062A\u0646\u064A\u0646.",
         },
       },
@@ -1535,7 +1541,7 @@
         deal: "sale",
         photo: Oi,
         authorId: "a4",
-        furnish: "semi",
+        furnish: "furnished",
         building: "concrete",
         likes: 44,
         rating: 4.5,
@@ -1557,12 +1563,12 @@
           { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
           { en: "340 m\u00b2", ar: "\u0663\u0664\u0660 \u0645\u062a\u0631" },
           {
-            en: "Semi-furnished",
+            en: "Furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629",
           },
         ],
         body: {
-          en: "Sold semi-furnished: kitchen, wardrobes and ACs stay. Garden and a roof terrace.",
+          en: "Sold furnished: kitchen, wardrobes and ACs stay. Garden and a roof terrace.",
           ar: "\u0628\u062A\u062A\u0628\u0627\u0639 \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629: \u0627\u0644\u0645\u0637\u0628\u062E \u0648\u0627\u0644\u062F\u0648\u0627\u0644\u064A\u0628 \u0648\u0627\u0644\u062A\u0643\u064A\u064A\u0641\u0627\u062A \u0628\u064A\u0641\u0636\u0644\u0648\u0627. \u062C\u0646\u064A\u0646\u0629 \u0648\u0631\u0648\u0641.",
         },
       },
@@ -1613,7 +1619,7 @@
         deal: "sale",
         photo: Qn,
         authorId: "a3",
-        furnish: "semi",
+        furnish: "furnished",
         building: "concrete",
         likes: 24,
         rating: 4.3,
@@ -1623,7 +1629,7 @@
           ar: "\u0642\u0628\u0644 \u0666 \u0633\u0627\u0639\u0627\u062a",
         },
         title: {
-          en: "Chalet, 105 m\u00b2, Ain Sokhna, semi-furnished",
+          en: "Chalet, 105 m\u00b2, Ain Sokhna, furnished",
           ar: "\u0634\u0627\u0644\u064a\u0647 \u0661\u0660\u0665 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
         },
         price: { en: "EGP 3,150,000", ar: "\u0663\u066c\u0661\u0665\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
@@ -1635,8 +1641,8 @@
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
           { en: "105 m\u00b2", ar: "\u0661\u0660\u0665 \u0645\u062a\u0631" },
           {
-            en: "Semi-furnished",
-            ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+            en: "Furnished",
+            ar: "\u0645\u0641\u0631\u0648\u0634",
           },
         ],
         body: {
@@ -1797,7 +1803,7 @@
         deal: "rent",
         photo: yr,
         authorId: "a4",
-        furnish: "semi",
+        furnish: "furnished",
         building: "concrete",
         likes: 26,
         rating: 4.3,
@@ -1823,7 +1829,7 @@
           { en: "4 bedrooms", ar: "\u0664 \u063a\u0631\u0641" },
           { en: "300 m\u00b2", ar: "\u0663\u0660\u0660 \u0645\u062a\u0631" },
           {
-            en: "Semi-furnished",
+            en: "Furnished",
             ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634\u0629",
           },
         ],
@@ -1875,7 +1881,7 @@
         deal: "rent",
         photo: Qn,
         authorId: "a3",
-        furnish: "semi",
+        furnish: "furnished",
         building: "concrete",
         likes: 15,
         rating: 4,
@@ -1886,7 +1892,7 @@
         },
         rent: { period: "month", deposit: 38e3 },
         title: {
-          en: "Chalet for rent, 90 m\u00b2, Ain Sokhna, semi-furnished",
+          en: "Chalet for rent, 90 m\u00b2, Ain Sokhna, furnished",
           ar: "\u0634\u0627\u0644\u064a\u0647 \u0644\u0644\u0625\u064a\u062c\u0627\u0631 \u0669\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629\u060c \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
         },
         price: {
@@ -1901,8 +1907,8 @@
           { en: "2 bedrooms", ar: "\u063A\u0631\u0641\u062A\u0627\u0646" },
           { en: "90 m\u00b2", ar: "\u0669\u0660 \u0645\u062a\u0631" },
           {
-            en: "Semi-furnished",
-            ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+            en: "Furnished",
+            ar: "\u0645\u0641\u0631\u0648\u0634",
           },
         ],
         body: {
@@ -1991,7 +1997,7 @@
         deal: "sale",
         photo: Xi,
         authorId: "a9",
-        furnish: "semi",
+        furnish: "furnished",
         building: "concrete",
         likes: 19,
         rating: 4.1,
@@ -2001,7 +2007,7 @@
           ar: "\u0642\u0628\u0644 \u0661\u0666 \u0633\u0627\u0639\u0629",
         },
         title: {
-          en: "Townhouse, 210 m\u00b2, Sheikh Zayed, semi-furnished",
+          en: "Townhouse, 210 m\u00b2, Sheikh Zayed, furnished",
           ar: "\u062a\u0627\u0648\u0646 \u0647\u0627\u0648\u0633 \u0662\u0661\u0660 \u0645\u062a\u0631\u060c \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f\u060c \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
         },
         price: { en: "EGP 5,100,000", ar: "\u0665\u066c\u0661\u0660\u0660\u066c\u0660\u0660\u0660 \u062c.\u0645" },
@@ -2013,12 +2019,12 @@
           { en: "3 bedrooms", ar: "\u0663 \u063a\u0631\u0641" },
           { en: "210 m\u00b2", ar: "\u0662\u0661\u0660 \u0645\u062a\u0631" },
           {
-            en: "Semi-furnished",
-            ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+            en: "Furnished",
+            ar: "\u0645\u0641\u0631\u0648\u0634",
           },
         ],
         body: {
-          en: "Sold semi-furnished with the kitchen and ACs, small garden, ready to move.",
+          en: "Sold furnished with the kitchen and ACs, small garden, ready to move.",
           ar: "\u0628\u064A\u062A\u0628\u0627\u0639 \u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634 \u0628\u0627\u0644\u0645\u0637\u0628\u062E \u0648\u0627\u0644\u062A\u0643\u064A\u064A\u0641\u0627\u062A\u060C \u062C\u0646\u064A\u0646\u0629 \u0635\u063A\u064A\u0631\u0629\u060C \u0648\u062C\u0627\u0647\u0632 \u0644\u0644\u0633\u0643\u0646.",
         },
       },

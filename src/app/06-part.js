@@ -300,8 +300,16 @@ function arxLocale() {
     },
     furnishing: { en: "Furnishing", ar: "\u0627\u0644\u0641\u0631\u0634" },
     buildingType: {
-      en: "Building",
-      ar: "\u0627\u0644\u0645\u0628\u0646\u0649",
+      en: "Building status",
+      ar: "\u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u0628\u0646\u0649",
+    },
+    buildingUnder: {
+      en: "Under construction",
+      ar: "\u062A\u062D\u062A \u0627\u0644\u0625\u0646\u0634\u0627\u0621",
+    },
+    buildingReady: {
+      en: "Ready to move",
+      ar: "\u062C\u0627\u0647\u0632 \u0644\u0644\u0633\u0643\u0646",
     },
     chalet: { en: "Chalets", ar: "\u0634\u0627\u0644\u064A\u0647\u0627\u062A" },
     studio: { en: "Studios", ar: "\u0627\u0633\u062A\u0648\u062F\u064A\u0648" },
@@ -314,12 +322,12 @@ function arxLocale() {
     shop: { en: "Shops", ar: "\u0645\u062D\u0644\u0627\u062A" },
     furnished: { en: "Furnished", ar: "\u0645\u0641\u0631\u0648\u0634" },
     semiFurnished: {
-      en: "Semi-furnished",
-      ar: "\u0646\u0635\u0641 \u0645\u0641\u0631\u0648\u0634",
+      en: "Furnished",
+      ar: "\u0645\u0641\u0631\u0648\u0634",
     },
     unfurnished: {
-      en: "Unfurnished",
-      ar: "\u063A\u064A\u0631 \u0645\u0641\u0631\u0648\u0634",
+      en: "Without furniture",
+      ar: "\u0628\u062F\u0648\u0646 \u0641\u0631\u0634",
     },
     redbrick: {
       en: "Red brick",
@@ -1558,12 +1566,12 @@ function arxLocale() {
       ar: "\u0633\u0648\u0628\u0631 \u0644\u0648\u0643\u0633",
     },
     finishingSemi: {
-      en: "Semi finished",
-      ar: "\u0646\u0635 \u062A\u0634\u0637\u064A\u0628",
+      en: "Semi-finished",
+      ar: "\u0646\u0635\u0641 \u062A\u0634\u0637\u064A\u0628",
     },
     finishingCore: {
-      en: "Core and shell",
-      ar: "\u0639\u0644\u0649 \u0627\u0644\u0637\u0648\u0628",
+      en: "Red brick",
+      ar: "\u0637\u0648\u0628 \u0623\u062D\u0645\u0631",
     },
     finishingFurnished: {
       en: "Furnished",
