@@ -4321,11 +4321,14 @@
       if (c.querySelector(".arx-demo-chip")) { any = true; continue; }
       if (c.querySelector("[data-demo-tag]")) continue;
       if (!isDemoCard(c)) continue;
+      /* the tag sits on the corner of the photo, out of the flow, so it costs
+         no height and the grid stays a grid rather than a stack of stripes */
+      if (getComputedStyle(c).position === "static") c.style.position = "relative";
       var chip = document.createElement("span");
       chip.className = "arx-demo-chip";
       chip.textContent = label;
-      chip.style.cssText = "display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:7px;" +
-        "background:rgba(128,128,128,.16);color:#8a8f98;font:600 10px/1.7 Cairo,system-ui,sans-serif;vertical-align:middle";
+      chip.style.cssText = "position:absolute;top:8px;inset-inline-start:8px;z-index:2;padding:0 6px;border-radius:7px;" +
+        "background:rgba(0,0,0,.58);color:#fff;font:600 10px/1.7 Cairo,system-ui,sans-serif;pointer-events:none";
       c.appendChild(chip);
       any = true;
     }
