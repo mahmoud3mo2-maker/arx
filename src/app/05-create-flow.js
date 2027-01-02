@@ -1083,7 +1083,7 @@
         className: "bn-screen",
         children: [
           (0, m.jsx)("div", {
-            className: "bn-pills",
+            className: "bn-pills bn-pills-scroll",
             role: "tablist",
             "aria-label": n("sortListings"),
             children: [

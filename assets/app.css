@@ -571,3 +571,12 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 .bn-comments-sheet{height:auto!important}
 .bn-comments-sheet .bn-comments-compose{margin-top:0}
 .bn-search-filters ~ .bn-pills,.bn-screen .bn-pills{flex-wrap:wrap;overflow-x:visible}
+
+/* Explore on a phone: the sort chips used to wrap onto three rows and push the
+   filter button onto a fourth, which cost a screen's worth of listings before
+   the first card. They scroll sideways on one row instead, like the reference. */
+.bn-pills.bn-pills-scroll{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bn-pills.bn-pills-scroll::-webkit-scrollbar{display:none}
+.bn-pills.bn-pills-scroll .bn-pill{flex:0 0 auto;white-space:nowrap}
+.bn-search-filters{margin:0 0 6px}
+.bn-filter-count{margin:0 14px 6px}
