@@ -1207,6 +1207,11 @@
         lab.className = "arx-explore-count";
         grid.parentNode.insertBefore(lab, grid);
       }
+      /* the filters button used to sit alone on its own row above the count,
+         which cost a whole row of height. One row, the button at one end and
+         the number at the other. */
+      var bar = sc.querySelector(".bn-search-filters");
+      if (bar && lab.parentNode !== bar) bar.appendChild(lab);
       var want = countLabel(n);
       if ((lab.textContent || "").trim() !== want) lab.textContent = want;
       /* one function owns this number, and it counts what is on screen */

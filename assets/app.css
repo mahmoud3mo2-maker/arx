@@ -586,3 +586,7 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
    line loses its own top margin, so the grid starts where the chips end. */
 .arx-countline:empty{display:none;margin:0}
 .arx-explore-count{margin-top:0}
+
+/* filters button and the result count share one row, one at each end */
+.bn-search-filters{justify-content:space-between}
+.bn-search-filters .arx-explore-count{margin:0;text-align:start}
