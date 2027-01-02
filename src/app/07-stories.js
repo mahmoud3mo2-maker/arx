@@ -1772,14 +1772,23 @@
                could read a flat and then hit a dead end. One button, the same
                conversation path the card's chat button uses. */
             (e.authorId || e.proId) &&
+              (!i.liveProfile ||
+                (e.authorId || e.proId) !== i.liveProfile.id) &&
               (0, $.jsxs)("button", {
                 type: "button",
                 className: "bn-primary-btn bn-detail-cta",
-                onClick: () =>
+                onClick: () => {
+                  /* signed out, the button used to fail silently: it now goes
+                     where every other signed-out action goes. */
+                  if (!i.liveProfile) {
+                    i.go("signin");
+                    return;
+                  }
                   i.openChatWithPerson({
                     type: "live",
                     id: e.authorId || e.proId,
-                  }),
+                  });
+                },
                 children: [
                   (0, $.jsx)(f, { name: "chat", size: 15 }),
                   (0, $.jsx)("span", { children: r("chatNow") }),
