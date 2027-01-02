@@ -1218,6 +1218,14 @@
             : !0
           : !1;
       }).sort((l, g) => {
+        /* Real listings before sample ones, always. A person searching should
+           see what is actually for sale before the demo cards, whatever the
+           distance or the chosen sort does inside each group. */
+        let arxReal = function (x) {
+          return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}/i.test(String((x && x.id) || ""));
+        };
+        let rl = arxReal(l), rg = arxReal(g);
+        if (rl !== rg) return rl ? -1 : 1;
         if (!near || typeof near !== "object") return 0;
         let dd = (x) => {
           if (typeof x.lat !== "number" || typeof x.lng !== "number") return 1e12;
