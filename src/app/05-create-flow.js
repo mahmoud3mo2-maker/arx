@@ -1224,12 +1224,24 @@
                     border: 0,
                     padding: 0,
                     margin: 0,
-                    aspectRatio: "1 / 1",
-                    overflow: "hidden",
-                    background: "var(--bn-sunken)",
+                    display: "block",
+                    width: "100%",
+                    textAlign: "start",
+                    background: "transparent",
                     cursor: "pointer",
                   },
                   children: [
+                    /* the photo is its own square; the title sits under it as
+                       plain text, the same way the search results draw it */
+                    (0, m.jsxs)("div", {
+                      style: {
+                        position: "relative",
+                        display: "block",
+                        aspectRatio: "1 / 1",
+                        overflow: "hidden",
+                        background: "var(--bn-sunken)",
+                      },
+                      children: [
                     a.photo
                       ? (0, m.jsx)("img", {
                           src: a.photo,
@@ -1312,27 +1324,23 @@
                       },
                       children: a.price,
                     }),
-                    /* the listing's own title, on the tile. It comes after the
-                       price in the DOM so the price stays the tile's first span. */
+                      ],
+                    }),
+                    /* the listing's own title, under the photo. It comes after
+                       the price in the DOM so the price stays the tile's first
+                       span for the layer that rewrites it. */
                     a.title &&
                       (0, m.jsx)("span", {
                         style: {
-                          position: "absolute",
-                          insetInlineStart: "5px",
-                          bottom: "30px",
-                          maxWidth: "calc(100% - 10px)",
-                          padding: "2px 6px",
-                          borderRadius: "6px",
-                          background: "rgba(0,0,0,.62)",
-                          fontSize: "10px",
+                          display: "block",
+                          marginTop: "6px",
+                          fontSize: "11.5px",
                           fontWeight: "600",
-                          lineHeight: "1.35",
-                          color: "#fff",
+                          lineHeight: "1.4",
+                          color: "var(--bn-ink)",
                           whiteSpace: "nowrap",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
-                          display: "block",
-                          boxSizing: "border-box",
                         },
                         children: a.title,
                       }),
