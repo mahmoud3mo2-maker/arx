@@ -580,3 +580,9 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 .bn-pills.bn-pills-scroll .bn-pill{flex:0 0 auto;white-space:nowrap}
 .bn-search-filters{margin:0 0 6px}
 .bn-filter-count{margin:0 14px 6px}
+
+/* An empty count wrapper sat between the filters and the count line, holding a
+   row gap and a margin for nothing. It is gone when it is empty, and the count
+   line loses its own top margin, so the grid starts where the chips end. */
+.arx-countline:empty{display:none;margin:0}
+.arx-explore-count{margin-top:0}
