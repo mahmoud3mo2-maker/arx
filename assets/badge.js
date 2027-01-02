@@ -16,7 +16,16 @@
   function threads() {
     return (window.ARX_CHAT && window.ARX_CHAT.threads) || [];
   }
+  function signedIn() {
+    try {
+      var v = JSON.parse(localStorage.getItem("arx.session") || "null");
+      return !!(v && v.access_token);
+    } catch (e) { return false; }
+  }
   function unread() {
+    /* signed in, the number is the one the app's own conversation list carries;
+       signed out it is the demo threads this build lists */
+    if (signedIn()) return Number(window.ARX_APP_UNREAD || 0) || 0;
     var r = readSet(), n = 0;
     threads().forEach(function (t) {
       if (t && t.unread && r.indexOf(t.id) < 0) n += t.unread;

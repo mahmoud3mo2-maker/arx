@@ -2004,17 +2004,13 @@
                               size: 22,
                               filled: o === "chats" || o === "chat",
                             }),
-                            it > 0 &&
-                              (0, W.jsx)(
-                                "span",
-                                {
-                                  className:
-                                    "bn-badge bn-badge-pop" +
-                                    (it > 9 ? " is-wide" : ""),
-                                  children: it > 99 ? "99+" : it,
-                                },
-                                it,
-                              ),
+                            /* the badge on this tab has one owner: the badge
+                               layer, which prints it in Arabic-Indic digits.
+                               This component only hands it the number. */
+                            (function () {
+                              try { window.ARX_APP_UNREAD = it; } catch (e) {}
+                              return null;
+                            })(),
                           ],
                         }),
                         

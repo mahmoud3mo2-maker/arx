@@ -9164,3 +9164,21 @@ function _arxSplitLoc(v) {
     return { area: parts.slice(0, -1).join("، "), city: parts[parts.length - 1] };
   return { area: "", city: t };
 }
+
+/* Arabic-Indic digits and back, so the create form can show numbers the same
+   way every card does while the keyboard stays a normal one. */
+function _arxLatin(v) {
+  return String(v == null ? "" : v).replace(/[\u0660-\u0669]/g, function (d) {
+    return String(d.charCodeAt(0) - 0x0660);
+  });
+}
+function _arxFmtAr(v, group) {
+  var t = _arxLatin(v).replace(/[^0-9.]/g, "");
+  if (!t) return "";
+  var parts = t.split(".");
+  var head = group === false ? parts[0] : parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u066C");
+  var out = parts.length > 1 ? head + "." + parts[1] : head;
+  return out.replace(/[0-9]/g, function (d) {
+    return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);
+  });
+}

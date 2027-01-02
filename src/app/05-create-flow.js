@@ -1949,8 +1949,8 @@
         de(!0);
         return;
       }
-      let PZ = Number(String(a).replace(/[^0-9.]/g, "")) || 0,
-        SZ = Number(String(Q).replace(/[^0-9.]/g, "")) || 0,
+      let PZ = Number(_arxLatin(String(a)).replace(/[^0-9.]/g, "")) || 0,
+        SZ = Number(_arxLatin(String(Q)).replace(/[^0-9.]/g, "")) || 0,
         PR = t === "apartment" || t === "villa";
       if (PZ <= 0) {
         sErr(r("priceSane"));
@@ -1969,12 +1969,12 @@
         return;
       }
       let FL =
-        dFlr === "" ? null : Number(String(dFlr).replace(/[^0-9]/g, "")) || 0;
+        dFlr === "" ? null : Number(_arxLatin(String(dFlr)).replace(/[^0-9]/g, "")) || 0;
       if (PR && FL !== null && (FL < 0 || FL > 60)) {
         sErr(r("floorSane"));
         return;
       }
-      let DN = Number(String(dDown).replace(/[^0-9.]/g, "")) || 0;
+      let DN = Number(_arxLatin(String(dDown)).replace(/[^0-9.]/g, "")) || 0;
       if (PR && dPay === "installment" && (DN <= 0 || DN >= PZ)) {
         sErr(r("downSane"));
         return;
@@ -2083,6 +2083,10 @@
                   onChange: (N) => {
                     (c(N.target.value), de(!1));
                   },
+                  /* typing stays Latin; the field shows the number the way the
+                     cards print it once he leaves it */
+                  onFocus: () => c(_arxLatin(a)),
+                  onBlur: () => c(_arxFmtAr(a)),
                   placeholder: r("priceHint"),
                   inputMode: "numeric",
                 }),
@@ -2156,6 +2160,8 @@
                   className: "bn-input",
                   value: q,
                   onChange: (N) => F(N.target.value),
+                  onFocus: () => F(_arxLatin(q)),
+                  onBlur: () => F(_arxFmtAr(q, false)),
                   placeholder: r("bedroomsHint"),
                   inputMode: "numeric",
                 }),
@@ -2172,6 +2178,8 @@
                   className: "bn-input",
                   value: Q,
                   onChange: (N) => y(N.target.value),
+                  onFocus: () => y(_arxLatin(Q)),
+                  onBlur: () => y(_arxFmtAr(Q, false)),
                   placeholder: r("sizeHint"),
                   inputMode: "numeric",
                 }),
