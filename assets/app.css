@@ -593,3 +593,8 @@ html,.bn-root{--bn-media:#000;--bn-on-media:#fff}
 
 /* the contact button on a listing: full width, right under the price */
 .bn-detail-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:6px 0 2px;min-height:44px}
+
+/* the price on a listing was cut at the top: its line box was tighter than the
+   glyphs, so the top of the digits disappeared under the action row */
+.bn-detail-body .bn-price-lg{display:block;line-height:1.6;padding-top:2px}
+.bn-detail-body{padding-top:4px}
